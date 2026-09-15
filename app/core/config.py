@@ -1,0 +1,109 @@
+"""Environment-driven application settings.
+
+Requirement IDs: 7.1 (project scaffold / config), 7.2 (env-driven settings,
+sane defaults for top_k/score_threshold/window_size/session TTL).
+
+Security controls (Phase 1, plan.md "Security controls for this phase"):
+- No secrets are hardcoded anywhere in this module. Every connection string
+  / URL / credential-bearing setting is sourced from environment variables
+  (optionally via a local `.env` file that is never committed) and has only
+  non-sensitive defaults suitable for local development.
+- Batch insert size is capped at 1000 server-side (``vector_store_batch_cap``)
+  regardless of what a client requests; this value is read once here and
+  enforced again defensively inside ``VectorStoreManager``.
+- Session TTL defaults to 30 minutes to bound unbounded memory/PII exposure
+  in Redis (used by the Phase 1 ConversationManager workstream).
+"""
+
+from __future__ import annotations
+
+from functools import lru_cache
+
+from pydantic import Field, field_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    """Central, env-driven configuration for the RAG service.
+
+    All fields can be overridden via environment variables (or a `.env`
+    file, see `.env.example`) using the field name upper-cased, e.g.
+    ``QDRANT_URL``, ``TOP_K_DEFAULT``. No field carries a real secret
+    default -- credentials must be supplied by the deployment environment.
+    """
+
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        case_sensitive=False,
+        extra="ignore",
+    )
+
+    # --- Service identity -------------------------------------------------
+    app_name: str = Field(default="advanced-rag-semantic-search")
+    environment: str = Field(default="development")
+
+    # --- Qdrant (vector store) ---------------------------------------------
+    qdrant_url: str = Field(default="http://localhost:6333")
+    qdrant_api_key: str | None = Field(default=None)
+    qdrant_grpc_port: int = Field(default=6334, ge=1, le=65535)
+    qdrant_prefer_grpc: bool = Field(default=False)
+    qdrant_timeout_seconds: float = Field(default=10.0, gt=0)
+
+    default_collection: str = Field(default="documents")
+    vector_size: int = Field(default=384, gt=0)
+    distance_metric: str = Field(default="Cosine")
+
+    # --- Retry / resilience --------------------------------------------
+    vector_store_max_retries: int = Field(default=3, ge=1, le=10)
+    vector_store_backoff_base_seconds: float = Field(default=0.5, gt=0)
+
+    # --- Batching / payload limits --------------------------------------
+    vector_store_batch_cap: int = Field(default=1000, gt=0, le=1000)
+    max_chunk_text_length: int = Field(default=8000, gt=0)
+    max_metadata_bytes: int = Field(default=4096, gt=0)
+
+    # --- Redis (conversation state; used by agent-conversation-manager) --
+    redis_url: str = Field(default="redis://localhost:6379/0")
+    session_ttl_seconds: int = Field(default=1800, gt=0)  # 30 minutes
+
+    # --- Ollama (LLM generation; used in Phase 2) -----------------------
+    ollama_url: str = Field(default="http://localhost:11434")
+    ollama_model: str = Field(default="llama3")
+    ollama_timeout_seconds: float = Field(default=15.0, gt=0)
+
+    # --- Retrieval defaults (Req 4.1, 4.7; Property 15, 16) --------------
+    top_k_default: int = Field(default=5, ge=1, le=100)
+    top_k_max: int = Field(default=50, ge=1, le=200)
+    score_threshold_default: float = Field(default=0.5, ge=0.0, le=1.0)
+    window_size_default: int = Field(default=3, ge=0, le=20)
+    max_query_length: int = Field(default=2000, gt=0)
+
+    # --- Evaluation pipeline (Phase 3) ------------------------------------
+    evaluation_batch_cap: int = Field(default=50, gt=0, le=50)
+
+    @field_validator("qdrant_url", "redis_url", "ollama_url")
+    @classmethod
+    def _must_be_nonempty_url(cls, value: str) -> str:
+        if not value or not value.strip():
+            raise ValueError("URL settings must not be empty")
+        return value.strip()
+
+    @field_validator("top_k_max")
+    @classmethod
+    def _top_k_max_at_least_default(cls, value: int, info) -> int:
+        default = info.data.get("top_k_default")
+        if default is not None and value < default:
+            raise ValueError("top_k_max must be >= top_k_default")
+        return value
+
+
+@lru_cache
+def get_settings() -> Settings:
+    """Return a process-wide cached ``Settings`` instance.
+
+    Cached with ``lru_cache`` so environment variables are parsed once;
+    call ``get_settings.cache_clear()`` in tests that need to reload env.
+    """
+
+    return Settings()

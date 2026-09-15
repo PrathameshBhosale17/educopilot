@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "advanced-rag-semantic-search"
+version = "0.1.0"
+description = "FastAPI RAG service: Hybrid BM25+Qdrant retrieval, Ollama generation, Redis conversation state, RAGAS evaluation."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
