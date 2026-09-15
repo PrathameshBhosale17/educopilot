@@ -1,2 +1,2 @@
-# Action-Labs-4B
+# Accion-Labs-4B
 Implementation of retrieval logic, hybrid search (combining keyword and semantic vectors), and LLM response generation. Management of the Vector Database (e.g., Qdrant, Pinecone). Implementation of programmatic evaluation frameworks27.
