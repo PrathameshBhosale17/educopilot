@@ -29,6 +29,11 @@ from __future__ import annotations
 
 import logging
 import time
+import math
+import re
+from itertools import islice
+from uuid import uuid5, NAMESPACE_URL
+from grpc import RpcError, StatusCode
 from dataclasses import dataclass
 from typing import Any, Iterable
 
@@ -57,7 +62,7 @@ _TRANSIENT_ERRORS: tuple[type[BaseException], ...] = (
 
 
 # Payload keys owned by the service; caller metadata may never set them.
-_RESERVED_PAYLOAD_KEYS = frozenset({"document_id", "text"})
+_RESERVED_PAYLOAD_KEYS = frozenset({"document_id", "text", "chunk_id"})
 
 
 def _build_payload(chunk: "ChunkPayload") -> dict[str, Any]:
@@ -68,7 +73,7 @@ def _build_payload(chunk: "ChunkPayload") -> dict[str, Any]:
     values win.
     """
 
-    return {**chunk.metadata, "document_id": chunk.document_id, "text": chunk.text}
+    return {**chunk.metadata, "document_id": chunk.document_id, "text": chunk.text, "chunk_id": chunk.chunk_id}
 
 
 class VectorStoreUnavailable(RuntimeError):
@@ -107,9 +112,9 @@ def _validate_chunk(chunk: ChunkPayload, settings: Settings) -> None:
     Property 2: rejects oversized text / malformed metadata up front.
     """
 
-    if not chunk.chunk_id or not chunk.chunk_id.strip():
+    if not isinstance(chunk.chunk_id, str) or not chunk.chunk_id.strip() or len(chunk.chunk_id) > 256:
         raise ChunkValidationError("chunk_id must be a non-empty string")
-    if not chunk.document_id or not chunk.document_id.strip():
+    if not isinstance(chunk.document_id, str) or not chunk.document_id.strip() or len(chunk.document_id) > 256:
         raise ChunkValidationError("document_id must be a non-empty string")
     if not isinstance(chunk.text, str) or not chunk.text.strip():
         raise ChunkValidationError("chunk text must be a non-empty string")
@@ -119,7 +124,7 @@ def _validate_chunk(chunk: ChunkPayload, settings: Settings) -> None:
             f"{settings.max_chunk_text_length} characters"
         )
     if not isinstance(chunk.vector, list) or not all(
-        isinstance(v, (int, float)) for v in chunk.vector
+        isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) for v in chunk.vector
     ):
         raise ChunkValidationError("vector must be a list of numbers")
     if len(chunk.vector) != settings.vector_size:
@@ -134,9 +139,23 @@ def _validate_chunk(chunk: ChunkPayload, settings: Settings) -> None:
     try:
         import json
 
-        metadata_bytes = len(json.dumps(chunk.metadata, default=str).encode("utf-8"))
-    except (TypeError, ValueError) as exc:
-        raise ChunkValidationError(f"metadata is not JSON-serializable: {exc}") from exc
+        def validate_json(value, depth=0):
+            if depth > 8:
+                raise ValueError("metadata nesting exceeds 8 levels")
+            if isinstance(value, dict):
+                for key, item in value.items():
+                    if not isinstance(key, str) or len(key) > 256:
+                        raise ValueError("invalid metadata key")
+                    validate_json(item, depth + 1)
+            elif isinstance(value, list):
+                for item in value:
+                    validate_json(item, depth + 1)
+            elif value is not None and not isinstance(value, (str, int, float, bool)):
+                raise ValueError("invalid JSON value")
+        validate_json(chunk.metadata)
+        metadata_bytes = len(json.dumps(chunk.metadata, allow_nan=False).encode("utf-8"))
+    except (TypeError, ValueError, RecursionError) as exc:
+        raise ChunkValidationError("metadata must contain bounded, valid JSON values") from exc
 
     if metadata_bytes > settings.max_metadata_bytes:
         raise ChunkValidationError(
@@ -176,6 +195,7 @@ class VectorStoreManager:
             url=self._settings.qdrant_url,
             api_key=self._settings.qdrant_api_key,
             prefer_grpc=self._settings.qdrant_prefer_grpc,
+            grpc_port=self._settings.qdrant_grpc_port,
             timeout=self._settings.qdrant_timeout_seconds,
         )
 
@@ -208,17 +228,36 @@ class VectorStoreManager:
                 if attempt < max_retries:
                     time.sleep(base * (2 ** (attempt - 1)))
             except UnexpectedResponse as exc:
-                # Non-transient (e.g. 4xx) — do not retry, surface clearly.
-                logger.error("vector_store.%s got non-retryable response: %s", operation_name, exc)
+                if exc.status_code == 429 or exc.status_code >= 500:
+                    last_exc = exc
+                    if attempt < max_retries:
+                        time.sleep(base * (2 ** (attempt - 1)))
+                    continue
+                logger.warning("vector_store.%s rejected request", operation_name)
                 raise VectorStoreUnavailable(
                     f"vector store rejected the {operation_name} request"
                 ) from exc
+            except RpcError as exc:
+                last_exc = exc
+                if exc.code() not in {StatusCode.UNAVAILABLE, StatusCode.DEADLINE_EXCEEDED, StatusCode.RESOURCE_EXHAUSTED}:
+                    raise VectorStoreUnavailable("vector store rejected the request") from exc
+                if attempt < max_retries:
+                    time.sleep(base * (2 ** (attempt - 1)))
 
         raise VectorStoreUnavailable(
             f"vector store unavailable after {max_retries} attempts during {operation_name}"
         ) from last_exc
 
     # -- Collection management ------------------------------------------
+
+    def _collection(self, name: str | None) -> str:
+        name = self._settings.default_collection if name is None else name
+        if not isinstance(name, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,128}", name):
+            raise ChunkValidationError("invalid collection name")
+        return name
+
+    def close(self) -> None:
+        self._client.close()
 
     def ensure_collection(self, collection_name: str | None = None) -> None:
         """Create the target collection if it does not already exist.
@@ -228,11 +267,14 @@ class VectorStoreManager:
         scoped via `collection_filter`.
         """
 
-        name = collection_name or self._settings.default_collection
+        name = self._collection(collection_name)
 
         def _op() -> None:
             existing = {c.name for c in self._client.get_collections().collections}
             if name in existing:
+                config = self._client.get_collection(name).config.params.vectors
+                if not isinstance(config, VectorParams) or config.size != self._settings.vector_size or config.distance.value != self._settings.distance_metric:
+                    raise ChunkValidationError("existing collection vector configuration does not match settings")
                 return
             distance = getattr(Distance, self._settings.distance_metric.upper(), Distance.COSINE)
             self._client.create_collection(
@@ -248,9 +290,9 @@ class VectorStoreManager:
         """Validate and upsert a single chunk. Requirement 1.1."""
 
         _validate_chunk(chunk, self._settings)
-        name = collection_name or self._settings.default_collection
+        name = self._collection(collection_name)
         point = PointStruct(
-            id=chunk.chunk_id,
+            id=str(uuid5(NAMESPACE_URL, chunk.chunk_id)),
             vector=chunk.vector,
             payload=_build_payload(chunk),
         )
@@ -259,6 +301,7 @@ class VectorStoreManager:
             self._client.upsert,
             collection_name=name,
             points=[point],
+            wait=True,
         )
 
     def upsert_batch(
@@ -277,8 +320,8 @@ class VectorStoreManager:
         Returns the number of chunks actually upserted.
         """
 
-        chunk_list = list(chunks)
-        cap = self._settings.vector_store_batch_cap
+        cap = min(1000, self._settings.vector_store_batch_cap)
+        chunk_list = list(islice(chunks, cap + 1))
         if len(chunk_list) > cap:
             raise ChunkValidationError(
                 f"batch size {len(chunk_list)} exceeds server-enforced cap of {cap}"
@@ -289,10 +332,10 @@ class VectorStoreManager:
         for chunk in chunk_list:
             _validate_chunk(chunk, self._settings)
 
-        name = collection_name or self._settings.default_collection
+        name = self._collection(collection_name)
         points = [
             PointStruct(
-                id=c.chunk_id,
+                id=str(uuid5(NAMESPACE_URL, c.chunk_id)),
                 vector=c.vector,
                 payload=_build_payload(c),
             )
@@ -304,6 +347,7 @@ class VectorStoreManager:
             self._client.upsert,
             collection_name=name,
             points=points,
+            wait=True,
         )
         return len(points)
 
@@ -314,10 +358,10 @@ class VectorStoreManager:
         string-built filter expression.
         """
 
-        if not document_id or not document_id.strip():
+        if not isinstance(document_id, str) or not document_id.strip() or len(document_id) > 256:
             raise ChunkValidationError("document_id must be a non-empty string")
 
-        name = collection_name or self._settings.default_collection
+        name = self._collection(collection_name)
         delete_filter = Filter(
             must=[FieldCondition(key="document_id", match=MatchValue(value=document_id))]
         )
@@ -326,6 +370,7 @@ class VectorStoreManager:
             self._client.delete,
             collection_name=name,
             points_selector=delete_filter,
+            wait=True,
         )
 
     # -- Reads --------------------------------------------------------------
@@ -356,7 +401,9 @@ class VectorStoreManager:
         if score_threshold is not None and not 0.0 <= score_threshold <= 1.0:
             raise ValueError("score_threshold must be within [0.0, 1.0]")
 
-        name = collection_name or self._settings.default_collection
+        if not all(isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) for v in query_vector):
+            raise ValueError("query_vector must contain finite numbers")
+        name = self._collection(collection_name)
         query_filter: Filter | None = None
         if document_id:
             query_filter = Filter(
@@ -381,7 +428,7 @@ class VectorStoreManager:
             doc_id = payload.pop("document_id", "")
             retrieval_results.append(
                 RetrievalResult(
-                    chunk_id=str(point.id),
+                    chunk_id=str(payload.pop("chunk_id", point.id)),
                     document_id=str(doc_id),
                     text=text,
                     score=float(point.score),

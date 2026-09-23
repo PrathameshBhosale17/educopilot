@@ -19,6 +19,7 @@ from __future__ import annotations
 
 from functools import lru_cache
 
+from typing import Literal
 from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -42,6 +43,7 @@ class Settings(BaseSettings):
     # --- Service identity -------------------------------------------------
     app_name: str = Field(default="advanced-rag-semantic-search")
     environment: str = Field(default="development")
+    storage_mode: Literal["local", "demo", "external"] = "local"
 
     # --- Qdrant (vector store) ---------------------------------------------
     qdrant_url: str = Field(default="http://localhost:6333")
@@ -50,9 +52,11 @@ class Settings(BaseSettings):
     qdrant_prefer_grpc: bool = Field(default=False)
     qdrant_timeout_seconds: float = Field(default=10.0, gt=0)
 
-    default_collection: str = Field(default="documents")
+    default_collection: str = Field(default="documents", pattern=r"^[A-Za-z0-9_-]{1,128}$")
     vector_size: int = Field(default=384, gt=0)
-    distance_metric: str = Field(default="Cosine")
+    embedding_model: str = "all-minilm"
+    qdrant_local_path: str | None = None
+    distance_metric: Literal["Cosine", "Dot", "Euclid", "Manhattan"] = "Cosine"
 
     # --- Retry / resilience --------------------------------------------
     vector_store_max_retries: int = Field(default=3, ge=1, le=10)
@@ -66,11 +70,21 @@ class Settings(BaseSettings):
     # --- Redis (conversation state; used by agent-conversation-manager) --
     redis_url: str = Field(default="redis://localhost:6379/0")
     session_ttl_seconds: int = Field(default=1800, gt=0)  # 30 minutes
+    redis_timeout_seconds: float = Field(default=2.0, gt=0, le=10)
+    conversation_max_turns: int = Field(default=6, ge=1, le=50)
+    conversation_summary_max_chars: int = Field(default=2000, ge=100, le=10000)
+    max_answer_length: int = Field(default=20000, ge=1, le=20000)
 
     # --- Ollama (LLM generation; used in Phase 2) -----------------------
     ollama_url: str = Field(default="http://localhost:11434")
-    ollama_model: str = Field(default="llama3")
-    ollama_timeout_seconds: float = Field(default=15.0, gt=0)
+    ollama_model: str = Field(default="gemma3:1b", min_length=1)
+    ollama_timeout_seconds: float = Field(default=120.0, gt=0)
+    ollama_enabled: bool = True
+    ollama_auto_start: bool = True
+    ollama_auto_pull: bool = True
+    ollama_startup_timeout_seconds: float = Field(default=30, gt=0)
+    ollama_pull_timeout_seconds: float = Field(default=900, gt=0)
+    ollama_max_tokens: int = Field(default=512, ge=1, le=4096)
 
     # --- Retrieval defaults (Req 4.1, 4.7; Property 15, 16) --------------
     top_k_default: int = Field(default=5, ge=1, le=100)

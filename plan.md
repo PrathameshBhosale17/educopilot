@@ -112,3 +112,17 @@ Standing rules for every agent:
 1. Auth/ownership model for session-history endpoint (noted as a gap above).
 2. Production network topology for Qdrant/Redis/Ollama (internal-only vs. exposed).
 3. Log retention policy for query text (PII handling).
+
+
+## Phase 1 implementation update - 2026-09-23
+
+- [x] Environment configuration and validated shared schemas.
+- [x] Qdrant persistence, collection partitioning, typed filters, bounded batches, validated payloads and retries.
+- [x] Redis session creation/history/append, TTL reset, bounded summaries, follow-up context and outage fallback.
+- [x] Responsive foundation workbench with working vector/session demonstrations and explicit later-phase scope.
+- [x] Randomized Phase 1 properties, local Qdrant persistence, Redis emulation, API integration and browser smoke verification.
+- [x] Environment example, local dependency Compose file and setup documentation.
+- [ ] Independent security reviewer/human release sign-off prescribed by this plan. In-session review is documented, not represented as independent sign-off.
+- [ ] Deployment verification against external Qdrant/Redis and remote batch latency (Docker unavailable in this workspace).
+
+Implementation details, security review and verification limits: [docs/phase1-review.md](docs/phase1-review.md). Startup and `.env` instructions: [README.md](README.md). Phases 2-4 remain pending.

@@ -2,4 +2,17 @@
 __pycache__/
 *.pyc
 .env
+.env.*
+!.env.example
 .pytest_cache/
+.hypothesis/
+artifacts/
+.cache/
+/model-cache/
+node_modules/
+build/
+dist/
+*.egg-info/
+.coverage
+htmlcov/
+/data/

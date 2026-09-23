@@ -10,6 +10,7 @@ from unittest.mock import MagicMock
 
 import pytest
 from qdrant_client.models import Filter
+from qdrant_client.http.exceptions import UnexpectedResponse
 
 from app.core.config import Settings
 from app.services.vector_store import (
@@ -279,3 +280,17 @@ def test_upsert_batch_retries_then_succeeds() -> None:
 
     assert count == 1
     assert client.upsert.call_count == 2
+
+
+def test_server_error_retries_and_client_error_does_not():
+    manager, client = make_manager()
+    client.search.side_effect = UnexpectedResponse(503, 'unavailable', b'secret', {})
+    with pytest.raises(VectorStoreUnavailable):
+        manager.search_similar([1, 0, 0, 0], 1)
+    assert client.search.call_count == 3
+    client.search.reset_mock()
+    client.search.side_effect = UnexpectedResponse(400, 'invalid', b'secret', {})
+    with pytest.raises(VectorStoreUnavailable) as error:
+        manager.search_similar([1, 0, 0, 0], 1)
+    assert client.search.call_count == 1
+    assert 'secret' not in str(error.value)

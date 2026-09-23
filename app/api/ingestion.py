@@ -1,0 +1,191 @@
+"""Streaming extraction, embedding, and inspectable Qdrant storage."""
+import hashlib
+import io
+import json
+import math
+import time
+import zipfile
+from xml.etree import ElementTree
+
+import httpx
+from fastapi import APIRouter, HTTPException, Request
+from fastapi.responses import StreamingResponse
+from starlette.concurrency import run_in_threadpool
+from pydantic import BaseModel, ConfigDict, Field
+
+from app.services.vector_store import ChunkPayload
+
+router = APIRouter(prefix="/api/v1/documents", tags=["Document ingestion"])
+
+
+def embedding_collection(settings):
+    return 'embedded_' + hashlib.sha256(settings.embedding_model.encode()).hexdigest()[:12] + '_' + str(settings.vector_size)
+
+
+class SimilarityInput(BaseModel):
+    model_config = ConfigDict(extra='forbid', allow_inf_nan=False)
+    query: str = Field(min_length=1, max_length=2000)
+    top_k: int = Field(default=5, ge=1, le=50)
+    minimum_score: float = Field(default=-1, ge=-1, le=1)
+
+
+@router.post('/similarity')
+async def similarity(body: SimilarityInput, request: Request):
+    started = time.perf_counter()
+    settings = request.app.state.settings
+    query = body.query.strip()
+    if not query or len(query) > settings.max_query_length:
+        raise HTTPException(422, 'Enter a nonblank question or statement within the query limit.')
+    if body.top_k > settings.top_k_max:
+        raise HTTPException(422, f'Top K must be at most {settings.top_k_max}.')
+    manager = request.app.state.vectors
+    collection = embedding_collection(settings)
+    names = await run_in_threadpool(manager._with_retry, 'list', manager._client.get_collections)
+    response = {'query': query, 'collection': collection, 'model': settings.embedding_model,
+                'metric': 'Cosine', 'results': [], 'elapsed_ms': 0}
+    if collection not in {c.name for c in names.collections}:
+        return {**response, 'message': 'Add text or upload a document first. No embeddings are stored for this model yet.'}
+    info = await run_in_threadpool(manager._with_retry, 'info', manager._client.get_collection, collection)
+    if info.config.params.vectors.distance.value != 'Cosine':
+        raise HTTPException(422, 'This collection does not use cosine distance. Use a cosine collection for similarity scores.')
+    try:
+        vectors = await embed([query], settings)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    except (httpx.HTTPError, KeyError, TypeError) as exc:
+        raise HTTPException(503, 'Cannot generate query embeddings. Check Ollama is running and the embedding model is installed.') from exc
+    results = await run_in_threadpool(manager.search_similar, vectors[0], body.top_k, None, collection)
+    return {**response, 'results': [r for r in results if r.score >= body.minimum_score],
+            'elapsed_ms': round((time.perf_counter() - started) * 1000)}
+
+
+def extract(data: bytes, filename: str) -> str:
+    if len(data) > 8 * 1024 * 1024:
+        raise ValueError("Maximum file size is 8 MiB.")
+    if filename.lower().endswith('.docx'):
+        try:
+            with zipfile.ZipFile(io.BytesIO(data)) as archive:
+                entry = archive.getinfo('word/document.xml')
+                if entry.file_size > 8 * 1024 * 1024:
+                    raise ValueError("Expanded document exceeds 8 MiB.")
+                xml = archive.read(entry)
+            if b'<!DOCTYPE' in xml.upper() or b'<!ENTITY' in xml.upper():
+                raise ValueError("Unsupported XML declarations.")
+            root = ElementTree.fromstring(xml)
+            ns = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
+            text = '\n'.join(''.join(node.text or '' for node in p.iter(ns + 't'))
+                             for p in root.iter(ns + 'p'))
+        except (zipfile.BadZipFile, KeyError, ElementTree.ParseError) as exc:
+            raise ValueError("Invalid Word document. Upload a valid .docx file.") from exc
+    elif filename.lower().endswith('.txt'):
+        try:
+            text = data.decode('utf-8-sig')
+        except UnicodeDecodeError as exc:
+            raise ValueError("Text files must use UTF-8 encoding.") from exc
+    else:
+        raise ValueError("Use .docx or .txt; convert older .doc files to .docx first.")
+    if not text.strip():
+        raise ValueError("No readable text found in the input.")
+    if len(text) > 200_000:
+        raise ValueError("Maximum extracted text length is 200,000 characters.")
+    return text.strip()
+
+
+def chunk_text(text: str, size: int = 500, overlap: int = 60) -> list[str]:
+    if not 0 <= overlap < size:
+        raise ValueError("Invalid chunk overlap.")
+    chunks = []
+    start = 0
+    while start < len(text):
+        end = min(start + size, len(text))
+        if end < len(text):
+            boundary = text.rfind(' ', start + size // 2, end)
+            if boundary > start:
+                end = boundary
+        part = text[start:end].strip()
+        if part:
+            chunks.append(part)
+        if end == len(text):
+            break
+        start = max(start + 1, end - overlap)
+    return chunks
+
+
+async def embed(texts, settings):
+    async with httpx.AsyncClient(timeout=settings.ollama_timeout_seconds) as client:
+        url = settings.ollama_url.rstrip('/')
+        response = await client.post(url + '/api/embed', json={
+            'model': settings.embedding_model, 'input': texts, 'truncate': False})
+        if response.status_code == 404:
+            raise ValueError(f"Embedding model missing. Run: ollama pull {settings.embedding_model}")
+        if response.status_code == 400:
+            raise ValueError("Embedding input exceeds the model context. Use a model with a larger context.")
+        response.raise_for_status()
+        vectors = response.json()['embeddings']
+    if len(vectors) != len(texts) or any(
+        len(v) != settings.vector_size or not all(isinstance(x, (int, float)) and math.isfinite(x) for x in v)
+        for v in vectors
+    ):
+        raise ValueError("Embedding dimensions do not match VECTOR_SIZE; check model configuration.")
+    return vectors
+
+
+@router.post('/ingest')
+async def ingest(request: Request, filename: str = 'pasted-text.txt'):
+    if len(filename) > 200:
+        raise HTTPException(422, 'Filename must be at most 200 characters.')
+    try:
+        text = await run_in_threadpool(extract, await request.body(), filename)
+        settings = request.app.state.settings
+        chunks = chunk_text(text, min(500, settings.max_chunk_text_length), min(60, settings.max_chunk_text_length // 5))
+        if len(chunks) > settings.vector_store_batch_cap:
+            raise ValueError('Too many chunks. Split this document into smaller files.')
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    digest = hashlib.sha256((settings.embedding_model + '\0' + text).encode()).hexdigest()
+    document_id = digest[:32]
+    collection = embedding_collection(settings)
+    manager = request.app.state.vectors
+
+    async def events():
+        def event(kind, **values):
+            return json.dumps({'type': kind, **values}) + '\n'
+        yield event('chunks', document_id=document_id, collection=collection,
+                    model=settings.embedding_model, chunks=chunks)
+        payloads = []
+        try:
+            for start in range(0, len(chunks), 16):
+                vectors = await embed(chunks[start:start + 16], settings)
+                for index, vector in enumerate(vectors, start):
+                    payloads.append(ChunkPayload(f'{document_id}:{index}', document_id, chunks[index], vector,
+                                                {'source': filename, 'index': index, 'model': settings.embedding_model}))
+                yield event('progress', embedded=len(payloads), total=len(chunks))
+            await run_in_threadpool(manager.ensure_collection, collection)
+            stored = await run_in_threadpool(manager.upsert_batch, payloads, collection)
+            yield event('stored', stored=stored, collection=collection, document_id=document_id)
+        except ValueError as exc:
+            yield event('error', message=str(exc))
+        except Exception:
+            yield event('error', message='Embedding or storage failed. Check Ollama and Qdrant, then retry. A storage failure may leave points; retrying is safe.')
+    return StreamingResponse(events(), media_type='application/x-ndjson')
+
+
+@router.get('/storage')
+def storage(request: Request, collection: str | None = None, offset: str | None = None):
+    manager = request.app.state.vectors
+    client = manager._client
+    names = sorted(c.name for c in manager._with_retry('list', client.get_collections).collections if c.name.startswith('embedded_'))
+    result = {'collections': names, 'points': [], 'next_offset': None,
+              'persistent': request.app.state.settings.storage_mode != 'demo' or bool(request.app.state.settings.qdrant_local_path)}
+    if not names:
+        return result
+    collection = collection or names[0]
+    if collection not in names:
+        raise HTTPException(404, 'Collection not found.')
+    points, next_offset = manager._with_retry('browse', client.scroll, collection_name=collection,
+                                            offset=offset, limit=50, with_payload=True, with_vectors=True)
+    info = manager._with_retry('info', client.get_collection, collection)
+    result.update(collection=collection, count=info.points_count, dimensions=info.config.params.vectors.size,
+                  next_offset=str(next_offset) if next_offset is not None else None,
+                  points=[{'id': str(p.id), 'payload': p.payload, 'vector': p.vector} for p in points])
+    return result

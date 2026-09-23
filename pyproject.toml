@@ -7,10 +7,18 @@ name = "advanced-rag-semantic-search"
 version = "0.1.0"
 description = "FastAPI RAG service: Hybrid BM25+Qdrant retrieval, Ollama generation, Redis conversation state, RAGAS evaluation."
 requires-python = ">=3.11"
+dynamic = ["dependencies"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 
 [tool.setuptools.packages.find]
 include = ["app*"]
+
+[tool.setuptools.package-data]
+app = ["static/*"]

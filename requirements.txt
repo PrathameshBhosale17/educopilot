@@ -5,9 +5,11 @@ pydantic-settings==2.7.1
 qdrant-client==1.12.2
 redis==5.2.1
 httpx==0.28.1
-rank-bm25==0.2.2
-sentence-transformers==3.3.1
-ragas==0.2.10
-tenacity==9.0.0
 python-dotenv==1.0.1
 numpy==1.26.4
+fakeredis==2.26.2
+pytest==8.3.4
+pytest-asyncio==0.25.0
+pytest-mock==3.14.0
+hypothesis==6.123.2
+playwright==1.51.0
