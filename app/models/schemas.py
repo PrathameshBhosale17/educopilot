@@ -26,7 +26,7 @@ from enum import Enum
 from typing import Any
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, UUID4, field_validator, model_validator
 
 from app.core.config import get_settings
 
@@ -104,7 +104,7 @@ class QueryRequest(BaseModel):
         max_length=_settings.max_query_length,
         description="User's natural-language query.",
     )
-    session_id: UUID | None = Field(
+    session_id: UUID4 | None = Field(
         default=None,
         description="Existing session id; server generates one if omitted.",
     )
