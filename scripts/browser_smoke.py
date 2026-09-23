@@ -1,5 +1,5 @@
 """UI verification for Phase 1, Req 1.1–1.6, 4.2–5.4; P1–3,13–14.
-Run against the local demo server; uses a unique collection/session.
+Run against the local server with Ollama embeddings and chat enabled.
 """
 from pathlib import Path
 from uuid import uuid4
@@ -15,13 +15,11 @@ def main():
         errors = []
         page.on('pageerror', lambda error: errors.append(str(error)))
         page.goto('http://127.0.0.1:8000')
-        expect(page.locator('#mode')).to_contain_text('In-memory demo')
-        page.locator('#collection').fill('smoke_'+uuid4().hex[:12])
-        page.locator('#seed').click()
-        expect(page.locator('#storage-message')).to_contain_text('3 chunks stored')
-        page.locator('#search').click()
-        expect(page.locator('.result-card')).to_have_count(3)
-        expect(page.locator('.result-title').first).to_have_text('Retrieval fundamentals')
+        expect(page.locator('#qdrant-status')).to_contain_text('Connected')
+        page.locator('#text').fill('A vector database stores embeddings and ranks chunks by similarity. Browser check '+uuid4().hex)
+        expect(page.locator('#status')).to_contain_text('saved in Qdrant', timeout=120000)
+        page.locator('#similarity-query').fill('How are embeddings stored?')
+        expect(page.locator('#similarity-results .result-card').first).to_be_visible(timeout=120000)
         page.locator('#new-session').click()
         expect(page.locator('#memory-message')).to_contain_text('New isolated session')
         expect(page.locator('#send-chat')).to_be_enabled(timeout=120000)
@@ -31,21 +29,16 @@ def main():
         assert page.locator('#answer').count() == 0
         page.locator('#resolve').click()
         expect(page.locator('#resolved')).to_contain_text('Previous conversation')
-        page.locator('.delete-area summary').click()
-        page.locator('#delete').click()
-        expect(page.locator('#storage-message')).to_contain_text('Document chunks deleted')
-        page.locator('#search').click()
-        expect(page.locator('.result-card')).to_have_count(2)
         page.evaluate('window.scrollTo({top: 0, behavior: "instant"})')
         page.screenshot(path=str(output/'desktop.png'), full_page=True)
         page.set_viewport_size({'width': 390, 'height': 844})
         page.goto('http://127.0.0.1:8000')
-        expect(page.locator('#mode')).to_contain_text('In-memory demo')
+        expect(page.locator('#qdrant-status')).to_contain_text('Connected')
         assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'), 'Mobile horizontal overflow'
         page.screenshot(path=str(output/'mobile.png'), full_page=True)
         assert not errors, errors
         browser.close()
-    print('Browser smoke passed: storage, ranking, deletion, sessions, follow-ups, mobile width; no JS errors.')
+    print('Browser smoke passed: storage, live similarity, sessions, follow-ups, mobile width; no JS errors.')
 
 
 if __name__ == '__main__':

@@ -19,16 +19,17 @@ Open **http://127.0.0.1:8000** for the workbench or **http://127.0.0.1:8000/docs
 
 ## What to put in `.env`
 
-For the immediate demo, keep the defaults:
+For persistent local storage, use:
 
 ```dotenv
-STORAGE_MODE=demo
+STORAGE_MODE=local
+QDRANT_LOCAL_PATH=data/qdrant
 VECTOR_SIZE=384
 SESSION_TTL_SECONDS=1800
 CONVERSATION_MAX_TURNS=6
 ```
 
-Demo mode uses the actual Qdrant local engine and FakeRedis, both in memory. Data resets on restart or code reload. Use one worker. The UI identifies this as a demo.
+Local mode uses the real Qdrant engine on disk at `data/qdrant`. Documents persist across restarts; conversation state uses FakeRedis and resets on restart. Use one worker. No separate Qdrant server is needed. The startup script selects this mode explicitly; it does not silently fall back when external Qdrant fails.
 
 For external services, install/start Docker Desktop and run:
 
@@ -52,7 +53,7 @@ The local containers need no Qdrant API key. For hosted Qdrant, supply your clus
 | --- | --- | --- |
 | `DEFAULT_COLLECTION` | `documents` | Default for Python service calls; the UI uses its explicit namespace |
 | `VECTOR_SIZE` | `384` | Must match your collection and future embedding model |
-| `DISTANCE_METRIC` | `Cosine` | Cosine, Dot, Euclid, or Manhattan; sample ranking is designed for Cosine |
+| `DISTANCE_METRIC` | `Cosine` | Cosine, Dot, Euclid, or Manhattan; live text similarity requires Cosine |
 | `VECTOR_STORE_BATCH_CAP` | `1000` | Cannot exceed 1000 |
 | `QDRANT_TIMEOUT_SECONDS` | `10` | Request timeout; retries can extend total duration |
 | `VECTOR_STORE_MAX_RETRIES` | `3` | Maximum attempts with exponential backoff |
@@ -68,12 +69,13 @@ The local containers need no Qdrant API key. For hosted Qdrant, supply your clus
 
 ## Try the prototype
 
-1. Load sample chunks in **Vector playground**, choose a sample vector and search. Inspect scores, text and provenance; adjust Top K/threshold. Delete a sample document and search again. Reloading samples is idempotent.
-2. In **Conversation memory**, create a session, supply both question and response, save a turn, and resolve “How does it work?”. Add more than six turns to see the summary.
-3. New sessions have isolated history. The active UUID stays in browser tab session storage. Expired/unknown sessions cannot be written; create a new session. Redis outages return empty history with `available=false` and follow-ups without context.
-4. Use `/docs` to insert your own text, vectors and JSON metadata or validate retrieval configuration.
+1. In **Documents & similarity**, paste statements or upload a Word `.docx` / UTF-8 `.txt` file. Chunks appear as processing starts and are saved in Qdrant.
+2. Type a question or statement in **Question or statement to compare**. After a 450 ms pause, the app embeds it using the same model and ranks your stored chunks. **Check similarity** runs immediately. Questions are not stored as documents.
+3. Each match shows its source, chunk text, and raw cosine similarity (-1 to 1; higher means closer meaning, not a probability). Adjust the number of matches and minimum score. An older in-flight result never replaces a newer question's results.
+4. Expand **Inspect stored embeddings** to browse points and their vector heatmap. The old sample-vector demo has been removed.
+5. **AI chat** keeps its separate conversation flow. Document-grounded chat, PDF ingestion, hybrid/BM25 search and evaluation remain pending.
 
-Sample vectors are hand-authored to make ranking inspectable. **Local AI chat is implemented; text embedding, PDF ingestion, hybrid/BM25 search, document-grounded answers, and RAGAS evaluation remain pending.** The UI explains the roadmap. Summaries are deterministic excerpts; follow-up resolution attaches recent context using a keyword heuristic, not an LLM rewrite.
+If you see a Qdrant connection error, `STORAGE_MODE=external` requires a running server at `QDRANT_URL`. For the local app, stop the existing process and run `./scripts/start-documents.ps1`; it selects persistent local Qdrant. No existing external data is deleted or migrated.
 
 ## Local AI chat with one startup command
 
@@ -143,3 +145,18 @@ Optional browser smoke test, using Playwright and installed Microsoft Edge:
 This is a local prototype. UUIDs are bearer capabilities, **not ownership/authentication**. Add authentication, ownership checks, rate limits and collection authorization before public deployment. Compose binds dependency ports to localhost. Phase 4 production metrics and hardening remain pending.
 
 Local environments, generated screenshots, model caches, and build outputs are excluded through `.gitignore`. `.env` contains configuration and secrets only; large binary files do not belong in it. `.env.example` remains the shareable configuration template.
+
+
+## Live document embeddings and storage viewer
+
+Run `powershell -ExecutionPolicy Bypass -File scripts/start-documents.ps1` after installing the existing requirements and Ollama. The script prepares `all-minilm` (384 dimensions), enables disk storage at `data/qdrant` in local mode, and starts the app. For external Qdrant, use the standard Uvicorn command with `STORAGE_MODE=external` instead. Open http://127.0.0.1:8000/#storage or use **Documents & similarity** in the existing UI.
+
+Upload `.docx` / UTF-8 `.txt`, or paste text. Uploads start immediately; typing starts ingestion after a 900 ms pause. Extraction produces overlapping chunks (500 characters, 60 overlap), which appear before embedding finishes. Progress streams to the browser, followed by a confirmed Qdrant write. Older `.doc` files require conversion to `.docx`. Word paragraph and table text are supported; images, headers, and footers are not extracted. Limits: 8 MiB upload, 200,000 extracted characters, configured batch cap.
+
+The storage explorer reads actual Qdrant points, with collection counts, 50-point pagination, full vectors, source text, and a clickable heatmap of the first 32 dimensions. This is a vector-value visualization, not a semantic distance plot. Identical content/model combinations reuse point IDs; edited content is saved as a separate document. Pending edits are coalesced while a request runs. The default app mode is persistent local storage; an existing `.env` can override it. Disk storage requires one worker.
+
+For manual setup, run `ollama pull all-minilm`, then start the existing app command. `EMBEDDING_MODEL` can select another Ollama embedding model, but `VECTOR_SIZE` must match its output. Inputs are never silently truncated to the model context. Collections are separated by model name and dimension; changing the underlying model behind the same tag requires a new model tag/collection. See the [Ollama embedding API](https://github.com/ollama/ollama/blob/main/docs/api.md).
+
+`POST /api/v1/documents/ingest?filename=example.docx` accepts raw file bytes (or UTF-8 text with a `.txt` filename), returning NDJSON events: `chunks`, `progress`, then `stored` or `error`. `GET /api/v1/documents/storage` lists embedding collections and stored points; use `collection` and `offset` to browse. Document ingestion does not yet connect these chunks to the chat retrieval flow.
+
+`POST /api/v1/documents/similarity` accepts `query`, `top_k` (default 5), and `minimum_score` (default -1). It returns ranked saved chunks with cosine scores, model, and elapsed time. It searches only the collection for the configured embedding model and dimension. See [Qdrant search](https://qdrant.tech/documentation/search/) for score semantics.

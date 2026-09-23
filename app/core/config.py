@@ -43,7 +43,7 @@ class Settings(BaseSettings):
     # --- Service identity -------------------------------------------------
     app_name: str = Field(default="advanced-rag-semantic-search")
     environment: str = Field(default="development")
-    storage_mode: Literal["demo", "external"] = "demo"
+    storage_mode: Literal["local", "demo", "external"] = "local"
 
     # --- Qdrant (vector store) ---------------------------------------------
     qdrant_url: str = Field(default="http://localhost:6333")
@@ -54,6 +54,8 @@ class Settings(BaseSettings):
 
     default_collection: str = Field(default="documents", pattern=r"^[A-Za-z0-9_-]{1,128}$")
     vector_size: int = Field(default=384, gt=0)
+    embedding_model: str = "all-minilm"
+    qdrant_local_path: str | None = None
     distance_metric: Literal["Cosine", "Dot", "Euclid", "Manhattan"] = "Cosine"
 
     # --- Retry / resilience --------------------------------------------

@@ -3,18 +3,6 @@
 const $ = id => document.getElementById(id);
 let config, sessionId = sessionStorage.getItem('atlas-session');
 let sending = false, chatReady = false;
-const samples = [
-  {chunk_id:'sample-01',document_id:'retrieval-notes',text:'Retrieval-augmented generation finds source chunks and supplies them as context for a language model.',metadata:{title:'Retrieval fundamentals',page:1}},
-  {chunk_id:'sample-02',document_id:'vector-guide',text:'Qdrant stores vectors and metadata in collections. Similarity search ranks chunks by distance from a query vector.',metadata:{title:'Working with vectors',page:2}},
-  {chunk_id:'sample-03',document_id:'memory-guide',text:'Redis keeps isolated conversation sessions. Each saved turn refreshes the expiry, and older turns are summarized.',metadata:{title:'Conversation memory',page:1}}
-];
-function vector(index) {
-  const v = Array(config.limits.vector_size).fill(0);
-  // Samples remain valid even when a user configures fewer than three dimensions.
-  v[index % v.length] = 1;
-  if (v.length > 3) v[3] = .2;
-  return v;
-}
 async function api(path, method='GET', body) {
   const response = await fetch('/api/v1'+path, {method,headers:{'Content-Type':'application/json'},body:body === undefined ? undefined : JSON.stringify(body)});
   const data = await response.json();
@@ -29,46 +17,19 @@ async function action(button,feedback,fn) {
   button.disabled=true;
   try { await fn(); } catch(error) {message(feedback,error.message,true);} finally {button.disabled=false;}
 }
-function collectionPath() {
-  const name=$('collection').value.trim();
-  if (!/^[A-Za-z0-9_-]{1,128}$/.test(name)) throw new Error('Use letters, numbers, underscores or hyphens for the collection name.');
-  return '/collections/'+encodeURIComponent(name);
-}
 async function refresh() {
   try {
     config=await api('/foundation');
-    $('mode').textContent=config.mode==='demo'?'● In-memory demo':'● External services';
-    $('mode-note').textContent=config.mode==='demo'?'Demo storage · Data resets when the app restarts. AI chat runs locally through Ollama.':'External storage · Qdrant and Redis use your configured services. Chat uses Ollama.';
+    $('mode').textContent=config.mode==='external'?'External services':(config.persistent?'Persistent local Qdrant':'In-memory storage');
+    $('mode-note').textContent=config.mode==='external'?'Qdrant and Redis use your configured services. Chat uses Ollama.':(config.persistent?'Qdrant documents persist on disk. Conversation memory resets on restart.':'Document and conversation storage reset on restart.');
     for (const service of ['qdrant','redis']) {const el=$(service+'-status');el.textContent=config.services[service]==='up'?'Connected':'Unavailable';el.classList.toggle('down',config.services[service]!=='up');}
+    $('top-k').max=config.limits.top_k_max || 50;
+    $('top-k').value=Math.min(Number($('top-k').value), Number($('top-k').max));
     $('ttl-label').textContent=`${config.limits.session_ttl_seconds / 60} min expiry · ${config.limits.conversation_max_turns} recent turns`;
     $('limits-label').textContent=`${config.limits.batch_cap} chunks / batch · ${config.limits.vector_size} dimensions`;
   } catch(error) { $('mode').textContent='Connection unavailable'; $('mode-note').textContent='Could not reach the application. Check that the server is running, then refresh.'; }
 }
-function requireConfig(){if(!config)throw new Error('Load the runtime configuration first using Refresh status.');}
 $('refresh').onclick=refresh;
-$('seed').onclick=()=>action($('seed'),'storage-message',async()=>{
-  requireConfig();const data=await api(collectionPath()+'/chunks','POST',{chunks:samples.map((s,i)=>({...s,vector:vector(i)}))});
-  message('storage-message',`${data.stored} chunks stored. You can now run a vector search.`);
-});
-$('search').onclick=()=>action($('search'),'storage-message',async()=>{
-  requireConfig();const data=await api(collectionPath()+'/search','POST',{vector:vector(Number($('topic').value)),top_k:Number($('top-k').value),score_threshold:Number($('threshold').value)});
-  $('results').replaceChildren();$('result-count').textContent=`${data.results.length} results`;
-  if (!data.results.length) {const p=document.createElement('p');p.className='muted';p.textContent='No chunks matched. Lower the minimum score or load the sample chunks.';$('results').append(p);}
-  for (const result of data.results) {
-    const card=$('result-template').content.cloneNode(true);
-    card.querySelector('.result-title').textContent=result.metadata.title || result.chunk_id;
-    card.querySelector('.score').textContent=result.score.toFixed(3)+' score';
-    card.querySelector('.result-text').textContent=result.text;
-    card.querySelector('.result-meta').textContent=`${result.document_id} / ${result.chunk_id}`;
-    $('results').append(card);
-  }
-  message('storage-message','Search complete. Results reflect the supplied sample vectors.');
-});
-$('delete').onclick=()=>action($('delete'),'storage-message',async()=>{
-  await api(collectionPath()+'/documents/'+encodeURIComponent($('delete-doc').value),'DELETE');
-  message('storage-message','Document chunks deleted. Run search again to update results.');
-  $('results').replaceChildren();$('result-count').textContent='Search again to refresh';
-});
 function showHistory(history) {
   $('session-label').textContent=history.session_id;
   $('history').replaceChildren();

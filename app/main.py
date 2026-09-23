@@ -62,9 +62,10 @@ def create_app(settings: Settings | None = None, vector_client=None, redis_clien
     @asynccontextmanager
     async def lifespan(app):
         nonlocal vector_client, redis_client
-        if settings.storage_mode == "demo":
+        if settings.storage_mode in {"local", "demo"}:
             from fakeredis import FakeRedis
-            vector_client = vector_client if vector_client is not None else QdrantClient(":memory:")
+            local_path = settings.qdrant_local_path or ("data/qdrant" if settings.storage_mode == "local" else None)
+            vector_client = vector_client if vector_client is not None else (QdrantClient(path=local_path) if local_path else QdrantClient(":memory:"))
             redis_client = redis_client if redis_client is not None else FakeRedis(decode_responses=True)
         app.state.vectors = VectorStoreManager(vector_client, settings)
         app.state.conversations = ConversationManager(redis_client, settings)
@@ -78,6 +79,9 @@ def create_app(settings: Settings | None = None, vector_client=None, redis_clien
             app.state.conversations.close()
 
     app = FastAPI(title="Atlas · RAG Foundation", version="0.1.0", lifespan=lifespan)
+    from app.api.ingestion import router
+    app.include_router(router)
+    app.state.settings = settings
 
     @app.middleware("http")
     async def safeguards(request, call_next):
@@ -109,7 +113,10 @@ def create_app(settings: Settings | None = None, vector_client=None, redis_clien
 
     @app.exception_handler(VectorStoreUnavailable)
     async def unavailable(request, exc):
-        return JSONResponse({"detail": "Vector store unavailable. Check your service configuration."}, status_code=503)
+        detail = ("Cannot reach external Qdrant. Start your Qdrant server, or restart with STORAGE_MODE=local for persistent local storage."
+                  if settings.storage_mode == "external" else
+                  "Local Qdrant storage is unavailable. Restart the app with one worker and check write access to QDRANT_LOCAL_PATH.")
+        return JSONResponse({"detail": detail}, status_code=503)
 
     @app.exception_handler(LLMUnavailable)
     async def llm_unavailable(request, exc):
@@ -147,8 +154,10 @@ def create_app(settings: Settings | None = None, vector_client=None, redis_clien
         except RedisError:
             redis_status = "down"
         return {"phase": 1, "mode": settings.storage_mode,
+                "persistent": settings.storage_mode != "demo" or bool(settings.qdrant_local_path),
                 "services": {"qdrant": vector_status, "redis": redis_status},
                 "limits": {"batch_cap": settings.vector_store_batch_cap,
+                           "top_k_max": settings.top_k_max,
                            "vector_size": settings.vector_size,
                            "session_ttl_seconds": settings.session_ttl_seconds,
                            "conversation_max_turns": settings.conversation_max_turns},
