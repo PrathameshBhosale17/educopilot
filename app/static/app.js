@@ -2,6 +2,7 @@
    Untrusted strings are rendered only with textContent. */
 const $ = id => document.getElementById(id);
 let config, sessionId = sessionStorage.getItem('atlas-session');
+let sending = false, chatReady = false;
 const samples = [
   {chunk_id:'sample-01',document_id:'retrieval-notes',text:'Retrieval-augmented generation finds source chunks and supplies them as context for a language model.',metadata:{title:'Retrieval fundamentals',page:1}},
   {chunk_id:'sample-02',document_id:'vector-guide',text:'Qdrant stores vectors and metadata in collections. Similarity search ranks chunks by distance from a query vector.',metadata:{title:'Working with vectors',page:2}},
@@ -37,7 +38,7 @@ async function refresh() {
   try {
     config=await api('/foundation');
     $('mode').textContent=config.mode==='demo'?'● In-memory demo':'● External services';
-    $('mode-note').textContent=config.mode==='demo'?'Demo mode · Qdrant local engine + simulated Redis. Data resets when the app restarts. No AI generation is enabled.':'External mode · Operations use your configured Qdrant and Redis services. This prototype has no authentication; run it locally.';
+    $('mode-note').textContent=config.mode==='demo'?'Demo storage · Data resets when the app restarts. AI chat runs locally through Ollama.':'External storage · Qdrant and Redis use your configured services. Chat uses Ollama.';
     for (const service of ['qdrant','redis']) {const el=$(service+'-status');el.textContent=config.services[service]==='up'?'Connected':'Unavailable';el.classList.toggle('down',config.services[service]!=='up');}
     $('ttl-label').textContent=`${config.limits.session_ttl_seconds / 60} min expiry · ${config.limits.conversation_max_turns} recent turns`;
     $('limits-label').textContent=`${config.limits.batch_cap} chunks / batch · ${config.limits.vector_size} dimensions`;
@@ -75,7 +76,7 @@ function showHistory(history) {
   if(!history.exists){message('memory-message','Session expired or unknown. Create a new session.',true);return;}
   if(history.summary){const el=document.createElement('article');el.textContent='ROLLING SUMMARY\n'+history.summary;$('history').append(el);}
   for(const turn of history.turns){const el=document.createElement('article');for(const [label,text] of [['USER',turn.query],['ASSISTANT',turn.answer]]){const strong=document.createElement('strong');strong.textContent=label;const p=document.createElement('p');p.textContent=text;el.append(strong,p);}$('history').append(el);}
-  if(!history.turns.length){const p=document.createElement('p');p.className='muted';p.textContent='Session created. Save a turn to build context.';$('history').append(p);}
+  if(!history.turns.length){const p=document.createElement('p');p.className='muted';p.textContent='Session created. Send a message to start chatting.';$('history').append(p);}
 }
 function requireSession(){if(!sessionId)throw new Error('Create a new session first.');return '/sessions/'+sessionId;}
 $('new-session').onclick=()=>action($('new-session'),'memory-message',async()=>{
@@ -83,12 +84,34 @@ $('new-session').onclick=()=>action($('new-session'),'memory-message',async()=>{
   $('resolved').hidden=true;message('memory-message','New isolated session created.');showHistory(history);
 });
 $('turn-form').onsubmit=event=>{event.preventDefault();action(event.submitter,'memory-message',async()=>{
-  const history=await api(requireSession()+'/turns','POST',{query:$('query').value,answer:$('answer').value});
-  message('memory-message','Turn saved and session expiry refreshed.');showHistory(history);
+  if(sending) return;
+  const query=$('query').value.trim();
+  if(!query) throw new Error('Enter a message first.');
+  sending=true;$('new-session').disabled=true;$('history-refresh').disabled=true;
+  $('send-chat').textContent='Generating reply...';message('memory-message','Gemma is thinking. The first reply may take longer while the model loads.');
+  try {
+    const data=await api('/chat','POST',{query,session_id:sessionId || null});
+    sessionId=data.session_id;sessionStorage.setItem('atlas-session',sessionId);
+    if(data.saved) {showHistory(data.history);message('memory-message',`Reply from ${data.model}. Conversation saved.`);}
+    else {
+      $('session-label').textContent=sessionId;
+      const el=document.createElement('article');el.textContent='USER\n'+query+'\n\nASSISTANT\n'+data.answer;$('history').append(el);
+      message('memory-message','Reply received, but session memory is unavailable or expired. This turn was not saved.',true);
+    }
+    $('query').value='';$('history').scrollTop=$('history').scrollHeight;
+  } finally {sending=false;$('new-session').disabled=false;$('history-refresh').disabled=false;$('send-chat').textContent='Send message';}
 });};
 $('history-refresh').onclick=()=>action($('history-refresh'),'memory-message',async()=>{message('memory-message','');showHistory(await api(requireSession()+'/history'));});
 $('resolve').onclick=()=>action($('resolve'),'memory-message',async()=>{
   const data=await api(requireSession()+'/resolve','POST',{query:$('followup').value});$('resolved').textContent=data.resolved_query;$('resolved').hidden=false;
 });
 async function init(){await refresh();if(sessionId){try{showHistory(await api(requireSession()+'/history'));}catch(e){message('memory-message',e.message,true);}}}
+async function refreshChat(){
+  try {
+    const status=await api('/chat/status');chatReady=status.status==='ready';
+    $('ollama-status').textContent=`${status.model} · ${status.detail}`;
+  } catch(e){chatReady=false;$('ollama-status').textContent='Cannot reach the chat service. Check that the app is running.';}
+  $('send-chat').disabled=!chatReady || sending;
+}
+refreshChat();setInterval(refreshChat,3000);
 init();

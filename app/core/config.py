@@ -75,8 +75,14 @@ class Settings(BaseSettings):
 
     # --- Ollama (LLM generation; used in Phase 2) -----------------------
     ollama_url: str = Field(default="http://localhost:11434")
-    ollama_model: str = Field(default="llama3")
-    ollama_timeout_seconds: float = Field(default=15.0, gt=0)
+    ollama_model: str = Field(default="gemma3:1b", min_length=1)
+    ollama_timeout_seconds: float = Field(default=120.0, gt=0)
+    ollama_enabled: bool = True
+    ollama_auto_start: bool = True
+    ollama_auto_pull: bool = True
+    ollama_startup_timeout_seconds: float = Field(default=30, gt=0)
+    ollama_pull_timeout_seconds: float = Field(default=900, gt=0)
+    ollama_max_tokens: int = Field(default=512, ge=1, le=4096)
 
     # --- Retrieval defaults (Req 4.1, 4.7; Property 15, 16) --------------
     top_k_default: int = Field(default=5, ge=1, le=100)

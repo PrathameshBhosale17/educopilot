@@ -8,6 +8,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel, ConfigDict, Field, UUID4
 from qdrant_client import QdrantClient
 from redis.exceptions import RedisError
@@ -15,6 +16,7 @@ from redis.exceptions import RedisError
 from app.core.config import Settings, get_settings
 from app.models.schemas import RetrievalConfig
 from app.services.conversation import ConversationManager
+from app.services.ollama import OllamaChat, LLMUnavailable
 from app.services.vector_store import ChunkPayload, VectorStoreManager, VectorStoreUnavailable, ChunkValidationError
 
 
@@ -50,6 +52,10 @@ class FollowupInput(Input):
     query: str = Field(min_length=1, max_length=2000)
 
 
+class ChatInput(FollowupInput):
+    session_id: UUID4 | None = None
+
+
 def create_app(settings: Settings | None = None, vector_client=None, redis_client=None):
     settings = settings or get_settings()
 
@@ -62,9 +68,14 @@ def create_app(settings: Settings | None = None, vector_client=None, redis_clien
             redis_client = redis_client if redis_client is not None else FakeRedis(decode_responses=True)
         app.state.vectors = VectorStoreManager(vector_client, settings)
         app.state.conversations = ConversationManager(redis_client, settings)
-        yield
-        app.state.vectors.close()
-        app.state.conversations.close()
+        app.state.ollama = OllamaChat(settings)
+        app.state.ollama.start()
+        try:
+            yield
+        finally:
+            await app.state.ollama.close()
+            app.state.vectors.close()
+            app.state.conversations.close()
 
     app = FastAPI(title="Atlas · RAG Foundation", version="0.1.0", lifespan=lifespan)
 
@@ -99,6 +110,29 @@ def create_app(settings: Settings | None = None, vector_client=None, redis_clien
     @app.exception_handler(VectorStoreUnavailable)
     async def unavailable(request, exc):
         return JSONResponse({"detail": "Vector store unavailable. Check your service configuration."}, status_code=503)
+
+    @app.exception_handler(LLMUnavailable)
+    async def llm_unavailable(request, exc):
+        return JSONResponse({"detail": str(exc)}, status_code=503)
+
+    @app.get("/api/v1/chat/status")
+    def chat_status(request: Request):
+        return request.app.state.ollama.info()
+
+    @app.post("/api/v1/chat")
+    async def chat(body: ChatInput, request: Request):
+        query = body.query.strip()
+        if not query or len(query) > settings.max_query_length:
+            raise HTTPException(422, "Enter a nonblank message within the configured query limit.")
+        manager = request.app.state.conversations
+        history = await run_in_threadpool(manager.get_history, body.session_id) if body.session_id else await run_in_threadpool(manager.create_session)
+        if history.available and not history.exists:
+            raise HTTPException(404, "Session expired or unknown. Start a new chat.")
+        answer = await request.app.state.ollama.generate(query, history)
+        updated = await run_in_threadpool(manager.append_turn, history.session_id, query, answer)
+        saved = updated.available and updated.exists
+        return {"session_id": history.session_id, "answer": answer,
+                "model": settings.ollama_model, "saved": saved, "history": updated}
 
     @app.get("/api/v1/foundation")
     def foundation(request: Request):

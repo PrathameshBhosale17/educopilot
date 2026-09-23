@@ -15,7 +15,7 @@ Copy-Item .env.example .env
 
 If `.env` already exists, edit it instead of overwriting it. Run from the repository root. A virtual environment is already created in this workspace for verification.
 
-Open **http://127.0.0.1:8000** for the workbench or **http://127.0.0.1:8000/docs** for the API reference. No Node build, API key, GPU, or Ollama is needed. `requirements.txt` is the single dependency list for the app, tests, and browser verification; Python packaging reads the same file. Unused later-phase packages (embedding models, BM25, and RAGAS) are deferred until those features are implemented.
+Open **http://127.0.0.1:8000** for the workbench or **http://127.0.0.1:8000/docs** for the API reference. No Node build, API key, or GPU is needed. Install Ollama once from https://ollama.com/download to enable AI chat. `requirements.txt` is the single dependency list for the app, tests, and browser verification; Python packaging reads the same file. Unused later-phase packages (embedding models, BM25, and RAGAS) are deferred until those features are implemented.
 
 ## What to put in `.env`
 
@@ -64,7 +64,7 @@ The local containers need no Qdrant API key. For hosted Qdrant, supply your clus
 | `CONVERSATION_SUMMARY_MAX_CHARS` | `2000` | Bounded extractive summary of older turns |
 | `MAX_QUERY_LENGTH` / `MAX_ANSWER_LENGTH` | `2000` / `20000` | Conversation text limits |
 
-`OLLAMA_*` and `EVALUATION_BATCH_CAP` are unused until later phases. Leave them unchanged. Changing vector dimensions/distance requires a new collection name or deliberate migration; the app never silently recreates existing collections.
+`OLLAMA_*` configures the live AI chat described below. `EVALUATION_BATCH_CAP` is reserved for a later phase. Changing vector dimensions/distance requires a new collection name or deliberate migration; the app never silently recreates existing collections.
 
 ## Try the prototype
 
@@ -73,7 +73,37 @@ The local containers need no Qdrant API key. For hosted Qdrant, supply your clus
 3. New sessions have isolated history. The active UUID stays in browser tab session storage. Expired/unknown sessions cannot be written; create a new session. Redis outages return empty history with `available=false` and follow-ups without context.
 4. Use `/docs` to insert your own text, vectors and JSON metadata or validate retrieval configuration.
 
-Sample vectors are hand-authored to make ranking inspectable. **No text embedding, PDF ingestion, hybrid/BM25 search, AI answer generation, or RAGAS evaluation is implemented yet.** The UI explains the roadmap. Summaries are deterministic excerpts; follow-up resolution attaches recent context using a keyword heuristic, not an LLM rewrite.
+Sample vectors are hand-authored to make ranking inspectable. **Local AI chat is implemented; text embedding, PDF ingestion, hybrid/BM25 search, document-grounded answers, and RAGAS evaluation remain pending.** The UI explains the roadmap. Summaries are deterministic excerpts; follow-up resolution attaches recent context using a keyword heuristic, not an LLM rewrite.
+
+## Local AI chat with one startup command
+
+Install [Ollama](https://ollama.com/download) once. Then use the same app command:
+
+```powershell
+.venv/Scripts/python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+The app reuses a running Ollama server or starts `ollama serve` in the background for a local endpoint. If `gemma3:1b` is missing, it downloads the model automatically. The UI remains accessible and shows setup progress while chat is preparing. First-time download needs internet and roughly 815 MB for this model; files stay in Ollama's model directory, not the repository or `.env`. The first answer may take longer while the model loads.
+
+Use these `.env` settings (restart Uvicorn after changing them):
+
+```dotenv
+OLLAMA_URL=http://localhost:11434
+OLLAMA_MODEL=gemma3:1b
+OLLAMA_ENABLED=true
+OLLAMA_AUTO_START=true
+OLLAMA_AUTO_PULL=true
+OLLAMA_TIMEOUT_SECONDS=120
+OLLAMA_STARTUP_TIMEOUT_SECONDS=30
+OLLAMA_PULL_TIMEOUT_SECONDS=900
+OLLAMA_MAX_TOKENS=512
+```
+
+`gemma3:1b` is the Ollama model tag for Gemma 3 1B. No API key is needed locally. Disable `OLLAMA_AUTO_START` if you manage the daemon yourself; disable `OLLAMA_AUTO_PULL` to manage downloads manually. Remote endpoints are never started or provisioned by the app. Only a daemon started by this app is stopped on shutdown; an existing server is left running. Use one app worker for this local setup.
+
+The chat sends recent saved turns to Ollama, displays its answer, and appends the completed turn to session history. Failed generation does not save a fake answer. If Redis fails, you still receive the reply with a warning that it was not saved. The chat does not retrieve documents from the vector playground yet.
+
+If setup fails, the UI displays the cause and a next step. Restart the app after fixing it. You can also prepare the model manually with `ollama pull gemma3:1b`.
 
 ## API
 
@@ -83,6 +113,8 @@ Sample vectors are hand-authored to make ranking inspectable. **No text embeddin
 | POST | `/api/v1/collections/{collection}/chunks` | Validate/upsert supplied vectors |
 | POST | `/api/v1/collections/{collection}/search` | Vector search, optional document filter |
 | DELETE | `/api/v1/collections/{collection}/documents/{document_id}` | Delete document chunks |
+| POST | `/api/v1/chat` | Generate a Gemma reply from a message and optional session ID; save the turn |
+| GET | `/api/v1/chat/status` | Model startup/download/readiness status |
 | POST | `/api/v1/sessions` | Server-generated UUIDv4 session |
 | GET | `/api/v1/sessions/{session_id}/history` | Turns and summary |
 | POST | `/api/v1/sessions/{session_id}/turns` | Append pair and refresh expiry |

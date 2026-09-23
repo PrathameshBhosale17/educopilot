@@ -24,8 +24,11 @@ def main():
         expect(page.locator('.result-title').first).to_have_text('Retrieval fundamentals')
         page.locator('#new-session').click()
         expect(page.locator('#memory-message')).to_contain_text('New isolated session')
+        expect(page.locator('#send-chat')).to_be_enabled(timeout=120000)
         page.locator('#turn-form button').click()
-        expect(page.locator('#history')).to_contain_text('What is retrieval-augmented generation?')
+        expect(page.locator('#history')).to_contain_text('What is retrieval-augmented generation?', timeout=150000)
+        expect(page.locator('#memory-message')).to_contain_text('Reply from gemma3:1b')
+        assert page.locator('#answer').count() == 0
         page.locator('#resolve').click()
         expect(page.locator('#resolved')).to_contain_text('Previous conversation')
         page.locator('.delete-area summary').click()
