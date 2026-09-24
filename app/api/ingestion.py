@@ -14,12 +14,14 @@ from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.services.vector_store import ChunkPayload
+from app.services.chunking import contextual_chunks, profile
 
 router = APIRouter(prefix="/api/v1/documents", tags=["Document ingestion"])
 
 
 def embedding_collection(settings):
-    return 'embedded_' + hashlib.sha256(settings.embedding_model.encode()).hexdigest()[:12] + '_' + str(settings.vector_size)
+    identity = settings.embedding_model + ':' + profile(settings)
+    return 'embedded_' + hashlib.sha256(identity.encode()).hexdigest()[:12] + '_' + str(settings.vector_size)
 
 
 class SimilarityInput(BaseModel):
@@ -112,7 +114,7 @@ def chunk_text(text: str, size: int = 500, overlap: int = 60) -> list[str]:
 
 
 async def embed(texts, settings):
-    async with httpx.AsyncClient(timeout=settings.ollama_timeout_seconds) as client:
+    async with httpx.AsyncClient(timeout=settings.ollama_timeout_seconds, trust_env=False) as client:
         url = settings.ollama_url.rstrip('/')
         response = await client.post(url + '/api/embed', json={
             'model': settings.embedding_model, 'input': texts, 'truncate': False})
@@ -137,12 +139,13 @@ async def ingest(request: Request, filename: str = 'pasted-text.txt'):
     try:
         text = await run_in_threadpool(extract, await request.body(), filename)
         settings = request.app.state.settings
-        chunks = chunk_text(text, min(500, settings.max_chunk_text_length), min(60, settings.max_chunk_text_length // 5))
+        parts = contextual_chunks(text, settings, title=filename)
+        chunks = [part.text for part in parts]
         if len(chunks) > settings.vector_store_batch_cap:
             raise ValueError('Too many chunks. Split this document into smaller files.')
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
-    digest = hashlib.sha256((settings.embedding_model + '\0' + text).encode()).hexdigest()
+    digest = hashlib.sha256((settings.embedding_model + '\0' + profile(settings) + '\0' + filename + '\0' + text).encode()).hexdigest()
     document_id = digest[:32]
     collection = embedding_collection(settings)
     manager = request.app.state.vectors
@@ -151,14 +154,15 @@ async def ingest(request: Request, filename: str = 'pasted-text.txt'):
         def event(kind, **values):
             return json.dumps({'type': kind, **values}) + '\n'
         yield event('chunks', document_id=document_id, collection=collection,
-                    model=settings.embedding_model, chunks=chunks)
+                    model=settings.embedding_model, chunks=chunks, chunk_metadata=[part.metadata() for part in parts])
         payloads = []
         try:
             for start in range(0, len(chunks), 16):
-                vectors = await embed(chunks[start:start + 16], settings)
+                vectors = await embed([part.embedding_text for part in parts[start:start + 16]], settings)
                 for index, vector in enumerate(vectors, start):
                     payloads.append(ChunkPayload(f'{document_id}:{index}', document_id, chunks[index], vector,
-                                                {'source': filename, 'index': index, 'model': settings.embedding_model}))
+                                                {'source': filename, 'index': index, 'model': settings.embedding_model,
+                                                 **parts[index].metadata()}))
                 yield event('progress', embedded=len(payloads), total=len(chunks))
             await run_in_threadpool(manager.ensure_collection, collection)
             stored = await run_in_threadpool(manager.upsert_batch, payloads, collection)

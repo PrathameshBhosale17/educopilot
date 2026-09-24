@@ -55,6 +55,8 @@ class Settings(BaseSettings):
     default_collection: str = Field(default="documents", pattern=r"^[A-Za-z0-9_-]{1,128}$")
     vector_size: int = Field(default=384, gt=0)
     embedding_model: str = "all-minilm"
+    embedding_context_tokens: int = Field(default=512, ge=64, le=131072)
+    chunk_max_chars: int = Field(default=1200, ge=32, le=8000)
     qdrant_local_path: str | None = None
     distance_metric: Literal["Cosine", "Dot", "Euclid", "Manhattan"] = "Cosine"
 
@@ -85,6 +87,9 @@ class Settings(BaseSettings):
     ollama_startup_timeout_seconds: float = Field(default=30, gt=0)
     ollama_pull_timeout_seconds: float = Field(default=900, gt=0)
     ollama_max_tokens: int = Field(default=512, ge=1, le=4096)
+    rag_generation_timeout_seconds: float = Field(default=15, gt=0, le=15)
+    ollama_context_tokens: int = Field(default=8192, ge=2048, le=131072)
+    retrieval_corpus_cap: int = Field(default=10000, ge=1, le=100000)
 
     # --- Retrieval defaults (Req 4.1, 4.7; Property 15, 16) --------------
     top_k_default: int = Field(default=5, ge=1, le=100)

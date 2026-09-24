@@ -125,4 +125,17 @@ Standing rules for every agent:
 - [ ] Independent security reviewer/human release sign-off prescribed by this plan. In-session review is documented, not represented as independent sign-off.
 - [ ] Deployment verification against external Qdrant/Redis and remote batch latency (Docker unavailable in this workspace).
 
-Implementation details, security review and verification limits: [docs/phase1-review.md](docs/phase1-review.md). Startup and `.env` instructions: [README.md](README.md). Phases 2-4 remain pending.
+Implementation details, security review and verification limits: [docs/phase1-review.md](docs/phase1-review.md). Startup and `.env` instructions: [README.md](README.md). Phase 2 implementation is recorded below; Phases 3-4 remain pending.
+
+
+## Phase 2 implementation update ? 2026-09-24
+
+- [x] Local Okapi BM25, mode routing, concurrent hybrid branches, normalized RRF, thresholds, top-k and collection allow-list.
+- [x] Shared Ollama embedding adapter, preserving compatibility with existing ingested vectors. Deliberate deviation: reuse the installed local embedding model instead of adding a second sentence-transformers runtime.
+- [x] Grounded generation, citation allow-list, insufficient-context fallback, 15-second deadline including queueing and brief failure circuit breaker.
+- [x] Saved conversation context, neighboring chunks and one-hop OKF links sent within a reported context budget.
+- [x] Free local OKF concept/ZIP import and export connected to existing workbench/chat.
+- [x] Automated properties 4-8 and OKF safety/integration coverage.
+- [ ] Independent security/human release sign-off. The implementation and in-session tests do not constitute independent sign-off or proof of universal prompt-injection resistance.
+
+See [phase 2 review](docs/phase2-review.md). Phase 3's full `/query` orchestration contract, RAGAS evaluation and Phase 4 deployment/metrics remain separate work.

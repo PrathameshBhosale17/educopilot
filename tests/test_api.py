@@ -81,8 +81,8 @@ def test_documentation_has_separate_content_policy(client):
 
 
 def test_chat_creates_session_saves_generated_answer_and_uses_history(client):
-    generate = AsyncMock(return_value='Hello from Gemma.')
-    client.app.state.ollama.generate = generate
+    generate = AsyncMock(return_value=('Hello from Gemma.', [], {}))
+    client.app.state.generator.generate = generate
     response = client.post('/api/v1/chat', json={'query':'Hi'})
     assert response.status_code == 200
     data = response.json()
@@ -97,7 +97,7 @@ def test_chat_creates_session_saves_generated_answer_and_uses_history(client):
 def test_chat_failure_does_not_save_fake_answer(client):
     from app.services.ollama import LLMUnavailable
     session = client.post('/api/v1/sessions').json()['session_id']
-    client.app.state.ollama.generate = AsyncMock(side_effect=LLMUnavailable('Ollama unavailable.'))
+    client.app.state.generator.generate = AsyncMock(side_effect=LLMUnavailable('Ollama unavailable.'))
     response = client.post('/api/v1/chat', json={'query':'Hi', 'session_id':session})
     assert response.status_code == 503
     assert client.get(f'/api/v1/sessions/{session}/history').json()['turns'] == []
@@ -105,7 +105,7 @@ def test_chat_failure_does_not_save_fake_answer(client):
 
 def test_chat_validates_before_generation(client):
     generate = AsyncMock()
-    client.app.state.ollama.generate = generate
+    client.app.state.generator.generate = generate
     assert client.post('/api/v1/chat', json={'query':' '}).status_code == 422
     assert client.post('/api/v1/chat', json={'query':'Hi','answer':'fake'}).status_code == 422
     assert client.post('/api/v1/chat', json={'query':'Hi','session_id':str(uuid4())}).status_code == 404
@@ -117,7 +117,7 @@ def test_chat_returns_answer_when_memory_is_unavailable(client, monkeypatch):
     unavailable = ConversationHistory(session_id=uuid4(), available=False)
     monkeypatch.setattr(client.app.state.conversations, 'create_session', lambda: unavailable)
     monkeypatch.setattr(client.app.state.conversations, 'append_turn', lambda *args: unavailable)
-    client.app.state.ollama.generate = AsyncMock(return_value='Still answering.')
+    client.app.state.generator.generate = AsyncMock(return_value=('Still answering.', [], {}))
     data = client.post('/api/v1/chat', json={'query':'Hello'}).json()
     assert data['answer'] == 'Still answering.'
     assert not data['saved']

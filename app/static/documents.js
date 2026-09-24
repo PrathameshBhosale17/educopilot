@@ -20,7 +20,8 @@ async function processPending() {
   running = true; $('progress').value = 0; $('status').textContent = 'Extracting text and preparing embeddings…';
   let stored = false;
   try {
-    const response = await fetch('/api/v1/documents/ingest?filename='+encodeURIComponent(input.filename), {method:'POST',body:input.body});
+    const endpoint = /\.(md|zip)$/i.test(input.filename) ? '/api/v1/okf/ingest' : '/api/v1/documents/ingest';
+    const response = await fetch(endpoint+'?filename='+encodeURIComponent(input.filename), {method:'POST',body:input.body});
     if(!response.ok) throw new Error(await errorMessage(response));
     const reader = response.body.getReader(), decoder = new TextDecoder(); let buffer = '', terminal = false;
     function receive(line) {
@@ -33,7 +34,10 @@ async function processPending() {
         event.chunks.forEach((text,i) => { const card = node('article',''); card.className = 'result-card'; card.append(node('strong','Chunk '+(i+1)),node('p',text)); $('results').append(card); });
         $('status').textContent = 'Embedding with '+event.model+'…'; $('progress').max = event.chunks.length;
       } else if(event.type === 'progress') { $('progress').value = event.embedded; $('status').textContent = event.embedded+' / '+event.total+' chunks embedded. Saving follows…'; }
-      else if(event.type === 'stored') $('status').textContent = event.stored+' chunks saved in Qdrant. Document '+event.document_id;
+      else if(event.type === 'stored') {
+        $('status').textContent = event.stored+' chunks saved in Qdrant. Document '+event.document_id;
+        if(event.bundle_id) { const link=node('a',' Download OKF bundle'); link.href='/api/v1/okf/bundles/'+encodeURIComponent(event.bundle_id)+'/export'; $('status').append(link); }
+      }
     }
     while(true) { const {value,done} = await reader.read(); if(done) break; buffer += decoder.decode(value,{stream:true}); const lines = buffer.split('\n'); buffer = lines.pop(); lines.forEach(receive); }
     buffer += decoder.decode(); receive(buffer); if(!terminal) throw new Error('Processing stream ended early. Retry the input.');

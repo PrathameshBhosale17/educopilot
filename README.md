@@ -15,7 +15,7 @@ Copy-Item .env.example .env
 
 If `.env` already exists, edit it instead of overwriting it. Run from the repository root. A virtual environment is already created in this workspace for verification.
 
-Open **http://127.0.0.1:8000** for the workbench or **http://127.0.0.1:8000/docs** for the API reference. No Node build, API key, or GPU is needed. Install Ollama once from https://ollama.com/download to enable AI chat. `requirements.txt` is the single dependency list for the app, tests, and browser verification; Python packaging reads the same file. Unused later-phase packages (embedding models, BM25, and RAGAS) are deferred until those features are implemented.
+Open **http://127.0.0.1:8000** for the workbench or **http://127.0.0.1:8000/docs** for the API reference. No Node build, API key, or GPU is needed. Install Ollama once from https://ollama.com/download to enable AI chat. `requirements.txt` is the single dependency list for the app, tests, and browser verification; Python packaging reads the same file. BM25 keyword retrieval uses the local rank-bm25 package; embeddings and generation use Ollama. RAGAS remains Phase 3 work.
 
 ## What to put in `.env`
 
@@ -103,7 +103,7 @@ OLLAMA_MAX_TOKENS=512
 
 `gemma3:1b` is the Ollama model tag for Gemma 3 1B. No API key is needed locally. Disable `OLLAMA_AUTO_START` if you manage the daemon yourself; disable `OLLAMA_AUTO_PULL` to manage downloads manually. Remote endpoints are never started or provisioned by the app. Only a daemon started by this app is stopped on shutdown; an existing server is left running. Use one app worker for this local setup.
 
-The chat sends recent saved turns to Ollama, displays its answer, and appends the completed turn to session history. Failed generation does not save a fake answer. If Redis fails, you still receive the reply with a warning that it was not saved. The chat does not retrieve documents from the vector playground yet.
+The chat sends recent saved turns to Ollama, displays its answer, and appends the completed turn to session history. Failed generation does not save a fake answer. If Redis fails, you still receive the reply with a warning that it was not saved. Chat now retrieves uploaded documents and OKF concepts with hybrid BM25/vector search and returns validated chunk citations.
 
 If setup fails, the UI displays the cause and a next step. Restart the app after fixing it. You can also prepare the model manually with `ollama pull gemma3:1b`.
 
@@ -157,6 +157,42 @@ The storage explorer reads actual Qdrant points, with collection counts, 50-poin
 
 For manual setup, run `ollama pull all-minilm`, then start the existing app command. `EMBEDDING_MODEL` can select another Ollama embedding model, but `VECTOR_SIZE` must match its output. Inputs are never silently truncated to the model context. Collections are separated by model name and dimension; changing the underlying model behind the same tag requires a new model tag/collection. See the [Ollama embedding API](https://github.com/ollama/ollama/blob/main/docs/api.md).
 
-`POST /api/v1/documents/ingest?filename=example.docx` accepts raw file bytes (or UTF-8 text with a `.txt` filename), returning NDJSON events: `chunks`, `progress`, then `stored` or `error`. `GET /api/v1/documents/storage` lists embedding collections and stored points; use `collection` and `offset` to browse. Document ingestion does not yet connect these chunks to the chat retrieval flow.
+`POST /api/v1/documents/ingest?filename=example.docx` accepts raw file bytes (or UTF-8 text with a `.txt` filename), returning NDJSON events: `chunks`, `progress`, then `stored` or `error`. `GET /api/v1/documents/storage` lists embedding collections and stored points; use `collection` and `offset` to browse. Uploaded chunks are immediately available to the grounded chat retrieval flow.
 
 `POST /api/v1/documents/similarity` accepts `query`, `top_k` (default 5), and `minimum_score` (default -1). It returns ranked saved chunks with cosine scores, model, and elapsed time. It searches only the collection for the configured embedding model and dimension. See [Qdrant search](https://qdrant.tech/documentation/search/) for score semantics.
+
+
+## Phase 2: grounded chat and free Open Knowledge Format
+
+Restart the app after `pip install -r requirements.txt`. Upload a document in the workbench, then ask about it in chat. Chat uses hybrid BM25/Qdrant retrieval, normalized reciprocal-rank fusion, threshold filtering and neighboring context. Empty evidence or invalid/missing citations produce an insufficient-context answer. A citation validates the source ID, not the truth of every generated claim.
+
+Upload an OKF `.md` concept or `.zip` bundle using the same file picker. No Google account, paid API, or cloud SDK is required. Concepts retain their paths, YAML frontmatter and Markdown bodies; unknown fields remain data. One-hop Markdown relationships expand context within the same bundle. Resources, code and attesters are never executed or fetched. Index/log documents are navigation/history, not indexed evidence; export regenerates the root index. Non-Markdown attachments are not imported/exported. This is a bounded minimal OKF consumer, not a full v0.2 attestation validator.
+
+Example concept `storage.md`:
+
+```markdown
+---
+type: Reference
+title: Atlas storage
+---
+Atlas stores documents in Qdrant.
+```
+
+The upload result offers **Download OKF bundle**. APIs:
+
+- `POST /api/v1/okf/ingest?filename=bundle.zip` ? raw ZIP or Markdown bytes; NDJSON progress.
+- `GET /api/v1/okf/bundles` ? stored bundle IDs for the current embedding model.
+- `GET /api/v1/okf/bundles/{bundle_id}/export` ? portable ZIP of concepts.
+- `POST /api/v1/chat` ? `{ "query": "Where are documents stored?", "retrieval_config": { "search_mode": "hybrid", "top_k": 5, "score_threshold": 0.5, "window_size": 3 } }`. Modes: `hybrid`, `semantic`, `keyword`. `collection_filter` must name an existing collection; the default is the current embedding model's ingestion collection.
+
+Ollama receives complete selected chunks, their source metadata, available summary and recent conversation turns. It does not receive the entire database unconditionally. Context is bounded conservatively by UTF-8 bytes, reserving space for output; oversized chunks are omitted intact, and the response reports omitted chunks/turns. The browser shows a notice when omissions occur. Configure a context size supported by your Ollama model:
+
+```dotenv
+OLLAMA_CONTEXT_TOKENS=8192
+RAG_GENERATION_TIMEOUT_SECONDS=15
+RETRIEVAL_CORPUS_CAP=10000
+```
+
+The generation deadline includes queue time; a failed generation briefly opens a circuit breaker. It bounds waiting, not a hardware-independent latency guarantee. Keyword search rebuilds a bounded in-memory index from Qdrant on each request, so updates/deletions/restarts do not leave stale entries. Larger deployments should add a persistent incremental keyword index. Import limits: 8 MiB compressed/expanded, 500 archive files, 200,000 body characters, configured chunk cap, 3,000 bytes of concept metadata. Edited bundles get new content IDs; remove obsolete documents if you do not want both versions retrieved.
+
+Run `python -m pytest -q` and `python scripts/phase2_smoke.py` (the latter needs local Ollama models and Edge). See [phase 2 review](docs/phase2-review.md) and [Jev assessment](docs/jev-assessment.md).

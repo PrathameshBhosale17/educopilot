@@ -99,9 +99,11 @@ class OllamaChat:
             self.detail = str(exc) if isinstance(exc, LLMUnavailable) else 'Ollama setup failed. Check the installation/network and restart the app to retry.'
             logger.warning('Ollama setup unavailable (%s)', type(exc).__name__)
 
-    async def generate(self, query, history):
+    async def generate(self, query, history, *, messages=None, timeout=None, response_format=None):
         if self.status != 'ready':
             raise LLMUnavailable(self.detail)
+        if messages is not None:
+            return await self.send_messages(messages, timeout, response_format)
         messages = [{'role': 'system', 'content': (
             'You are Atlas, a helpful assistant. Answer clearly and concisely. '
             'You have no document retrieval tools in this chat. Do not claim you searched '
@@ -121,20 +123,24 @@ class OllamaChat:
                 remaining -= len(turn.query) + len(turn.answer)
             messages.extend(recent)
         messages.append({'role': 'user', 'content': query})
+        return await self.send_messages(messages, timeout)
+
+    async def send_messages(self, messages, timeout=None, response_format=None):
         try:
             # CPU-friendly serialization; includes queue time in the deadline.
             async def request():
                 async with self.lock:
                     response = await self.client.post('api/chat', json={
                         'model': self.settings.ollama_model, 'messages': messages,
-                        'stream': False, 'options': {'num_predict': self.settings.ollama_max_tokens, 'num_ctx': 8192},
+                        **({'format': response_format} if response_format else {}),
+                        'stream': False, 'options': {'num_predict': self.settings.ollama_max_tokens, 'num_ctx': self.settings.ollama_context_tokens, 'temperature': 0},
                     })
                     response.raise_for_status()
                     answer = response.json()['message']['content']
                     if not isinstance(answer, str) or not answer.strip():
                         raise ValueError('empty answer')
                     return answer.strip()[:self.settings.max_answer_length]
-            return await asyncio.wait_for(request(), timeout=self.settings.ollama_timeout_seconds)
+            return await asyncio.wait_for(request(), timeout=timeout or self.settings.ollama_timeout_seconds)
         except (httpx.TimeoutException, asyncio.TimeoutError) as exc:
             raise LLMUnavailable('Ollama took too long. Try again, or increase OLLAMA_TIMEOUT_SECONDS in .env.') from exc
         except (httpx.HTTPError, ValueError, KeyError, TypeError) as exc:

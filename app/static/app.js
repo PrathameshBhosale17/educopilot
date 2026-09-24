@@ -59,6 +59,14 @@ $('turn-form').onsubmit=event=>{event.preventDefault();action(event.submitter,'m
       const el=document.createElement('article');el.textContent='USER\n'+query+'\n\nASSISTANT\n'+data.answer;$('history').append(el);
       message('memory-message','Reply received, but session memory is unavailable or expired. This turn was not saved.',true);
     }
+    if(data.sources?.length) {
+      const sources=document.createElement('article');
+      sources.textContent='Sources\n'+data.sources.map(s=>`[${s.chunk_id}] ${s.metadata?.source || s.document_id}\n${s.text}`).join('\n\n');
+      $('history').append(sources);
+    }
+    if(data.context?.omitted_chunks || data.context?.omitted_turns) {
+      message('memory-message',`Context window: ${data.context.omitted_chunks} chunks and ${data.context.omitted_turns} older turns omitted.`);
+    }
     $('query').value='';$('history').scrollTop=$('history').scrollHeight;
   } finally {sending=false;$('new-session').disabled=false;$('history-refresh').disabled=false;$('send-chat').textContent='Send message';}
 });};

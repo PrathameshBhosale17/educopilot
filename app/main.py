@@ -54,6 +54,7 @@ class FollowupInput(Input):
 
 class ChatInput(FollowupInput):
     session_id: UUID4 | None = None
+    retrieval_config: RetrievalConfig = Field(default_factory=RetrievalConfig)
 
 
 def create_app(settings: Settings | None = None, vector_client=None, redis_client=None):
@@ -70,6 +71,11 @@ def create_app(settings: Settings | None = None, vector_client=None, redis_clien
         app.state.vectors = VectorStoreManager(vector_client, settings)
         app.state.conversations = ConversationManager(redis_client, settings)
         app.state.ollama = OllamaChat(settings)
+        from app.services.embedder import Embedder
+        from app.services.hybrid_retriever import HybridRetriever
+        from app.services.llm_generator import LLMGenerator
+        app.state.retriever = HybridRetriever(app.state.vectors, Embedder(settings), settings)
+        app.state.generator = LLMGenerator(app.state.ollama, settings)
         app.state.ollama.start()
         try:
             yield
@@ -81,6 +87,8 @@ def create_app(settings: Settings | None = None, vector_client=None, redis_clien
     app = FastAPI(title="Atlas · RAG Foundation", version="0.1.0", lifespan=lifespan)
     from app.api.ingestion import router
     app.include_router(router)
+    from app.api.okf import router as okf_router
+    app.include_router(okf_router)
     app.state.settings = settings
 
     @app.middleware("http")
@@ -135,11 +143,23 @@ def create_app(settings: Settings | None = None, vector_client=None, redis_clien
         history = await run_in_threadpool(manager.get_history, body.session_id) if body.session_id else await run_in_threadpool(manager.create_session)
         if history.available and not history.exists:
             raise HTTPException(404, "Session expired or unknown. Start a new chat.")
-        answer = await request.app.state.ollama.generate(query, history)
+        import httpx
+        import re
+        retrieval_query = query
+        if history.available and history.turns and re.search(r'\b(it|its|that|they|them|more|also|why|elaborate)\b', query, re.I):
+            previous = history.turns[-1].query
+            room = settings.max_query_length - len(query) - 1
+            retrieval_query = previous[:max(0, room)] + ' ' + query if room > 0 else query
+        try:
+            hits, context = await request.app.state.retriever.retrieve(retrieval_query, body.retrieval_config)
+        except httpx.HTTPError as exc:
+            raise LLMUnavailable('Cannot embed the query. Check Ollama and the embedding model.') from exc
+        answer, sources, context_info = await request.app.state.generator.generate(query, history, context)
         updated = await run_in_threadpool(manager.append_turn, history.session_id, query, answer)
         saved = updated.available and updated.exists
         return {"session_id": history.session_id, "answer": answer,
-                "model": settings.ollama_model, "saved": saved, "history": updated}
+                "model": settings.ollama_model, "saved": saved, "history": updated,
+                "sources": sources, "context": context_info, "retrieved_chunks": len(hits)}
 
     @app.get("/api/v1/foundation")
     def foundation(request: Request):
