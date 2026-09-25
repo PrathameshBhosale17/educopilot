@@ -1,12 +1,16 @@
 """Multimedia extractors: PDF, image, and video -> plain text.
 
 Each function turns one uploaded file into text that the existing chunking +
-embedding + Qdrant pipeline can ingest unchanged. PDF is parsed locally with
-pypdf. Images (caption + visible text) and video/audio (spoken transcript) use
-a free cloud provider (Groq by default, an OpenAI-compatible endpoint) over
-HTTPS. No credentials are hardcoded: the key comes from ``settings.groq_api_key``
-(loaded from the gitignored ``.env``). Provider/errors are raised as ValueError
-with an actionable message so the ingest stream reports them cleanly.
+embedding + Qdrant pipeline can ingest unchanged:
+
+- PDF   -> text layer via pypdf (local, offline, no key).
+- Image -> visible text via local OCR (rapidocr-onnxruntime, offline, no key);
+           optional cloud description only if a vision key is configured.
+- Video/audio -> spoken transcript via Groq Whisper (needs GROQ_API_KEY).
+
+No credentials are hardcoded: keys come from ``settings`` (loaded from the
+gitignored ``.env``). Errors are raised as ValueError with an actionable
+message so the ingest stream reports them cleanly.
 
 Video note: the file's audio track is transcribed by the provider directly
 (Groq accepts .mp4/.m4a/etc.), so no ffmpeg install is required for clips within
@@ -112,8 +116,56 @@ def _require_transcription_key(settings):
     return key
 
 
+_ocr_engine = None
+
+
+def _get_ocr_engine():
+    """Lazily build the RapidOCR engine (first call loads the ONNX models)."""
+    global _ocr_engine
+    if _ocr_engine is None:
+        try:
+            from rapidocr_onnxruntime import RapidOCR
+        except ImportError as exc:  # pragma: no cover - dependency guard
+            raise ValueError("Image OCR needs rapidocr-onnxruntime. Run: pip install rapidocr-onnxruntime") from exc
+        _ocr_engine = RapidOCR()
+    return _ocr_engine
+
+
+def _ocr_image(data: bytes) -> str:
+    """Return the text detected in an image, one line per detected region."""
+    engine = _get_ocr_engine()
+    try:
+        result, _elapsed = engine(data)
+    except Exception as exc:  # noqa: BLE001 - malformed images surface as one clear error
+        raise ValueError("Invalid or unreadable image file.") from exc
+    if not result:
+        return ""
+    lines = [str(item[1]).strip() for item in result if len(item) >= 2 and item[1]]
+    return "\n".join(line for line in lines if line).strip()
+
+
 def caption_image(data: bytes, filename: str, settings) -> str:
-    """Return a caption plus transcribed visible text for one image."""
+    """Extract text from an image with local OCR (no API key required).
+
+    If OCR finds nothing and a vision key happens to be configured, fall back to
+    a cloud description; otherwise raise a clear, actionable error.
+    """
+    text = _ocr_image(data)
+    if text:
+        return f"Image: {filename}\n\nVisible text:\n{text}"
+    if (settings.vision_api_key or "").strip() or (settings.groq_api_key or "").strip():
+        try:
+            return _vision_caption(data, filename, settings)
+        except ValueError:
+            pass
+    raise ValueError(
+        "No readable text found in this image. Upload an image that contains "
+        "text, or set VISION_API_KEY to enable image descriptions."
+    )
+
+
+def _vision_caption(data: bytes, filename: str, settings) -> str:
+    """Describe an image via a cloud vision model (optional; needs a key)."""
     key, base_url, model = _vision_config(settings)
     ext = '.' + filename.lower().rsplit('.', 1)[-1]
     mime = _IMAGE_MIME.get(ext, 'image/png')
