@@ -94,6 +94,18 @@ def test_chat_creates_session_saves_generated_answer_and_uses_history(client):
     assert len(client.get(f'/api/v1/sessions/{session}/history').json()['turns']) == 2
 
 
+def test_chat_persists_sources_with_the_assistant_turn(client):
+    from app.models.schemas import RetrievalResult
+    source = RetrievalResult('chunk-1', 'doc-1', 'Measured result.', .92, {'source': 'paper.docx'})
+    client.app.state.generator.generate = AsyncMock(return_value=('A grounded answer [chunk-1]', [source], {}))
+    data = client.post('/api/v1/chat', json={'query': 'What changed?'}).json()
+    saved = data['history']['turns'][0]['sources'][0]
+    assert saved['chunk_id'] == 'chunk-1'
+    assert saved['metadata']['source'] == 'paper.docx'
+    history = client.get(f"/api/v1/sessions/{data['session_id']}/history").json()
+    assert history['turns'][0]['sources'] == [saved]
+
+
 def test_chat_failure_does_not_save_fake_answer(client):
     from app.services.ollama import LLMUnavailable
     session = client.post('/api/v1/sessions').json()['session_id']

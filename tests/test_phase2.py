@@ -175,3 +175,22 @@ def test_okf_upload_chat_export_end_to_end(monkeypatch):
         prompt = client.app.state.ollama.generate.call_args.kwargs['messages'][-1]['content']
         assert 'Keep files private.' in prompt
         assert 'okf_frontmatter' in prompt
+
+
+def test_empty_okf_concept_is_stored_safely_and_roundtrips(monkeypatch):
+    seen = []
+    async def embed_nonempty(texts, settings):
+        assert all(isinstance(text, str) and text.strip() for text in texts)
+        seen.extend(texts)
+        return [[1., 0.] for _ in texts]
+    monkeypatch.setattr('app.api.okf.embed', embed_nonempty)
+    settings = Settings(_env_file=None, vector_size=2, storage_mode='demo', ollama_enabled=False)
+    concepts = [{'path': 'empty.md', 'frontmatter': {'type': 'Reference'}, 'body': ''}]
+    with TestClient(create_app(settings)) as client:
+        events = [json.loads(line) for line in client.post(
+            '/api/v1/okf/ingest?filename=bundle.zip', content=write_bundle(concepts)).text.splitlines()]
+        assert events[-1]['type'] == 'stored'
+        assert all(chunk.strip() for chunk in events[0]['chunks'])
+        exported = client.get(f"/api/v1/okf/bundles/{events[-1]['bundle_id']}/export")
+        assert read_bundle(exported.content, 'bundle.zip') == concepts
+    assert seen and all(text.strip() for text in seen)

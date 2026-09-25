@@ -26,22 +26,28 @@ async def ingest(request: Request, filename: str = 'knowledge.zip'):
         parts = contextual_chunks(body, settings, title=concept['frontmatter'].get('title', concept['path']),
                                   concept_type=concept['frontmatter']['type'], keep_small=True)
         document_id = hashlib.sha256((bundle_id + concept['path'] + profile(settings)).encode()).hexdigest()[:32]
+        # Preserve an empty OKF concept for lossless export without ever
+        # producing a blank embedding or Qdrant payload.
+        if not parts:
+            metadata = {'source': concept['path'], 'index': 0, 'model': settings.embedding_model,
+                        'okf_bundle': bundle_id, 'okf_path': concept['path'],
+                        'okf_frontmatter': concept['frontmatter'], 'okf_empty_body': True}
+            items.append((f'{document_id}:0', document_id, '(empty concept)', metadata))
+            embedding_texts.append(f"{concept['frontmatter'].get('title', concept['path'])} | {concept['frontmatter']['type']} | empty concept")
+            continue
         for index, part in enumerate(parts):
             text = part.text
             metadata = {'source': concept['path'], 'index': index, 'model': settings.embedding_model,
                         'okf_bundle': bundle_id, 'okf_path': concept['path'],
-                        'okf_frontmatter': concept['frontmatter'], 'okf_empty_body': not body,
+                        'okf_frontmatter': concept['frontmatter'], 'okf_empty_body': False,
                         **part.metadata()}
-            if not text.strip():
-                metadata['okf_whitespace'] = text
             items.append((f'{document_id}:{index}', document_id, text, metadata))
             embedding_texts.append(part.embedding_text)
     if len(items) > settings.vector_store_batch_cap:
         raise ValueError('Bundle exceeds the configured chunk cap.')
     # Validate metadata before any embedding work or persistence.
     for cid, did, text, metadata in items:
-        _validate_chunk(ChunkPayload(cid, did, text if text.strip() else '(empty)',
-                                    [0.] * settings.vector_size, metadata), settings)
+        _validate_chunk(ChunkPayload(cid, did, text, [0.] * settings.vector_size, metadata), settings)
     collection = embedding_collection(settings)
     manager = request.app.state.vectors
 
@@ -56,10 +62,6 @@ async def ingest(request: Request, filename: str = 'knowledge.zip'):
                 batch = items[start:start + 16]
                 vectors = await embed(embedding_texts[start:start + 16], settings)
                 for (cid, did, text, metadata), vector in zip(batch, vectors):
-                    # Keep whitespace-only body fragments in metadata for export.
-                    if not text.strip():
-                        metadata = {**metadata, 'okf_whitespace': text}
-                        text = '(empty)'
                     payloads.append(ChunkPayload(cid, did, text, vector, metadata))
                 yield event('progress', embedded=len(payloads), total=len(items))
             await run_in_threadpool(manager.ensure_collection, collection)

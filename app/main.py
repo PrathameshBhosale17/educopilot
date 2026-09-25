@@ -2,6 +2,7 @@
 7.1–7.2; Properties 1–3, 13–16. Full RAG query API remains Phase 3.
 """
 from contextlib import asynccontextmanager
+from dataclasses import asdict
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
@@ -155,7 +156,8 @@ def create_app(settings: Settings | None = None, vector_client=None, redis_clien
         except httpx.HTTPError as exc:
             raise LLMUnavailable('Cannot embed the query. Check Ollama and the embedding model.') from exc
         answer, sources, context_info = await request.app.state.generator.generate(query, history, context)
-        updated = await run_in_threadpool(manager.append_turn, history.session_id, query, answer)
+        stored_sources = [asdict(source) for source in sources]
+        updated = await run_in_threadpool(manager.append_turn, history.session_id, query, answer, stored_sources)
         saved = updated.available and updated.exists
         return {"session_id": history.session_id, "answer": answer,
                 "model": settings.ollama_model, "saved": saved, "history": updated,

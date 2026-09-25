@@ -30,19 +30,39 @@ async function refresh() {
   } catch(error) { $('mode').textContent='Connection unavailable'; $('mode-note').textContent='Could not reach the application. Check that the server is running, then refresh.'; }
 }
 $('refresh').onclick=refresh;
+function sourceDisclosure(sources) {
+  if(!sources?.length) return null;
+  const details=document.createElement('details');details.className='chat-sources';
+  const summary=document.createElement('summary');summary.textContent=`View sources (${sources.length})`;details.append(summary);
+  const list=document.createElement('div');list.className='source-list';
+  sources.forEach((source,index)=>{const item=document.createElement('article');item.className='source-item';
+    const heading=document.createElement('strong');heading.textContent=`${index+1}. ${source.metadata?.source || source.document_id}`;
+    const score=document.createElement('span');score.textContent=Number.isFinite(source.score)?`Relevance ${Math.round(source.score*100)}%`:'';
+    const text=document.createElement('p');text.textContent=source.text;
+    const id=document.createElement('small');id.textContent=source.chunk_id;item.append(heading,score,text,id);list.append(item);});
+  details.append(list);return details;
+}
+function renderTurn(turn) {
+  const user=document.createElement('article');user.className='chat-message user-message';
+  const userLabel=document.createElement('strong');userLabel.textContent='YOU';const userText=document.createElement('p');userText.textContent=turn.query;user.append(userLabel,userText);
+  const assistant=document.createElement('article');assistant.className='chat-message assistant-message';
+  const assistantLabel=document.createElement('strong');assistantLabel.textContent='ATLAS';const answer=document.createElement('p');answer.textContent=turn.answer;assistant.append(assistantLabel,answer);
+  const disclosure=sourceDisclosure(turn.sources);if(disclosure) assistant.append(disclosure);
+  $('history').append(user,assistant);
+}
 function showHistory(history) {
   $('session-label').textContent=history.session_id;
   $('history').replaceChildren();
   if(!history.available){message('memory-message','Redis unavailable: continuing without session context.',true);return;}
   if(!history.exists){message('memory-message','Session expired or unknown. Create a new session.',true);return;}
-  if(history.summary){const el=document.createElement('article');el.textContent='ROLLING SUMMARY\n'+history.summary;$('history').append(el);}
-  for(const turn of history.turns){const el=document.createElement('article');for(const [label,text] of [['USER',turn.query],['ASSISTANT',turn.answer]]){const strong=document.createElement('strong');strong.textContent=label;const p=document.createElement('p');p.textContent=text;el.append(strong,p);}$('history').append(el);}
+  if(history.summary){const el=document.createElement('aside');el.className='chat-summary';el.textContent='Earlier conversation summary · '+history.summary;$('history').append(el);}
+  for(const turn of history.turns) renderTurn(turn);
   if(!history.turns.length){const p=document.createElement('p');p.className='muted';p.textContent='Session created. Send a message to start chatting.';$('history').append(p);}
 }
 function requireSession(){if(!sessionId)throw new Error('Create a new session first.');return '/sessions/'+sessionId;}
 $('new-session').onclick=()=>action($('new-session'),'memory-message',async()=>{
   const history=await api('/sessions','POST');sessionId=history.session_id;sessionStorage.setItem('atlas-session',sessionId);
-  $('resolved').hidden=true;message('memory-message','New isolated session created.');showHistory(history);
+  message('memory-message','New isolated conversation created.');showHistory(history);
 });
 $('turn-form').onsubmit=event=>{event.preventDefault();action(event.submitter,'memory-message',async()=>{
   if(sending) return;
@@ -56,13 +76,8 @@ $('turn-form').onsubmit=event=>{event.preventDefault();action(event.submitter,'m
     if(data.saved) {showHistory(data.history);message('memory-message',`Reply from ${data.model}. Conversation saved.`);}
     else {
       $('session-label').textContent=sessionId;
-      const el=document.createElement('article');el.textContent='USER\n'+query+'\n\nASSISTANT\n'+data.answer;$('history').append(el);
+      renderTurn({query,answer:data.answer,sources:data.sources || []});
       message('memory-message','Reply received, but session memory is unavailable or expired. This turn was not saved.',true);
-    }
-    if(data.sources?.length) {
-      const sources=document.createElement('article');
-      sources.textContent='Sources\n'+data.sources.map(s=>`[${s.chunk_id}] ${s.metadata?.source || s.document_id}\n${s.text}`).join('\n\n');
-      $('history').append(sources);
     }
     if(data.context?.omitted_chunks || data.context?.omitted_turns) {
       message('memory-message',`Context window: ${data.context.omitted_chunks} chunks and ${data.context.omitted_turns} older turns omitted.`);
@@ -71,9 +86,6 @@ $('turn-form').onsubmit=event=>{event.preventDefault();action(event.submitter,'m
   } finally {sending=false;$('new-session').disabled=false;$('history-refresh').disabled=false;$('send-chat').textContent='Send message';}
 });};
 $('history-refresh').onclick=()=>action($('history-refresh'),'memory-message',async()=>{message('memory-message','');showHistory(await api(requireSession()+'/history'));});
-$('resolve').onclick=()=>action($('resolve'),'memory-message',async()=>{
-  const data=await api(requireSession()+'/resolve','POST',{query:$('followup').value});$('resolved').textContent=data.resolved_query;$('resolved').hidden=false;
-});
 async function init(){await refresh();if(sessionId){try{showHistory(await api(requireSession()+'/history'));}catch(e){message('memory-message',e.message,true);}}}
 async function refreshChat(){
   try {

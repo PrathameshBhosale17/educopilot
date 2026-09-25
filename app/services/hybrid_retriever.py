@@ -57,6 +57,9 @@ class HybridRetriever:
                 raise ValueError('Unknown collection.')
             return [], []
         corpus = await run_in_threadpool(self.corpus, collection)
+        # Empty OKF concepts exist only as export markers. They must not be
+        # treated as evidence by keyword, vector, or neighbor retrieval.
+        searchable = [chunk for chunk in corpus if chunk.text.strip() and not chunk.metadata.get('okf_empty_body')]
         limit = self.settings.top_k_max
 
         async def semantic():
@@ -66,10 +69,11 @@ class HybridRetriever:
                 raise ValueError('Semantic retrieval requires matching dimensions and cosine distance.')
             vector = await self.embedder.encode(query)
             results = await run_in_threadpool(self.store.search_similar, vector, limit, None, collection)
-            return [replace(r, score=max(0., min(1., r.score))) for r in results]
+            return [replace(r, score=max(0., min(1., r.score))) for r in results
+                    if r.text.strip() and not r.metadata.get('okf_empty_body')]
 
         async def keyword():
-            return await run_in_threadpool(lambda: BM25Index(corpus).search(query, limit))
+            return await run_in_threadpool(lambda: BM25Index(searchable).search(query, limit))
 
         if config.search_mode == SearchMode.HYBRID:
             ranked = reciprocal_rank_fusion(await asyncio.gather(semantic(), keyword()))
@@ -84,7 +88,7 @@ class HybridRetriever:
             index = hit.metadata.get('index')
             if not isinstance(index, int):
                 continue
-            for chunk in corpus:
+            for chunk in searchable:
                 neighbor = chunk.metadata.get('index')
                 if (chunk.document_id == hit.document_id and isinstance(neighbor, int)
                         and abs(neighbor - index) <= config.window_size and chunk.chunk_id not in seen):
@@ -106,7 +110,7 @@ class HybridRetriever:
                                              else posixpath.join(posixpath.dirname(path), target))
                 if not resolved.startswith('../'):
                     targets.add(resolved)
-            for chunk in corpus:
+            for chunk in searchable:
                 if (chunk.metadata.get('okf_bundle') == bundle and chunk.metadata.get('okf_path') in targets
                         and chunk.chunk_id not in seen):
                     context.append(replace(chunk, score=hit.score))

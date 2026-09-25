@@ -7,7 +7,8 @@ import pytest
 from fastapi.testclient import TestClient
 from app.core.config import Settings
 from app.main import create_app
-from app.api.ingestion import chunk_text, extract
+from app.api.ingestion import chunk_text, extract, embed
+from app.services.chunking import contextual_chunks
 
 
 def test_chunk_coverage():
@@ -15,6 +16,20 @@ def test_chunk_coverage():
     chunks = chunk_text(text)
     assert all(len(c) <= 500 for c in chunks)
     assert chunks[0] + ''.join(c[60:] for c in chunks[1:]) == text
+
+
+def test_contextual_chunks_never_returns_blank_text():
+    settings = Settings(_env_file=None)
+    assert contextual_chunks('', settings) == []
+    assert contextual_chunks(' \n\t ', settings, keep_small=True) == []
+    chunks = contextual_chunks('# Heading\n\nUseful text\n', settings)
+    assert chunks and all(c.text.strip() and c.embedding_text.strip() for c in chunks)
+
+
+@pytest.mark.asyncio
+async def test_embed_rejects_blank_input_before_http_call():
+    with pytest.raises(ValueError, match='non-empty'):
+        await embed([''], Settings(_env_file=None, ollama_enabled=False))
 
 
 def test_word_extraction():

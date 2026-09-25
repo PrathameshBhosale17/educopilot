@@ -114,6 +114,8 @@ def chunk_text(text: str, size: int = 500, overlap: int = 60) -> list[str]:
 
 
 async def embed(texts, settings):
+    if not texts or any(not isinstance(text, str) or not text.strip() for text in texts):
+        raise ValueError("Embedding text must be a non-empty string.")
     async with httpx.AsyncClient(timeout=settings.ollama_timeout_seconds, trust_env=False) as client:
         url = settings.ollama_url.rstrip('/')
         response = await client.post(url + '/api/embed', json={
@@ -140,6 +142,8 @@ async def ingest(request: Request, filename: str = 'pasted-text.txt'):
         text = await run_in_threadpool(extract, await request.body(), filename)
         settings = request.app.state.settings
         parts = contextual_chunks(text, settings, title=filename)
+        if not parts:
+            raise ValueError('No non-empty chunks could be created from the input.')
         chunks = [part.text for part in parts]
         if len(chunks) > settings.vector_store_batch_cap:
             raise ValueError('Too many chunks. Split this document into smaller files.')

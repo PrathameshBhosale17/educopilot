@@ -17,10 +17,20 @@ from redis.exceptions import RedisError, WatchError
 from app.core.config import Settings, get_settings
 
 
+class TurnSource(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    chunk_id: str = Field(min_length=1, max_length=256)
+    document_id: str = Field(min_length=1, max_length=256)
+    text: str = Field(min_length=1, max_length=8000)
+    score: float = Field(ge=0, le=1)
+    metadata: dict = Field(default_factory=dict)
+
+
 class Turn(BaseModel):
     model_config = ConfigDict(extra="forbid")
     query: str = Field(min_length=1, max_length=2000)
     answer: str = Field(min_length=1, max_length=20000)
+    sources: list[TurnSource] = Field(default_factory=list, max_length=50)
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 
@@ -82,9 +92,9 @@ class ConversationManager:
             history.turns = history.turns[overflow:]
         return history
 
-    def append_turn(self, session_id, query: str, answer: str) -> ConversationHistory:
+    def append_turn(self, session_id, query: str, answer: str, sources=None) -> ConversationHistory:
         session_id = self._id(session_id)
-        turn = Turn(query=query.strip(), answer=answer.strip())
+        turn = Turn(query=query.strip(), answer=answer.strip(), sources=sources or [])
         if len(turn.query) > self.settings.max_query_length or len(turn.answer) > self.settings.max_answer_length:
             raise ValueError("turn exceeds configured text limits")
         key = f"session:{session_id}"

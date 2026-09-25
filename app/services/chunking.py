@@ -71,6 +71,10 @@ def _blocks(text):
 
 
 def contextual_chunks(text, settings, *, title='', concept_type='', keep_small=False):
+    # Empty/whitespace-only values are not chunks.  This is a hard contract:
+    # callers must never send a blank string to an embedding model or Qdrant.
+    if not isinstance(text, str) or not text.strip():
+        return []
     # One UTF-8 byte per token is intentionally conservative, not an exact
     # tokenizer count. Ollama still enforces its actual limit with truncate=False.
     budget = settings.embedding_context_tokens - 16
@@ -87,7 +91,7 @@ def contextual_chunks(text, settings, *, title='', concept_type='', keep_small=F
         source = text[start:end]
         return ContextChunk(source, start, end, headings, prefix(headings) + (source or ' '), split)
 
-    if not text or (keep_small and fits(text, ())):
+    if keep_small and fits(text, ()):
         return [result(0, len(text), ())]
     output, stack = [], []
     pending_start = pending_end = 0
@@ -135,4 +139,4 @@ def contextual_chunks(text, settings, *, title='', concept_type='', keep_small=F
             cursor = stop
         pending_start = pending_end = end
     flush()
-    return output
+    return [chunk for chunk in output if chunk.text.strip() and chunk.embedding_text.strip()]
