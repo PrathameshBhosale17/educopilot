@@ -16,7 +16,9 @@ async function processPending() {
   if(running || !pending) return;
   const input = pending, version = revision; pending = null;
   if(typeof input.body === 'string' && !input.body.trim()) { $('status').textContent = 'Ready for your input.'; $('results').replaceChildren(); $('result-count').textContent = ''; return; }
-  if(input.body.size > 8*1024*1024) { $('status').textContent = 'Maximum file size is 8 MiB.'; return; }
+  const isMedia = /\.(pdf|png|jpe?g|webp|gif|bmp|mp4|mov|webm|mkv|m4a|mp3|wav|ogg|flac|mpe?g|mpga)$/i.test(input.filename || '');
+  const sizeCap = isMedia ? 25*1024*1024 : 8*1024*1024;
+  if(input.body.size > sizeCap) { $('status').textContent = 'Maximum file size is '+(sizeCap/1024/1024)+' MiB.'; return; }
   running = true; $('progress').value = 0; $('status').textContent = 'Extracting text and preparing embeddings…';
   let stored = false;
   try {

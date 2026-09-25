@@ -61,7 +61,18 @@ async def similarity(body: SimilarityInput, request: Request):
             'elapsed_ms': round((time.perf_counter() - started) * 1000)}
 
 
-def extract(data: bytes, filename: str) -> str:
+def extract(data: bytes, filename: str, settings=None) -> str:
+    from app.services.media import is_media_file, extract_media
+    if is_media_file(filename):
+        if settings is None:
+            from app.core.config import get_settings
+            settings = get_settings()
+        text = extract_media(data, filename, settings)  # PDF/image/video -> text
+        if not text.strip():
+            raise ValueError("No readable content found in the input.")
+        if len(text) > 200_000:
+            raise ValueError("Maximum extracted text length is 200,000 characters.")
+        return text.strip()
     if len(data) > 8 * 1024 * 1024:
         raise ValueError("Maximum file size is 8 MiB.")
     if filename.lower().endswith('.docx'):
@@ -138,9 +149,9 @@ async def embed(texts, settings):
 async def ingest(request: Request, filename: str = 'pasted-text.txt'):
     if len(filename) > 200:
         raise HTTPException(422, 'Filename must be at most 200 characters.')
+    settings = request.app.state.settings
     try:
-        text = await run_in_threadpool(extract, await request.body(), filename)
-        settings = request.app.state.settings
+        text = await run_in_threadpool(extract, await request.body(), filename, settings)
         parts = contextual_chunks(text, settings, title=filename)
         if not parts:
             raise ValueError('No non-empty chunks could be created from the input.')
