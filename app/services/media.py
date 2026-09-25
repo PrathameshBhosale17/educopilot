@@ -87,24 +87,39 @@ def extract_pdf(data: bytes) -> str:
     return "\n\n".join(pages)
 
 
-def _require_key(settings):
+def _vision_config(settings):
+    """(key, base_url, model) for image captioning. Prefers a dedicated vision
+    key (e.g. Gemini), falling back to the Groq key/url if none is set."""
+    key = (settings.vision_api_key or "").strip()
+    if key:
+        return key, settings.vision_url, settings.vision_model
+    key = (settings.groq_api_key or "").strip()
+    if key:
+        return key, settings.groq_url, settings.vision_model
+    raise ValueError(
+        "No vision key configured. Set VISION_API_KEY in .env (e.g. a free "
+        "Google Gemini key) to enable image ingestion."
+    )
+
+
+def _require_transcription_key(settings):
     key = (settings.groq_api_key or "").strip()
     if not key:
         raise ValueError(
-            "No cloud media key configured. Set GROQ_API_KEY in .env to enable "
-            "image and video ingestion."
+            "No transcription key configured. Set GROQ_API_KEY in .env to enable "
+            "video/audio ingestion."
         )
     return key
 
 
 def caption_image(data: bytes, filename: str, settings) -> str:
     """Return a caption plus transcribed visible text for one image."""
-    key = _require_key(settings)
+    key, base_url, model = _vision_config(settings)
     ext = '.' + filename.lower().rsplit('.', 1)[-1]
     mime = _IMAGE_MIME.get(ext, 'image/png')
     data_uri = f"data:{mime};base64," + base64.b64encode(data).decode('ascii')
     payload = {
-        "model": settings.groq_vision_model,
+        "model": model,
         "messages": [{"role": "user", "content": [
             {"type": "text", "text": _IMAGE_PROMPT},
             {"type": "image_url", "image_url": {"url": data_uri}},
@@ -112,7 +127,7 @@ def caption_image(data: bytes, filename: str, settings) -> str:
         "max_tokens": 700,
         "temperature": 0.2,
     }
-    body = _post_json(settings, "/chat/completions", key, payload)
+    body = _post_json(base_url, "/chat/completions", key, payload, settings.media_timeout_seconds)
     try:
         text = body["choices"][0]["message"]["content"].strip()
     except (KeyError, IndexError, TypeError, AttributeError) as exc:
@@ -124,7 +139,7 @@ def caption_image(data: bytes, filename: str, settings) -> str:
 
 def transcribe_media(data: bytes, filename: str, settings) -> str:
     """Return the spoken transcript of a video/audio file."""
-    key = _require_key(settings)
+    key = _require_transcription_key(settings)
     files = {"file": (filename, data, "application/octet-stream")}
     form = {"model": settings.groq_whisper_model, "response_format": "json"}
     url = settings.groq_url.rstrip('/') + "/audio/transcriptions"
@@ -143,10 +158,10 @@ def transcribe_media(data: bytes, filename: str, settings) -> str:
     return f"Transcript: {filename}\n\n{text}"
 
 
-def _post_json(settings, path: str, key: str, payload: dict) -> dict:
-    url = settings.groq_url.rstrip('/') + path
+def _post_json(base_url: str, path: str, key: str, payload: dict, timeout: float) -> dict:
+    url = base_url.rstrip('/') + path
     try:
-        with httpx.Client(timeout=settings.media_timeout_seconds, trust_env=False) as client:
+        with httpx.Client(timeout=timeout, trust_env=False) as client:
             response = client.post(url, headers={"Authorization": f"Bearer {key}"}, json=payload)
     except httpx.HTTPError as exc:
         raise ValueError("Could not reach the vision service. Check your network.") from exc

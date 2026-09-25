@@ -108,10 +108,16 @@ class Settings(BaseSettings):
     # so they are env-overridable and provider errors are surfaced verbatim.
     media_max_bytes: int = Field(default=25 * 1024 * 1024, gt=0)  # 25 MiB (Groq free audio cap)
     media_timeout_seconds: float = Field(default=120.0, gt=0)
+    # Transcription (video/audio -> text): Groq Whisper.
     groq_api_key: str | None = Field(default=None)
     groq_url: str = Field(default="https://api.groq.com/openai/v1")
-    groq_vision_model: str = Field(default="meta-llama/llama-4-scout-17b-16e-instruct", min_length=1)
     groq_whisper_model: str = Field(default="whisper-large-v3-turbo", min_length=1)
+    # Vision (image -> caption + OCR): a separate OpenAI-compatible endpoint,
+    # default Google Gemini's free tier (Groq exposes no vision model). Falls
+    # back to the Groq key/url if a dedicated vision key is not set.
+    vision_api_key: str | None = Field(default=None)
+    vision_url: str = Field(default="https://generativelanguage.googleapis.com/v1beta/openai")
+    vision_model: str = Field(default="gemini-2.0-flash", min_length=1)
 
     @field_validator("qdrant_url", "redis_url", "ollama_url")
     @classmethod
