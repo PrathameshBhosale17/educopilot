@@ -111,6 +111,24 @@ class Settings(BaseSettings):
     # --- Evaluation pipeline (Phase 3) ------------------------------------
     evaluation_batch_cap: int = Field(default=50, gt=0, le=50)
 
+    # --- Multimedia ingestion (PDF / image / video) ----------------------
+    # PDF is parsed locally with pypdf. Image captioning/OCR and video
+    # transcription call a free cloud provider (Groq by default) over HTTPS;
+    # no key is committed -- supply GROQ_API_KEY via .env. Model tags drift,
+    # so they are env-overridable and provider errors are surfaced verbatim.
+    media_max_bytes: int = Field(default=25 * 1024 * 1024, gt=0)  # 25 MiB (Groq free audio cap)
+    media_timeout_seconds: float = Field(default=120.0, gt=0)
+    # Transcription (video/audio -> text): Groq Whisper.
+    groq_api_key: str | None = Field(default=None)
+    groq_url: str = Field(default="https://api.groq.com/openai/v1")
+    groq_whisper_model: str = Field(default="whisper-large-v3-turbo", min_length=1)
+    # Vision (image -> caption + OCR): a separate OpenAI-compatible endpoint,
+    # default Google Gemini's free tier (Groq exposes no vision model). Falls
+    # back to the Groq key/url if a dedicated vision key is not set.
+    vision_api_key: str | None = Field(default=None)
+    vision_url: str = Field(default="https://generativelanguage.googleapis.com/v1beta/openai")
+    vision_model: str = Field(default="gemini-2.0-flash", min_length=1)
+
     @field_validator("qdrant_url", "redis_url", "ollama_url")
     @classmethod
     def _must_be_nonempty_url(cls, value: str) -> str:
