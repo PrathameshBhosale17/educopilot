@@ -15,3 +15,4 @@ pytest-asyncio==0.25.0
 pytest-mock==3.14.0
 hypothesis==6.123.2
 playwright==1.51.0
+faster-whisper==1.2.1

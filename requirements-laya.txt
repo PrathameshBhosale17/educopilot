@@ -1,0 +1,2 @@
+# Optional, sizeable local PyTorch/model dependency. First inference downloads weights.
+laya==0.4.7

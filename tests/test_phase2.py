@@ -15,7 +15,7 @@ from qdrant_client import QdrantClient
 from app.core.config import Settings
 from app.main import create_app
 from app.models.schemas import RetrievalConfig, RetrievalResult
-from app.services.conversation import ConversationHistory, Turn
+from app.services.conversation import ConversationHistory, Turn, TurnSource, normalize_history_citations
 from app.services.hybrid_retriever import HybridRetriever, reciprocal_rank_fusion
 from app.services.llm_generator import LLMGenerator, INSUFFICIENT_CONTEXT
 from app.services.okf import read_bundle, write_bundle
@@ -79,6 +79,30 @@ async def test_p8_no_context_skips_llm_and_unknown_citation_fails_closed():
         chat.generate.return_value = answer
         result = await generator.generate('Question', history, [chunk()])
         assert result[0] == INSUFFICIENT_CONTEXT and not result[1]
+
+
+@pytest.mark.asyncio
+async def test_citations_use_source_numbers_without_exposing_chunk_ids():
+    chat = AsyncMock()
+    chat.generate.return_value = json.dumps({
+        'answer': 'First claim [C2]. Second claim [C1].',
+        'citations': ['C2', 'C1']})
+    chunks = [chunk('e7dfa12aae97fad98e9ad30e5b2ffc4d:14'),
+              chunk('844f65961917f1b57a789df4739afb2f:26')]
+    answer, sources, _ = await LLMGenerator(chat, Settings(_env_file=None)).generate(
+        'Question', ConversationHistory(session_id=uuid4()), chunks)
+    assert answer == 'First claim [1]. Second claim [2].'
+    assert [source.chunk_id for source in sources] == [chunks[1].chunk_id, chunks[0].chunk_id]
+
+
+def test_existing_history_citations_are_displayed_as_source_numbers():
+    cid = 'e7dfa12aae97fad98e9ad30e5b2ffc4d:14'
+    source = TurnSource(chunk_id=cid, document_id='doc', text='Evidence', score=.9)
+    history = ConversationHistory(session_id=uuid4(), summary=f'Old summary [{cid}]',
+                                  turns=[Turn(query='Question', answer=f'Answer [{cid}]', sources=[source])])
+    normalized = normalize_history_citations(history)
+    assert normalized.turns[0].answer == 'Answer [1]'
+    assert cid not in normalized.summary
 
 
 @pytest.mark.asyncio

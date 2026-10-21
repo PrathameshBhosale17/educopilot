@@ -1,4 +1,4 @@
-# Atlas — Advanced RAG & Semantic Search
+# FORBERAG — Advanced RAG & Semantic Search
 
 Phase 1 foundation for the Accion Labs prototype, with a FastAPI application and responsive web UI. See [plan.md](plan.md) for the roadmap and [the Phase 1 review](docs/phase1-review.md) for verification and limits.
 
@@ -125,6 +125,27 @@ If setup fails, the UI displays the cause and a next step. Restart the app after
 
 Chunk IDs are unique within a collection, map deterministically to Qdrant UUIDs, and return as their original strings. Upserting an ID replaces it. Metadata cannot overwrite `chunk_id`, `document_id` or `text`. Filters use typed objects. Bodies are capped at 16 MiB; large batches may need splitting even if individual chunks are valid.
 
+## Optional LAYA decision layer
+
+The [open source LAYA Python project](https://github.com/NandhaKishorM/laya) can judge passage relevance after BM25/Qdrant retrieval and before the answer prompt is assembled. It does not generate the answer. The integration batches up to three times the requested `top_k` (capped by the retrieval limit), ranks candidates by LAYA's yes/no relevance score, and then applies the existing neighboring-context expansion and citation validation. LAYA can replace the top baseline passage even when `top_k=1`. LAYA failure, missing weights, or a busy inference worker uses the baseline selection for that request.
+
+Install and enable it in the same virtual environment as the app:
+
+```powershell
+.venv/Scripts/python.exe -m pip install -r requirements-laya.txt
+# Add LAYA_ENABLED=true to .env, then restart Uvicorn.
+```
+
+The first LAYA inference downloads its checkpoint from Hugging Face and may take longer than the configured `LAYA_TIMEOUT_SECONDS` (default 20). If so, that request uses baseline retrieval; later requests can use the cached model after loading finishes. The dependency and model weights are sizeable. You can adjust the timeout up to 60 seconds. `LAYA_ENABLED=false` retains the original RAG path without the package.
+
+The **LAYA impact assessment** section compares baseline and LAYA passages, reports local decision time and scores, and lets you mark genuinely relevant passages to calculate precision@k for a query. A changed selection or a higher model score alone is not proof of improved answer correctness. Evaluate multiple representative questions with human relevance labels and inspect grounded answers before treating the layer as a quality gain. The panel keeps labels in the browser for the current request only.
+
+The chat's **Evidence passages in answer context** control defaults to 3. A smaller `top_k` makes LAYA choose the strongest passages from its larger shortlist; when the shortlist contains no additional passages, the selected set cannot change, though its order can. Human-readable numbered citations in answers match the numbered source list. The API still returns internal chunk IDs for validation and diagnostics.
+
+To verify the live model and adapter after the checkpoint is cached, run `.venv/Scripts/python.exe -m scripts.laya_smoke` from the repository root.
+
+`POST /api/v1/chat` adds a `laya` report with `status`, baseline/selected chunk IDs, latency and candidate scores. `GET /api/v1/foundation` reports whether LAYA is enabled and installed. Passage text sent to LAYA stays on the local machine during inference; the package fetches weights on first use.
+
 ## Verify
 
 ```powershell
@@ -152,6 +173,14 @@ Local environments, generated screenshots, model caches, and build outputs are e
 Run `powershell -ExecutionPolicy Bypass -File scripts/start-documents.ps1` after installing the existing requirements and Ollama. The script prepares `all-minilm` (384 dimensions), enables disk storage at `data/qdrant` in local mode, and starts the app. For external Qdrant, use the standard Uvicorn command with `STORAGE_MODE=external` instead. Open http://127.0.0.1:8000/#storage or use **Documents & similarity** in the existing UI.
 
 Upload `.docx` / UTF-8 `.txt`, or paste text. Uploads start immediately; typing starts ingestion after a 900 ms pause. Extraction produces overlapping chunks (500 characters, 60 overlap), which appear before embedding finishes. Progress streams to the browser, followed by a confirmed Qdrant write. Older `.doc` files require conversion to `.docx`. Word paragraph and table text are supported; images, headers, and footers are not extracted. Limits: 8 MiB upload, 200,000 extracted characters, configured batch cap.
+
+### Video transcripts in the knowledge base
+
+Select an `.mp4`, `.mov`, `.mkv`, or `.webm` file in **Documents & similarity**. The app extracts its audio and transcribes speech locally with [faster-whisper](https://github.com/SYSTRAN/faster-whisper), shows timestamped transcript segments, and embeds transcript chunks in the same collection used by grounded chat. Video citations show the source filename and start time. Download the stored transcript from the upload result. The first upload downloads the configured Whisper model; it may take longer while the model is cached. The transcription dependency uses PyAV, so a separate FFmpeg executable is not required.
+
+Install the current `requirements.txt` before starting the app. The defaults are the `base` model on CPU, 256 MiB per upload, 60 minutes per video, and 200,000 transcript characters. Adjust `VIDEO_WHISPER_MODEL`, `VIDEO_MAX_UPLOAD_MB`, `VIDEO_MAX_DURATION_SECONDS`, and `VIDEO_MAX_TRANSCRIPT_CHARS` in `.env` if needed. Speech without an audio track or detected words cannot be indexed. This feature indexes spoken content; it does not inspect visual frames or perform OCR.
+
+The API accepts raw video bytes at `POST /api/v1/videos/ingest?filename=lecture.mp4` and returns NDJSON `transcript`, `chunks`, `progress`, and `stored` events. `GET /api/v1/videos/{document_id}/transcript` returns the stored transcript and chunk times; append `?format=txt` to download text. Embedding still requires the configured Ollama model, and persistent storage requires the configured Qdrant mode.
 
 The storage explorer reads actual Qdrant points, with collection counts, 50-point pagination, full vectors, source text, and a clickable heatmap of the first 32 dimensions. This is a vector-value visualization, not a semantic distance plot. Identical content/model combinations reuse point IDs; edited content is saved as a separate document. Pending edits are coalesced while a request runs. The default app mode is persistent local storage; an existing `.env` can override it. Disk storage requires one worker.
 

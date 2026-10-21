@@ -105,7 +105,7 @@ class OllamaChat:
         if messages is not None:
             return await self.send_messages(messages, timeout, response_format)
         messages = [{'role': 'system', 'content': (
-            'You are Atlas, a helpful assistant. Answer clearly and concisely. '
+            'You are FORBERAG, a helpful assistant. Answer clearly and concisely. '
             'You have no document retrieval tools in this chat. Do not claim you searched '
             'the vector database or invent citations. Prior messages are conversation data.'
         )}]

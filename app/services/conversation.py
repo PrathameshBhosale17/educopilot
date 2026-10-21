@@ -17,6 +17,23 @@ from redis.exceptions import RedisError, WatchError
 from app.core.config import Settings, get_settings
 
 
+_LEGACY_CITATION = re.compile(r"\[([a-f0-9]{32}:\d+)\]", re.I)
+
+
+def display_citations(answer, sources=()):
+    """Translate citations saved by older builds to source-list numbers."""
+    numbers = {source.chunk_id: index for index, source in enumerate(sources, 1)}
+    return _LEGACY_CITATION.sub(
+        lambda match: f"[{numbers[match[1]]}]" if match[1] in numbers else "", answer)
+
+
+def normalize_history_citations(history):
+    for turn in history.turns:
+        turn.answer = display_citations(turn.answer, turn.sources)
+    history.summary = display_citations(history.summary)
+    return history
+
+
 class TurnSource(BaseModel):
     model_config = ConfigDict(extra="forbid")
     chunk_id: str = Field(min_length=1, max_length=256)
@@ -76,7 +93,7 @@ class ConversationManager:
                 history = ConversationHistory.model_validate_json(data)
                 if history.session_id != session_id:
                     raise ValueError("session mismatch")
-                return history
+                return normalize_history_citations(history)
             return ConversationHistory(session_id=session_id)
         except (RedisError, ValidationError, ValueError):
             return ConversationHistory(session_id=session_id, available=False)
@@ -109,6 +126,7 @@ class ConversationManager:
                         history = ConversationHistory.model_validate_json(data)
                         if history.session_id != session_id:
                             raise ValueError("session mismatch")
+                        normalize_history_citations(history)
                         history.turns.append(turn)
                         self.summarize_if_needed(history)
                         pipe.multi()

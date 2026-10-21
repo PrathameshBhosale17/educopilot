@@ -75,27 +75,34 @@ def create_app(settings: Settings | None = None, vector_client=None, redis_clien
         from app.services.embedder import Embedder
         from app.services.hybrid_retriever import HybridRetriever
         from app.services.llm_generator import LLMGenerator
+        from app.services.laya_decision import LayaDecision
+        from app.services.video_transcriber import VideoTranscriber
         app.state.retriever = HybridRetriever(app.state.vectors, Embedder(settings), settings)
         app.state.generator = LLMGenerator(app.state.ollama, settings)
+        app.state.laya = LayaDecision(settings)
+        app.state.video_transcriber = VideoTranscriber(settings)
         app.state.ollama.start()
         try:
             yield
         finally:
             await app.state.ollama.close()
+            app.state.laya.close()
             app.state.vectors.close()
             app.state.conversations.close()
 
-    app = FastAPI(title="Atlas · RAG Foundation", version="0.1.0", lifespan=lifespan)
+    app = FastAPI(title="FORBERAG · RAG Foundation", version="0.1.0", lifespan=lifespan)
     from app.api.ingestion import router
     app.include_router(router)
     from app.api.okf import router as okf_router
     app.include_router(okf_router)
+    from app.api.videos import router as video_router
+    app.include_router(video_router)
     app.state.settings = settings
 
     @app.middleware("http")
     async def safeguards(request, call_next):
         # Bound streamed bodies too; Content-Length alone is not trustworthy.
-        if request.method in {"POST", "PUT", "PATCH"}:
+        if request.method in {"POST", "PUT", "PATCH"} and request.url.path != "/api/v1/videos/ingest":
             body = bytearray()
             async for part in request.stream():
                 body.extend(part)
@@ -152,7 +159,8 @@ def create_app(settings: Settings | None = None, vector_client=None, redis_clien
             room = settings.max_query_length - len(query) - 1
             retrieval_query = previous[:max(0, room)] + ' ' + query if room > 0 else query
         try:
-            hits, context = await request.app.state.retriever.retrieve(retrieval_query, body.retrieval_config)
+            hits, context, decision = await request.app.state.retriever.retrieve(
+                retrieval_query, body.retrieval_config, request.app.state.laya)
         except httpx.HTTPError as exc:
             raise LLMUnavailable('Cannot embed the query. Check Ollama and the embedding model.') from exc
         answer, sources, context_info = await request.app.state.generator.generate(query, history, context)
@@ -161,10 +169,12 @@ def create_app(settings: Settings | None = None, vector_client=None, redis_clien
         saved = updated.available and updated.exists
         return {"session_id": history.session_id, "answer": answer,
                 "model": settings.ollama_model, "saved": saved, "history": updated,
-                "sources": sources, "context": context_info, "retrieved_chunks": len(hits)}
+                "sources": sources, "context": context_info, "retrieved_chunks": len(hits),
+                "laya": decision}
 
     @app.get("/api/v1/foundation")
     def foundation(request: Request):
+        from importlib.util import find_spec
         try:
             request.app.state.vectors._client.get_collections()
             vector_status = "up"
@@ -183,7 +193,9 @@ def create_app(settings: Settings | None = None, vector_client=None, redis_clien
                            "vector_size": settings.vector_size,
                            "session_ttl_seconds": settings.session_ttl_seconds,
                            "conversation_max_turns": settings.conversation_max_turns},
-                "collection": settings.default_collection}
+                "collection": settings.default_collection,
+                "laya": {"enabled": settings.laya_enabled, "installed": find_spec("laya") is not None,
+                         "timeout_seconds": settings.laya_timeout_seconds}}
 
     @app.post("/api/v1/collections/{collection}/chunks")
     def upsert(collection: str, body: BatchInput, request: Request):
@@ -206,6 +218,11 @@ def create_app(settings: Settings | None = None, vector_client=None, redis_clien
     @app.delete("/api/v1/collections/{collection}/documents/{document_id}")
     def delete(collection: str, document_id: str, request: Request):
         request.app.state.vectors.delete_by_document(document_id, collection)
+        return {"deleted": True}
+
+    @app.delete("/api/v1/collections/{collection}/chunks/{chunk_id}")
+    def delete_chunk(collection: str, chunk_id: str, request: Request):
+        request.app.state.vectors.delete_by_chunk(chunk_id, collection)
         return {"deleted": True}
 
     @app.post("/api/v1/sessions", status_code=201)

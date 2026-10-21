@@ -41,6 +41,16 @@ def test_vector_roundtrip(client):
     assert client.post(path+'/search', json={'vector': [1,0,0,0]}).json()['results'] == []
 
 
+def test_delete_single_qdrant_chunk(client):
+    path = '/api/v1/collections/delete-one'
+    chunks = [{'chunk_id': cid, 'document_id': 'same-doc', 'text': cid,
+               'vector': [1,0,0,0], 'metadata': {}} for cid in ('keep', 'remove')]
+    assert client.post(path+'/chunks', json={'chunks': chunks}).status_code == 200
+    assert client.delete(path+'/chunks/remove').json() == {'deleted': True}
+    results = client.post(path+'/search', json={'vector': [1,0,0,0]}).json()['results']
+    assert [item['chunk_id'] for item in results] == ['keep']
+
+
 def test_sessions_and_validation(client):
     session = client.post('/api/v1/sessions').json()['session_id']
     path = '/api/v1/sessions/'+session

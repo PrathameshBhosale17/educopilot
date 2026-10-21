@@ -91,6 +91,16 @@ class Settings(BaseSettings):
     ollama_context_tokens: int = Field(default=8192, ge=2048, le=131072)
     retrieval_corpus_cap: int = Field(default=10000, ge=1, le=100000)
 
+    # --- Local video speech transcription ------------------------------
+    video_whisper_model: str = Field(default="base", min_length=1, max_length=100)
+    video_max_upload_mb: int = Field(default=256, ge=1, le=1024)
+    video_max_duration_seconds: int = Field(default=3600, ge=10, le=14400)
+    video_max_transcript_chars: int = Field(default=200000, ge=1000, le=1000000)
+
+    # --- Optional local LAYA passage decision layer ---------------------
+    laya_enabled: bool = False
+    laya_timeout_seconds: float = Field(default=20.0, gt=0, le=60)
+
     # --- Retrieval defaults (Req 4.1, 4.7; Property 15, 16) --------------
     top_k_default: int = Field(default=5, ge=1, le=100)
     top_k_max: int = Field(default=50, ge=1, le=200)

@@ -46,7 +46,7 @@ class HybridRetriever:
             if offset is None:
                 return chunks
 
-    async def retrieve(self, query, config):
+    async def retrieve(self, query, config, decision=None):
         if not query.strip() or len(query) > self.settings.max_query_length or config.top_k > self.settings.top_k_max:
             raise ValueError('Invalid retrieval request.')
         names = await run_in_threadpool(self.store._with_retry, 'list', self.store._client.get_collections)
@@ -55,7 +55,7 @@ class HybridRetriever:
         if collection not in allowed:
             if config.collection_filter:
                 raise ValueError('Unknown collection.')
-            return [], []
+            return ([], [], {"status": "no_candidates", "baseline_ids": [], "selected_ids": [], "latency_ms": 0, "scores": []}) if decision else ([], [])
         corpus = await run_in_threadpool(self.corpus, collection)
         # Empty OKF concepts exist only as export markers. They must not be
         # treated as evidence by keyword, vector, or neighbor retrieval.
@@ -81,7 +81,11 @@ class HybridRetriever:
             ranked = await semantic()
         else:
             ranked = await keyword()
-        selected = [r for r in ranked if r.score >= config.score_threshold][:config.top_k]
+        candidates = [r for r in ranked if r.score >= config.score_threshold]
+        if decision:
+            selected, report = await decision.select(query, candidates[:min(limit, config.top_k * 3)], config.top_k)
+        else:
+            selected = candidates[:config.top_k]
         context = list(selected)
         seen = {r.chunk_id for r in context}
         for hit in selected:
@@ -115,4 +119,4 @@ class HybridRetriever:
                         and chunk.chunk_id not in seen):
                     context.append(replace(chunk, score=hit.score))
                     seen.add(chunk.chunk_id)
-        return selected, context
+        return (selected, context, report) if decision else (selected, context)

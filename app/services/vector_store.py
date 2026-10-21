@@ -373,6 +373,22 @@ class VectorStoreManager:
             wait=True,
         )
 
+    def delete_by_chunk(self, chunk_id: str, collection_name: str | None = None) -> None:
+        """Delete one logical chunk by its stable application identifier."""
+        if not isinstance(chunk_id, str) or not chunk_id.strip() or len(chunk_id) > 256:
+            raise ChunkValidationError("chunk_id must be a non-empty string")
+        name = self._collection(collection_name)
+        delete_filter = Filter(
+            must=[FieldCondition(key="chunk_id", match=MatchValue(value=chunk_id))]
+        )
+        self._with_retry(
+            "delete_by_chunk",
+            self._client.delete,
+            collection_name=name,
+            points_selector=delete_filter,
+            wait=True,
+        )
+
     # -- Reads --------------------------------------------------------------
 
     def search_similar(
