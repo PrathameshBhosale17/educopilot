@@ -18,18 +18,25 @@ async function processPending() {
   if(running || !pending) return;
   const input = pending, version = revision; pending = null;
   if(typeof input.body === 'string' && !input.body.trim()) { $('status').textContent = 'Ready for your input.'; $('results').replaceChildren(); $('result-count').textContent = ''; return; }
-<<<<<<< HEAD
-  const isVideo=videoFile(input.filename), maximum=isVideo?256:8;
-  if(input.body.size > maximum*1024*1024) { $('status').textContent = `Maximum ${isVideo?'video':'document'} size is ${maximum} MiB.`; return; }
-  running = true; $('progress').value = 0; $('transcript-panel').hidden=true;
+  
+  const isVideo = videoFile(input.filename);
+  const maximum = isVideo ? 256 : 8;
+
+  if (input.body.size > maximum * 1024 * 1024) {
+    $('status').textContent =
+      `Maximum ${isVideo ? 'video' : 'document'} size is ${maximum} MiB.`;
+    return;
+  }
+
+  running = true;
+  $('progress').value = 0;
+  $('transcript-panel').hidden = true;
   $('transcript-download').hidden = true;
-  $('status').textContent = isVideo?'Uploading video and transcribing speech locally…':'Extracting text and preparing embeddings…';
-=======
-  const isMedia = /\.(pdf|png|jpe?g|webp|gif|bmp|mp4|mov|webm|mkv|m4a|mp3|wav|ogg|flac|mpe?g|mpga)$/i.test(input.filename || '');
-  const sizeCap = isMedia ? 25*1024*1024 : 8*1024*1024;
-  if(input.body.size > sizeCap) { $('status').textContent = 'Maximum file size is '+(sizeCap/1024/1024)+' MiB.'; return; }
-  running = true; $('progress').value = 0; $('status').textContent = 'Extracting text and preparing embeddings…';
->>>>>>> 7bd3998b71f041e528639af902a78eef1b7287c6
+
+  $('status').textContent = isVideo
+    ? 'Uploading video and transcribing speech locally…'
+    : 'Extracting text and preparing embeddings…';
+
   let stored = false;
   try {
     const endpoint = isVideo ? '/api/v1/videos/ingest' : /\.(md|zip)$/i.test(input.filename) ? '/api/v1/okf/ingest' : '/api/v1/documents/ingest';

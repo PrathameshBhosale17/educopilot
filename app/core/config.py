@@ -60,6 +60,15 @@ class Settings(BaseSettings):
     qdrant_local_path: str | None = None
     distance_metric: Literal["Cosine", "Dot", "Euclid", "Manhattan"] = "Cosine"
 
+    # --- Remote embedding API (Colab / Qwen3-Embedding-8B) ----------------
+    # Set EMBED_API_URL to the ngrok/Colab endpoint that exposes Qwen3.
+    # When set, the local embed() function calls this API instead of Ollama.
+    # EMBED_API_KEY is sent as a Bearer token; leave empty if the Colab
+    # notebook does not require authentication.
+    embed_api_url: str | None = Field(default=None)
+    embed_api_key: str | None = Field(default=None)
+    embed_api_timeout_seconds: float = Field(default=120.0, gt=0)
+
     # --- Retry / resilience --------------------------------------------
     vector_store_max_retries: int = Field(default=3, ge=1, le=10)
     vector_store_backoff_base_seconds: float = Field(default=0.5, gt=0)
@@ -87,7 +96,7 @@ class Settings(BaseSettings):
     ollama_startup_timeout_seconds: float = Field(default=30, gt=0)
     ollama_pull_timeout_seconds: float = Field(default=900, gt=0)
     ollama_max_tokens: int = Field(default=512, ge=1, le=4096)
-    rag_generation_timeout_seconds: float = Field(default=15, gt=0, le=15)
+    rag_generation_timeout_seconds: float = Field(default=120, gt=0)
     ollama_context_tokens: int = Field(default=8192, ge=2048, le=131072)
     retrieval_corpus_cap: int = Field(default=10000, ge=1, le=100000)
 

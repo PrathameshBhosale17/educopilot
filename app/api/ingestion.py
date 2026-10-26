@@ -125,23 +125,95 @@ def chunk_text(text: str, size: int = 500, overlap: int = 60) -> list[str]:
 
 
 async def embed(texts, settings):
+    """Generate embeddings for a list of texts.
+
+    When ``settings.embed_api_url`` is set the request is forwarded to the
+    remote Qwen3-Embedding-8B API running on Google Colab's GPU.  When it is
+    *not* set the existing Ollama path is used (local / dev only).
+
+    In both cases the returned vectors are validated against
+    ``settings.vector_size``; a mismatch raises ``ValueError`` so the caller
+    learns about a misconfiguration immediately rather than silently storing
+    wrong-dimension vectors.
+    """
     if not texts or any(not isinstance(text, str) or not text.strip() for text in texts):
         raise ValueError("Embedding text must be a non-empty string.")
-    async with httpx.AsyncClient(timeout=settings.ollama_timeout_seconds, trust_env=False) as client:
-        url = settings.ollama_url.rstrip('/')
-        response = await client.post(url + '/api/embed', json={
-            'model': settings.embedding_model, 'input': texts, 'truncate': False})
-        if response.status_code == 404:
-            raise ValueError(f"Embedding model missing. Run: ollama pull {settings.embedding_model}")
-        if response.status_code == 400:
-            raise ValueError("Embedding input exceeds the model context. Use a model with a larger context.")
-        response.raise_for_status()
-        vectors = response.json()['embeddings']
+
+    if settings.embed_api_url:
+        # ------------------------------------------------------------------ #
+        # Remote path: Qwen3-Embedding-8B API on Google Colab GPU            #
+        # ------------------------------------------------------------------ #
+        url = settings.embed_api_url.rstrip("/") + "/embed"
+        headers = {"Content-Type": "application/json"}
+        if settings.embed_api_key:
+            headers["Authorization"] = f"Bearer {settings.embed_api_key}"
+
+        try:
+            async with httpx.AsyncClient(
+                timeout=settings.embed_api_timeout_seconds,
+                trust_env=False,
+            ) as client:
+                response = await client.post(url, json={"texts": texts}, headers=headers)
+        except httpx.TimeoutException as exc:
+            raise httpx.HTTPError(
+                f"Remote embedding API timed out after {settings.embed_api_timeout_seconds}s. "
+                "Ensure the Colab notebook is running and the EMBED_API_URL is reachable."
+            ) from exc
+        except httpx.ConnectError as exc:
+            raise httpx.HTTPError(
+                "Cannot connect to the remote embedding API. "
+                "Start the Colab notebook and update EMBED_API_URL."
+            ) from exc
+
+        if response.status_code == 401:
+            raise ValueError("Remote embedding API returned 401 Unauthorized. Check EMBED_API_KEY.")
+        if response.status_code == 422:
+            raise ValueError("Remote embedding API rejected the input (422). Reduce batch size or check text content.")
+        if response.is_error:
+            print("Embedding API error:", response.status_code)
+            print("Embedding API response:", response.text[:2000])
+
+            response.raise_for_status()
+
+        try:
+            data = response.json()
+            # Accept both {"embeddings": [...]} and {"vectors": [...]} shapes
+            vectors = data.get("embeddings") or data.get("vectors")
+            if not isinstance(vectors, list):
+                raise KeyError("missing 'embeddings' or 'vectors' key")
+        except (KeyError, TypeError, ValueError) as exc:
+            raise ValueError(
+                "Remote embedding API returned an unexpected response shape. "
+                "Expected JSON with an 'embeddings' or 'vectors' key."
+            ) from exc
+
+    else:
+        # ------------------------------------------------------------------ #
+        # Local path: Ollama (all-MiniLM or any locally-served model)        #
+        # ------------------------------------------------------------------ #
+        async with httpx.AsyncClient(timeout=settings.ollama_timeout_seconds, trust_env=False) as client:
+            url = settings.ollama_url.rstrip("/")
+            response = await client.post(url + "/api/embed", json={
+                "model": settings.embedding_model, "input": texts, "truncate": False})
+            if response.status_code == 404:
+                raise ValueError(f"Embedding model missing. Run: ollama pull {settings.embedding_model}")
+            if response.status_code == 400:
+                raise ValueError("Embedding input exceeds the model context. Use a model with a larger context.")
+            response.raise_for_status()
+            vectors = response.json()["embeddings"]
+
+    # ------------------------------------------------------------------ #
+    # Validate dimension against VECTOR_SIZE regardless of which path     #
+    # was used, so mismatches are caught early rather than at Qdrant.    #
+    # ------------------------------------------------------------------ #
     if len(vectors) != len(texts) or any(
         len(v) != settings.vector_size or not all(isinstance(x, (int, float)) and math.isfinite(x) for x in v)
         for v in vectors
     ):
-        raise ValueError("Embedding dimensions do not match VECTOR_SIZE; check model configuration.")
+        raise ValueError(
+            f"Embedding dimensions do not match VECTOR_SIZE ({settings.vector_size}); "
+            "check model configuration and ensure VECTOR_SIZE is set to 4096 for Qwen3-Embedding-8B."
+        )
     return vectors
 
 
@@ -184,8 +256,12 @@ async def ingest(request: Request, filename: str = 'pasted-text.txt'):
             yield event('stored', stored=stored, collection=collection, document_id=document_id)
         except ValueError as exc:
             yield event('error', message=str(exc))
-        except Exception:
-            yield event('error', message='Embedding or storage failed. Check Ollama and Qdrant, then retry. A storage failure may leave points; retrying is safe.')
+        # except Exception:
+        #     yield event('error', message='Embedding or storage failed. Check Ollama and Qdrant, then retry. A storage failure may leave points; retrying is safe.')
+        except Exception as exc:
+            import traceback
+            traceback.print_exc()
+            yield event('error', message=f'{type(exc).__name__}: {exc}')
     return StreamingResponse(events(), media_type='application/x-ndjson')
 
 

@@ -16,3 +16,5 @@ dist/
 .coverage
 htmlcov/
 /data/
+4.5.1.48
+.gitignore
