@@ -225,3 +225,35 @@ RETRIEVAL_CORPUS_CAP=10000
 The generation deadline includes queue time; a failed generation briefly opens a circuit breaker. It bounds waiting, not a hardware-independent latency guarantee. Keyword search rebuilds a bounded in-memory index from Qdrant on each request, so updates/deletions/restarts do not leave stale entries. Larger deployments should add a persistent incremental keyword index. Import limits: 8 MiB compressed/expanded, 500 archive files, 200,000 body characters, configured chunk cap, 3,000 bytes of concept metadata. Edited bundles get new content IDs; remove obsolete documents if you do not want both versions retrieved.
 
 Run `python -m pytest -q` and `python scripts/phase2_smoke.py` (the latter needs local Ollama models and Edge). See [phase 2 review](docs/phase2-review.md) and [Jev assessment](docs/jev-assessment.md).
+
+---
+
+## Qwen3-Embedding-8B integration (remote GPU via Google Colab)
+
+The project now supports **Qwen3-Embedding-8B** as the embedding model, replacing the previously used `all-MiniLM-L6-v2` (384 dimensions). Qwen3-Embedding-8B produces **4096-dimensional** vectors and runs on Google Colab, exposed to the local app via a public api. The existing `embed()` function in `app/api/ingestion.py` was extended with a dual-path design: when `EMBED_API_URL` is set it forwards all text batches to the remote Colab FastAPI endpoint; when unset, the app falls back to the original Ollama path for local development. All file-upload, text-extraction, chunking, and Qdrant storage logic remains completely unchanged. Vectors are validated against `VECTOR_SIZE` before any Qdrant write, and the collection name is keyed by model and dimension, so old 384-dim and new 4096-dim embeddings are never mixed in the same collection.
+
+**What changed:**
+
+- `app/api/ingestion.py` — `embed()` extended with remote-API path; all callers unchanged.
+- `app/core/config.py` — three new settings: `embed_api_url`, `embed_api_key`, `embed_api_timeout_seconds`.
+- `.env.example` — `VECTOR_SIZE` updated to `4096`; `EMBEDDING_MODEL` updated to `qwen3-embedding-8b`; new Colab API variables added.
+- `scripts/colab_qwen3_embedding_server.ipynb` — new Colab notebook that serves a `/embed` endpoint.
+
+**New environment variables:**
+
+| Variable | Example value | Purpose |
+|---|---|---|
+| `EMBED_API_URL` | `https://embed.api.url` | URL of the Colab notebook |
+| `EMBED_API_KEY` | `my-secret-token` | Bearer token sent with every request; leave empty to disable auth |
+| `EMBED_API_TIMEOUT_SECONDS` | `120.0` | Request timeout; increase for slow cold starts |
+| `VECTOR_SIZE` | `4096` | Must match Qwen3-Embedding-8B output dimension |
+| `EMBEDDING_MODEL` | `qwen3-embedding-8b` | Recorded in chunk metadata and collection identity |
+
+**Setup steps:**
+
+1. Open `scripts/colab_qwen3_embedding_server.ipynb` in Google Colab.
+2. Fill in `NGROK_AUTH_TOKEN` and `API_SECRET_KEY`.
+3. Run all cells.
+4. Paste `EMBED_API_URL` and `EMBED_API_KEY` into your local `.env`, then restart Uvicorn.
+
+Set `EMBED_API_URL=` (empty) to return to the local Ollama path for development.
