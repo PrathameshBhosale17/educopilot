@@ -97,12 +97,15 @@ def create_app(settings: Settings | None = None, vector_client=None, redis_clien
     app.include_router(okf_router)
     from app.api.videos import router as video_router
     app.include_router(video_router)
+    from app.api.youtube import router as youtube_router
+    app.include_router(youtube_router)
     app.state.settings = settings
 
     @app.middleware("http")
     async def safeguards(request, call_next):
         # Bound streamed bodies too; Content-Length alone is not trustworthy.
-        if request.method in {"POST", "PUT", "PATCH"} and request.url.path != "/api/v1/videos/ingest":
+        _bypass = {"/api/v1/videos/ingest"}
+        if request.method in {"POST", "PUT", "PATCH"} and request.url.path not in _bypass:
             body = bytearray()
             async for part in request.stream():
                 body.extend(part)

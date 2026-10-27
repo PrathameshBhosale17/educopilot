@@ -21,7 +21,9 @@ VIDEO_SUFFIXES = {".mp4", ".mov", ".mkv", ".webm"}
 
 
 @router.post("/ingest")
-async def ingest_video(request: Request, filename: str):
+async def ingest_video(request: Request, filename: str,
+                       subject: str | None = None,
+                       language: str | None = None):
     settings = request.app.state.settings
     if (not filename or len(filename) > 200 or "/" in filename or "\\" in filename
             or Path(filename).suffix.lower() not in VIDEO_SUFFIXES):
@@ -79,7 +81,10 @@ async def ingest_video(request: Request, filename: str):
                         part.text, vectors[offset], {"source": filename, "source_type": "video",
                         "index": index, "model": settings.embedding_model,
                         "start_seconds": start, "end_seconds": end,
-                        "duration_seconds": duration, **part.metadata()}))
+                        "duration_seconds": duration,
+                        **(({"subject": subject} if subject else {})),
+                        **(({"language": language} if language else {})),
+                        **part.metadata()}))
                 yield event("progress", embedded=len(payloads), total=len(timed_parts))
             await run_in_threadpool(manager.ensure_collection, collection)
             stored = await run_in_threadpool(manager.upsert_batch, payloads, collection)
