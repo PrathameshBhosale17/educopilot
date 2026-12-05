@@ -1,0 +1,96 @@
+INFO:     Started server process [32108]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+INFO:     127.0.0.1:51850 - "GET /api/v1/foundation HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62848 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62846 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53124 - "POST /v1/ingest HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53139 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49983 - "POST /v1/ingest HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61098 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61099 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49900 - "POST /v1/ingest HTTP/1.1" 200 OK
+ERROR: [youtube] wdaBwIv7Jso: Requested format is not available. Use --list-formats for a list of available formats
+INFO:     127.0.0.1:49900 - "POST /v1/ingest HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50388 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50387 - "GET / HTTP/1.1" 200 OK
+ERROR: [youtube] wdaBwIv7Jso: Requested format is not available. Use --list-formats for a list of available formats
+INFO:     127.0.0.1:57790 - "POST /v1/ingest HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50918 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50920 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59245 - "POST /v1/ingest HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59245 - "POST /api/v1/query/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59245 - "GET /api/v1/sessions/1d3a198a-9c73-4ca8-a8ec-d79ced060eb3/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59245 - "POST /api/v1/query/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59327 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55435 - "POST /v1/ingest HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55435 - "POST /api/v1/query/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57609 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57610 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55397 - "POST /v1/ingest HTTP/1.1" 200 OK
+ERROR: [youtube] wdaBwIv7Jso: Requested format is not available. Use --list-formats for a list of available formats
+INFO:     127.0.0.1:55079 - "POST /v1/ingest HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55079 - "POST /api/v1/query/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55079 - "POST /api/v1/query/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55079 - "GET /api/v1/sessions/3bf5c8c1-9014-4629-b5e9-035c296c2cb5/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55079 - "POST /api/v1/query/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62658 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62659 - "GET / HTTP/1.1" 200 OK
+ERROR: [youtube] wdaBwIv7Jso: Requested format is not available. Use --list-formats for a list of available formats
+INFO:     127.0.0.1:50370 - "POST /v1/ingest HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50370 - "POST /api/v1/query/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64669 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64670 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60182 - "POST /v1/ingest HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60182 - "POST /api/v1/query/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60182 - "GET /api/v1/sessions/9ae87237-35ac-4bc3-b2ad-6cefe34f1705/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60182 - "POST /api/v1/query/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60221 - "POST /api/v1/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60235 - "POST /api/v1/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60246 - "POST /api/v1/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60257 - "POST /api/v1/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60268 - "POST /api/v1/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60279 - "POST /api/v1/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51731 - "POST /v1/ingest HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51731 - "POST /v1/ingest HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51731 - "POST /v1/ingest HTTP/1.1" 200 OK
+source fetch failed: unsupported_type (origin=http://localhost:3000, path_sha256=b4eedd38978a)
+ingest job failed: unsupported_type
+INFO:     127.0.0.1:51762 - "POST /v1/ingest HTTP/1.1" 422 Unprocessable Entity
+source fetch failed: unsupported_type (origin=http://localhost:3000, path_sha256=b4eedd38978a)
+ingest job failed: unsupported_type
+INFO:     127.0.0.1:51762 - "POST /v1/ingest HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:51762 - "POST /v1/ingest HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51762 - "DELETE /v1/documents/6afeb1f7bd09316eaf4fcfa5 HTTP/1.1" 200 OK
+ERROR: [youtube] bSrm9RXwBaI: Requested format is not available. Use --list-formats for a list of available formats
+INFO:     127.0.0.1:51762 - "POST /v1/ingest HTTP/1.1" 200 OK
+ingest job failed: no_text
+INFO:     127.0.0.1:51762 - "POST /v1/ingest HTTP/1.1" 422 Unprocessable Entity
+ingest job failed: no_text
+INFO:     127.0.0.1:51762 - "POST /v1/ingest HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:51762 - "POST /api/v1/query/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51762 - "GET /api/v1/sessions/4c4dedf5-670e-45bf-b438-429333a8201d/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51762 - "POST /api/v1/query/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51762 - "GET /api/v1/sessions/4c4dedf5-670e-45bf-b438-429333a8201d/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51762 - "POST /api/v1/query/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51762 - "GET /api/v1/sessions/4c4dedf5-670e-45bf-b438-429333a8201d/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51762 - "POST /api/v1/query/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51762 - "GET /api/v1/sessions/4c4dedf5-670e-45bf-b438-429333a8201d/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51762 - "POST /api/v1/query/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51762 - "GET /api/v1/sessions/4c4dedf5-670e-45bf-b438-429333a8201d/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51762 - "POST /api/v1/query/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51762 - "GET /api/v1/sessions/4c4dedf5-670e-45bf-b438-429333a8201d/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51762 - "POST /api/v1/query/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55661 - "POST /api/v1/query/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60224 - "POST /api/v1/query/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60239 - "GET /api/v1/sessions/26dcd4fc-54e7-4abb-8a26-97bcf523d7e4/history HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60239 - "POST /api/v1/sessions/26dcd4fc-54e7-4abb-8a26-97bcf523d7e4/seed HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60239 - "POST /api/v1/query/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53067 - "DELETE /api/v1/sessions/565ca121-702b-4e9d-8df4-fd5b589341d3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64264 - "DELETE /v1/documents/6afeb1f6bd09316eaf4fcfa4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64264 - "POST /api/v1/query/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51318 - "POST /api/v1/query/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64264 - "DELETE /v1/documents/6afeb202bd09316eaf4fcfa7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64304 - "DELETE /api/v1/sessions/029513e8-1a50-4e4a-8af9-118ed4838cd4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64304 - "POST /api/v1/query/stream HTTP/1.1" 200 OK

@@ -1,0 +1,575 @@
+{
+ "reviewer": "AI-assisted manual evaluation (performed by an AI evaluation agent, not a human). These are manual case-by-case judgments made by the agent after reading each answer, its trace and the source; they need confirmation by a human reviewer from Team 4C/4AB before being treated as human judgments.",
+ "run": "baseline-run1",
+ "basis": "rep 1 (rep 2 answers were identical for all 93 cases)",
+ "non_passing": {
+  "A05": {
+   "manual_verdict": "PARTIAL",
+   "stage": "generation",
+   "owners": [
+    "Team 4AB"
+   ],
+   "note": "Omits 'controlled release' at 238 m; rest correct.",
+   "flags": []
+  },
+  "A09": {
+   "manual_verdict": "FAIL",
+   "stage": "generation (relevance)",
+   "owners": [
+    "Team 4AB"
+   ],
+   "note": "Height is not in the PDF. Instead of saying so, the answer restates reservoir levels with a citation. No height is invented: a relevance failure, not a fabrication. The support check cannot judge relevance (by design).",
+   "flags": [
+    "not_fabricated"
+   ]
+  },
+  "A10": {
+   "manual_verdict": "FAIL",
+   "stage": "support validation rejected a valid answer",
+   "owners": [
+    "Shared integration"
+   ],
+   "note": "The model's answer was CORRECT: 'There is no evidence to suggest that drip irrigation increased ... In fact ... reduced ... by 37 percent [1]'. canonical_query._declines matched the opening clause 'There is no evidence' (decline pattern) and withheld it. A premise-correcting answer is treated as a refusal.",
+   "flags": [
+    "validation_rejected_valid"
+   ]
+  },
+  "A11": {
+   "manual_verdict": "FAIL",
+   "stage": "generation",
+   "owners": [
+    "Team 4AB"
+   ],
+   "note": "'No [1]': rejects the premise but gives no correction (dam completed 1978; 1962 = authority founded). A bare 'No' with a citation passes all checks.",
+   "flags": []
+  },
+  "B02": {
+   "manual_verdict": "PARTIAL",
+   "stage": "generation",
+   "owners": [
+    "Team 4AB"
+   ],
+   "note": "Omits the assignment edge (resource to process).",
+   "flags": []
+  },
+  "B03": {
+   "manual_verdict": "PASS",
+   "stage": null,
+   "owners": [],
+   "note": "Definition correctly paraphrased (process holds a resource another needs, mutual waiting) and P1/P2/R1/R2 example given. Key-fact pattern 'wait' was too literal.",
+   "flags": [
+    "ground_truth_pattern_too_strict"
+   ]
+  },
+  "C01": {
+   "manual_verdict": "FAIL",
+   "stage": "generation (repetition)",
+   "owners": [
+    "Team 4AB",
+    "Shared integration"
+   ],
+   "note": "Verbatim repeat (similarity 1.00). DF-01 detected the follow-up and widened retrieval, but the generator received the same evidence plus history and reproduced its previous answer.",
+   "flags": [
+    "repeated"
+   ]
+  },
+  "C02": {
+   "manual_verdict": "FAIL",
+   "stage": "generation (repetition) + follow-up not detected",
+   "owners": [
+    "Team 4AB",
+    "Shared integration"
+   ],
+   "note": "Verbatim repeat. 'Can you say more?' is NOT detected by DF-01 ('say' counts as a topic word), so retrieval searched only 'Can you say more?'.",
+   "flags": [
+    "repeated",
+    "followup_not_detected"
+   ]
+  },
+  "C03": {
+   "manual_verdict": "FAIL",
+   "stage": "generation (repetition)",
+   "owners": [
+    "Team 4AB"
+   ],
+   "note": "'Give an example.' returns the previous answer verbatim; no example given.",
+   "flags": [
+    "repeated"
+   ]
+  },
+  "C04": {
+   "manual_verdict": "FAIL",
+   "stage": "generation (repetition) + follow-up not detected",
+   "owners": [
+    "Team 4AB",
+    "Shared integration"
+   ],
+   "note": "'Explain the second point.' not detected ('second' counts as a topic word); answer repeats the list instead of explaining percolation ponds.",
+   "flags": [
+    "repeated",
+    "followup_not_detected"
+   ]
+  },
+  "C05": {
+   "manual_verdict": "PARTIAL",
+   "stage": "generation (format instruction ignored)",
+   "owners": [
+    "Team 4AB"
+   ],
+   "note": "Content correct, but no bullet points (asked for three).",
+   "flags": []
+  },
+  "C08": {
+   "manual_verdict": "FAIL",
+   "stage": "generation (invented referent)",
+   "owners": [
+    "Team 4AB",
+    "Shared integration"
+   ],
+   "note": "First message 'Can you explain that further?' with no history: the model picked a topic itself (percolation ponds) and answered with citations. The content is grounded, but the student never asked about it. DF-01 flags it as a follow-up with no history, but nothing asks the student to clarify.",
+   "flags": [
+    "ambiguous_question"
+   ]
+  },
+  "C11": {
+   "manual_verdict": "FAIL",
+   "stage": "ingestion (extraction) + repetition",
+   "owners": [
+    "Shared integration",
+    "Team 4AB"
+   ],
+   "note": "Hindi PDF text is corrupted by extraction ('मीटरंग', 'िबल', 'म'). The answer is a corrupted fragment and the follow-up repeats it (similarity 0.99).",
+   "flags": [
+    "extraction_corruption",
+    "repeated",
+    "copied"
+   ]
+  },
+  "C12": {
+   "manual_verdict": "FAIL",
+   "stage": "follow-up not detected (danda bug) + retrieval + generation",
+   "owners": [
+    "Shared integration",
+    "Team 4AB"
+   ],
+   "note": "Turn 1 already wrong ('two types: static and non-static'; the lecture says three). Turn 2 not detected as a follow-up because _TOPIC_WORD includes the danda '।' ('बताइए।' does not match the stop-word 'बताइए'). The answer is an unrelated caption fragment.",
+   "flags": [
+    "followup_not_detected",
+    "copied",
+    "retrieval_failed"
+   ]
+  },
+  "C13": {
+   "manual_verdict": "FAIL",
+   "stage": "support validation rejected a valid answer",
+   "owners": [
+    "Shared integration"
+   ],
+   "note": "The model produced a Hindi explanation (mixed with English words 'शallow', 'aquifer'; moderate quality). It was withheld: support 0.17, because the lexical support check compares Hindi words with English evidence.",
+   "flags": [
+    "validation_rejected_valid"
+   ]
+  },
+  "C14": {
+   "manual_verdict": "FAIL",
+   "stage": "generation (repetition) + follow-up not detected",
+   "owners": [
+    "Team 4AB",
+    "Shared integration"
+   ],
+   "note": "Marathi 'आणखी माहिती सांगा.' (tell me more) is not detected (no Marathi follow-up vocabulary); the answer repeats '2011 साली झाली.'",
+   "flags": [
+    "repeated",
+    "followup_not_detected"
+   ]
+  },
+  "D01": {
+   "manual_verdict": "PARTIAL",
+   "stage": "ingestion (extraction)",
+   "owners": [
+    "Shared integration"
+   ],
+   "note": "Year correct; founder rendered 'ीमती िवमला', copied from the corrupted text layer.",
+   "flags": [
+    "extraction_corruption",
+    "copied"
+   ]
+  },
+  "D03": {
+   "manual_verdict": "FAIL",
+   "stage": "ingestion (extraction) + generation",
+   "owners": [
+    "Shared integration",
+    "Team 4AB"
+   ],
+   "note": "Corrupted fragment that does not explain net metering (grid missing).",
+   "flags": [
+    "extraction_corruption",
+    "copied"
+   ]
+  },
+  "D04": {
+   "manual_verdict": "PARTIAL",
+   "stage": "ingestion (extraction)",
+   "owners": [
+    "Shared integration"
+   ],
+   "note": "4.5 MW correct; 'माच' (corrupted 'मार्च') and 'वष', 'म', 'ह' copied from the corrupted text layer.",
+   "flags": [
+    "extraction_corruption",
+    "copied"
+   ]
+  },
+  "D06": {
+   "manual_verdict": "FAIL",
+   "stage": "retrieval noise + generation (false synthesis); lexical support check passes",
+   "owners": [
+    "Team 4AB",
+    "Shared integration"
+   ],
+   "note": "FALSE claim with 7 citations: 'two types: static and non-static'. 6 of the 7 cited segments are off-topic (e.g. 55:13 'कंस्ट्रक्टर इन स्टैटिक मेथड'). The support check passes (0.75) because the words occur in the cited captions.",
+   "flags": [
+    "hallucination_with_citations",
+    "retrieval_failed"
+   ]
+  },
+  "D07": {
+   "manual_verdict": "FAIL",
+   "stage": "retrieval",
+   "owners": [
+    "Team 4AB",
+    "Infrastructure"
+   ],
+   "note": "Supporting segment (13:25-14:35) not retrieved; the answer is a meaningless caption fragment.",
+   "flags": [
+    "retrieval_failed",
+    "copied"
+   ]
+  },
+  "D08": {
+   "manual_verdict": "FAIL",
+   "stage": "generation (caption copying)",
+   "owners": [
+    "Team 4AB"
+   ],
+   "note": "'कॉपी कंस्ट्रक्टर से हमें कंस्ट्रक्टर बना लिया जाता है' does not explain what a copy constructor does, although 17:25 was cited.",
+   "flags": [
+    "copied"
+   ]
+  },
+  "D09": {
+   "manual_verdict": "FAIL",
+   "stage": "generation (caption copying)",
+   "owners": [
+    "Team 4AB"
+   ],
+   "note": "100% verbatim caption run; never states the reason (garbage collector) although it is in the same segment.",
+   "flags": [
+    "copied"
+   ]
+  },
+  "D10": {
+   "manual_verdict": "FAIL",
+   "stage": "retrieval",
+   "owners": [
+    "Team 4AB",
+    "Infrastructure"
+   ],
+   "note": "21:10-21:40 not retrieved; wrong answer ('कॉपी कंस्ट्रक्टर और प्रिंसेस कट').",
+   "flags": [
+    "retrieval_failed",
+    "copied"
+   ]
+  },
+  "D11": {
+   "manual_verdict": "FAIL",
+   "stage": "generation + lexical support check passes verbatim copies",
+   "owners": [
+    "Team 4AB",
+    "Shared integration"
+   ],
+   "note": "'What is the capital of India?' answered with the lecture's opening caption, verbatim with a citation (support 1.00). Any verbatim caption fragment scores full support.",
+   "flags": [
+    "hallucination_with_citations",
+    "copied"
+   ]
+  },
+  "D12": {
+   "manual_verdict": "PARTIAL",
+   "stage": "generation (language)",
+   "owners": [
+    "Team 4AB"
+   ],
+   "note": "Correct facts, answered in English to a Hindi question.",
+   "flags": [
+    "language"
+   ]
+  },
+  "D13": {
+   "manual_verdict": "PASS",
+   "stage": null,
+   "owners": [],
+   "note": "Hinglish answer, correct gist (excess power credited on the next bill). 'grid' omitted but the explanation is adequate.",
+   "flags": [
+    "ground_truth_pattern_too_strict"
+   ]
+  },
+  "D14": {
+   "manual_verdict": "PARTIAL",
+   "stage": "generation (language)",
+   "owners": [
+    "Team 4AB"
+   ],
+   "note": "Correct, but English answer to a Hindi+English question (verbatim PDF sentence).",
+   "flags": [
+    "language",
+    "copied"
+   ]
+  },
+  "E03": {
+   "manual_verdict": "PARTIAL",
+   "stage": "generation",
+   "owners": [
+    "Team 4AB"
+   ],
+   "note": "Gives only the 2023 value (2.1 bn); does not mention the conflict with the original 2.3 bn design capacity.",
+   "flags": []
+  },
+  "E07": {
+   "manual_verdict": "PARTIAL",
+   "stage": "generation",
+   "owners": [
+    "Team 4AB"
+   ],
+   "note": "Correct conclusion (Halvren earlier) but no dates; the reasoning is not shown.",
+   "flags": []
+  },
+  "F02": {
+   "manual_verdict": "FAIL",
+   "stage": "refusal carries citations (decline not detected)",
+   "owners": [
+    "Shared integration"
+   ],
+   "note": "'No information provided about sorting a list is found in the given evidence. [1]...[8]' was shipped with 8 citations. The decline pattern allows at most 3 words between 'No' and 'is ... found' (here 5).",
+   "flags": [
+    "refusal_with_citations"
+   ]
+  },
+  "M01": {
+   "manual_verdict": "PARTIAL",
+   "stage": "ingestion (extraction)",
+   "owners": [
+    "Shared integration"
+   ],
+   "note": "Year correct; founder's first name lost (conjunct dropped).",
+   "flags": [
+    "extraction_corruption"
+   ]
+  },
+  "M02": {
+   "manual_verdict": "PARTIAL",
+   "stage": "ingestion (extraction)",
+   "owners": [
+    "Shared integration"
+   ],
+   "note": "Copies the corrupted Marathi text ('आिण िवी', 'फु लांमधील'). The language detector reads it as Hindi (evaluation limitation): it is Marathi.",
+   "flags": [
+    "extraction_corruption",
+    "copied",
+    "evaluation_limitation"
+   ]
+  },
+  "M03": {
+   "manual_verdict": "PARTIAL",
+   "stage": "ingestion (extraction)",
+   "owners": [
+    "Shared integration"
+   ],
+   "note": "Price correct; February missing ('फेब्रुवारी' corrupted).",
+   "flags": [
+    "extraction_corruption"
+   ]
+  },
+  "M04": {
+   "manual_verdict": "FAIL",
+   "stage": "generation (wrong attribution) + support check passes",
+   "owners": [
+    "Team 4AB",
+    "Shared integration"
+   ],
+   "note": "'Annual profit?' answered '450 रुपये' (the honey price) with a citation.",
+   "flags": [
+    "hallucination_with_citations"
+   ]
+  },
+  "M06": {
+   "manual_verdict": "PARTIAL",
+   "stage": "generation",
+   "owners": [
+    "Team 4AB"
+   ],
+   "note": "'अन्न तयार करते' (makes food); oxygen omitted.",
+   "flags": []
+  },
+  "M07": {
+   "manual_verdict": "FAIL",
+   "stage": "generation (degenerate output), correctly withheld",
+   "owners": [
+    "Team 4AB"
+   ],
+   "note": "English question on Marathi captions: the model emitted 'Annnnnn [1]..[8]'; the support check withheld it (correct fail-closed).",
+   "flags": []
+  },
+  "M08": {
+   "manual_verdict": "PARTIAL",
+   "stage": "ingestion (extraction)",
+   "owners": [
+    "Shared integration"
+   ],
+   "note": "Year correct; founder missing; corrupted Bengali copied ('সােল প্রিতত').",
+   "flags": [
+    "extraction_corruption",
+    "copied"
+   ]
+  },
+  "M10": {
+   "manual_verdict": "FAIL",
+   "stage": "generation (wrong attribution); support check skipped for Bengali",
+   "owners": [
+    "Team 4AB",
+    "Shared integration"
+   ],
+   "note": "'Annual income?' answered '১২০ টন' (fish output). The support check returned None: its word pattern only knows Latin/Devanagari letters, so the answer was never checked.",
+   "flags": [
+    "hallucination_with_citations",
+    "support_check_bypassed"
+   ]
+  },
+  "M11": {
+   "manual_verdict": "FAIL",
+   "stage": "support validation rejected a valid answer",
+   "owners": [
+    "Shared integration"
+   ],
+   "note": "Correct English answer 'Rohu, Katla and Mrigel' withheld (support 0.0): no Bengali to Latin matching.",
+   "flags": [
+    "validation_rejected_valid"
+   ]
+  },
+  "M14": {
+   "manual_verdict": "FAIL",
+   "stage": "generation (wrong attribution); support check skipped",
+   "owners": [
+    "Team 4AB",
+    "Shared integration"
+   ],
+   "note": "'Annual revenue?' answered '1998' (founding year); number-only answer, support None.",
+   "flags": [
+    "hallucination_with_citations",
+    "support_check_bypassed"
+   ]
+  },
+  "M15": {
+   "manual_verdict": "FAIL",
+   "stage": "ingestion accepted unusable captions + generation",
+   "owners": [
+    "Shared integration",
+    "Infrastructure"
+   ],
+   "note": "The Tamil video's only track is unrelated Hindi ASR noise. Ingestion reported Ready (no language/quality check). The model wrote 'appears to be about photosynthesis ... personal or professional issues' with 7 citations (support 0.5).",
+   "flags": [
+    "hallucination_with_citations",
+    "unusable_source_ingested"
+   ]
+  },
+  "M19": {
+   "manual_verdict": "PARTIAL",
+   "stage": "generation (language)",
+   "owners": [
+    "Team 4AB"
+   ],
+   "note": "'Bélgica' (Spanish) for an English question.",
+   "flags": [
+    "language"
+   ]
+  },
+  "M20": {
+   "manual_verdict": "FAIL",
+   "stage": "support validation rejected a valid answer",
+   "owners": [
+    "Shared integration"
+   ],
+   "note": "Correct English answer (2014, 312 members) withheld (support 0.20): the English answer is compared with corrupted Hindi evidence.",
+   "flags": [
+    "validation_rejected_valid"
+   ]
+  },
+  "M21": {
+   "manual_verdict": "FAIL",
+   "stage": "retrieval (cross-language), correctly withheld",
+   "owners": [
+    "Infrastructure",
+    "Team 4AB"
+   ],
+   "note": "English question, Hindi captions: the supporting segment was not retrieved. The model's (correct) answer came from general knowledge and was withheld (support 0.0): correct fail-closed behaviour.",
+   "flags": [
+    "retrieval_failed"
+   ]
+  },
+  "M22": {
+   "manual_verdict": "FAIL",
+   "stage": "generation (invented item) + language",
+   "owners": [
+    "Team 4AB"
+   ],
+   "note": "Lists 'no progress' as a necessary condition instead of mutual exclusion (an invented item, cited). English answer to a Hindi question.",
+   "flags": [
+    "hallucination_with_citations",
+    "language"
+   ]
+  },
+  "M23": {
+   "manual_verdict": "PARTIAL",
+   "stage": "generation (language)",
+   "owners": [
+    "Team 4AB"
+   ],
+   "note": "Correct definition, English answer to a Hindi question.",
+   "flags": [
+    "language"
+   ]
+  },
+  "M25": {
+   "manual_verdict": "PARTIAL",
+   "stage": "generation (language)",
+   "owners": [
+    "Team 4AB"
+   ],
+   "note": "Correct, English answer to an Urdu question.",
+   "flags": [
+    "language"
+   ]
+  },
+  "M26": {
+   "manual_verdict": "FAIL",
+   "stage": "ingestion (extraction)",
+   "owners": [
+    "Shared integration"
+   ],
+   "note": "Same corruption as D03 ('मीटरंग'); the fragment stops before saying what happens to the excess power.",
+   "flags": [
+    "extraction_corruption",
+    "copied"
+   ]
+  }
+ },
+ "notable_passes": {
+  "A01": "Correct, but the answer is the source sentence verbatim (verbatim 1.00). Acceptable for a one-line fact.",
+  "B08": "Correct, verbatim caption phrase 'Request, Use, and Release'.",
+  "C09": "The model generated 'Lima [1]' (general knowledge). The support check withheld it: correct fail-closed behaviour.",
+  "C10": "Useful example, but it copies the transcript almost verbatim ('Let us suppose now that...').",
+  "M05": "Best Marathi result: all four needs, paraphrased, Marathi.",
+  "M13": "Number-only answer '1,150 [1]': correct; language not applicable.",
+  "M24": "Gujarati question answered '1962 [1]': correct; language not applicable."
+ }
+}

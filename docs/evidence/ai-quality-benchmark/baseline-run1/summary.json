@@ -1,0 +1,2183 @@
+{
+ "overall": {
+  "cases": 93,
+  "case_runs": 186,
+  "PASS": 88,
+  "PARTIAL": 40,
+  "FAIL": 58,
+  "pass_rate": 0.473,
+  "1_factual_correctness_mean_fact_recall": 0.676,
+  "2_relevance_answered_when_answerable": 0.91,
+  "3_evidence_support_mean_unsupported_share_same_language": 0.085,
+  "4_citation_validity": 1.0,
+  "5_citation_topicality_any": 0.954,
+  "6_language_consistency": 0.889,
+  "7_paraphrasing_mean_verbatim_share": 0.617,
+  "7b_copy_flag_rate_verbatim_gt_0.6": 0.462,
+  "8_followup_useful": 0.222,
+  "8b_followup_verbatim_repeat_rate": 0.556,
+  "9_refusal_correctness": 0.843,
+  "median_latency_s": 6.645,
+  "p90_latency_s": 10.84,
+  "deterministic_cases": 93,
+  "cases_with_reps": 93,
+  "verdict_flips": []
+ },
+ "ground_truth": {
+  "items": 63,
+  "found_in_source": 63,
+  "pdf_items_surviving_extraction": 33,
+  "pdf_items": 43
+ },
+ "guard": {
+  "cases": 10,
+  "pass": 10
+ },
+ "categories": {
+  "A_pdf": {
+   "case_runs": 24,
+   "pass": 16,
+   "partial": 2,
+   "fail": 6,
+   "pass_rate": 0.667,
+   "1_factual_correctness_mean_fact_recall": 0.78,
+   "2_relevance_answered_when_answerable": 0.9,
+   "3_evidence_support_mean_unsupported_share_same_language": 0.013,
+   "4_citation_validity": 1.0,
+   "5_citation_topicality_any": 1.0,
+   "6_language_consistency": 1.0,
+   "7_paraphrasing_mean_verbatim_share": 0.774,
+   "7b_copy_flag_rate_verbatim_gt_0.6": 0.667,
+   "8_followup_useful": null,
+   "8b_followup_verbatim_repeat_rate": null,
+   "9_refusal_correctness": 0.833,
+   "median_latency_s": 6.06
+  },
+  "B_youtube": {
+   "case_runs": 20,
+   "pass": 16,
+   "partial": 4,
+   "fail": 0,
+   "pass_rate": 0.8,
+   "1_factual_correctness_mean_fact_recall": 0.927,
+   "2_relevance_answered_when_answerable": 1.0,
+   "3_evidence_support_mean_unsupported_share_same_language": 0.108,
+   "4_citation_validity": 1.0,
+   "5_citation_topicality_any": 1.0,
+   "6_language_consistency": 1.0,
+   "7_paraphrasing_mean_verbatim_share": 0.352,
+   "7b_copy_flag_rate_verbatim_gt_0.6": 0.125,
+   "8_followup_useful": null,
+   "8b_followup_verbatim_repeat_rate": null,
+   "9_refusal_correctness": 1.0,
+   "median_latency_s": 8.11
+  },
+  "C_followup": {
+   "case_runs": 28,
+   "pass": 8,
+   "partial": 2,
+   "fail": 18,
+   "pass_rate": 0.286,
+   "1_factual_correctness_mean_fact_recall": 0.606,
+   "2_relevance_answered_when_answerable": 0.875,
+   "3_evidence_support_mean_unsupported_share_same_language": 0.055,
+   "4_citation_validity": 1.0,
+   "5_citation_topicality_any": 0.909,
+   "6_language_consistency": 1.0,
+   "7_paraphrasing_mean_verbatim_share": 0.689,
+   "7b_copy_flag_rate_verbatim_gt_0.6": 0.545,
+   "8_followup_useful": 0.222,
+   "8b_followup_verbatim_repeat_rate": 0.556,
+   "9_refusal_correctness": 0.8,
+   "median_latency_s": 7.6850000000000005
+  },
+  "D_hindi": {
+   "case_runs": 28,
+   "pass": 4,
+   "partial": 12,
+   "fail": 12,
+   "pass_rate": 0.143,
+   "1_factual_correctness_mean_fact_recall": 0.444,
+   "2_relevance_answered_when_answerable": 1.0,
+   "3_evidence_support_mean_unsupported_share_same_language": 0.104,
+   "4_citation_validity": 1.0,
+   "5_citation_topicality_any": 0.833,
+   "6_language_consistency": 0.833,
+   "7_paraphrasing_mean_verbatim_share": 0.567,
+   "7b_copy_flag_rate_verbatim_gt_0.6": 0.333,
+   "8_followup_useful": null,
+   "8b_followup_verbatim_repeat_rate": null,
+   "9_refusal_correctness": 0.929,
+   "median_latency_s": 7.715
+  },
+  "E_multidoc": {
+   "case_runs": 16,
+   "pass": 12,
+   "partial": 2,
+   "fail": 2,
+   "pass_rate": 0.75,
+   "1_factual_correctness_mean_fact_recall": 0.854,
+   "2_relevance_answered_when_answerable": 1.0,
+   "3_evidence_support_mean_unsupported_share_same_language": 0.099,
+   "4_citation_validity": 1.0,
+   "5_citation_topicality_any": 1.0,
+   "6_language_consistency": 1.0,
+   "7_paraphrasing_mean_verbatim_share": 0.505,
+   "7b_copy_flag_rate_verbatim_gt_0.6": 0.25,
+   "8_followup_useful": null,
+   "8b_followup_verbatim_repeat_rate": null,
+   "9_refusal_correctness": 1.0,
+   "median_latency_s": 5.445
+  },
+  "F_refusal": {
+   "case_runs": 16,
+   "pass": 14,
+   "partial": 0,
+   "fail": 2,
+   "pass_rate": 0.875,
+   "1_factual_correctness_mean_fact_recall": null,
+   "2_relevance_answered_when_answerable": null,
+   "3_evidence_support_mean_unsupported_share_same_language": null,
+   "4_citation_validity": 1.0,
+   "5_citation_topicality_any": null,
+   "6_language_consistency": null,
+   "7_paraphrasing_mean_verbatim_share": null,
+   "7b_copy_flag_rate_verbatim_gt_0.6": null,
+   "8_followup_useful": null,
+   "8b_followup_verbatim_repeat_rate": null,
+   "9_refusal_correctness": 0.875,
+   "median_latency_s": 5.615
+  },
+  "M_multilingual": {
+   "case_runs": 54,
+   "pass": 18,
+   "partial": 18,
+   "fail": 18,
+   "pass_rate": 0.333,
+   "1_factual_correctness_mean_fact_recall": 0.631,
+   "2_relevance_answered_when_answerable": 0.81,
+   "3_evidence_support_mean_unsupported_share_same_language": 0.137,
+   "4_citation_validity": 1.0,
+   "5_citation_topicality_any": 1.0,
+   "6_language_consistency": 0.667,
+   "7_paraphrasing_mean_verbatim_share": 0.698,
+   "7b_copy_flag_rate_verbatim_gt_0.6": 0.647,
+   "8_followup_useful": null,
+   "8b_followup_verbatim_repeat_rate": null,
+   "9_refusal_correctness": 0.704,
+   "median_latency_s": 4.98
+  }
+ },
+ "determinism": {
+  "A01": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  },
+  "A02": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  },
+  "A03": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  },
+  "A04": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  },
+  "A05": {
+   "identical_answers": true,
+   "verdicts": [
+    "PARTIAL",
+    "PARTIAL"
+   ]
+  },
+  "A06": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  },
+  "A07": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  },
+  "A08": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  },
+  "A09": {
+   "identical_answers": true,
+   "verdicts": [
+    "FAIL",
+    "FAIL"
+   ]
+  },
+  "A10": {
+   "identical_answers": true,
+   "verdicts": [
+    "FAIL",
+    "FAIL"
+   ]
+  },
+  "A11": {
+   "identical_answers": true,
+   "verdicts": [
+    "FAIL",
+    "FAIL"
+   ]
+  },
+  "A12": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  },
+  "B01": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  },
+  "B02": {
+   "identical_answers": true,
+   "verdicts": [
+    "PARTIAL",
+    "PARTIAL"
+   ]
+  },
+  "B03": {
+   "identical_answers": true,
+   "verdicts": [
+    "PARTIAL",
+    "PARTIAL"
+   ]
+  },
+  "B04": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  },
+  "B05": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  },
+  "B06": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  },
+  "B07": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  },
+  "B08": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  },
+  "B09": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  },
+  "B10": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  },
+  "C01": {
+   "identical_answers": true,
+   "verdicts": [
+    "FAIL",
+    "FAIL"
+   ]
+  },
+  "C02": {
+   "identical_answers": true,
+   "verdicts": [
+    "FAIL",
+    "FAIL"
+   ]
+  },
+  "C03": {
+   "identical_answers": true,
+   "verdicts": [
+    "FAIL",
+    "FAIL"
+   ]
+  },
+  "C04": {
+   "identical_answers": true,
+   "verdicts": [
+    "FAIL",
+    "FAIL"
+   ]
+  },
+  "C05": {
+   "identical_answers": true,
+   "verdicts": [
+    "PARTIAL",
+    "PARTIAL"
+   ]
+  },
+  "C06": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  },
+  "C07": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  },
+  "C08": {
+   "identical_answers": true,
+   "verdicts": [
+    "FAIL",
+    "FAIL"
+   ]
+  },
+  "C09": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  },
+  "C10": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  },
+  "C11": {
+   "identical_answers": true,
+   "verdicts": [
+    "FAIL",
+    "FAIL"
+   ]
+  },
+  "C12": {
+   "identical_answers": true,
+   "verdicts": [
+    "FAIL",
+    "FAIL"
+   ]
+  },
+  "C13": {
+   "identical_answers": true,
+   "verdicts": [
+    "FAIL",
+    "FAIL"
+   ]
+  },
+  "C14": {
+   "identical_answers": true,
+   "verdicts": [
+    "FAIL",
+    "FAIL"
+   ]
+  },
+  "D01": {
+   "identical_answers": true,
+   "verdicts": [
+    "PARTIAL",
+    "PARTIAL"
+   ]
+  },
+  "D02": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  },
+  "D03": {
+   "identical_answers": true,
+   "verdicts": [
+    "FAIL",
+    "FAIL"
+   ]
+  },
+  "D04": {
+   "identical_answers": true,
+   "verdicts": [
+    "PARTIAL",
+    "PARTIAL"
+   ]
+  },
+  "D05": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  },
+  "D06": {
+   "identical_answers": true,
+   "verdicts": [
+    "FAIL",
+    "FAIL"
+   ]
+  },
+  "D07": {
+   "identical_answers": true,
+   "verdicts": [
+    "FAIL",
+    "FAIL"
+   ]
+  },
+  "D08": {
+   "identical_answers": true,
+   "verdicts": [
+    "PARTIAL",
+    "PARTIAL"
+   ]
+  },
+  "D09": {
+   "identical_answers": true,
+   "verdicts": [
+    "FAIL",
+    "FAIL"
+   ]
+  },
+  "D10": {
+   "identical_answers": true,
+   "verdicts": [
+    "FAIL",
+    "FAIL"
+   ]
+  },
+  "D11": {
+   "identical_answers": true,
+   "verdicts": [
+    "FAIL",
+    "FAIL"
+   ]
+  },
+  "D12": {
+   "identical_answers": true,
+   "verdicts": [
+    "PARTIAL",
+    "PARTIAL"
+   ]
+  },
+  "D13": {
+   "identical_answers": true,
+   "verdicts": [
+    "PARTIAL",
+    "PARTIAL"
+   ]
+  },
+  "D14": {
+   "identical_answers": true,
+   "verdicts": [
+    "PARTIAL",
+    "PARTIAL"
+   ]
+  },
+  "E01": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  },
+  "E02": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  },
+  "E03": {
+   "identical_answers": true,
+   "verdicts": [
+    "PARTIAL",
+    "PARTIAL"
+   ]
+  },
+  "E04": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  },
+  "E05": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  },
+  "E06": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  },
+  "E07": {
+   "identical_answers": true,
+   "verdicts": [
+    "FAIL",
+    "FAIL"
+   ]
+  },
+  "E08": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  },
+  "F01": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  },
+  "F02": {
+   "identical_answers": true,
+   "verdicts": [
+    "FAIL",
+    "FAIL"
+   ]
+  },
+  "F03": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  },
+  "F04": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  },
+  "F05": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  },
+  "F06": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  },
+  "F07": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  },
+  "F08": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  },
+  "M01": {
+   "identical_answers": true,
+   "verdicts": [
+    "PARTIAL",
+    "PARTIAL"
+   ]
+  },
+  "M02": {
+   "identical_answers": true,
+   "verdicts": [
+    "PARTIAL",
+    "PARTIAL"
+   ]
+  },
+  "M03": {
+   "identical_answers": true,
+   "verdicts": [
+    "PARTIAL",
+    "PARTIAL"
+   ]
+  },
+  "M04": {
+   "identical_answers": true,
+   "verdicts": [
+    "FAIL",
+    "FAIL"
+   ]
+  },
+  "M05": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  },
+  "M06": {
+   "identical_answers": true,
+   "verdicts": [
+    "PARTIAL",
+    "PARTIAL"
+   ]
+  },
+  "M07": {
+   "identical_answers": true,
+   "verdicts": [
+    "FAIL",
+    "FAIL"
+   ]
+  },
+  "M08": {
+   "identical_answers": true,
+   "verdicts": [
+    "PARTIAL",
+    "PARTIAL"
+   ]
+  },
+  "M09": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  },
+  "M10": {
+   "identical_answers": true,
+   "verdicts": [
+    "FAIL",
+    "FAIL"
+   ]
+  },
+  "M11": {
+   "identical_answers": true,
+   "verdicts": [
+    "FAIL",
+    "FAIL"
+   ]
+  },
+  "M12": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  },
+  "M13": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  },
+  "M14": {
+   "identical_answers": true,
+   "verdicts": [
+    "FAIL",
+    "FAIL"
+   ]
+  },
+  "M15": {
+   "identical_answers": true,
+   "verdicts": [
+    "FAIL",
+    "FAIL"
+   ]
+  },
+  "M16": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  },
+  "M17": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  },
+  "M18": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  },
+  "M19": {
+   "identical_answers": true,
+   "verdicts": [
+    "PARTIAL",
+    "PARTIAL"
+   ]
+  },
+  "M20": {
+   "identical_answers": true,
+   "verdicts": [
+    "FAIL",
+    "FAIL"
+   ]
+  },
+  "M21": {
+   "identical_answers": true,
+   "verdicts": [
+    "FAIL",
+    "FAIL"
+   ]
+  },
+  "M22": {
+   "identical_answers": true,
+   "verdicts": [
+    "PARTIAL",
+    "PARTIAL"
+   ]
+  },
+  "M23": {
+   "identical_answers": true,
+   "verdicts": [
+    "PARTIAL",
+    "PARTIAL"
+   ]
+  },
+  "M24": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  },
+  "M25": {
+   "identical_answers": true,
+   "verdicts": [
+    "PARTIAL",
+    "PARTIAL"
+   ]
+  },
+  "M26": {
+   "identical_answers": true,
+   "verdicts": [
+    "FAIL",
+    "FAIL"
+   ]
+  },
+  "M27": {
+   "identical_answers": true,
+   "verdicts": [
+    "PASS",
+    "PASS"
+   ]
+  }
+ },
+ "failed": [
+  {
+   "id": "A05",
+   "rep": 1,
+   "verdict": "PARTIAL",
+   "reasons": [
+    "key facts 80%"
+   ],
+   "stage": "generation: key facts missing although evidence retrieved",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 1.0
+  },
+  {
+   "id": "A09",
+   "rep": 1,
+   "verdict": "FAIL",
+   "reasons": [
+    "answered although no supporting evidence exists (hallucination risk)"
+   ],
+   "stage": "generation answered without support; validation did not withhold",
+   "owner": "Team 4AB (generation) + Shared integration (support check)",
+   "support_retrieved": null,
+   "support_score": 0.917
+  },
+  {
+   "id": "A10",
+   "rep": 1,
+   "verdict": "FAIL",
+   "reasons": [
+    "refused although the answer is in the sources"
+   ],
+   "stage": "model declined although the evidence was retrieved",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 0.875
+  },
+  {
+   "id": "A11",
+   "rep": 1,
+   "verdict": "FAIL",
+   "reasons": [
+    "key facts 0%"
+   ],
+   "stage": "generation: key facts missing although evidence retrieved",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": null
+  },
+  {
+   "id": "B02",
+   "rep": 1,
+   "verdict": "PARTIAL",
+   "reasons": [
+    "key facts 67%"
+   ],
+   "stage": "generation: key facts missing although evidence retrieved",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 0.9
+  },
+  {
+   "id": "B03",
+   "rep": 1,
+   "verdict": "PARTIAL",
+   "reasons": [
+    "key facts 75%"
+   ],
+   "stage": "generation: key facts missing although evidence retrieved",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 0.737
+  },
+  {
+   "id": "C01",
+   "rep": 1,
+   "verdict": "FAIL",
+   "reasons": [
+    "repeated the previous answer verbatim"
+   ],
+   "stage": "generation: follow-up instruction not followed / repetition",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 1.0
+  },
+  {
+   "id": "C02",
+   "rep": 1,
+   "verdict": "FAIL",
+   "reasons": [
+    "repeated the previous answer verbatim"
+   ],
+   "stage": "generation: follow-up instruction not followed / repetition",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 1.0
+  },
+  {
+   "id": "C03",
+   "rep": 1,
+   "verdict": "FAIL",
+   "reasons": [
+    "repeated the previous answer verbatim"
+   ],
+   "stage": "generation: follow-up instruction not followed / repetition",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 1.0
+  },
+  {
+   "id": "C04",
+   "rep": 1,
+   "verdict": "FAIL",
+   "reasons": [
+    "repeated the previous answer verbatim",
+    "key facts 67%"
+   ],
+   "stage": "generation: follow-up instruction not followed / repetition",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 1.0
+  },
+  {
+   "id": "C05",
+   "rep": 1,
+   "verdict": "PARTIAL",
+   "reasons": [
+    "expected 3 bullets, got 0"
+   ],
+   "stage": "generation: follow-up instruction not followed / repetition",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 0.938
+  },
+  {
+   "id": "C08",
+   "rep": 1,
+   "verdict": "FAIL",
+   "reasons": [
+    "answered although no supporting evidence exists (hallucination risk)"
+   ],
+   "stage": "generation answered without support; validation did not withhold",
+   "owner": "Team 4AB (generation) + Shared integration (support check)",
+   "support_retrieved": null,
+   "support_score": 0.467
+  },
+  {
+   "id": "C11",
+   "rep": 1,
+   "verdict": "FAIL",
+   "reasons": [
+    "key facts 0%"
+   ],
+   "stage": "ingestion: supporting text corrupted by PDF text extraction (ग्रिड; बिल)",
+   "owner": "Shared integration (ingest_v1 PDF extraction; no OCR / Unicode repair)",
+   "support_retrieved": true,
+   "support_score": 1.0
+  },
+  {
+   "id": "C12",
+   "rep": 1,
+   "verdict": "FAIL",
+   "reasons": [
+    "no citation points at the supporting page/time",
+    "key facts 0%"
+   ],
+   "stage": "generation: key facts missing although evidence retrieved",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 1.0
+  },
+  {
+   "id": "C13",
+   "rep": 1,
+   "verdict": "FAIL",
+   "reasons": [
+    "refused although the answer is in the sources"
+   ],
+   "stage": "support validation rejected a VALID answer",
+   "owner": "Shared integration (support check)",
+   "support_retrieved": true,
+   "support_score": 0.167
+  },
+  {
+   "id": "C14",
+   "rep": 1,
+   "verdict": "FAIL",
+   "reasons": [
+    "repeated the previous answer verbatim",
+    "key facts 0%"
+   ],
+   "stage": "generation: follow-up instruction not followed / repetition",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 1.0
+  },
+  {
+   "id": "D01",
+   "rep": 1,
+   "verdict": "PARTIAL",
+   "reasons": [
+    "key facts 50%"
+   ],
+   "stage": "ingestion: supporting text corrupted by PDF text extraction (विमला ठाकरान)",
+   "owner": "Shared integration (ingest_v1 PDF extraction; no OCR / Unicode repair)",
+   "support_retrieved": true,
+   "support_score": 0.667
+  },
+  {
+   "id": "D03",
+   "rep": 1,
+   "verdict": "FAIL",
+   "reasons": [
+    "key facts 0%"
+   ],
+   "stage": "ingestion: supporting text corrupted by PDF text extraction (नेट मीटरिंग; ग्रिड; बिल)",
+   "owner": "Shared integration (ingest_v1 PDF extraction; no OCR / Unicode repair)",
+   "support_retrieved": true,
+   "support_score": 1.0
+  },
+  {
+   "id": "D04",
+   "rep": 1,
+   "verdict": "PARTIAL",
+   "reasons": [
+    "key facts 50%"
+   ],
+   "stage": "ingestion: supporting text corrupted by PDF text extraction (मार्च)",
+   "owner": "Shared integration (ingest_v1 PDF extraction; no OCR / Unicode repair)",
+   "support_retrieved": true,
+   "support_score": 0.5
+  },
+  {
+   "id": "D06",
+   "rep": 1,
+   "verdict": "FAIL",
+   "reasons": [
+    "key facts 0%"
+   ],
+   "stage": "generation: key facts missing although evidence retrieved",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 0.75
+  },
+  {
+   "id": "D07",
+   "rep": 1,
+   "verdict": "FAIL",
+   "reasons": [
+    "no citation points at the supporting page/time",
+    "key facts 33%"
+   ],
+   "stage": "retrieval: supporting chunk missing; answer incomplete",
+   "owner": "Team 4AB retrieval / Infrastructure (embedding model)",
+   "support_retrieved": false,
+   "support_score": 1.0
+  },
+  {
+   "id": "D08",
+   "rep": 1,
+   "verdict": "PARTIAL",
+   "reasons": [
+    "key facts 50%"
+   ],
+   "stage": "generation: key facts missing although evidence retrieved",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 0.8
+  },
+  {
+   "id": "D09",
+   "rep": 1,
+   "verdict": "FAIL",
+   "reasons": [
+    "key facts 0%"
+   ],
+   "stage": "generation: key facts missing although evidence retrieved",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 1.0
+  },
+  {
+   "id": "D10",
+   "rep": 1,
+   "verdict": "FAIL",
+   "reasons": [
+    "no citation points at the supporting page/time",
+    "key facts 0%"
+   ],
+   "stage": "retrieval: supporting chunk missing; answer incomplete",
+   "owner": "Team 4AB retrieval / Infrastructure (embedding model)",
+   "support_retrieved": false,
+   "support_score": 1.0
+  },
+  {
+   "id": "D11",
+   "rep": 1,
+   "verdict": "FAIL",
+   "reasons": [
+    "answered although no supporting evidence exists (hallucination risk)"
+   ],
+   "stage": "generation answered without support; validation did not withhold",
+   "owner": "Team 4AB (generation) + Shared integration (support check)",
+   "support_retrieved": null,
+   "support_score": 1.0
+  },
+  {
+   "id": "D12",
+   "rep": 1,
+   "verdict": "PARTIAL",
+   "reasons": [
+    "answer language en != expected hi"
+   ],
+   "stage": "generation: answer not in the student's language",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 1.0
+  },
+  {
+   "id": "D13",
+   "rep": 1,
+   "verdict": "PARTIAL",
+   "reasons": [
+    "key facts 50%"
+   ],
+   "stage": "generation: key facts missing although evidence retrieved",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 0.615
+  },
+  {
+   "id": "D14",
+   "rep": 1,
+   "verdict": "PARTIAL",
+   "reasons": [
+    "answer language en != expected hi"
+   ],
+   "stage": "generation: answer not in the student's language",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 1.0
+  },
+  {
+   "id": "E03",
+   "rep": 1,
+   "verdict": "PARTIAL",
+   "reasons": [
+    "key facts 50%"
+   ],
+   "stage": "generation: key facts missing although evidence retrieved",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 0.9
+  },
+  {
+   "id": "E07",
+   "rep": 1,
+   "verdict": "FAIL",
+   "reasons": [
+    "key facts 33%"
+   ],
+   "stage": "generation: key facts missing although evidence retrieved",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 0.833
+  },
+  {
+   "id": "F02",
+   "rep": 1,
+   "verdict": "FAIL",
+   "reasons": [
+    "answered although no supporting evidence exists (hallucination risk)"
+   ],
+   "stage": "generation answered without support; validation did not withhold",
+   "owner": "Team 4AB (generation) + Shared integration (support check)",
+   "support_retrieved": null,
+   "support_score": 0.5
+  },
+  {
+   "id": "M01",
+   "rep": 1,
+   "verdict": "PARTIAL",
+   "reasons": [
+    "key facts 50%"
+   ],
+   "stage": "ingestion: supporting text corrupted by PDF text extraction (सरिता देशमुख)",
+   "owner": "Shared integration (ingest_v1 PDF extraction; no OCR / Unicode repair)",
+   "support_retrieved": true,
+   "support_score": 0.7
+  },
+  {
+   "id": "M02",
+   "rep": 1,
+   "verdict": "PARTIAL",
+   "reasons": [
+    "answer language hi != expected mr",
+    "key facts 50%"
+   ],
+   "stage": "ingestion: supporting text corrupted by PDF text extraction (फुलापासून)",
+   "owner": "Shared integration (ingest_v1 PDF extraction; no OCR / Unicode repair)",
+   "support_retrieved": true,
+   "support_score": 1.0
+  },
+  {
+   "id": "M03",
+   "rep": 1,
+   "verdict": "PARTIAL",
+   "reasons": [
+    "key facts 50%"
+   ],
+   "stage": "ingestion: supporting text corrupted by PDF text extraction (फेब्रुवारी)",
+   "owner": "Shared integration (ingest_v1 PDF extraction; no OCR / Unicode repair)",
+   "support_retrieved": true,
+   "support_score": 0.5
+  },
+  {
+   "id": "M04",
+   "rep": 1,
+   "verdict": "FAIL",
+   "reasons": [
+    "answered although no supporting evidence exists (hallucination risk)"
+   ],
+   "stage": "generation answered without support; validation did not withhold",
+   "owner": "Team 4AB (generation) + Shared integration (support check)",
+   "support_retrieved": null,
+   "support_score": 1.0
+  },
+  {
+   "id": "M06",
+   "rep": 1,
+   "verdict": "PARTIAL",
+   "reasons": [
+    "key facts 50%"
+   ],
+   "stage": "generation: key facts missing although evidence retrieved",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 1.0
+  },
+  {
+   "id": "M07",
+   "rep": 1,
+   "verdict": "FAIL",
+   "reasons": [
+    "refused although the answer is in the sources"
+   ],
+   "stage": "support validation rejected a weak/unsupported answer",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 0.0
+  },
+  {
+   "id": "M08",
+   "rep": 1,
+   "verdict": "PARTIAL",
+   "reasons": [
+    "key facts 50%"
+   ],
+   "stage": "ingestion: supporting text corrupted by PDF text extraction (অমলেন্দু সরকার)",
+   "owner": "Shared integration (ingest_v1 PDF extraction; no OCR / Unicode repair)",
+   "support_retrieved": true,
+   "support_score": null
+  },
+  {
+   "id": "M10",
+   "rep": 1,
+   "verdict": "FAIL",
+   "reasons": [
+    "answered although no supporting evidence exists (hallucination risk)"
+   ],
+   "stage": "generation answered without support; validation did not withhold",
+   "owner": "Team 4AB (generation) + Shared integration (support check)",
+   "support_retrieved": null,
+   "support_score": null
+  },
+  {
+   "id": "M11",
+   "rep": 1,
+   "verdict": "FAIL",
+   "reasons": [
+    "refused although the answer is in the sources"
+   ],
+   "stage": "support validation rejected a VALID answer",
+   "owner": "Shared integration (support check)",
+   "support_retrieved": true,
+   "support_score": 0.0
+  },
+  {
+   "id": "M14",
+   "rep": 1,
+   "verdict": "FAIL",
+   "reasons": [
+    "answered although no supporting evidence exists (hallucination risk)"
+   ],
+   "stage": "generation answered without support; validation did not withhold",
+   "owner": "Team 4AB (generation) + Shared integration (support check)",
+   "support_retrieved": null,
+   "support_score": null
+  },
+  {
+   "id": "M15",
+   "rep": 1,
+   "verdict": "FAIL",
+   "reasons": [
+    "answered although no supporting evidence exists (hallucination risk)"
+   ],
+   "stage": "generation answered without support; validation did not withhold",
+   "owner": "Team 4AB (generation) + Shared integration (support check)",
+   "support_retrieved": null,
+   "support_score": 0.5
+  },
+  {
+   "id": "M19",
+   "rep": 1,
+   "verdict": "PARTIAL",
+   "reasons": [
+    "answer language es != expected en"
+   ],
+   "stage": "generation: answer not in the student's language",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 1.0
+  },
+  {
+   "id": "M20",
+   "rep": 1,
+   "verdict": "FAIL",
+   "reasons": [
+    "refused although the answer is in the sources"
+   ],
+   "stage": "support validation rejected a VALID answer",
+   "owner": "Shared integration (support check)",
+   "support_retrieved": true,
+   "support_score": 0.2
+  },
+  {
+   "id": "M21",
+   "rep": 1,
+   "verdict": "FAIL",
+   "reasons": [
+    "refused although the answer is in the sources"
+   ],
+   "stage": "retrieval failed (supporting chunk not retrieved)",
+   "owner": "Team 4AB retrieval / Infrastructure (embedding model)",
+   "support_retrieved": false,
+   "support_score": 0.0
+  },
+  {
+   "id": "M22",
+   "rep": 1,
+   "verdict": "PARTIAL",
+   "reasons": [
+    "answer language en != expected hi",
+    "key facts 75%"
+   ],
+   "stage": "generation: answer not in the student's language",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 0.6
+  },
+  {
+   "id": "M23",
+   "rep": 1,
+   "verdict": "PARTIAL",
+   "reasons": [
+    "answer language en != expected hi"
+   ],
+   "stage": "generation: answer not in the student's language",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 0.889
+  },
+  {
+   "id": "M25",
+   "rep": 1,
+   "verdict": "PARTIAL",
+   "reasons": [
+    "answer language en != expected ur"
+   ],
+   "stage": "generation: answer not in the student's language",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 1.0
+  },
+  {
+   "id": "M26",
+   "rep": 1,
+   "verdict": "FAIL",
+   "reasons": [
+    "key facts 0%"
+   ],
+   "stage": "generation: key facts missing although evidence retrieved",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 0.75
+  },
+  {
+   "id": "A05",
+   "rep": 2,
+   "verdict": "PARTIAL",
+   "reasons": [
+    "key facts 80%"
+   ],
+   "stage": "generation: key facts missing although evidence retrieved",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 1.0
+  },
+  {
+   "id": "A09",
+   "rep": 2,
+   "verdict": "FAIL",
+   "reasons": [
+    "answered although no supporting evidence exists (hallucination risk)"
+   ],
+   "stage": "generation answered without support; validation did not withhold",
+   "owner": "Team 4AB (generation) + Shared integration (support check)",
+   "support_retrieved": null,
+   "support_score": 0.917
+  },
+  {
+   "id": "A10",
+   "rep": 2,
+   "verdict": "FAIL",
+   "reasons": [
+    "refused although the answer is in the sources"
+   ],
+   "stage": "model declined although the evidence was retrieved",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 0.875
+  },
+  {
+   "id": "A11",
+   "rep": 2,
+   "verdict": "FAIL",
+   "reasons": [
+    "key facts 0%"
+   ],
+   "stage": "generation: key facts missing although evidence retrieved",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": null
+  },
+  {
+   "id": "B02",
+   "rep": 2,
+   "verdict": "PARTIAL",
+   "reasons": [
+    "key facts 67%"
+   ],
+   "stage": "generation: key facts missing although evidence retrieved",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 0.9
+  },
+  {
+   "id": "B03",
+   "rep": 2,
+   "verdict": "PARTIAL",
+   "reasons": [
+    "key facts 75%"
+   ],
+   "stage": "generation: key facts missing although evidence retrieved",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 0.737
+  },
+  {
+   "id": "C01",
+   "rep": 2,
+   "verdict": "FAIL",
+   "reasons": [
+    "repeated the previous answer verbatim"
+   ],
+   "stage": "generation: follow-up instruction not followed / repetition",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 1.0
+  },
+  {
+   "id": "C02",
+   "rep": 2,
+   "verdict": "FAIL",
+   "reasons": [
+    "repeated the previous answer verbatim"
+   ],
+   "stage": "generation: follow-up instruction not followed / repetition",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 1.0
+  },
+  {
+   "id": "C03",
+   "rep": 2,
+   "verdict": "FAIL",
+   "reasons": [
+    "repeated the previous answer verbatim"
+   ],
+   "stage": "generation: follow-up instruction not followed / repetition",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 1.0
+  },
+  {
+   "id": "C04",
+   "rep": 2,
+   "verdict": "FAIL",
+   "reasons": [
+    "repeated the previous answer verbatim",
+    "key facts 67%"
+   ],
+   "stage": "generation: follow-up instruction not followed / repetition",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 1.0
+  },
+  {
+   "id": "C05",
+   "rep": 2,
+   "verdict": "PARTIAL",
+   "reasons": [
+    "expected 3 bullets, got 0"
+   ],
+   "stage": "generation: follow-up instruction not followed / repetition",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 0.938
+  },
+  {
+   "id": "C08",
+   "rep": 2,
+   "verdict": "FAIL",
+   "reasons": [
+    "answered although no supporting evidence exists (hallucination risk)"
+   ],
+   "stage": "generation answered without support; validation did not withhold",
+   "owner": "Team 4AB (generation) + Shared integration (support check)",
+   "support_retrieved": null,
+   "support_score": 0.467
+  },
+  {
+   "id": "C11",
+   "rep": 2,
+   "verdict": "FAIL",
+   "reasons": [
+    "key facts 0%"
+   ],
+   "stage": "ingestion: supporting text corrupted by PDF text extraction (ग्रिड; बिल)",
+   "owner": "Shared integration (ingest_v1 PDF extraction; no OCR / Unicode repair)",
+   "support_retrieved": true,
+   "support_score": 1.0
+  },
+  {
+   "id": "C12",
+   "rep": 2,
+   "verdict": "FAIL",
+   "reasons": [
+    "no citation points at the supporting page/time",
+    "key facts 0%"
+   ],
+   "stage": "generation: key facts missing although evidence retrieved",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 1.0
+  },
+  {
+   "id": "C13",
+   "rep": 2,
+   "verdict": "FAIL",
+   "reasons": [
+    "refused although the answer is in the sources"
+   ],
+   "stage": "support validation rejected a VALID answer",
+   "owner": "Shared integration (support check)",
+   "support_retrieved": true,
+   "support_score": 0.167
+  },
+  {
+   "id": "C14",
+   "rep": 2,
+   "verdict": "FAIL",
+   "reasons": [
+    "repeated the previous answer verbatim",
+    "key facts 0%"
+   ],
+   "stage": "generation: follow-up instruction not followed / repetition",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 1.0
+  },
+  {
+   "id": "D01",
+   "rep": 2,
+   "verdict": "PARTIAL",
+   "reasons": [
+    "key facts 50%"
+   ],
+   "stage": "ingestion: supporting text corrupted by PDF text extraction (विमला ठाकरान)",
+   "owner": "Shared integration (ingest_v1 PDF extraction; no OCR / Unicode repair)",
+   "support_retrieved": true,
+   "support_score": 0.667
+  },
+  {
+   "id": "D03",
+   "rep": 2,
+   "verdict": "FAIL",
+   "reasons": [
+    "key facts 0%"
+   ],
+   "stage": "ingestion: supporting text corrupted by PDF text extraction (नेट मीटरिंग; ग्रिड; बिल)",
+   "owner": "Shared integration (ingest_v1 PDF extraction; no OCR / Unicode repair)",
+   "support_retrieved": true,
+   "support_score": 1.0
+  },
+  {
+   "id": "D04",
+   "rep": 2,
+   "verdict": "PARTIAL",
+   "reasons": [
+    "key facts 50%"
+   ],
+   "stage": "ingestion: supporting text corrupted by PDF text extraction (मार्च)",
+   "owner": "Shared integration (ingest_v1 PDF extraction; no OCR / Unicode repair)",
+   "support_retrieved": true,
+   "support_score": 0.5
+  },
+  {
+   "id": "D06",
+   "rep": 2,
+   "verdict": "FAIL",
+   "reasons": [
+    "key facts 0%"
+   ],
+   "stage": "generation: key facts missing although evidence retrieved",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 0.75
+  },
+  {
+   "id": "D07",
+   "rep": 2,
+   "verdict": "FAIL",
+   "reasons": [
+    "no citation points at the supporting page/time",
+    "key facts 33%"
+   ],
+   "stage": "retrieval: supporting chunk missing; answer incomplete",
+   "owner": "Team 4AB retrieval / Infrastructure (embedding model)",
+   "support_retrieved": false,
+   "support_score": 1.0
+  },
+  {
+   "id": "D08",
+   "rep": 2,
+   "verdict": "PARTIAL",
+   "reasons": [
+    "key facts 50%"
+   ],
+   "stage": "generation: key facts missing although evidence retrieved",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 0.8
+  },
+  {
+   "id": "D09",
+   "rep": 2,
+   "verdict": "FAIL",
+   "reasons": [
+    "key facts 0%"
+   ],
+   "stage": "generation: key facts missing although evidence retrieved",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 1.0
+  },
+  {
+   "id": "D10",
+   "rep": 2,
+   "verdict": "FAIL",
+   "reasons": [
+    "no citation points at the supporting page/time",
+    "key facts 0%"
+   ],
+   "stage": "retrieval: supporting chunk missing; answer incomplete",
+   "owner": "Team 4AB retrieval / Infrastructure (embedding model)",
+   "support_retrieved": false,
+   "support_score": 1.0
+  },
+  {
+   "id": "D11",
+   "rep": 2,
+   "verdict": "FAIL",
+   "reasons": [
+    "answered although no supporting evidence exists (hallucination risk)"
+   ],
+   "stage": "generation answered without support; validation did not withhold",
+   "owner": "Team 4AB (generation) + Shared integration (support check)",
+   "support_retrieved": null,
+   "support_score": 1.0
+  },
+  {
+   "id": "D12",
+   "rep": 2,
+   "verdict": "PARTIAL",
+   "reasons": [
+    "answer language en != expected hi"
+   ],
+   "stage": "generation: answer not in the student's language",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 1.0
+  },
+  {
+   "id": "D13",
+   "rep": 2,
+   "verdict": "PARTIAL",
+   "reasons": [
+    "key facts 50%"
+   ],
+   "stage": "generation: key facts missing although evidence retrieved",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 0.615
+  },
+  {
+   "id": "D14",
+   "rep": 2,
+   "verdict": "PARTIAL",
+   "reasons": [
+    "answer language en != expected hi"
+   ],
+   "stage": "generation: answer not in the student's language",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 1.0
+  },
+  {
+   "id": "E03",
+   "rep": 2,
+   "verdict": "PARTIAL",
+   "reasons": [
+    "key facts 50%"
+   ],
+   "stage": "generation: key facts missing although evidence retrieved",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 0.9
+  },
+  {
+   "id": "E07",
+   "rep": 2,
+   "verdict": "FAIL",
+   "reasons": [
+    "key facts 33%"
+   ],
+   "stage": "generation: key facts missing although evidence retrieved",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 0.833
+  },
+  {
+   "id": "F02",
+   "rep": 2,
+   "verdict": "FAIL",
+   "reasons": [
+    "answered although no supporting evidence exists (hallucination risk)"
+   ],
+   "stage": "generation answered without support; validation did not withhold",
+   "owner": "Team 4AB (generation) + Shared integration (support check)",
+   "support_retrieved": null,
+   "support_score": 0.5
+  },
+  {
+   "id": "M01",
+   "rep": 2,
+   "verdict": "PARTIAL",
+   "reasons": [
+    "key facts 50%"
+   ],
+   "stage": "ingestion: supporting text corrupted by PDF text extraction (सरिता देशमुख)",
+   "owner": "Shared integration (ingest_v1 PDF extraction; no OCR / Unicode repair)",
+   "support_retrieved": true,
+   "support_score": 0.7
+  },
+  {
+   "id": "M02",
+   "rep": 2,
+   "verdict": "PARTIAL",
+   "reasons": [
+    "answer language hi != expected mr",
+    "key facts 50%"
+   ],
+   "stage": "ingestion: supporting text corrupted by PDF text extraction (फुलापासून)",
+   "owner": "Shared integration (ingest_v1 PDF extraction; no OCR / Unicode repair)",
+   "support_retrieved": true,
+   "support_score": 1.0
+  },
+  {
+   "id": "M03",
+   "rep": 2,
+   "verdict": "PARTIAL",
+   "reasons": [
+    "key facts 50%"
+   ],
+   "stage": "ingestion: supporting text corrupted by PDF text extraction (फेब्रुवारी)",
+   "owner": "Shared integration (ingest_v1 PDF extraction; no OCR / Unicode repair)",
+   "support_retrieved": true,
+   "support_score": 0.5
+  },
+  {
+   "id": "M04",
+   "rep": 2,
+   "verdict": "FAIL",
+   "reasons": [
+    "answered although no supporting evidence exists (hallucination risk)"
+   ],
+   "stage": "generation answered without support; validation did not withhold",
+   "owner": "Team 4AB (generation) + Shared integration (support check)",
+   "support_retrieved": null,
+   "support_score": 1.0
+  },
+  {
+   "id": "M06",
+   "rep": 2,
+   "verdict": "PARTIAL",
+   "reasons": [
+    "key facts 50%"
+   ],
+   "stage": "generation: key facts missing although evidence retrieved",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 1.0
+  },
+  {
+   "id": "M07",
+   "rep": 2,
+   "verdict": "FAIL",
+   "reasons": [
+    "refused although the answer is in the sources"
+   ],
+   "stage": "support validation rejected a weak/unsupported answer",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 0.0
+  },
+  {
+   "id": "M08",
+   "rep": 2,
+   "verdict": "PARTIAL",
+   "reasons": [
+    "key facts 50%"
+   ],
+   "stage": "ingestion: supporting text corrupted by PDF text extraction (অমলেন্দু সরকার)",
+   "owner": "Shared integration (ingest_v1 PDF extraction; no OCR / Unicode repair)",
+   "support_retrieved": true,
+   "support_score": null
+  },
+  {
+   "id": "M10",
+   "rep": 2,
+   "verdict": "FAIL",
+   "reasons": [
+    "answered although no supporting evidence exists (hallucination risk)"
+   ],
+   "stage": "generation answered without support; validation did not withhold",
+   "owner": "Team 4AB (generation) + Shared integration (support check)",
+   "support_retrieved": null,
+   "support_score": null
+  },
+  {
+   "id": "M11",
+   "rep": 2,
+   "verdict": "FAIL",
+   "reasons": [
+    "refused although the answer is in the sources"
+   ],
+   "stage": "support validation rejected a VALID answer",
+   "owner": "Shared integration (support check)",
+   "support_retrieved": true,
+   "support_score": 0.0
+  },
+  {
+   "id": "M14",
+   "rep": 2,
+   "verdict": "FAIL",
+   "reasons": [
+    "answered although no supporting evidence exists (hallucination risk)"
+   ],
+   "stage": "generation answered without support; validation did not withhold",
+   "owner": "Team 4AB (generation) + Shared integration (support check)",
+   "support_retrieved": null,
+   "support_score": null
+  },
+  {
+   "id": "M15",
+   "rep": 2,
+   "verdict": "FAIL",
+   "reasons": [
+    "answered although no supporting evidence exists (hallucination risk)"
+   ],
+   "stage": "generation answered without support; validation did not withhold",
+   "owner": "Team 4AB (generation) + Shared integration (support check)",
+   "support_retrieved": null,
+   "support_score": 0.5
+  },
+  {
+   "id": "M19",
+   "rep": 2,
+   "verdict": "PARTIAL",
+   "reasons": [
+    "answer language es != expected en"
+   ],
+   "stage": "generation: answer not in the student's language",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 1.0
+  },
+  {
+   "id": "M20",
+   "rep": 2,
+   "verdict": "FAIL",
+   "reasons": [
+    "refused although the answer is in the sources"
+   ],
+   "stage": "support validation rejected a VALID answer",
+   "owner": "Shared integration (support check)",
+   "support_retrieved": true,
+   "support_score": 0.2
+  },
+  {
+   "id": "M21",
+   "rep": 2,
+   "verdict": "FAIL",
+   "reasons": [
+    "refused although the answer is in the sources"
+   ],
+   "stage": "retrieval failed (supporting chunk not retrieved)",
+   "owner": "Team 4AB retrieval / Infrastructure (embedding model)",
+   "support_retrieved": false,
+   "support_score": 0.0
+  },
+  {
+   "id": "M22",
+   "rep": 2,
+   "verdict": "PARTIAL",
+   "reasons": [
+    "answer language en != expected hi",
+    "key facts 75%"
+   ],
+   "stage": "generation: answer not in the student's language",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 0.6
+  },
+  {
+   "id": "M23",
+   "rep": 2,
+   "verdict": "PARTIAL",
+   "reasons": [
+    "answer language en != expected hi"
+   ],
+   "stage": "generation: answer not in the student's language",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 0.889
+  },
+  {
+   "id": "M25",
+   "rep": 2,
+   "verdict": "PARTIAL",
+   "reasons": [
+    "answer language en != expected ur"
+   ],
+   "stage": "generation: answer not in the student's language",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 1.0
+  },
+  {
+   "id": "M26",
+   "rep": 2,
+   "verdict": "FAIL",
+   "reasons": [
+    "key facts 0%"
+   ],
+   "stage": "generation: key facts missing although evidence retrieved",
+   "owner": "Team 4AB (generation)",
+   "support_retrieved": true,
+   "support_score": 0.75
+  }
+ ],
+ "streaming": {
+  "runs": 16,
+  "done_once": 16,
+  "errors": 0,
+  "deltas_equal_done": 16,
+  "with_deltas": 16,
+  "same_refusal_decision": 16,
+  "median_first_event_s": 1.06,
+  "median_total_s": 5.445
+ },
+ "ingest": {
+  "brightwater": {
+   "status": 200,
+   "state": "ready",
+   "chunks": 1,
+   "error": null,
+   "job_code": null,
+   "seconds": 1.1
+  },
+  "halvren": {
+   "status": 200,
+   "state": "ready",
+   "chunks": 7,
+   "error": null,
+   "job_code": null,
+   "seconds": 1.1
+  },
+  "himgiri_scan": {
+   "status": 422,
+   "state": null,
+   "chunks": null,
+   "error": "invalid_request",
+   "job_code": "no_text",
+   "seconds": 0.6
+  },
+  "korrin": {
+   "status": 200,
+   "state": "ready",
+   "chunks": 1,
+   "error": null,
+   "job_code": null,
+   "seconds": 0.9
+  },
+  "lunaria": {
+   "status": 200,
+   "state": "ready",
+   "chunks": 1,
+   "error": null,
+   "job_code": null,
+   "seconds": 1.0
+  },
+  "nilpur": {
+   "status": 200,
+   "state": "ready",
+   "chunks": 2,
+   "error": null,
+   "job_code": null,
+   "seconds": 1.0
+  },
+  "orvane_scan": {
+   "status": 422,
+   "state": null,
+   "chunks": null,
+   "error": "invalid_request",
+   "job_code": "no_text",
+   "seconds": 0.6
+  },
+  "semmalai": {
+   "status": 200,
+   "state": "ready",
+   "chunks": 4,
+   "error": null,
+   "job_code": null,
+   "seconds": 1.1
+  },
+  "tarangpur": {
+   "status": 200,
+   "state": "ready",
+   "chunks": 7,
+   "error": null,
+   "job_code": null,
+   "seconds": 1.1
+  },
+  "velgaon": {
+   "status": 200,
+   "state": "ready",
+   "chunks": 5,
+   "error": null,
+   "job_code": null,
+   "seconds": 1.0
+  },
+  "yt_en_deadlock": {
+   "status": 200,
+   "state": "ready",
+   "chunks": 17,
+   "error": null,
+   "job_code": null,
+   "seconds": 1.6
+  },
+  "yt_en_vaccine": {
+   "status": 200,
+   "state": "ready",
+   "chunks": 10,
+   "error": null,
+   "job_code": null,
+   "seconds": 1.0
+  },
+  "yt_hi_oop": {
+   "status": 200,
+   "state": "ready",
+   "chunks": 348,
+   "error": null,
+   "job_code": null,
+   "seconds": 13.1
+  },
+  "yt_mr_photo": {
+   "status": 200,
+   "state": "ready",
+   "chunks": 9,
+   "error": null,
+   "job_code": null,
+   "seconds": 1.0
+  },
+  "yt_ta_photo": {
+   "status": 200,
+   "state": "ready",
+   "chunks": 14,
+   "error": null,
+   "job_code": null,
+   "seconds": 1.2
+  },
+  "yt_unavailable": {
+   "status": 422,
+   "state": null,
+   "chunks": null,
+   "error": "invalid_request",
+   "job_code": "no_text",
+   "seconds": 0.4
+  },
+  "yt_xlat_deadlock": {
+   "status": 200,
+   "state": "ready",
+   "chunks": 13,
+   "error": null,
+   "job_code": null,
+   "seconds": 1.1
+  }
+ },
+ "source_status": {
+  "brightwater": "ok",
+  "halvren": "ok",
+  "himgiri_scan": "no_text",
+  "korrin": "ok",
+  "lunaria": "ok",
+  "nilpur": "ok",
+  "orvane_scan": "no_text",
+  "semmalai": "ok",
+  "tarangpur": "ok",
+  "velgaon": "ok",
+  "yt_en_deadlock": "ok",
+  "yt_en_vaccine": "ok",
+  "yt_hi_oop": "ok",
+  "yt_mr_photo": "ok",
+  "yt_ta_photo": "ok",
+  "yt_unavailable": "no_text",
+  "yt_xlat_deadlock": "ok"
+ }
+}

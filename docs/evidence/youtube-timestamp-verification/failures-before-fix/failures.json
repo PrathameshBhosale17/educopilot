@@ -1,0 +1,129 @@
+{
+  "invalid_non_youtube": {
+    "url": "https://vimeo.com/123456",
+    "seconds": 0.92,
+    "api": {
+      "status": 400,
+      "body": {
+        "error": "Enter a valid YouTube URL (e.g. youtube.com/watch?v=... or youtu.be/...)."
+      }
+    },
+    "dialogOpen": true,
+    "dialogText": "Add course material Upload a PDF or link a YouTube video. Upload PDF Add YouTube URL YouTube URL Enter a valid YouTube URL (e.g. youtube.com/watch?v=... or youtu.be/...). Add Material Close",
+    "toasts": []
+  },
+  "invalid_playlist": {
+    "url": "https://www.youtube.com/playlist?list=PL123",
+    "seconds": 1.44,
+    "api": {
+      "status": 400,
+      "body": {
+        "error": "Enter a valid YouTube URL (e.g. youtube.com/watch?v=... or youtu.be/...)."
+      }
+    },
+    "dialogOpen": true,
+    "dialogText": "Add course material Upload a PDF or link a YouTube video. Upload PDF Add YouTube URL YouTube URL Enter a valid YouTube URL (e.g. youtube.com/watch?v=... or youtu.be/...). Add Material Close",
+    "toasts": []
+  },
+  "fe_ok_be_refused_http": {
+    "url": "http://www.youtube.com/watch?v=bSrm9RXwBaI",
+    "seconds": 1.414,
+    "api": {
+      "status": 201,
+      "body": {
+        "id": "6afe9704334875f9128d8154",
+        "originalName": "http://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "type": "youtube_url",
+        "status": "failed",
+        "processingError": "This file's source could not be validated. Please check it and try again.",
+        "storageUrl": "http://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "createdAt": "2026-11-19T06:28:20.718Z",
+        "sizeBytes": null
+      }
+    },
+    "dialogOpen": false,
+    "dialogText": null,
+    "toasts": [
+      "Material added http://www.youtube.com/watch?v=bSrm9RXwBaI"
+    ]
+  },
+  "fe_ok_be_refused_short_id": {
+    "url": "https://youtu.be/abcdefgh",
+    "seconds": 1.393,
+    "api": {
+      "status": 201,
+      "body": {
+        "id": "6afe9706334875f9128d8155",
+        "originalName": "https://youtu.be/abcdefgh",
+        "type": "youtube_url",
+        "status": "failed",
+        "processingError": "This file's source could not be validated. Please check it and try again.",
+        "storageUrl": "https://youtu.be/abcdefgh",
+        "createdAt": "2026-11-19T06:28:22.551Z",
+        "sizeBytes": null
+      }
+    },
+    "dialogOpen": false,
+    "dialogText": null,
+    "toasts": [
+      "Material added http://www.youtube.com/watch?v=bSrm9RXwBaI",
+      "Material added https://youtu.be/abcdefgh"
+    ]
+  },
+  "unavailable_video": {
+    "url": "https://www.youtube.com/watch?v=00000000000",
+    "seconds": 1.941,
+    "api": {
+      "status": 201,
+      "body": {
+        "id": "6afe9708334875f9128d8156",
+        "originalName": "https://www.youtube.com/watch?v=00000000000",
+        "type": "youtube_url",
+        "status": "failed",
+        "processingError": "This file's source could not be validated. Please check it and try again.",
+        "storageUrl": "https://www.youtube.com/watch?v=00000000000",
+        "createdAt": "2026-11-19T06:28:24.429Z",
+        "sizeBytes": null
+      }
+    },
+    "dialogOpen": false,
+    "dialogText": null,
+    "toasts": [
+      "Material added https://youtu.be/abcdefgh",
+      "Material added https://www.youtube.com/watch?v=00000000000"
+    ]
+  },
+  "materialsAfter": [
+    {
+      "id": "6afe9708334875f9128d8156",
+      "originalName": "https://www.youtube.com/watch?v=00000000000",
+      "type": "youtube_url",
+      "status": "failed",
+      "processingError": "This file's source could not be validated. Please check it and try again.",
+      "storageUrl": "https://www.youtube.com/watch?v=00000000000",
+      "createdAt": "2026-11-19T06:28:24.429Z",
+      "sizeBytes": null
+    },
+    {
+      "id": "6afe9706334875f9128d8155",
+      "originalName": "https://youtu.be/abcdefgh",
+      "type": "youtube_url",
+      "status": "failed",
+      "processingError": "This file's source could not be validated. Please check it and try again.",
+      "storageUrl": "https://youtu.be/abcdefgh",
+      "createdAt": "2026-11-19T06:28:22.551Z",
+      "sizeBytes": null
+    },
+    {
+      "id": "6afe9704334875f9128d8154",
+      "originalName": "http://www.youtube.com/watch?v=bSrm9RXwBaI",
+      "type": "youtube_url",
+      "status": "failed",
+      "processingError": "This file's source could not be validated. Please check it and try again.",
+      "storageUrl": "http://www.youtube.com/watch?v=bSrm9RXwBaI",
+      "createdAt": "2026-11-19T06:28:20.718Z",
+      "sizeBytes": null
+    }
+  ],
+  "materialsPanelText": "Back to Workspaces T4 YT failures 1795069694982 Your learning workspace E2E t4fail Current Lesson No lesson video yet Upload an MP4 or add a YouTube video to start learning. AI Tutor Good connection New chat New conversation Nov 19, 11:58 AM Using all workspace materials Ask your AI tutor Ask questions about your uploaded course material and learn faster. Explain this simply Summarize the material Key concepts Exam questions Explain with an example Compare two concepts Send Learning Materials Add Material https://www.youtube.com/watch?v=00000000000 Failed YouTube Nov 19, 2026 This file's source could not be validated. Please check it and try again. Retry Delete https://youtu.be/abcdefgh Failed YouTube Nov 19, 2026 This file's source could not be validated. Please check it and try again. Retry Delete http://www.youtube.com/watch?v=bSrm9RXwBaI Failed YouTube Nov 19, 2026 This file's source could not be validated. Please check it and try again. Retry Delete"
+}

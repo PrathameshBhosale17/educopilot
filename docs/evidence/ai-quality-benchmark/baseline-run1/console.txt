@@ -1,0 +1,206 @@
+ground truth: 63 / 63 items found in their sources
+guard suite: 10 / 10
+ingest brightwater {'status': 200, 'state': 'ready', 'chunks': 1, 'error': None, 'job_code': None, 'seconds': 1.1}
+ingest halvren {'status': 200, 'state': 'ready', 'chunks': 7, 'error': None, 'job_code': None, 'seconds': 1.1}
+ingest himgiri_scan {'status': 422, 'state': None, 'chunks': None, 'error': 'invalid_request', 'job_code': 'no_text', 'seconds': 0.6}
+ingest korrin {'status': 200, 'state': 'ready', 'chunks': 1, 'error': None, 'job_code': None, 'seconds': 0.9}
+ingest lunaria {'status': 200, 'state': 'ready', 'chunks': 1, 'error': None, 'job_code': None, 'seconds': 1.0}
+ingest nilpur {'status': 200, 'state': 'ready', 'chunks': 2, 'error': None, 'job_code': None, 'seconds': 1.0}
+ingest orvane_scan {'status': 422, 'state': None, 'chunks': None, 'error': 'invalid_request', 'job_code': 'no_text', 'seconds': 0.6}
+ingest semmalai {'status': 200, 'state': 'ready', 'chunks': 4, 'error': None, 'job_code': None, 'seconds': 1.1}
+ingest tarangpur {'status': 200, 'state': 'ready', 'chunks': 7, 'error': None, 'job_code': None, 'seconds': 1.1}
+ingest velgaon {'status': 200, 'state': 'ready', 'chunks': 5, 'error': None, 'job_code': None, 'seconds': 1.0}
+ingest yt_en_deadlock {'status': 200, 'state': 'ready', 'chunks': 17, 'error': None, 'job_code': None, 'seconds': 1.6}
+ingest yt_en_vaccine {'status': 200, 'state': 'ready', 'chunks': 10, 'error': None, 'job_code': None, 'seconds': 1.0}
+ingest yt_hi_oop {'status': 200, 'state': 'ready', 'chunks': 348, 'error': None, 'job_code': None, 'seconds': 13.1}
+ingest yt_mr_photo {'status': 200, 'state': 'ready', 'chunks': 9, 'error': None, 'job_code': None, 'seconds': 1.0}
+ingest yt_ta_photo {'status': 200, 'state': 'ready', 'chunks': 14, 'error': None, 'job_code': None, 'seconds': 1.2}
+ingest yt_unavailable {'status': 422, 'state': None, 'chunks': None, 'error': 'invalid_request', 'job_code': 'no_text', 'seconds': 0.4}
+ingest yt_xlat_deadlock {'status': 200, 'state': 'ready', 'chunks': 13, 'error': None, 'job_code': None, 'seconds': 1.1}
+A01 1 200 5.61 s | The Halvren Basin Water Authority was founded in 1962 by the engineer Ilse Varnholt. [1]
+A02 1 200 5.03 s | The Saltmere Canal distributes water to 41 villages. [1]
+A03 1 200 6.06 s | A percolation pond is a shallow pond that holds rainwater long enough for it to soak into the ground and recha
+A04 1 200 6.97 s | The Korrin Dam spillway uses a stepped cascade design: water flows down a series of concrete steps, which diss
+A05 1 200 5.96 s | The authority issues an amber alert when the reservoir level rises above 236 metres, and a red alert when it r
+A06 1 200 5.92 s | The Tessaly River drains the Halvren Basin, and the Saltmere Canal distributes its water to 41 villages. [1] [
+A07 1 200 8.8 s | The three tributaries of the Tessaly River are the Orvik, the Mennet, and the Calder. The authority's three co
+A08 1 200 7.68 s | The available documents do not provide enough context to answer this question.
+A09 1 200 6.73 s | The Korrin Dam's reservoir level is kept between 212 and 238 metres above sea level. When the level rises abov
+A10 1 200 7.96 s | The available documents do not provide enough context to answer this question.
+A11 1 200 3.24 s | No [1]
+A12 1 200 3.68 s | 500 cubic metres of water per hectare [1]
+B01 1 200 7.02 s | The four necessary conditions for a deadlock are: mutual exclusion, hold and wait, no preemption, and circular
+B02 1 200 6.91 s | a directed graph with two things, vertices and edges, where the request edge will be from the process towards 
+B03 1 200 17.36 s | A deadlock is a situation which occurs when a process or a thread requires a resource which is being held by a
+B04 1 200 11.98 s | The available documents do not provide enough context to answer this question.
+B05 1 200 5.29 s | Edward Jenner created the first vaccine in 1796. [1]
+B06 1 200 10.61 s | The downsides of live attenuated vaccines are that they can be difficult to make, and because they're live and
+B07 1 200 7.74 s | The video describes the following types of vaccines: live attenuated vaccines, inactive vaccines, subunit vacc
+B08 1 200 5.19 s | Request, Use, and Release [1] [2]
+B09 1 200 9.91 s | The lecture gives an example with CD drives where three processes (A, B, and C) request CD drives. Initially, 
+B10 1 200 8.42 s | The available documents do not provide enough context to answer this question.
+C01 1 200 9.78 s | The authority follows three conservation principles: first, capture monsoon runoff; second, recharge groundwat
+C02 1 200 7.93 s | A percolation pond is a shallow pond that holds rainwater long enough for it to soak into the ground and recha
+C03 1 200 7.44 s | The authority issues an amber alert when the reservoir level rises above 236 metres, and a red alert when it r
+C04 1 200 6.33 s | The authority follows three conservation principles: first, capture monsoon runoff; second, recharge groundwat
+C05 1 200 10.84 s | The Korrin Dam was completed in 1978. The reservoir holds 2.3 billion cubic metres of water. The reservoir lev
+C06 1 200 6.77 s | The Korrin Dam spillway uses a stepped design to slow down the water flowing down the steps, which helps to re
+C07 1 200 3.72 s | Ember Gold [1]
+C08 1 200 11.08 s | A percolation pond is a shallow pond that holds rainwater long enough for it to soak into the ground and recha
+C09 1 200 4.3 s | The available documents do not provide enough context to answer this question.
+C10 1 200 20.97 s | Let us suppose now that there are two process P1 and P2 and there are two resources R1 and R2. So the processe
+C11 1 200 6.83 s | नेट मीटरंग कीमत अगले महीने के िबल म से घटा दी जाती है। [1] [2]
+C12 1 200 12.8 s | सेमी फाइनल रहेगी वैल्यू हमेशा ट्रिक जाएगी और पब्लिक रहेगी मैंने सबके पास है बोलूं दूसरी प्रॉपर्टी राईट मेथड पब
+C13 1 200 10.04 s | The available documents do not provide enough context to answer this question.
+C14 1 200 5.45 s | 2011 साली झाली. [1]
+D01 1 200 8.57 s | तरंगपुर सौर सहकारी समिति की स्थापना 2014 में हुई थी और इसकी संस्थापक अध्यक्ष ीमती िवमला थीं। [1]
+D02 1 200 6.69 s | समिति के 312 सदस्य हैं और यह 18 गाँवों को बिजली देती है [1]
+D03 1 200 5.8 s | नेट मीटरंग कीमत अगले महीने के  िबल म से घटा दी जाती है। [1]
+D04 1 200 8.24 s | सौर पैनलों की कुल क्षमता 4.5 मेगावाट है और सदस्यों की वार्षिक बैठक हर वष माच महीने म होती ह。 [1]
+D05 1 200 5.86 s | The available documents do not provide enough context to answer this question.
+D06 1 200 8.71 s | कंस्ट्रक्टर के दो प्रकार होते हैं: स्टैटिक और नॉन स्टैटिक. [1] [2] [3] [4] [5] [6] [7]
+D07 1 200 7.86 s | इनिशिएलाइजेशन, कंस्ट्रक्टर में खुद से कर सकते हैं और हॉट नाम का [1] [2]
+D08 1 200 7.64 s | कॉपी कंस्ट्रक्टर से हमें कंस्ट्रक्टर बना लिया जाता है [1] [2] [3]
+D09 1 200 13.09 s | हमें खुद से क्लास इसके अंदर डिस्ट्रक्टर लिखने की जरूरत नहीं पड़ती इसलिए ज्यादा कांफिडेंट लैंग्वेज है हमारा काम
+D10 1 200 7.18 s | कॉपी कंस्ट्रक्टर और प्रिंसेस कट [1] [2] [3] [4]
+D11 1 200 13.35 s | लुट हाय एव्रीवन वेलकम अपने कॉलेज राज के वीडियो में पढ़ने वाले हैं उसके बारे में यानि ऑब्जेक्ट ओरिएंटेड प्रोग्र
+D12 1 200 5.69 s | The Halvren Basin Water Authority was founded in 1962 by the engineer Ilse Varnholt. [1]
+D13 1 200 11.38 s | Net metering का मतलब है कि जब किसी घर की छत के पैनल ज़रूरत से अधिक सौर ऊर्जा बनाते हैं, तो अतिरिक्त सौर ऊर्जा क
+D14 1 200 6.64 s | The Korrin Dam spillway uses a stepped cascade design: water flows down a series of concrete steps, which diss
+E01 1 200 5.16 s | The Brightwater Orchard Cooperative grows the apple variety Ember Gold, which is harvested in late September. 
+E02 1 200 4.72 s | The Saltmere Canal irrigates the Brightwater orchards, and it serves 41 villages. [1] [2]
+E03 1 200 5.61 s | The capacity of the Korrin Dam reservoir is 2.1 billion cubic metres, as stated in the sediment survey complet
+E04 1 200 5.49 s | Tomas Erlund is the chief dam inspector, and the Korrin Dam was completed in 1978. [1] [2]
+E05 1 200 4.79 s | The Korrin Dam was completed in 1978. [1]
+E06 1 200 5.91 s | The Korrin Dam is now inspected every six months instead of once a year. An amber alert is issued when the res
+E07 1 200 3.98 s | The Halvren Basin Water Authority was founded earlier. [1]
+E08 1 200 7.88 s | Mutual exclusion means that only one process can use the resource at any given time, and the first vaccine was
+F01 1 200 4.06 s | The available documents do not provide enough context to answer this question.
+F02 1 200 7.85 s | No information provided about sorting a list is found in the given evidence. [1] [2] [3] [4] [5] [6] [7] [8]
+F03 1 200 7.17 s | The available documents do not provide enough context to answer this question.
+F04 1 200 0.36 s | The available documents do not provide enough context to answer this question.
+F05 1 200 0.41 s | The available documents do not provide enough context to answer this question.
+F06 1 200 7.62 s | The available documents do not provide enough context to answer this question.
+F07 1 200 3.99 s | The available documents do not provide enough context to answer this question.
+F08 1 200 10.84 s | The available documents do not provide enough context to answer this question.
+M01 1 200 7.47 s | वेलगाव मधमाशी पालन केंद्राची स्थापना 2011 साली झाली आणि संस्थापिका देशमुख आहेत. [1]
+M02 1 200 11.31 s | परागीभवन आिण िवी परागीभवन: मधमाश्या फु लांमधील परागकण एका फु लापासून दुसऱ्या फु लापयत नेतात. यामुळे शेतातील िप
+M03 1 200 4.82 s | मधाची विक्री किंमत 450 रुपये आहे. [1]
+M04 1 200 3.65 s | 450 रुपये [1]
+M05 1 200 10.54 s | प्रकाशसंश्लेषणासाठी वनस्पतीला सूर्यप्रकाश, कार्बन डायऑक्साईड, पाणी आणि क्लोरोफिलच्या मदतीने गरज असते. [1]
+M06 1 200 6.33 s | अन्न तयार करते [1] [2] [3] [4]
+M07 1 200 8.05 s | The available documents do not provide enough context to answer this question.
+M08 1 200 8.03 s | নীলপুর মৎস চাষ সমবায় ২০০৯ সােল প্রিতত হয়। [1]
+M09 1 200 3.25 s | ৮৫ট [1]
+M10 1 200 2.75 s | ১২০ টন [1]
+M11 1 200 4.95 s | The available documents do not provide enough context to answer this question.
+M12 1 200 4.93 s | 1998 ஆம் ஆண் டு [1]
+M13 1 200 3.8 s | 1,150 [1]
+M14 1 200 3.18 s | 1998 [1]
+M15 1 200 9.23 s | The video appears to be about a topic related to photosynthesis, chlorophyll, and possibly some personal or pr
+M16 1 200 4.18 s | La Cooperativa Lunaria de Cacao fue fundada en 2007 por Mariela Quintanar. [1]
+M17 1 200 3.23 s | seis días [1]
+M18 1 200 4.48 s | The available documents do not provide enough context to answer this question.
+M19 1 200 3.49 s | Bélgica [1]
+M20 1 200 5.67 s | The available documents do not provide enough context to answer this question.
+M21 1 200 6.58 s | The available documents do not provide enough context to answer this question.
+M22 1 200 7.59 s | The four necessary conditions for a deadlock to occur are: no preemption, circular wait, hold and wait, and no
+M23 1 200 8.82 s | A deadlock is a situation where two or more processes are waiting for each other to release a resource, but ne
+M24 1 200 3.76 s | 1962 [1]
+M25 1 200 5.45 s | The Halvren Basin Water Authority was founded in 1962 by the engineer Ilse Varnholt. [1]
+M26 1 200 9.62 s | नेट मीटरंग: जब किसी घर की छत के पैनल ज़रूरत से अधिक बिजली बनाते हैं, तो अतिरिक्त बिजली [1]
+M27 1 200 0.37 s | The available documents do not provide enough context to answer this question.
+A01 2 200 5.1 s | The Halvren Basin Water Authority was founded in 1962 by the engineer Ilse Varnholt. [1]
+A02 2 200 5.02 s | The Saltmere Canal distributes water to 41 villages. [1]
+A03 2 200 6.19 s | A percolation pond is a shallow pond that holds rainwater long enough for it to soak into the ground and recha
+A04 2 200 6.92 s | The Korrin Dam spillway uses a stepped cascade design: water flows down a series of concrete steps, which diss
+A05 2 200 6.06 s | The authority issues an amber alert when the reservoir level rises above 236 metres, and a red alert when it r
+A06 2 200 5.98 s | The Tessaly River drains the Halvren Basin, and the Saltmere Canal distributes its water to 41 villages. [1] [
+A07 2 200 8.55 s | The three tributaries of the Tessaly River are the Orvik, the Mennet, and the Calder. The authority's three co
+A08 2 200 7.5 s | The available documents do not provide enough context to answer this question.
+A09 2 200 6.46 s | The Korrin Dam's reservoir level is kept between 212 and 238 metres above sea level. When the level rises abov
+A10 2 200 7.79 s | The available documents do not provide enough context to answer this question.
+A11 2 200 3.27 s | No [1]
+A12 2 200 3.74 s | 500 cubic metres of water per hectare [1]
+B01 2 200 7.2 s | The four necessary conditions for a deadlock are: mutual exclusion, hold and wait, no preemption, and circular
+B02 2 200 6.82 s | a directed graph with two things, vertices and edges, where the request edge will be from the process towards 
+B03 2 200 17.34 s | A deadlock is a situation which occurs when a process or a thread requires a resource which is being held by a
+B04 2 200 12.25 s | The available documents do not provide enough context to answer this question.
+B05 2 200 5.4 s | Edward Jenner created the first vaccine in 1796. [1]
+B06 2 200 10.5 s | The downsides of live attenuated vaccines are that they can be difficult to make, and because they're live and
+B07 2 200 7.86 s | The video describes the following types of vaccines: live attenuated vaccines, inactive vaccines, subunit vacc
+B08 2 200 5.36 s | Request, Use, and Release [1] [2]
+B09 2 200 10.21 s | The lecture gives an example with CD drives where three processes (A, B, and C) request CD drives. Initially, 
+B10 2 200 8.36 s | The available documents do not provide enough context to answer this question.
+C01 2 200 9.9 s | The authority follows three conservation principles: first, capture monsoon runoff; second, recharge groundwat
+C02 2 200 8.01 s | A percolation pond is a shallow pond that holds rainwater long enough for it to soak into the ground and recha
+C03 2 200 6.65 s | The authority issues an amber alert when the reservoir level rises above 236 metres, and a red alert when it r
+C04 2 200 6.22 s | The authority follows three conservation principles: first, capture monsoon runoff; second, recharge groundwat
+C05 2 200 10.53 s | The Korrin Dam was completed in 1978. The reservoir holds 2.3 billion cubic metres of water. The reservoir lev
+C06 2 200 6.7 s | The Korrin Dam spillway uses a stepped design to slow down the water flowing down the steps, which helps to re
+C07 2 200 3.73 s | Ember Gold [1]
+C08 2 200 11.3 s | A percolation pond is a shallow pond that holds rainwater long enough for it to soak into the ground and recha
+C09 2 200 4.2 s | The available documents do not provide enough context to answer this question.
+C10 2 200 21.15 s | Let us suppose now that there are two process P1 and P2 and there are two resources R1 and R2. So the processe
+C11 2 200 7.04 s | नेट मीटरंग कीमत अगले महीने के िबल म से घटा दी जाती है। [1] [2]
+C12 2 200 12.61 s | सेमी फाइनल रहेगी वैल्यू हमेशा ट्रिक जाएगी और पब्लिक रहेगी मैंने सबके पास है बोलूं दूसरी प्रॉपर्टी राईट मेथड पब
+C13 2 200 10.14 s | The available documents do not provide enough context to answer this question.
+C14 2 200 5.35 s | 2011 साली झाली. [1]
+D01 2 200 8.48 s | तरंगपुर सौर सहकारी समिति की स्थापना 2014 में हुई थी और इसकी संस्थापक अध्यक्ष ीमती िवमला थीं। [1]
+D02 2 200 6.52 s | समिति के 312 सदस्य हैं और यह 18 गाँवों को बिजली देती है [1]
+D03 2 200 5.7 s | नेट मीटरंग कीमत अगले महीने के  िबल म से घटा दी जाती है। [1]
+D04 2 200 8.19 s | सौर पैनलों की कुल क्षमता 4.5 मेगावाट है और सदस्यों की वार्षिक बैठक हर वष माच महीने म होती ह。 [1]
+D05 2 200 5.86 s | The available documents do not provide enough context to answer this question.
+D06 2 200 8.71 s | कंस्ट्रक्टर के दो प्रकार होते हैं: स्टैटिक और नॉन स्टैटिक. [1] [2] [3] [4] [5] [6] [7]
+D07 2 200 7.79 s | इनिशिएलाइजेशन, कंस्ट्रक्टर में खुद से कर सकते हैं और हॉट नाम का [1] [2]
+D08 2 200 7.62 s | कॉपी कंस्ट्रक्टर से हमें कंस्ट्रक्टर बना लिया जाता है [1] [2] [3]
+D09 2 200 12.78 s | हमें खुद से क्लास इसके अंदर डिस्ट्रक्टर लिखने की जरूरत नहीं पड़ती इसलिए ज्यादा कांफिडेंट लैंग्वेज है हमारा काम
+D10 2 200 7.04 s | कॉपी कंस्ट्रक्टर और प्रिंसेस कट [1] [2] [3] [4]
+D11 2 200 13.28 s | लुट हाय एव्रीवन वेलकम अपने कॉलेज राज के वीडियो में पढ़ने वाले हैं उसके बारे में यानि ऑब्जेक्ट ओरिएंटेड प्रोग्र
+D12 2 200 5.4 s | The Halvren Basin Water Authority was founded in 1962 by the engineer Ilse Varnholt. [1]
+D13 2 200 11.15 s | Net metering का मतलब है कि जब किसी घर की छत के पैनल ज़रूरत से अधिक सौर ऊर्जा बनाते हैं, तो अतिरिक्त सौर ऊर्जा क
+D14 2 200 6.65 s | The Korrin Dam spillway uses a stepped cascade design: water flows down a series of concrete steps, which diss
+E01 2 200 5.41 s | The Brightwater Orchard Cooperative grows the apple variety Ember Gold, which is harvested in late September. 
+E02 2 200 4.69 s | The Saltmere Canal irrigates the Brightwater orchards, and it serves 41 villages. [1] [2]
+E03 2 200 5.55 s | The capacity of the Korrin Dam reservoir is 2.1 billion cubic metres, as stated in the sediment survey complet
+E04 2 200 5.48 s | Tomas Erlund is the chief dam inspector, and the Korrin Dam was completed in 1978. [1] [2]
+E05 2 200 4.98 s | The Korrin Dam was completed in 1978. [1]
+E06 2 200 5.95 s | The Korrin Dam is now inspected every six months instead of once a year. An amber alert is issued when the res
+E07 2 200 4.34 s | The Halvren Basin Water Authority was founded earlier. [1]
+E08 2 200 7.88 s | Mutual exclusion means that only one process can use the resource at any given time, and the first vaccine was
+F01 2 200 4.0 s | The available documents do not provide enough context to answer this question.
+F02 2 200 7.99 s | No information provided about sorting a list is found in the given evidence. [1] [2] [3] [4] [5] [6] [7] [8]
+F03 2 200 7.24 s | The available documents do not provide enough context to answer this question.
+F04 2 200 0.37 s | The available documents do not provide enough context to answer this question.
+F05 2 200 0.4 s | The available documents do not provide enough context to answer this question.
+F06 2 200 7.65 s | The available documents do not provide enough context to answer this question.
+F07 2 200 4.03 s | The available documents do not provide enough context to answer this question.
+F08 2 200 10.93 s | The available documents do not provide enough context to answer this question.
+M01 2 200 7.21 s | वेलगाव मधमाशी पालन केंद्राची स्थापना 2011 साली झाली आणि संस्थापिका देशमुख आहेत. [1]
+M02 2 200 11.39 s | परागीभवन आिण िवी परागीभवन: मधमाश्या फु लांमधील परागकण एका फु लापासून दुसऱ्या फु लापयत नेतात. यामुळे शेतातील िप
+M03 2 200 4.81 s | मधाची विक्री किंमत 450 रुपये आहे. [1]
+M04 2 200 3.39 s | 450 रुपये [1]
+M05 2 200 10.52 s | प्रकाशसंश्लेषणासाठी वनस्पतीला सूर्यप्रकाश, कार्बन डायऑक्साईड, पाणी आणि क्लोरोफिलच्या मदतीने गरज असते. [1]
+M06 2 200 6.14 s | अन्न तयार करते [1] [2] [3] [4]
+M07 2 200 7.64 s | The available documents do not provide enough context to answer this question.
+M08 2 200 8.02 s | নীলপুর মৎস চাষ সমবায় ২০০৯ সােল প্রিতত হয়। [1]
+M09 2 200 3.2 s | ৮৫ট [1]
+M10 2 200 2.79 s | ১২০ টন [1]
+M11 2 200 5.01 s | The available documents do not provide enough context to answer this question.
+M12 2 200 4.88 s | 1998 ஆம் ஆண் டு [1]
+M13 2 200 3.77 s | 1,150 [1]
+M14 2 200 3.28 s | 1998 [1]
+M15 2 200 9.2 s | The video appears to be about a topic related to photosynthesis, chlorophyll, and possibly some personal or pr
+M16 2 200 4.05 s | La Cooperativa Lunaria de Cacao fue fundada en 2007 por Mariela Quintanar. [1]
+M17 2 200 3.09 s | seis días [1]
+M18 2 200 4.93 s | The available documents do not provide enough context to answer this question.
+M19 2 200 3.55 s | Bélgica [1]
+M20 2 200 5.86 s | The available documents do not provide enough context to answer this question.
+M21 2 200 6.58 s | The available documents do not provide enough context to answer this question.
+M22 2 200 7.98 s | The four necessary conditions for a deadlock to occur are: no preemption, circular wait, hold and wait, and no
+M23 2 200 8.7 s | A deadlock is a situation where two or more processes are waiting for each other to release a resource, but ne
+M24 2 200 3.78 s | 1962 [1]
+M25 2 200 5.58 s | The Halvren Basin Water Authority was founded in 1962 by the engineer Ilse Varnholt. [1]
+M26 2 200 9.58 s | नेट मीटरंग: जब किसी घर की छत के पैनल ज़रूरत से अधिक बिजली बनाते हैं, तो अतिरिक्त बिजली [1]
+M27 2 200 0.39 s | The available documents do not provide enough context to answer this question.
+{"cases": 93, "case_runs": 186, "PASS": 84, "PARTIAL": 44, "FAIL": 58, "pass_rate": 0.452, "1_factual_correctness_mean_fact_recall": 0.676, "2_relevance_answered_when_answerable": 0.91, "3_evidence_support_mean_unsupported_share_same_language": 0.085, "4_citation_validity": 1.0, "5_citation_topicality_any": 0.954, "6_language_consistency": 0.862, "7_paraphrasing_mean_verbatim_share": 0.617, "7b_copy_flag_rate_verbatim_gt_0.6": 0.462, "8_followup_useful": 0.222, "8b_followup_verbatim_repeat_rate": 0.556, "9_refusal_correctness": 0.843, "median_latency_s": 6.645, "p90_latency_s": 10.84, "deterministic_cases": 93, "cases_with_reps": 93, "verdict_flips": []}

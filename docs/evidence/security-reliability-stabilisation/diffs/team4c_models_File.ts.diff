@@ -1,0 +1,31 @@
+--- a/team4c/models/File.ts (before Task 8)
++++ b/team4c/models/File.ts
+@@ -154,12 +154,28 @@
+       required: false,
+       default: false,
+     },
++    // Task 8 — SHA-256 of an uploaded file's bytes (lowercase hex). Identical content uploaded again to the
++    // SAME workspace reuses the existing File (lib/ingestion.ts resolveUploadedFile); the same name with
++    // different content, or the same content in another workspace, stays a separate File. Absent for
++    // YouTube links and for files uploaded before this field existed.
++    contentSha256: {
++      type: String,
++      required: false,
++    },
+   },
+   {
+     timestamps: true,
+   }
+ );
+ 
++// Task 8 — one File per identical content per workspace, enforced by the database, so two concurrent
++// uploads of the same bytes cannot both create a record (the loser gets a duplicate-key error and reuses
++// the winner). Partial: records without a hash (YouTube, older uploads) are not constrained.
++fileSchema.index(
++  { workspaceId: 1, contentSha256: 1 },
++  { unique: true, partialFilterExpression: { contentSha256: { $type: "string" } }, name: "workspace_content_sha256_unique" }
++);
++
+ export type File = InferSchemaType<typeof fileSchema> & {
+   _id: Types.ObjectId;
+ };

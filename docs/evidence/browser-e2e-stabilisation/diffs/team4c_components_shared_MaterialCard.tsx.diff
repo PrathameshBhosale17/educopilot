@@ -1,0 +1,16 @@
+--- a/team4c/components/shared/MaterialCard.tsx (before Task 7)
++++ b/team4c/components/shared/MaterialCard.tsx
+@@ -96,8 +96,12 @@
+           className="opacity-70 transition-opacity group-hover:opacity-100"
+           onClick={() => onDelete(material)}
+           disabled={isDeleting}
++          // Task 7: every material card had an identical "Delete" button, so screen-reader users could not tell
++          // which file it removes. Same pattern as the workspace and conversation delete buttons; the visible
++          // word stays first in the accessible name.
++          aria-label={`${isDeleting ? "Deleting" : "Delete"} ${material.originalName}`}
+         >
+-          <Trash2 className="h-4 w-4" />
++          <Trash2 className="h-4 w-4" aria-hidden="true" />
+           {isDeleting ? "Deleting…" : "Delete"}
+         </Button>
+       </div>

@@ -1,0 +1,12 @@
+INFO:     Started server process [32640]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+INFO:     127.0.0.1:59749 - "GET /api/v1/foundation HTTP/1.1" 200 OK
+ERROR: [youtube] bSrm9RXwBaI: Requested format is not available. Use --list-formats for a list of available formats
+INFO:     127.0.0.1:56654 - "POST /v1/ingest HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56654 - "POST /api/v1/query/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56654 - "GET /api/v1/sessions/5c42ca82-0540-4aee-a484-7ed3ef432765/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56654 - "POST /api/v1/query/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61950 - "POST /v1/ingest HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61950 - "POST /api/v1/query/stream HTTP/1.1" 200 OK

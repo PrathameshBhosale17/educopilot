@@ -1,0 +1,5 @@
+     × a revocation made during an outage is written to MongoDB once it is reachable again 5ms
+     × a pending revocation is also written by the next successful logout 1ms
+     × pending revocations stay queued (and in force on this server) while MongoDB is still down 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 6 passed (9)

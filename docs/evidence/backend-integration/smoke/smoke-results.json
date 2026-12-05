@@ -1,0 +1,213 @@
+[
+  {
+    "step": "1 sign-up + authenticated session",
+    "result": "Passed",
+    "detail": {
+      "csrfFallbackUsed": true
+    }
+  },
+  {
+    "step": "2 workspace created and persisted (MongoDB)",
+    "result": "Passed",
+    "detail": {
+      "wsId": "6afe9fd96d0f7027d7835cb9",
+      "status": 200
+    }
+  },
+  {
+    "step": "3 PDF ingestion (workspace-scoped) -> status ready",
+    "result": "Passed",
+    "detail": {
+      "fileId": "6afe9fde6d0f7027d7835cba",
+      "status": "ready",
+      "type": "pdf",
+      "sizeBytes": 1331
+    }
+  },
+  {
+    "step": "4 YouTube ingestion (documented fixture) -> status ready",
+    "result": "Passed",
+    "detail": {
+      "fileId": "6afe9fe26d0f7027d7835cbc",
+      "status": "ready"
+    }
+  },
+  {
+    "step": "5 processing status: failed ingestion reported, retry re-attempts and stays failed (no false ready)",
+    "result": "Passed",
+    "detail": {
+      "create": {
+        "http": 201,
+        "status": "failed",
+        "processingError": "This YouTube video could not be processed. It may be private, unavailable, or have no captions. Please check the link or try another video."
+      },
+      "retry": {
+        "http": 200,
+        "status": "failed"
+      }
+    }
+  },
+  {
+    "step": "6 duplicate submission (same idempotency key) reuses the same file",
+    "result": "Passed",
+    "detail": {
+      "first": 201,
+      "second": 200,
+      "sameId": true,
+      "dupFileId": "6afe9ff76d0f7027d7835cbe"
+    }
+  },
+  {
+    "step": "7-8 hybrid retrieval + streamed answer + PDF page citations",
+    "result": "Passed",
+    "detail": {
+      "answer": "The Halvern Opal method is a fictional technique used only for testing. It was described by the fictional Cassaro Society and it requires five glass prisms arranged in a circle. [1] [2] [3] [4]",
+      "textDeltas": 6,
+      "eventTypes": [
+        "text-start",
+        "text-delta",
+        "text-end",
+        "data-citations"
+      ],
+      "seconds": 21,
+      "citations": [
+        {
+          "file": "task6-integration-notes.pdf",
+          "type": "pdf_page",
+          "page": 1
+        },
+        {
+          "file": "task6-duplicate.pdf",
+          "type": "pdf_page",
+          "page": 1
+        },
+        {
+          "file": "task6-integration-notes.pdf",
+          "type": "pdf_page",
+          "page": 2
+        },
+        {
+          "file": "task6-duplicate.pdf",
+          "type": "pdf_page",
+          "page": 2
+        }
+      ]
+    }
+  },
+  {
+    "step": "8 YouTube timestamp citation",
+    "result": "Passed",
+    "detail": {
+      "answer": "à¤•à¥‰à¤ªà¥€ à¤•à¤‚à¤¸à¥à¤Ÿà¥à¤°à¤•à¥à¤Ÿà¤° à¤•à¥‡ à¤¬à¤¾à¤°à¥‡ à¤®à¥‡à¤‚ à¤•à¥‹à¤ˆ à¤œà¤¾à¤¨à¤•à¤¾à¤°à¥€ à¤¨à¤¹à¥€à¤‚ à¤®à¤¿à¤²à¥€ [1] [2] [3] [4] [5] [6] [7]",
+      "citations": [
+        {
+          "file": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+          "type": "video_timestamp",
+          "location": 1035.47
+        },
+        {
+          "file": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+          "type": "video_timestamp",
+          "location": 437.389
+        },
+        {
+          "file": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+          "type": "video_timestamp",
+          "location": 3338.859
+        },
+        {
+          "file": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+          "type": "video_timestamp",
+          "location": 601.73
+        },
+        {
+          "file": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+          "type": "video_timestamp",
+          "location": 1026.08
+        },
+        {
+          "file": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+          "type": "video_timestamp",
+          "location": 1009.29
+        },
+        {
+          "file": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+          "type": "video_timestamp",
+          "location": 1054.31
+        }
+      ]
+    }
+  },
+  {
+    "step": "9 conversation persistence and restoration after reload",
+    "result": "Passed",
+    "detail": {
+      "messages": 4,
+      "restoredChips": [
+        "task6-integration-notes.pdf · Page 1",
+        "task6-duplicate.pdf · Page 1",
+        "task6-integration-notes.pdf · Page 2",
+        "task6-duplicate.pdf · Page 2",
+        "https://www.youtube.com/watch?v=bSrm9RXwBaI · 17:15",
+        "https://www.youtube.com/watch?v=bSrm9RXwBaI · 7:17",
+        "https://www.youtube.com/watch?v=bSrm9RXwBaI · 55:38",
+        "https://www.youtube.com/watch?v=bSrm9RXwBaI · 10:01",
+        "https://www.youtube.com/watch?v=bSrm9RXwBaI · 17:06",
+        "https://www.youtube.com/watch?v=bSrm9RXwBaI · 16:49",
+        "https://www.youtube.com/watch?v=bSrm9RXwBaI · 17:34"
+      ]
+    }
+  },
+  {
+    "step": "9b history restoration after backend session loss (follow-up answered, session re-seeded)",
+    "result": "Passed",
+    "detail": {
+      "contentType": "text/event-stream",
+      "answer": "à¤•à¥‰à¤ªà¥€ à¤•à¤‚à¤¸à¥à¤Ÿà¥à¤°à¤•à¥à¤Ÿà¤° à¤•à¤¾ à¤¸à¤¿à¤‚à¤ªà¤² à¤•à¤¾à¤® à¤¹à¥‹à¤¤à¤¾ à¤¹à¥ˆ à¤•à¤¿ à¤à¤• à¤‘à¤¬à¥à¤œà¥‡à¤•à¥à¤Ÿ à¤•à¥‹ à¤•à¥‰à¤ªà¥€ à¤•à¤°à¤•à¥‡ à¤¦à¥‚à¤¸à¤°à¥‡ à¤‘à¤¬à¥à¤œà¥‡à¤•à¥à¤Ÿ à¤®à¥‡à¤‚ à¤¡à¤¾à¤² à¤¦à¥‡à¤¨à¤¾ [1]",
+      "citations": [
+        {
+          "file": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+          "page": 1054.31
+        }
+      ]
+    }
+  },
+  {
+    "step": "10 workspace-scoped deletion propagates to retrieval",
+    "result": "Passed",
+    "detail": {
+      "delete": [
+        200,
+        200
+      ],
+      "remaining": [
+        "https://www.youtube.com/watch?v=00000000000:failed",
+        "https://www.youtube.com/watch?v=bSrm9RXwBaI:ready"
+      ],
+      "answerAfterDelete": "The available documents do not provide enough context to answer this question.",
+      "citationsAfterDelete": 0
+    }
+  },
+  {
+    "step": "10b conversation deletion (messages gone)",
+    "result": "Passed",
+    "detail": {
+      "delete": 200,
+      "messagesAfter": 404
+    }
+  },
+  {
+    "step": "10c workspace deletion cascade (Team 4C side)",
+    "result": "Passed",
+    "detail": {
+      "filesBefore": [
+        "https://www.youtube.com/watch?v=00000000000:failed",
+        "https://www.youtube.com/watch?v=bSrm9RXwBaI:ready"
+      ],
+      "delete": 200,
+      "wsAfter": 404,
+      "filesAfter": 404,
+      "workspacesLeft": 0
+    }
+  }
+]

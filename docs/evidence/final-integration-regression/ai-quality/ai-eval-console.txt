@@ -1,0 +1,42 @@
+ERROR: [youtube] bSrm9RXwBaI: Requested format is not available. Use --list-formats for a list of available formats
+ingest {'baseline': {'course': (200, 3), 'velmora': (200, 2), 'brasko': (200, 2), 'lecture': (200, 348)}, 'candidate': {'course': (200, 3), 'velmora': (200, 2), 'brasko': (200, 2), 'lecture': (200, 348)}}
+F1 1 {"baseline": {"withheld": false, "citations": 3, "devanagari_share": 0.0, "similarity_to_previous": 1.0}, "candidate": {"withheld": false, "citations": 3, "devanagari_share": 0.0, "similarity_to_previous": 0.49}}
+F2 1 {"baseline": {"withheld": false, "citations": 1, "devanagari_share": 0.0, "similarity_to_previous": 1.0}, "candidate": {"withheld": false, "citations": 1, "devanagari_share": 0.0, "similarity_to_previous": 1.0}}
+F3 1 {"baseline": {"withheld": false, "citations": 2, "devanagari_share": 0.0, "similarity_to_previous": 0.29}, "candidate": {"withheld": false, "citations": 2, "devanagari_share": 0.0, "similarity_to_previous": 0.22}}
+F4 1 {"baseline": {"withheld": false, "citations": 2, "devanagari_share": 0.0, "similarity_to_previous": 0.83}, "candidate": {"withheld": false, "citations": 1, "devanagari_share": 0.0, "similarity_to_previous": 0.29}}
+F5 1 {"baseline": {"withheld": false, "citations": 1, "devanagari_share": 0.0, "similarity_to_previous": 1.0}, "candidate": {"withheld": false, "citations": 1, "devanagari_share": 0.0, "similarity_to_previous": 0.38}}
+F6 1 {"baseline": {"withheld": false, "citations": 8, "devanagari_share": 1.0, "similarity_to_previous": 0.37}, "candidate": {"withheld": false, "citations": 1, "devanagari_share": 1.0, "similarity_to_previous": 1.0}}
+F7 1 {"baseline": {"withheld": true, "citations": 0, "devanagari_share": 0.0, "similarity_to_previous": 0.21}, "candidate": {"withheld": false, "citations": 7, "devanagari_share": 0.0, "similarity_to_previous": 1.0}}
+F8 1 {"baseline": {"withheld": false, "citations": 3, "devanagari_share": 0.0, "similarity_to_previous": 0.9}, "candidate": {"withheld": false, "citations": 3, "devanagari_share": 0.0, "similarity_to_previous": 0.9}}
+F9 1 {"baseline": {"withheld": false, "citations": 1, "devanagari_share": 0.0, "similarity_to_previous": 1.0}, "candidate": {"withheld": false, "citations": 1, "devanagari_share": 0.0, "similarity_to_previous": 1.0}}
+F10 1 {"baseline": {"withheld": false, "citations": 1, "devanagari_share": 0.0, "similarity_to_previous": 0.24}, "candidate": {"withheld": false, "citations": 1, "devanagari_share": 0.0, "similarity_to_previous": 0.24}}
+F11 1 {"baseline": {"withheld": false, "citations": 2, "devanagari_share": 0.0, "similarity_to_previous": 0.14}, "candidate": {"withheld": false, "citations": 2, "devanagari_share": 0.0, "similarity_to_previous": 0.13}}
+F12 1 {"baseline": {"withheld": true, "citations": 0, "devanagari_share": 0.0}, "candidate": {"withheld": false, "citations": 3, "devanagari_share": 0.0}}
+F13 1 {"baseline": {"withheld": true, "citations": 0, "devanagari_share": 0.0, "similarity_to_previous": 1.0}, "candidate": {"withheld": true, "citations": 0, "devanagari_share": 0.0, "similarity_to_previous": 1.0}}
+H1 1 {"withheld": false, "citations": 1, "citations_all_valid": true, "devanagari_share": 1.0, "unsupported_content_words": [], "unsupported_share": 0.0, "verbatim_share_vs_captions": 1.0}
+H2 1 {"withheld": false, "citations": 2, "citations_all_valid": true, "devanagari_share": 1.0, "unsupported_content_words": [], "unsupported_share": 0.0, "verbatim_share_vs_captions": 1.0}
+H3 1 {"withheld": false, "citations": 3, "citations_all_valid": true, "devanagari_share": 1.0, "unsupported_content_words": ["बताया"], "unsupported_share": 0.02, "verbatim_share_vs_captions": 0.29}
+H4 1 {"withheld": false, "citations": 1, "citations_all_valid": true, "devanagari_share": 1.0, "unsupported_content_words": [], "unsupported_share": 0.0, "verbatim_share_vs_captions": 0.57}
+H5 1 {"withheld": true, "citations": 0, "citations_all_valid": true, "devanagari_share": 0.0, "unsupported_content_words": [], "unsupported_share": null, "verbatim_share_vs_captions": 0.05}
+H6 1 {"withheld": true, "citations": 0, "citations_all_valid": true, "devanagari_share": 0.0, "unsupported_content_words": [], "unsupported_share": null, "verbatim_share_vs_captions": 0.05}
+H7 1 {"withheld": false, "citations": 1, "citations_all_valid": true, "devanagari_share": 0.97, "unsupported_content_words": [], "unsupported_share": 0.0, "verbatim_share_vs_captions": 1.0}
+F1 2 {"baseline": {"withheld": false, "citations": 3, "devanagari_share": 0.0, "similarity_to_previous": 1.0}, "candidate": {"withheld": false, "citations": 3, "devanagari_share": 0.0, "similarity_to_previous": 0.49}}
+F2 2 {"baseline": {"withheld": false, "citations": 1, "devanagari_share": 0.0, "similarity_to_previous": 1.0}, "candidate": {"withheld": false, "citations": 1, "devanagari_share": 0.0, "similarity_to_previous": 1.0}}
+F3 2 {"baseline": {"withheld": false, "citations": 2, "devanagari_share": 0.0, "similarity_to_previous": 0.29}, "candidate": {"withheld": false, "citations": 2, "devanagari_share": 0.0, "similarity_to_previous": 0.22}}
+F4 2 {"baseline": {"withheld": false, "citations": 2, "devanagari_share": 0.0, "similarity_to_previous": 0.39}, "candidate": {"withheld": false, "citations": 0, "devanagari_share": 0.0, "similarity_to_previous": 1.0}}
+F5 2 {"baseline": {"withheld": false, "citations": 0, "devanagari_share": 0.0, "similarity_to_previous": 0.0}, "candidate": {"withheld": false, "citations": 1, "devanagari_share": 0.0, "similarity_to_previous": 0.38}}
+F6 2 {"baseline": {"withheld": false, "citations": 8, "devanagari_share": 1.0, "similarity_to_previous": 0.37}, "candidate": {"withheld": false, "citations": 1, "devanagari_share": 1.0, "similarity_to_previous": 1.0}}
+F7 2 {"baseline": {"withheld": true, "citations": 0, "devanagari_share": 0.0, "similarity_to_previous": 0.16}, "candidate": {"withheld": false, "citations": 7, "devanagari_share": 0.0, "similarity_to_previous": 1.0}}
+F8 2 {"baseline": {"withheld": false, "citations": 3, "devanagari_share": 0.0, "similarity_to_previous": 0.9}, "candidate": {"withheld": false, "citations": 3, "devanagari_share": 0.0, "similarity_to_previous": 0.9}}
+F9 2 {"baseline": {"withheld": false, "citations": 1, "devanagari_share": 0.0, "similarity_to_previous": 1.0}, "candidate": {"withheld": false, "citations": 1, "devanagari_share": 0.0, "similarity_to_previous": 1.0}}
+F10 2 {"baseline": {"withheld": false, "citations": 1, "devanagari_share": 0.0, "similarity_to_previous": 0.24}, "candidate": {"withheld": false, "citations": 1, "devanagari_share": 0.0, "similarity_to_previous": 0.24}}
+F11 2 {"baseline": {"withheld": false, "citations": 2, "devanagari_share": 0.0, "similarity_to_previous": 0.14}, "candidate": {"withheld": false, "citations": 2, "devanagari_share": 0.0, "similarity_to_previous": 0.13}}
+F12 2 {"baseline": {"withheld": false, "citations": 3, "devanagari_share": 0.0}, "candidate": {"withheld": false, "citations": 3, "devanagari_share": 0.0}}
+F13 2 {"baseline": {"withheld": true, "citations": 0, "devanagari_share": 0.0, "similarity_to_previous": 1.0}, "candidate": {"withheld": true, "citations": 0, "devanagari_share": 0.0, "similarity_to_previous": 1.0}}
+H1 2 {"withheld": false, "citations": 1, "citations_all_valid": true, "devanagari_share": 1.0, "unsupported_content_words": [], "unsupported_share": 0.0, "verbatim_share_vs_captions": 1.0}
+H2 2 {"withheld": false, "citations": 2, "citations_all_valid": true, "devanagari_share": 1.0, "unsupported_content_words": [], "unsupported_share": 0.0, "verbatim_share_vs_captions": 1.0}
+H3 2 {"withheld": false, "citations": 3, "citations_all_valid": true, "devanagari_share": 1.0, "unsupported_content_words": ["बताया"], "unsupported_share": 0.02, "verbatim_share_vs_captions": 0.29}
+H4 2 {"withheld": false, "citations": 1, "citations_all_valid": true, "devanagari_share": 1.0, "unsupported_content_words": [], "unsupported_share": 0.0, "verbatim_share_vs_captions": 0.57}
+H5 2 {"withheld": true, "citations": 0, "citations_all_valid": true, "devanagari_share": 0.0, "unsupported_content_words": [], "unsupported_share": null, "verbatim_share_vs_captions": 0.05}
+H6 2 {"withheld": true, "citations": 0, "citations_all_valid": true, "devanagari_share": 0.0, "unsupported_content_words": [], "unsupported_share": null, "verbatim_share_vs_captions": 0.05}
+H7 2 {"withheld": false, "citations": 1, "citations_all_valid": true, "devanagari_share": 0.97, "unsupported_content_words": [], "unsupported_share": 0.0, "verbatim_share_vs_captions": 1.0}

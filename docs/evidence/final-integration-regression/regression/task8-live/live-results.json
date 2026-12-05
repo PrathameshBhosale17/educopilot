@@ -1,0 +1,185 @@
+{
+  "email": "e2e-t8-1795088910842-6vv8@example.test",
+  "results": [
+    {
+      "id": "A0",
+      "area": "auth",
+      "check": "Sign-up lands on the dashboard (CSRF retry; no bounce to /login)",
+      "result": "Passed",
+      "detail": {
+        "url": "/dashboard"
+      }
+    },
+    {
+      "id": "D1",
+      "area": "dedupe",
+      "check": "Identical content in the same workspace reuses the existing record (even under another name)",
+      "result": "Passed",
+      "detail": {
+        "first": 201,
+        "again": 200,
+        "sameId": true,
+        "reusedExisting": true,
+        "filesInWorkspace": 1
+      }
+    },
+    {
+      "id": "D2",
+      "area": "dedupe",
+      "check": "Same file name with different content stays a separate file",
+      "result": "Passed",
+      "detail": {
+        "status": 201,
+        "filesInWorkspace": 2
+      }
+    },
+    {
+      "id": "D3",
+      "area": "dedupe",
+      "check": "Identical content in a different workspace stays independent",
+      "result": "Passed",
+      "detail": {
+        "status": 201,
+        "filesInWs2": 1
+      }
+    },
+    {
+      "id": "D4",
+      "area": "dedupe",
+      "check": "Three simultaneous identical uploads create exactly one record (others reuse it or get 'in progress')",
+      "result": "Passed",
+      "detail": {
+        "statuses": [
+          201,
+          409,
+          409
+        ],
+        "records": 1,
+        "finalStatus": "ready"
+      }
+    },
+    {
+      "id": "D5",
+      "area": "dedupe",
+      "check": "UI: re-uploading identical content shows 'Already in this workspace' and no extra card",
+      "result": "Passed",
+      "detail": {
+        "toastShown": true,
+        "velmoraCards": 2,
+        "filesInWorkspace": 2
+      }
+    },
+    {
+      "id": "D6",
+      "area": "dedupe",
+      "check": "Answer citations contain no duplicated file/page pairs",
+      "result": "Passed",
+      "detail": {
+        "citations": 1,
+        "distinct": 1
+      }
+    },
+    {
+      "id": "R1",
+      "area": "reliability",
+      "check": "Three different PDFs ingested concurrently all reach Ready",
+      "result": "Passed",
+      "detail": {
+        "statuses": [
+          "201:ready",
+          "201:ready",
+          "201:ready"
+        ],
+        "seconds": 2.153
+      }
+    },
+    {
+      "id": "R2",
+      "area": "reliability",
+      "check": "Reload during YouTube processing: the request still completes server-side and the material ends Ready (one record)",
+      "result": "Passed",
+      "detail": {
+        "statusesObserved": [
+          "uploading",
+          "ready"
+        ],
+        "records": 1
+      }
+    },
+    {
+      "id": "S1",
+      "area": "security",
+      "check": "Session cookie is HttpOnly + SameSite=Lax (Secure/__Secure- prefix is applied by Auth.js on https only)",
+      "result": "Passed",
+      "detail": {
+        "session": {
+          "name": "authjs.session-token",
+          "httpOnly": true,
+          "sameSite": "Lax",
+          "secure": false,
+          "path": "/"
+        },
+        "csrf": {
+          "name": "authjs.csrf-token",
+          "httpOnly": true,
+          "sameSite": "Lax",
+          "secure": false
+        }
+      }
+    },
+    {
+      "id": "S2",
+      "area": "security",
+      "check": "Security headers present; framework banner",
+      "result": "Passed",
+      "detail": {
+        "csp": true,
+        "xfo": "DENY",
+        "xcto": "nosniff",
+        "referrer": "strict-origin-when-cross-origin",
+        "xPoweredBy": null
+      }
+    },
+    {
+      "id": "S3",
+      "area": "security",
+      "check": "Operator-injection payloads on login and sign-up do not authenticate or create accounts",
+      "result": "Passed",
+      "detail": {
+        "loginStatus": 302,
+        "authenticated": false,
+        "signupStatus": 400
+      }
+    },
+    {
+      "id": "S4",
+      "area": "security",
+      "check": "A workspace name containing HTML is shown as text (no script execution)",
+      "result": "Passed",
+      "detail": {
+        "dialogFired": false,
+        "injectedImgElements": 0
+      }
+    },
+    {
+      "id": "S5",
+      "area": "security",
+      "check": "Error responses are short fixed messages without stack traces or internal paths",
+      "result": "Passed",
+      "detail": [
+        {
+          "status": 404,
+          "body": "{\"error\":\"Not found.\"}"
+        },
+        {
+          "status": 400,
+          "body": "{\"error\":\"Unsupported material type.\"}"
+        },
+        {
+          "status": 404,
+          "body": "{\"error\":\"Not found.\"}"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+
+Running 1 test using 1 worker
+
+Passed      1 Open EduCopilot (landing page renders)
+Passed      2 Sign up with a synthetic account -> dashboard
+Passed      3 Create a workspace and open it
+Passed      4 Upload two PDFs
+Passed      5 Add a YouTube lecture
+Passed      6 All three materials become Ready (API and UI)
+Passed      7 PDF question answered correctly with a citation to that PDF
+Passed      8 YouTube question answered with timestamp citations to the lecture
+Passed      9 Multi-material question uses and cites both PDFs
+Passed      10a PDF citation opens the cited PDF at the cited page (browser-session URL, no capability in the link)
+Passed      10b YouTube citation plays the lecture at the cited time
+Passed      10c Chips shown match the streamed citations for every answer
+Passed      11 Follow-up question answered (grounded, cited or a clean refusal; not an error)
+Passed      12 Reload restores the conversation (4 questions + 4 answers, citations preserved and shown)
+Passed      13a In the other workspace, the first workspace's materials are not listed, retrieved or cited
+Passed      13b The first workspace's conversation cannot be read through the other workspace
+Passed      13c Back in the first workspace (via the switcher), the other workspace's PDF is not cited
+Passed      14 Deleted material leaves the list and is no longer retrieved or cited
+Observation 14b Restored history after deletion: citations to the deleted file are still listed but the file is gone (observation)
+Passed      15 Delete the synthetic workspaces: gone from the dashboard, API 404, conversations gone
+Passed      16 Log out: protected page -> 307 /login, API 401; a copy of the pre-logout session cookie is also rejected (server-side revocation)
+  ✓  1 [chromium] › <SCRATCH>\t9\e2e\journey.spec.ts:91:5 › student journey (2.8m)
+
+  1 passed (2.8m)

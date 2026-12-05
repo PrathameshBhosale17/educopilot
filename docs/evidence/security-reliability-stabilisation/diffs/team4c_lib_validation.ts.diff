@@ -1,0 +1,20 @@
+--- a/team4c/lib/validation.ts (before Task 8)
++++ b/team4c/lib/validation.ts
+@@ -41,10 +41,13 @@
+ export function validateSignupInput(input: Partial<SignupInput>): ValidationResult {
+   const errors: ValidationResult["errors"] = {};
+ 
+-  const name = input.name?.trim() ?? "";
+-  const email = input.email?.trim() ?? "";
+-  const password = input.password ?? "";
+-  const confirmPassword = input.confirmPassword ?? "";
++  // Task 8 (verified live): a JSON body with a non-string field (e.g. `"email": {"$ne": null}`) made
++  // `.trim()` throw and the sign-up API answer 500. Anything that is not a string counts as missing.
++  const text = (value: unknown) => (typeof value === "string" ? value : "");
++  const name = text(input.name).trim();
++  const email = text(input.email).trim();
++  const password = text(input.password);
++  const confirmPassword = text(input.confirmPassword);
+ 
+   if (!name) {
+     errors.name = "Name is required.";

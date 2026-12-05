@@ -1,0 +1,173 @@
+{
+  "videoUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+  "questions": [
+    "कॉपी कंस्ट्रक्टर क्या है?",
+    "What is a copy constructor according to this lecture?"
+  ],
+  "steps": [
+    {
+      "at": "2026-11-19T06:23:27.313Z",
+      "step": "workspace",
+      "data": {
+        "href": "/workspace/6afe95df334875f9128d8140"
+      }
+    },
+    {
+      "at": "2026-11-19T06:23:30.279Z",
+      "step": "files POST request",
+      "data": {
+        "path": "/api/workspaces/6afe95df334875f9128d8140/files",
+        "type": "youtube_url",
+        "youtubeUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI"
+      }
+    },
+    {
+      "at": "2026-11-19T06:23:50.154Z",
+      "step": "files POST response",
+      "data": {
+        "status": 201,
+        "body": {
+          "id": "6afe95e3334875f9128d8141",
+          "originalName": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+          "type": "youtube_url",
+          "status": "ready",
+          "processingError": null,
+          "storageUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+          "createdAt": "2026-11-19T06:23:31.659Z",
+          "sizeBytes": null
+        }
+      }
+    },
+    {
+      "at": "2026-11-19T06:23:50.636Z",
+      "step": "ready",
+      "data": {
+        "seconds": 20.401
+      }
+    },
+    {
+      "at": "2026-11-19T06:23:50.741Z",
+      "step": "files GET after ready",
+      "data": [
+        {
+          "id": "6afe95e3334875f9128d8141",
+          "originalName": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+          "type": "youtube_url",
+          "status": "ready",
+          "processingError": null,
+          "storageUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+          "createdAt": "2026-11-19T06:23:31.659Z",
+          "sizeBytes": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-19T06:24:16.218Z",
+      "step": "answer 0",
+      "data": {
+        "question": "कॉपी कंस्ट्रक्टर क्या है?",
+        "seconds": 25.341,
+        "answerText": "SOURCES (3)\n\nhttps://www.youtube.com/watch?v=bSrm9RXwBaI\n· 17:15\nhttps://www.youtube.com/watch?v=bSrm9RXwBaI\n· 17:06\nhttps://www.youtube.com/watch?v=bSrm9RXwBaI\n· 17:34",
+        "chips": [
+          "https://www.youtube.com/watch?v=bSrm9RXwBaI · 17:15",
+          "https://www.youtube.com/watch?v=bSrm9RXwBaI · 17:06",
+          "https://www.youtube.com/watch?v=bSrm9RXwBaI · 17:34"
+        ]
+      }
+    },
+    {
+      "at": "2026-11-19T06:24:35.062Z",
+      "step": "answer 1",
+      "data": {
+        "question": "What is a copy constructor according to this lecture?",
+        "seconds": 18.704,
+        "answerText": "https://www.youtube.com/watch?v=bSrm9RXwBaI\n· 19:22",
+        "chips": [
+          "https://www.youtube.com/watch?v=bSrm9RXwBaI · 17:15",
+          "https://www.youtube.com/watch?v=bSrm9RXwBaI · 17:06",
+          "https://www.youtube.com/watch?v=bSrm9RXwBaI · 17:34",
+          "https://www.youtube.com/watch?v=bSrm9RXwBaI · 19:22"
+        ]
+      }
+    },
+    {
+      "at": "2026-11-19T06:24:35.133Z",
+      "step": "chip count (all answers)",
+      "data": 4
+    },
+    {
+      "at": "2026-11-19T06:25:00.066Z",
+      "step": "click-through",
+      "data": [
+        {
+          "index": 0,
+          "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI · 17:15",
+          "after": {
+            "iframeSrc": "https://www.youtube.com/embed/bSrm9RXwBaI?controls=0&modestbranding=1&rel=0&showinfo=0&loop=0&fs=0&hl=en&enablejsapi=1&origin=http%3A%2F%2Flocalhost%3A3000&widgetid=1&forigin=http%3A%2F%2Flocalhost%3A3000%2Fworkspace%2F6afe95df334875f9128d8140&aoriginsup=1&vf=4",
+            "currentTimeDisplay": "17:19",
+            "durationDisplay": "1:06:27",
+            "seekAriaValueText": "0:17:20 of 1:06:27",
+            "errorOverlay": null
+          }
+        },
+        {
+          "index": 1,
+          "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI · 17:06",
+          "after": {
+            "iframeSrc": "https://www.youtube.com/embed/bSrm9RXwBaI?controls=0&modestbranding=1&rel=0&showinfo=0&loop=0&fs=0&hl=en&enablejsapi=1&origin=http%3A%2F%2Flocalhost%3A3000&widgetid=1&forigin=http%3A%2F%2Flocalhost%3A3000%2Fworkspace%2F6afe95df334875f9128d8140&aoriginsup=1&vf=4",
+            "currentTimeDisplay": "17:11",
+            "durationDisplay": "1:06:27",
+            "seekAriaValueText": "0:17:11 of 1:06:27",
+            "errorOverlay": null
+          }
+        },
+        {
+          "index": 2,
+          "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI · 17:34",
+          "after": {
+            "iframeSrc": "https://www.youtube.com/embed/bSrm9RXwBaI?controls=0&modestbranding=1&rel=0&showinfo=0&loop=0&fs=0&hl=en&enablejsapi=1&origin=http%3A%2F%2Flocalhost%3A3000&widgetid=1&forigin=http%3A%2F%2Flocalhost%3A3000%2Fworkspace%2F6afe95df334875f9128d8140&aoriginsup=1&vf=4",
+            "currentTimeDisplay": "17:39",
+            "durationDisplay": "1:06:27",
+            "seekAriaValueText": "0:17:40 of 1:06:27",
+            "errorOverlay": null
+          }
+        },
+        {
+          "index": 3,
+          "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI · 19:22",
+          "after": {
+            "iframeSrc": "https://www.youtube.com/embed/bSrm9RXwBaI?controls=0&modestbranding=1&rel=0&showinfo=0&loop=0&fs=0&hl=en&enablejsapi=1&origin=http%3A%2F%2Flocalhost%3A3000&widgetid=1&forigin=http%3A%2F%2Flocalhost%3A3000%2Fworkspace%2F6afe95df334875f9128d8140&aoriginsup=1&vf=4",
+            "currentTimeDisplay": "19:28",
+            "durationDisplay": "1:06:27",
+            "seekAriaValueText": "0:19:28 of 1:06:27",
+            "errorOverlay": null
+          }
+        }
+      ]
+    },
+    {
+      "at": "2026-11-19T06:25:04.749Z",
+      "step": "after reload",
+      "data": {
+        "chips": [],
+        "player": {
+          "iframeSrc": "https://www.youtube.com/embed/bSrm9RXwBaI?controls=0&modestbranding=1&rel=0&showinfo=0&loop=0&fs=0&hl=en&enablejsapi=1&origin=http%3A%2F%2Flocalhost%3A3000&widgetid=1&forigin=http%3A%2F%2Flocalhost%3A3000%2Fworkspace%2F6afe95df334875f9128d8140&aoriginsup=1&vf=4",
+          "currentTimeDisplay": "0:00",
+          "durationDisplay": "1:06:27",
+          "seekAriaValueText": "0:00:00 of 1:06:27",
+          "errorOverlay": null
+        }
+      }
+    },
+    {
+      "at": "2026-11-19T06:25:04.891Z",
+      "step": "stored messages",
+      "data": {
+        "status": 404,
+        "body": {
+          "error": "Not found."
+        }
+      }
+    }
+  ]
+}

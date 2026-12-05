@@ -1,0 +1,222 @@
+{
+  "topology": "3 separate next start processes on one Windows host (127.0.0.1:3101-3103), one shared MongoDB 8.0 (temporary, 127.0.0.1:27199) behind a TCP fault proxy; NOT a load balancer or separate hosts",
+  "results": [
+    {
+      "id": "S1",
+      "description": "instance A issues a session",
+      "expected": {
+        "sessionUser": true,
+        "workspacesStatus": 200
+      },
+      "actual": {
+        "sessionUser": true,
+        "workspacesStatus": 200
+      },
+      "result": "PASS",
+      "note": ""
+    },
+    {
+      "id": "S2",
+      "description": "instance B accepts A's valid session",
+      "expected": {
+        "sessionUser": true,
+        "workspacesStatus": 200
+      },
+      "actual": {
+        "sessionUser": true,
+        "workspacesStatus": 200
+      },
+      "result": "PASS",
+      "note": ""
+    },
+    {
+      "id": "S3",
+      "description": "instance A logs out (revocation written to shared MongoDB)",
+      "expected": {
+        "status": 302,
+        "cookieCleared": true
+      },
+      "actual": {
+        "status": 302,
+        "ms": 24,
+        "cookieCleared": true
+      },
+      "result": "PASS",
+      "note": ""
+    },
+    {
+      "id": "S4",
+      "description": "instance B rejects the logged-out session (stale cookie copy replayed)",
+      "expected": {
+        "sessionUser": false,
+        "workspacesStatus": 401
+      },
+      "actual": {
+        "sessionUser": false,
+        "workspacesStatus": 401
+      },
+      "result": "PASS",
+      "note": ""
+    },
+    {
+      "id": "S5",
+      "description": "after instance A restarts: B still rejects, restarted A (empty memory) rejects",
+      "expected": {
+        "B": {
+          "sessionUser": false,
+          "workspacesStatus": 401
+        },
+        "A": {
+          "sessionUser": false,
+          "workspacesStatus": 401
+        }
+      },
+      "actual": {
+        "B": {
+          "sessionUser": false,
+          "workspacesStatus": 401
+        },
+        "A": {
+          "sessionUser": false,
+          "workspacesStatus": 401
+        }
+      },
+      "result": "PASS",
+      "note": ""
+    },
+    {
+      "id": "S6a",
+      "description": "second session valid on B before the outage",
+      "expected": {
+        "sessionUser": true,
+        "workspacesStatus": 200
+      },
+      "actual": {
+        "sessionUser": true,
+        "workspacesStatus": 200
+      },
+      "result": "PASS",
+      "note": ""
+    },
+    {
+      "id": "S6b",
+      "description": "logout on A while MongoDB is unreachable still completes and clears the cookie",
+      "expected": {
+        "status": 302,
+        "cookieCleared": true
+      },
+      "actual": {
+        "status": 302,
+        "ms": 5027,
+        "cookieCleared": true
+      },
+      "result": "PASS",
+      "note": ""
+    },
+    {
+      "id": "S6c",
+      "description": "during the outage, instance A (which handled the logout) rejects the stale copy",
+      "expected": {
+        "sessionUser": false
+      },
+      "actual": {
+        "sessionUser": false,
+        "workspacesStatus": 401
+      },
+      "result": "PASS",
+      "note": ""
+    },
+    {
+      "id": "S6d",
+      "description": "during the outage, instance B cannot read the revocation: no data is served",
+      "expected": {
+        "workspacesStatus": "not 200 (database unreachable)"
+      },
+      "actual": {
+        "sessionUser": true,
+        "workspacesStatus": 500
+      },
+      "result": "PASS",
+      "note": "KNOWN LIMIT: B's /api/auth/session still reports a user (fails open for a sid it cannot check); data routes fail because they need MongoDB"
+    },
+    {
+      "id": "S7",
+      "description": "after MongoDB recovers, A's queued revocation is written and B rejects the session",
+      "expected": {
+        "sessionUser": false,
+        "workspacesStatus": 401
+      },
+      "actual": {
+        "sessionUser": false,
+        "workspacesStatus": 401
+      },
+      "result": "PASS",
+      "note": ""
+    },
+    {
+      "id": "S8",
+      "description": "a newly started instance C rejects both logged-out sessions",
+      "expected": {
+        "c1": {
+          "sessionUser": false,
+          "workspacesStatus": 401
+        },
+        "c2": {
+          "sessionUser": false,
+          "workspacesStatus": 401
+        }
+      },
+      "actual": {
+        "c1": {
+          "sessionUser": false,
+          "workspacesStatus": 401
+        },
+        "c2": {
+          "sessionUser": false,
+          "workspacesStatus": 401
+        }
+      },
+      "result": "PASS",
+      "note": ""
+    },
+    {
+      "id": "S9",
+      "description": "control: a different, not-logged-out session stays valid on A, B and C",
+      "expected": "all sessionUser true / 200",
+      "actual": {
+        "A": {
+          "sessionUser": true,
+          "workspacesStatus": 200
+        },
+        "B": {
+          "sessionUser": true,
+          "workspacesStatus": 200
+        },
+        "C": {
+          "sessionUser": true,
+          "workspacesStatus": 200
+        }
+      },
+      "result": "PASS",
+      "note": ""
+    },
+    {
+      "id": "S10",
+      "description": "documented limit: logout during an outage on an instance that stops before recovery",
+      "expected": "revocation lost (known limitation) -> B accepts",
+      "actual": {
+        "signOut": {
+          "status": 302,
+          "ms": 5022,
+          "cookieCleared": true
+        },
+        "B": {
+          "sessionUser": true,
+          "workspacesStatus": 200
+        }
+      },
+      "result": "PASS",
+      "note": "CONFIRMED KNOWN LIMIT: the queued revocation was lost with the process; B accepts the stale copy until the token expires"
+    }
+  ]
+}

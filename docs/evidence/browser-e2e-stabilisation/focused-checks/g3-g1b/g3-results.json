@@ -1,0 +1,13 @@
+{
+  "id": "G3",
+  "result": "Passed",
+  "detail": {
+    "errorShown": true,
+    "retryShown": true,
+    "inputEnabled": true,
+    "retryStatus": 200,
+    "answer": "pale violet [1]",
+    "userRows": 1,
+    "errorGoneAfterRetry": true
+  }
+}

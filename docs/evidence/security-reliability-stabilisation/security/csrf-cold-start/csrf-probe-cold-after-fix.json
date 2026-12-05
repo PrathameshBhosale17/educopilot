@@ -1,0 +1,452 @@
+[
+  {
+    "attempt": 1,
+    "loggedIn": true,
+    "shownMessage": null,
+    "finalPath": "/dashboard",
+    "distinctCsrfTokensIssued": 2,
+    "events": [
+      {
+        "at": 60,
+        "dir": "req",
+        "method": "GET",
+        "path": "/login",
+        "cookieNames": []
+      },
+      {
+        "at": 62,
+        "dir": "res",
+        "status": 200,
+        "path": "/login",
+        "setCookie": []
+      },
+      {
+        "at": 3364,
+        "dir": "req",
+        "method": "GET",
+        "path": "/api/auth/session",
+        "cookieNames": []
+      },
+      {
+        "at": 3364,
+        "dir": "res",
+        "status": 200,
+        "path": "/api/auth/session",
+        "setCookie": [
+          {
+            "name": "authjs.csrf-token",
+            "attrs": "Path,HttpOnly,SameSite"
+          },
+          {
+            "name": "authjs.callback-url",
+            "attrs": "Path,HttpOnly,SameSite"
+          }
+        ]
+      },
+      {
+        "at": 3366,
+        "dir": "req",
+        "method": "GET",
+        "path": "/api/auth/providers",
+        "cookieNames": []
+      },
+      {
+        "at": 3367,
+        "dir": "res",
+        "status": 200,
+        "path": "/api/auth/providers",
+        "setCookie": []
+      },
+      {
+        "at": 3415,
+        "dir": "req",
+        "method": "GET",
+        "path": "/api/auth/session",
+        "cookieNames": []
+      },
+      {
+        "at": 3416,
+        "dir": "res",
+        "status": 200,
+        "path": "/api/auth/session",
+        "setCookie": [
+          {
+            "name": "authjs.csrf-token",
+            "attrs": "Path,HttpOnly,SameSite"
+          },
+          {
+            "name": "authjs.callback-url",
+            "attrs": "Path,HttpOnly,SameSite"
+          }
+        ]
+      },
+      {
+        "at": 3417,
+        "dir": "req",
+        "method": "GET",
+        "path": "/api/auth/csrf",
+        "cookieNames": [
+          "authjs.csrf-token",
+          "authjs.callback-url"
+        ]
+      },
+      {
+        "at": 3418,
+        "dir": "res",
+        "status": 200,
+        "path": "/api/auth/csrf",
+        "setCookie": []
+      },
+      {
+        "at": 3435,
+        "dir": "req",
+        "method": "GET",
+        "path": "/api/auth/session",
+        "cookieNames": [
+          "authjs.csrf-token",
+          "authjs.callback-url"
+        ]
+      },
+      {
+        "at": 3436,
+        "dir": "res",
+        "status": 200,
+        "path": "/api/auth/session",
+        "setCookie": []
+      },
+      {
+        "at": 3457,
+        "dir": "req",
+        "method": "POST",
+        "path": "/api/auth/callback/credentials",
+        "cookieNames": [
+          "authjs.callback-url",
+          "authjs.csrf-token"
+        ],
+        "bodyHasCsrfToken": true,
+        "csrfCookieSent": true,
+        "bodyTokenMatchesCookieToken": false,
+        "bodyTokenMatchesAnyIssuedCookie": true
+      },
+      {
+        "at": 3461,
+        "dir": "res",
+        "status": 200,
+        "path": "/api/auth/callback/credentials",
+        "callbackError": "MissingCSRF",
+        "setCookie": []
+      },
+      {
+        "at": 3477,
+        "dir": "req",
+        "method": "GET",
+        "path": "/api/auth/session",
+        "cookieNames": [
+          "authjs.callback-url",
+          "authjs.csrf-token"
+        ]
+      },
+      {
+        "at": 3478,
+        "dir": "res",
+        "status": 200,
+        "path": "/api/auth/session",
+        "setCookie": []
+      },
+      {
+        "at": 3497,
+        "dir": "req",
+        "method": "GET",
+        "path": "/api/auth/session",
+        "cookieNames": [
+          "authjs.callback-url",
+          "authjs.csrf-token"
+        ]
+      },
+      {
+        "at": 3497,
+        "dir": "res",
+        "status": 200,
+        "path": "/api/auth/session",
+        "setCookie": []
+      },
+      {
+        "at": 3514,
+        "dir": "req",
+        "method": "GET",
+        "path": "/api/auth/providers",
+        "cookieNames": [
+          "authjs.callback-url",
+          "authjs.csrf-token"
+        ]
+      },
+      {
+        "at": 3515,
+        "dir": "res",
+        "status": 200,
+        "path": "/api/auth/providers",
+        "setCookie": []
+      },
+      {
+        "at": 3533,
+        "dir": "req",
+        "method": "GET",
+        "path": "/api/auth/csrf",
+        "cookieNames": [
+          "authjs.callback-url",
+          "authjs.csrf-token"
+        ]
+      },
+      {
+        "at": 3534,
+        "dir": "res",
+        "status": 200,
+        "path": "/api/auth/csrf",
+        "setCookie": []
+      },
+      {
+        "at": 3849,
+        "dir": "req",
+        "method": "POST",
+        "path": "/api/auth/callback/credentials",
+        "cookieNames": [
+          "authjs.callback-url",
+          "authjs.csrf-token"
+        ],
+        "bodyHasCsrfToken": true,
+        "csrfCookieSent": true,
+        "bodyTokenMatchesCookieToken": true,
+        "bodyTokenMatchesAnyIssuedCookie": true
+      },
+      {
+        "at": 3854,
+        "dir": "res",
+        "status": 200,
+        "path": "/api/auth/callback/credentials",
+        "setCookie": [
+          {
+            "name": "authjs.callback-url",
+            "attrs": "Path,HttpOnly,SameSite"
+          },
+          {
+            "name": "authjs.session-token",
+            "attrs": "Path,Expires,HttpOnly,SameSite"
+          }
+        ]
+      },
+      {
+        "at": 3880,
+        "dir": "req",
+        "method": "GET",
+        "path": "/api/auth/session",
+        "cookieNames": [
+          "authjs.csrf-token",
+          "authjs.callback-url",
+          "authjs.session-token"
+        ]
+      },
+      {
+        "at": 3881,
+        "dir": "res",
+        "status": 200,
+        "path": "/api/auth/session",
+        "setCookie": [
+          {
+            "name": "authjs.session-token",
+            "attrs": "Path,Expires,HttpOnly,SameSite"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "attempt": 2,
+    "loggedIn": true,
+    "shownMessage": null,
+    "finalPath": "/dashboard",
+    "distinctCsrfTokensIssued": 2,
+    "events": [
+      {
+        "at": 47,
+        "dir": "req",
+        "method": "GET",
+        "path": "/login",
+        "cookieNames": []
+      },
+      {
+        "at": 47,
+        "dir": "res",
+        "status": 200,
+        "path": "/login",
+        "setCookie": []
+      },
+      {
+        "at": 322,
+        "dir": "req",
+        "method": "GET",
+        "path": "/api/auth/session",
+        "cookieNames": []
+      },
+      {
+        "at": 323,
+        "dir": "res",
+        "status": 200,
+        "path": "/api/auth/session",
+        "setCookie": [
+          {
+            "name": "authjs.csrf-token",
+            "attrs": "Path,HttpOnly,SameSite"
+          },
+          {
+            "name": "authjs.callback-url",
+            "attrs": "Path,HttpOnly,SameSite"
+          }
+        ]
+      },
+      {
+        "at": 335,
+        "dir": "req",
+        "method": "GET",
+        "path": "/api/auth/session",
+        "cookieNames": []
+      },
+      {
+        "at": 336,
+        "dir": "res",
+        "status": 200,
+        "path": "/api/auth/session",
+        "setCookie": [
+          {
+            "name": "authjs.csrf-token",
+            "attrs": "Path,HttpOnly,SameSite"
+          },
+          {
+            "name": "authjs.callback-url",
+            "attrs": "Path,HttpOnly,SameSite"
+          }
+        ]
+      },
+      {
+        "at": 349,
+        "dir": "req",
+        "method": "GET",
+        "path": "/api/auth/session",
+        "cookieNames": [
+          "authjs.csrf-token",
+          "authjs.callback-url"
+        ]
+      },
+      {
+        "at": 349,
+        "dir": "res",
+        "status": 200,
+        "path": "/api/auth/session",
+        "setCookie": []
+      },
+      {
+        "at": 364,
+        "dir": "req",
+        "method": "GET",
+        "path": "/api/auth/session",
+        "cookieNames": [
+          "authjs.callback-url",
+          "authjs.csrf-token"
+        ]
+      },
+      {
+        "at": 365,
+        "dir": "res",
+        "status": 200,
+        "path": "/api/auth/session",
+        "setCookie": []
+      },
+      {
+        "at": 416,
+        "dir": "req",
+        "method": "GET",
+        "path": "/api/auth/providers",
+        "cookieNames": [
+          "authjs.callback-url",
+          "authjs.csrf-token"
+        ]
+      },
+      {
+        "at": 417,
+        "dir": "res",
+        "status": 200,
+        "path": "/api/auth/providers",
+        "setCookie": []
+      },
+      {
+        "at": 435,
+        "dir": "req",
+        "method": "GET",
+        "path": "/api/auth/csrf",
+        "cookieNames": [
+          "authjs.callback-url",
+          "authjs.csrf-token"
+        ]
+      },
+      {
+        "at": 436,
+        "dir": "res",
+        "status": 200,
+        "path": "/api/auth/csrf",
+        "setCookie": []
+      },
+      {
+        "at": 693,
+        "dir": "req",
+        "method": "POST",
+        "path": "/api/auth/callback/credentials",
+        "cookieNames": [
+          "authjs.callback-url",
+          "authjs.csrf-token"
+        ],
+        "bodyHasCsrfToken": true,
+        "csrfCookieSent": true,
+        "bodyTokenMatchesCookieToken": true,
+        "bodyTokenMatchesAnyIssuedCookie": true
+      },
+      {
+        "at": 696,
+        "dir": "res",
+        "status": 200,
+        "path": "/api/auth/callback/credentials",
+        "setCookie": [
+          {
+            "name": "authjs.callback-url",
+            "attrs": "Path,HttpOnly,SameSite"
+          },
+          {
+            "name": "authjs.session-token",
+            "attrs": "Path,Expires,HttpOnly,SameSite"
+          }
+        ]
+      },
+      {
+        "at": 734,
+        "dir": "req",
+        "method": "GET",
+        "path": "/api/auth/session",
+        "cookieNames": [
+          "authjs.csrf-token",
+          "authjs.callback-url",
+          "authjs.session-token"
+        ]
+      },
+      {
+        "at": 734,
+        "dir": "res",
+        "status": 200,
+        "path": "/api/auth/session",
+        "setCookie": [
+          {
+            "name": "authjs.session-token",
+            "attrs": "Path,Expires,HttpOnly,SameSite"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,1 @@
+{"phase":1,"mode":"local","persistent":true,"services":{"qdrant":"up","redis":"up"},"limits":{"batch_cap":1000,"top_k_max":50,"vector_size":384,"session_ttl_seconds":1800,"conversation_max_turns":6},"collection":"documents","laya":{"enabled":false,"installed":false,"timeout_seconds":20.0}}

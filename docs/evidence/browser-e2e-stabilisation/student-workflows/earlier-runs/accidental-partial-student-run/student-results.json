@@ -1,0 +1,232 @@
+{
+  "email": "e2e-t7-1795074690052-4a9h@example.test",
+  "workspaces": [
+    "T7 Velmora 1795074690052-4a9h",
+    "T7 Brasko 1795074690052-4a9h"
+  ],
+  "state": {
+    "ws1": "6afeaa94a6329ea1d8741be9",
+    "ws2": "6afeaa95a6329ea1d8741bea"
+  },
+  "checks": [
+    {
+      "id": "A1",
+      "workflow": "Authentication",
+      "check": "Protected page redirects to /login when logged out",
+      "result": "Passed",
+      "detail": {
+        "url": "/login"
+      }
+    },
+    {
+      "id": "A2",
+      "workflow": "Authentication",
+      "check": "Required-field validation shown without submitting",
+      "result": "Passed",
+      "detail": {
+        "messages": [
+          "Name is required.",
+          "Email is required.",
+          "Password is required.",
+          "Please confirm your password."
+        ],
+        "signupPosts": 0
+      }
+    },
+    {
+      "id": "A3",
+      "workflow": "Authentication",
+      "check": "Email format (native), password length and confirmation mismatch validated without a request",
+      "result": "Passed",
+      "detail": {
+        "emailNative": {
+          "valid": false,
+          "message": "Please include an '@' in the email address. 'not-an-email' is missing an '@'."
+        },
+        "messages": [
+          "Password must be at least 8 characters.",
+          "Passwords do not match."
+        ],
+        "signupPosts": 0
+      }
+    },
+    {
+      "id": "A4",
+      "workflow": "Authentication",
+      "check": "Valid sign-up creates the account and reaches the dashboard",
+      "result": "Passed",
+      "detail": {
+        "autoLoginFellBackToLoginForm": false
+      }
+    },
+    {
+      "id": "B1",
+      "workflow": "Workspace",
+      "check": "New user sees an empty-dashboard state",
+      "result": "Passed",
+      "detail": {
+        "text": "Welcome, E2E t7 student\n\nYou don't have any workspaces yet.\n\nCreate Workspace\nYour Workspaces\n\nNo workspaces yet\n\nCreate one for a course or subject to start uploading material."
+      }
+    },
+    {
+      "id": "A5",
+      "workflow": "Authentication",
+      "check": "Session persists across reload",
+      "result": "Passed"
+    },
+    {
+      "id": "A6",
+      "workflow": "Authentication",
+      "check": "Logout ends the session (dashboard redirects to login)",
+      "result": "Passed"
+    },
+    {
+      "id": "A7",
+      "workflow": "Authentication",
+      "check": "Invalid credentials show a friendly error and stay logged out",
+      "result": "Passed",
+      "detail": {
+        "text": "Invalid email or password.\n\nEmail\nPassword\nLog in\n\nDon't have an account? Sign up"
+      }
+    },
+    {
+      "id": "A8",
+      "workflow": "Authentication",
+      "check": "Duplicate email is rejected with a clear message",
+      "result": "Passed"
+    },
+    {
+      "id": "A9",
+      "workflow": "Authentication",
+      "check": "Login rate limit shows a friendly message",
+      "result": "Passed",
+      "detail": {
+        "attempt": 11,
+        "text": "Too many sign-in attempts. Please wait a few minutes and try again.\n\nEmail\nPassword\nLog in\n\nDon't have an account? Sign up"
+      }
+    },
+    {
+      "id": "A10",
+      "workflow": "Authentication",
+      "check": "Valid login after failed attempts on a different email still works",
+      "result": "Passed"
+    },
+    {
+      "id": "B2",
+      "workflow": "Workspace",
+      "check": "Two workspaces created and listed (after reload)",
+      "result": "Passed"
+    },
+    {
+      "id": "B3",
+      "workflow": "Workspace",
+      "check": "Empty workspace shows empty materials and an empty chat state",
+      "result": "Passed",
+      "detail": {
+        "excerpt": "Back to Workspaces\nT7 Velmora 1795074690052-4a9h\n\nYour learning workspace\n\nE2E t7 student\n\nCurrent Lesson\n\nNo lesson video yet\n\nUpload an MP4 or add a YouTube video to start learning.\n\nAI Tutor\nGood connection\nNew chat\nUsing all workspace materials\n\nAsk your AI tutor\n\nAsk questions about your uploaded course material and learn faster.\n\nExplain this simply\nSummarize the material\nKey concepts\nExam q"
+      }
+    },
+    {
+      "id": "B4",
+      "workflow": "Workspace",
+      "check": "Workspace switcher opens the other workspace",
+      "result": "Passed",
+      "detail": {
+        "from": "ws1",
+        "to": "ws2"
+      }
+    },
+    {
+      "id": "B5",
+      "workflow": "Workspace",
+      "check": "Workspace page persists across reload",
+      "result": "Passed"
+    },
+    {
+      "id": "B6",
+      "workflow": "Workspace",
+      "check": "Unknown workspace shows a not-found page (no crash)",
+      "result": "Passed"
+    }
+  ],
+  "consoleErrors": [
+    {
+      "at": "2026-11-19T07:51:36.318Z",
+      "page": "desktop",
+      "text": "Failed to load resource: the server responded with a status of 409 (Conflict)"
+    },
+    {
+      "at": "2026-11-19T07:51:51.058Z",
+      "page": "desktop",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+  ],
+  "failedRequests": [
+    {
+      "at": "2026-11-19T07:51:33.473Z",
+      "method": "GET",
+      "path": "/api/network-check",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:51:33.753Z",
+      "method": "GET",
+      "path": "/api/network-check",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:51:36.318Z",
+      "method": "POST",
+      "path": "/api/auth/signup",
+      "status": 409
+    },
+    {
+      "at": "2026-11-19T07:51:47.780Z",
+      "method": "GET",
+      "path": "/api/network-check",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:51:47.972Z",
+      "method": "GET",
+      "path": "/api/network-check",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:51:48.668Z",
+      "method": "GET",
+      "path": "/api/network-check",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:51:49.300Z",
+      "method": "GET",
+      "path": "/api/network-check",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:51:49.532Z",
+      "method": "GET",
+      "path": "/api/network-check",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:51:50.664Z",
+      "method": "GET",
+      "path": "/api/network-check",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:51:51.051Z",
+      "method": "GET",
+      "path": "/workspace/000000000000000000000000",
+      "status": 404
+    },
+    {
+      "at": "2026-11-19T07:51:51.548Z",
+      "method": "GET",
+      "path": "/api/network-check",
+      "status": "net::ERR_ABORTED"
+    }
+  ]
+}

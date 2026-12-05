@@ -1,0 +1,178 @@
+{
+ "pdf": {
+  "halvren": {
+   "file": "halvren-basin-notes.pdf",
+   "title": "Halvren Basin Water Management - Course Notes",
+   "lang": "en",
+   "scanned": false,
+   "sha256": "d0efce0469861d6945c9737a8d0404b755c6c1dcdb19dc2cfd27c60d93c71ab4",
+   "bytes": 28255,
+   "pages": 3,
+   "extract_error": null
+  },
+  "korrin": {
+   "file": "korrin-dam-bulletin-2024.pdf",
+   "title": "Korrin Dam Safety Bulletin 2024",
+   "lang": "en",
+   "scanned": false,
+   "sha256": "ddabc12c8d797f5d17e6b0c6d25b706a10b12574835e41c1485e9c2d19bf5405",
+   "bytes": 21648,
+   "pages": 1,
+   "extract_error": null
+  },
+  "brightwater": {
+   "file": "brightwater-orchard-handbook.pdf",
+   "title": "Brightwater Orchard Cooperative - Member Handbook",
+   "lang": "en",
+   "scanned": false,
+   "sha256": "99933061616fecfaa89530dac905b491a48bb0d42f25a0df2bc478006d885526",
+   "bytes": 21929,
+   "pages": 1,
+   "extract_error": null
+  },
+  "tarangpur": {
+   "file": "tarangpur-saur-notes-hi.pdf",
+   "title": "तरंगपुर सौर सहकारी समिति - पाठ्य नोट्स",
+   "lang": "hi",
+   "scanned": false,
+   "sha256": "8be14f853de57f06740fc10a00404d7e83ee6981d3382e9da9880d5f76066908",
+   "bytes": 32571,
+   "pages": 2,
+   "extract_error": null
+  },
+  "velgaon": {
+   "file": "velgaon-madhmashi-notes-mr.pdf",
+   "title": "वेलगाव मधमाशी पालन केंद्र - अभ्यास टिपणे",
+   "lang": "mr",
+   "scanned": false,
+   "sha256": "834fb6f8fef9ff050fd1d5b1005fbc327e38bd23aaddb7e91ca76f98f669dac3",
+   "bytes": 33032,
+   "pages": 2,
+   "extract_error": null
+  },
+  "nilpur": {
+   "file": "nilpur-matsya-notes-bn.pdf",
+   "title": "নীলপুর মৎস্য চাষ সমবায় - পাঠ্য নোট",
+   "lang": "bn",
+   "scanned": false,
+   "sha256": "b071f3b81b873bcb52713defb007d6cc9460d063ce588ef8a7cc418834ee74f0",
+   "bytes": 28465,
+   "pages": 1,
+   "extract_error": null
+  },
+  "semmalai": {
+   "file": "semmalai-theyilai-notes-ta.pdf",
+   "title": "செம்மலை தேயிலைத் தோட்டம் - பாடக் குறிப்புகள்",
+   "lang": "ta",
+   "scanned": false,
+   "sha256": "0135f60d3789c59aeb47d5e87ec9967495c4c738e4d1856e5feed54cf299bb18",
+   "bytes": 32161,
+   "pages": 1,
+   "extract_error": null
+  },
+  "lunaria": {
+   "file": "lunaria-cacao-apuntes-es.pdf",
+   "title": "Cooperativa Lunaria de Cacao - Apuntes del curso",
+   "lang": "es",
+   "scanned": false,
+   "sha256": "38385b1208308abd49bb53e53c23ea18f18562022737e5ab534afa90c6b28b44",
+   "bytes": 21820,
+   "pages": 1,
+   "extract_error": null
+  },
+  "orvane_scan": {
+   "file": "orvane-lighthouse-scanned.pdf",
+   "title": "Orvane Point Lighthouse - Field Notes (scanned)",
+   "lang": "en",
+   "scanned": true,
+   "sha256": "397e8d3788aca4ccb899e12f05d408f9ee3efcb352a5ac4f646b849414526b38",
+   "bytes": 99025,
+   "pages": 1,
+   "extract_error": "no_text"
+  },
+  "himgiri_scan": {
+   "file": "himgiri-varsha-scanned-hi.pdf",
+   "title": "हिमगिरि वर्षा मापन केंद्र - क्षेत्र नोट्स (स्कैन)",
+   "lang": "hi",
+   "scanned": true,
+   "sha256": "3c6a29d454be2890cb1134fa67179af07a630eef0db99156a78bb5ba8149b158",
+   "bytes": 97520,
+   "pages": 1,
+   "extract_error": "no_text"
+  }
+ },
+ "youtube": {
+  "yt_en_deadlock": {
+   "video": "J8n1d6vAQj8",
+   "chosen_track": "en",
+   "segments": 259,
+   "sha256": "944d4691455c2765392fc6648e77a2d418221e4253a7255dbc2a628759776cea",
+   "duration_s": 743.5,
+   "error": null,
+   "declared_captions": "en auto-generated",
+   "fetch_s": 0.0,
+   "mode": "replay"
+  },
+  "yt_en_vaccine": {
+   "video": "rb7TVW77ZCs",
+   "chosen_track": "en",
+   "segments": 77,
+   "sha256": "9f39a61aff6326ad6f0dd8fbd46bfdc41004254b31e8b568bf66bdd38de296f6",
+   "duration_s": 259.6,
+   "error": null,
+   "declared_captions": "en manual",
+   "fetch_s": 0.0,
+   "mode": "replay"
+  },
+  "yt_hi_oop": {
+   "video": "bSrm9RXwBaI",
+   "chosen_track": "hi",
+   "segments": 1479,
+   "sha256": "78b09d13401982fa1907270d2e622ad4feb8528efc0361d983c58d241e6bd5f6",
+   "duration_s": 3986.8,
+   "error": null,
+   "declared_captions": "hi auto-generated",
+   "fetch_s": 0.0,
+   "mode": "replay"
+  },
+  "yt_mr_photo": {
+   "video": "zC9fhDybx78",
+   "chosen_track": "mr",
+   "segments": 37,
+   "sha256": "11ddf01aeea8fd4dea2a292f5872d3933b566226eaa88d8a6b97d4c75bad5b42",
+   "duration_s": 106.2,
+   "error": null,
+   "declared_captions": "mr auto-generated",
+   "fetch_s": 0.0,
+   "mode": "replay"
+  },
+  "yt_xlat_deadlock": {
+   "video": "l39OwDdYfHo",
+   "chosen_track": "en-US",
+   "segments": 147,
+   "sha256": "25eb9bb71055e5df3437bc1b56cef387d54f1f3ca909e3a93aab13674b2744d3",
+   "duration_s": 335.6,
+   "error": null,
+   "declared_captions": "en-US auto (translated from spoken Hindi)",
+   "fetch_s": 0.0,
+   "mode": "replay"
+  },
+  "yt_ta_photo": {
+   "video": "1Ii5fAysWuY",
+   "chosen_track": "hi",
+   "segments": 172,
+   "sha256": "bf167431fa5155169b21b0e87e247f50f9f5944e5d08980d54c05b0b1755e885",
+   "duration_s": 949.5,
+   "error": null,
+   "declared_captions": "hi auto-generated (garbage for Tamil speech)",
+   "fetch_s": 0.0,
+   "mode": "replay"
+  },
+  "yt_unavailable": {
+   "video": "kBdIM6hNDAE",
+   "error": "no_text",
+   "declared_captions": null,
+   "mode": "replay"
+  }
+ }
+}

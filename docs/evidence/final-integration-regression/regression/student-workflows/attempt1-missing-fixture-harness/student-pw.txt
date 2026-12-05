@@ -1,0 +1,57 @@
+
+Running 9 tests using 1 worker
+
+Passed        A1 Protected page redirects to /login when logged out
+Passed        A2 Required-field validation shown without submitting
+Passed        A3 Email format (native), password length and confirmation mismatch validated without a request
+Passed        A4 Valid sign-up creates the account and reaches the dashboard
+Passed        B1 New user sees an empty-dashboard state
+Passed        A5 Session persists across reload
+Passed        A6 Logout ends the session (dashboard redirects to login)
+Passed        A7 Invalid credentials show a friendly error and stay logged out
+Passed        A8 Duplicate email is rejected with a clear message
+Passed        A9 Login rate limit shows a friendly message
+Passed        A10 Valid login after failed attempts on a different email still works
+  ✓  1 [chromium] › <SCRATCH>\t9\e2e\student.spec.ts:122:5 › A. Authentication (15.3s)
+Passed        B2 Two workspaces created and listed (after reload)
+Passed        B3 Empty workspace shows empty materials and an empty chat state
+Passed        B4 Workspace switcher opens the other workspace
+Passed        B5 Workspace page persists across reload
+Passed        B6 Unknown workspace shows a not-found page (no crash)
+  ✓  2 [chromium] › <SCRATCH>\t9\e2e\student.spec.ts:196:5 › B. Workspaces (4.9s)
+Passed        C1 Two valid PDFs upload, show progress, and reach Ready
+Passed        C2 Uploading the same file again reuses the existing record (Task 8 dedupe)
+  ✘  3 [chromium] › <SCRATCH>\t9\e2e\student.spec.ts:225:5 › C. PDF ingestion (6.0s)
+  -  4 [chromium] › <SCRATCH>\t9\e2e\student.spec.ts:325:5 › D. YouTube ingestion
+  -  5 [chromium] › <SCRATCH>\t9\e2e\student.spec.ts:368:5 › E/F/G. Chat, citations and streaming
+  -  6 [chromium] › <SCRATCH>\t9\e2e\student.spec.ts:487:5 › H. Conversation history
+  -  7 [chromium] › <SCRATCH>\t9\e2e\student.spec.ts:524:5 › I. Deletion
+  -  8 [chromium] › <SCRATCH>\t9\e2e\student.spec.ts:550:5 › U. UI, responsive and accessibility basics
+  -  9 [chromium] › <SCRATCH>\t9\e2e\student.spec.ts:610:5 › A11. Sign-up rate limit (last: blocks further sign-ups for this email)
+
+
+  1) [chromium] › <SCRATCH>\t9\e2e\student.spec.ts:225:5 › C. PDF ingestion 
+
+    Error: ENOENT: no such file or directory, stat '<SCRATCH>\t9\fixtures\notes.txt'
+
+      262 |     page.on("request", onReq);
+      263 |     const d = await addMaterialDialog();
+    > 264 |     await d.locator('input[type="file"]').setInputFiles(path.join(FIX, file));
+          |     ^
+      265 |     await d.getByRole("button", { name: "Add Material" }).click().catch(() => undefined);
+      266 |     await page.waitForTimeout(800);
+      267 |     const msg = await page.getByText(re).count();
+        at <SCRATCH>\t9\e2e\student.spec.ts:264:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    <SCRATCH>\t9\run\pw-output\student-C-PDF-ingestion-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: <SCRATCH>\t9\run\pw-output\student-C-PDF-ingestion-chromium\error-context.md
+
+    Error Context: <SCRATCH>\t9\run\pw-output\student-C-PDF-ingestion-chromium\error-context.md
+
+  1 failed
+    [chromium] › <SCRATCH>\t9\e2e\student.spec.ts:225:5 › C. PDF ingestion 
+  6 did not run
+  2 passed (27.7s)

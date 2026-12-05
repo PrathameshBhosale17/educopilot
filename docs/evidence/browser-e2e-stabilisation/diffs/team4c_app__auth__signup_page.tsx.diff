@@ -1,0 +1,29 @@
+--- a/team4c/app/(auth)/signup/page.tsx (before Task 7)
++++ b/team4c/app/(auth)/signup/page.tsx
+@@ -11,6 +11,7 @@
+ import { Input } from "@/components/ui/input";
+ import { Label } from "@/components/ui/label";
+ import { PasswordInput } from "@/components/shared/password-input";
++import { validateSignupInput } from "@/lib/validation";
+ 
+ interface FieldErrors {
+   name?: string;
+@@ -33,6 +34,18 @@
+     event.preventDefault();
+     setErrors({});
+     setFormError(null);
++
++    // Task 7: validate in the browser first, with the same pure function the
++    // API uses. Previously every empty or mistyped form was sent, and the API
++    // takes a sign-up rate-limit token before validating (5 per email and 10
++    // per IP per hour), so a student correcting typos could be locked out of
++    // signing up. The API still validates and rate-limits every request it gets.
++    const check = validateSignupInput({ name, email, password, confirmPassword });
++    if (!check.valid) {
++      setErrors(check.errors);
++      return;
++    }
++
+     setIsSubmitting(true);
+ 
+     try {

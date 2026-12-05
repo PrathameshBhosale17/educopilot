@@ -1,0 +1,7 @@
+
+Running 1 test using 1 worker
+
+user A: signup landed on /login (known Auth.js MissingCSRF); logging in
+  ✓  1 [chromium] › <SCRATCH>\task5\e2e\isolation.spec.ts:137:5 › workspace isolation — two users (1.3m)
+
+  1 passed (1.3m)

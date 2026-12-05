@@ -1,0 +1,7 @@
+
+Running 2 tests using 1 worker
+
+  ✓  1 [chromium] › <SCRATCH>\task7\e2e\g3.spec.ts:17:5 › G3 chat error and retry (10.5s)
+  ✓  2 [chromium] › <SCRATCH>\task7\e2e\g3.spec.ts:50:5 › G1b draft streaming (11.7s)
+
+  2 passed (22.9s)

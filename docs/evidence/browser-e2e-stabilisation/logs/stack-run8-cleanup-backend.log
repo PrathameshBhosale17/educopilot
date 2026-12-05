@@ -1,0 +1,28 @@
+INFO:     Started server process [35284]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+INFO:     127.0.0.1:51124 - "GET /api/v1/foundation HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56584 - "DELETE /v1/documents/6afeb1f5bd09316eaf4fcfa3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56584 - "DELETE /v1/documents/6afeb1fdbd09316eaf4fcfa6 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56584 - "DELETE /v1/documents/6afeb208bd09316eaf4fcfa8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56584 - "DELETE /v1/documents/6afeb21abd09316eaf4fcfa9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56584 - "DELETE /v1/documents/6afeb3eed76181d45c8b68e2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56584 - "DELETE /v1/documents/6afeb3f8d76181d45c8b68e5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56584 - "DELETE /v1/documents/6afeb402d76181d45c8b68e7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56584 - "DELETE /v1/documents/6afeb41ed76181d45c8b68e8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56584 - "DELETE /v1/documents/6afeb592afbb21e03e3b8c97 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56584 - "DELETE /v1/documents/6afeb59dafbb21e03e3b8c9a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56584 - "DELETE /v1/documents/6afeb5aaafbb21e03e3b8c9c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56584 - "DELETE /v1/documents/6afeb5c4afbb21e03e3b8c9f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56584 - "DELETE /v1/documents/6afea78a398a30ef4b5991e8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56584 - "DELETE /v1/documents/6afea77a398a30ef4b5991e4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56584 - "DELETE /v1/documents/6afea77e398a30ef4b5991e5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56584 - "DELETE /v1/documents/6afea77f398a30ef4b5991e6 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56584 - "DELETE /v1/documents/6afea785398a30ef4b5991e7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56584 - "DELETE /v1/documents/6afea78d398a30ef4b5991e9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56584 - "DELETE /v1/documents/6afea7a2398a30ef4b5991ea HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56584 - "DELETE /v1/documents/6afea97fa6329ea1d8741bcc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56584 - "DELETE /v1/documents/6afea989a6329ea1d8741bcf HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56584 - "DELETE /v1/documents/6afea992a6329ea1d8741bd1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56584 - "DELETE /v1/documents/6afea9a4a6329ea1d8741bd2 HTTP/1.1" 200 OK

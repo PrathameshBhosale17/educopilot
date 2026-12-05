@@ -1,0 +1,323 @@
+[
+  {
+    "area": "query",
+    "check": "realTeamB.query response matches TeamBQueryResponse",
+    "result": "Passed",
+    "detail": {
+      "attributions": 3,
+      "problems": [],
+      "retrieval_metadata": {
+        "chunks_retrieved": 5,
+        "grounded": true,
+        "model": "llama3:latest",
+        "search_mode": "hybrid"
+      }
+    }
+  },
+  {
+    "area": "query",
+    "check": "PDF attributions point to this workspace's PDFs with page numbers",
+    "result": "Passed",
+    "detail": [
+      {
+        "doc": "pdf",
+        "page": 2
+      },
+      {
+        "doc": "dup",
+        "page": 1
+      },
+      {
+        "doc": "pdf",
+        "page": 1
+      }
+    ]
+  },
+  {
+    "area": "query",
+    "check": "raw /api/v1/query top-level keys exactly {answer, session_id, source_attributions, retrieval_metadata}",
+    "result": "Passed",
+    "detail": {
+      "status": 200,
+      "keys": [
+        "answer",
+        "session_id",
+        "source_attributions",
+        "retrieval_metadata"
+      ],
+      "retrieval_metadata_keys": [
+        "chunks_retrieved",
+        "grounded",
+        "model",
+        "search_mode"
+      ]
+    }
+  },
+  {
+    "area": "query",
+    "check": "document_ids subset honoured (only the selected PDF cited)",
+    "result": "Passed"
+  },
+  {
+    "area": "query",
+    "check": "YouTube attributions carry start/end timestamps and no page_number",
+    "result": "Passed",
+    "detail": [
+      {
+        "start": 1035.47,
+        "end": 1047.3799999999999
+      },
+      {
+        "start": 3338.859,
+        "end": 3353.859
+      },
+      {
+        "start": 1026.08,
+        "end": 1037.81
+      },
+      {
+        "start": 1054.31,
+        "end": 1067.54
+      }
+    ]
+  },
+  {
+    "area": "stream",
+    "check": "NDJSON stream: deltas then exactly one terminal done; all lines pass classifyTeamBStreamEvent",
+    "result": "Passed",
+    "detail": {
+      "status": 200,
+      "contentType": "application/x-ndjson",
+      "events": 4,
+      "deltas": 3,
+      "last": "done",
+      "protocolErrors": [],
+      "dProblems": [],
+      "doneKeys": [
+        "answer",
+        "retrieval_metadata",
+        "session_id",
+        "source_attributions",
+        "type"
+      ]
+    }
+  },
+  {
+    "area": "stream",
+    "check": "concatenated delta text equals done.answer",
+    "result": "Passed",
+    "detail": {
+      "deltaChars": 80,
+      "doneChars": 80
+    }
+  },
+  {
+    "area": "stream",
+    "check": "realTeamB.queryStream yields delta... done",
+    "result": "Passed",
+    "detail": {
+      "types": [
+        "delta",
+        "done"
+      ],
+      "count": 3
+    }
+  },
+  {
+    "area": "stream",
+    "check": "client abort mid-stream ends cleanly; backend serves the next request",
+    "result": "Passed",
+    "detail": {
+      "aborted": "AbortError",
+      "eventsBeforeAbort": 2
+    }
+  },
+  {
+    "area": "sessions",
+    "check": "hasSession / seedSession / deleteSession contract (and workspace-scoped)",
+    "result": "Passed",
+    "detail": {
+      "before": false,
+      "seed": {
+        "session_id": "1b919b05-1d38-46dd-afe0-32ae94c2d4aa",
+        "seeded": true,
+        "turn_count": 1
+      },
+      "afterSeed": true,
+      "otherWorkspaceSees": false,
+      "deleted": true,
+      "afterDel": false
+    }
+  },
+  {
+    "area": "sessions",
+    "check": "live conversation's backend session existed and was dropped (to test restoration in phase 2)",
+    "result": "Passed",
+    "detail": {
+      "had": true,
+      "dropped": true
+    }
+  },
+  {
+    "area": "errors",
+    "check": "query without token -> 401 with the {error:{code,message}} envelope, no internals",
+    "result": "Passed",
+    "detail": {
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "unauthorized",
+          "message": "Missing or invalid service credentials."
+        }
+      }
+    }
+  },
+  {
+    "area": "errors",
+    "check": "query with an ingestion-audience token -> 403 with the {error:{code,message}} envelope, no internals",
+    "result": "Passed",
+    "detail": {
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "forbidden",
+          "message": "These service credentials are not allowed to use this operation."
+        }
+      }
+    }
+  },
+  {
+    "area": "errors",
+    "check": "query with an unknown field -> 422 with the {error:{code,message}} envelope, no internals",
+    "result": "Passed",
+    "detail": {
+      "status": 422,
+      "body": {
+        "error": {
+          "code": "invalid_request",
+          "message": "The request is invalid.",
+          "fields": [
+            "body.extra"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "area": "errors",
+    "check": "query with non-UUIDv4 session_id -> 422 with the {error:{code,message}} envelope, no internals",
+    "result": "Failed",
+    "detail": {
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "unauthorized",
+          "message": "Missing or invalid service credentials."
+        }
+      }
+    }
+  },
+  {
+    "area": "errors",
+    "check": "query with collection_filter (not allowed) -> 422 with the {error:{code,message}} envelope, no internals",
+    "result": "Failed",
+    "detail": {
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "unauthorized",
+          "message": "Missing or invalid service credentials."
+        }
+      }
+    }
+  },
+  {
+    "area": "errors",
+    "check": "ingest without token -> 401 with the {error:{code,message}} envelope, no internals",
+    "result": "Passed",
+    "detail": {
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "unauthorized",
+          "message": "Missing or invalid service credentials."
+        }
+      }
+    }
+  },
+  {
+    "area": "errors",
+    "check": "ingest with a query-audience token -> 403 with the {error:{code,message}} envelope, no internals",
+    "result": "Passed",
+    "detail": {
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "forbidden",
+          "message": "These service credentials are not allowed to use this operation."
+        }
+      }
+    }
+  },
+  {
+    "area": "errors",
+    "check": "ingest file_type mp4 -> 422 with the {error:{code,message}} envelope, no internals",
+    "result": "Passed",
+    "detail": {
+      "status": 422,
+      "body": {
+        "error": {
+          "code": "unsupported_type",
+          "message": "The file type is not supported."
+        }
+      }
+    }
+  },
+  {
+    "area": "errors",
+    "check": "ingest from a non-allow-listed origin -> 422 with the {error:{code,message}} envelope, no internals",
+    "result": "Passed",
+    "detail": {
+      "status": 422,
+      "body": {
+        "error": {
+          "code": "invalid_request",
+          "message": "The request is invalid."
+        }
+      }
+    }
+  },
+  {
+    "area": "errors",
+    "check": "unknown ingest job -> 404 with the {error:{code,message}} envelope, no internals",
+    "result": "Passed",
+    "detail": {
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "not_found",
+          "message": "The requested resource was not found."
+        }
+      }
+    }
+  },
+  {
+    "area": "errors",
+    "check": "seed with an invalid role -> 422 with the {error:{code,message}} envelope, no internals",
+    "result": "Passed",
+    "detail": {
+      "status": 422,
+      "body": {
+        "error": {
+          "code": "invalid_request",
+          "message": "The request is invalid."
+        }
+      }
+    }
+  },
+  {
+    "area": "ingest",
+    "check": "realTeamA.deleteDocument is idempotent for an unknown document",
+    "result": "Passed"
+  }
+]

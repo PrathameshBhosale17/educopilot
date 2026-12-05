@@ -1,0 +1,86 @@
+{
+  "at": "2026-11-19T11:34:16.297Z",
+  "probeDatabase": "t9_index_probe_1795088056297",
+  "realIndex": {
+    "v": 2,
+    "key": {
+      "workspaceId": 1,
+      "contentSha256": 1
+    },
+    "name": "workspace_content_sha256_unique",
+    "unique": true,
+    "partialFilterExpression": {
+      "contentSha256": {
+        "$type": "string"
+      }
+    }
+  },
+  "cases": [
+    {
+      "label": "first (w1, h)",
+      "inserted": true,
+      "errorCode": null,
+      "expected": "inserted",
+      "pass": true
+    },
+    {
+      "label": "duplicate (w1, h)",
+      "inserted": false,
+      "errorCode": 11000,
+      "expected": "rejected (11000)",
+      "pass": true
+    },
+    {
+      "label": "same hash, other workspace (w2, h)",
+      "inserted": true,
+      "errorCode": null,
+      "expected": "inserted",
+      "pass": true
+    },
+    {
+      "label": "other hash, same workspace (w1, h2)",
+      "inserted": true,
+      "errorCode": null,
+      "expected": "inserted",
+      "pass": true
+    },
+    {
+      "label": "no hash field #1 (w1) — e.g. YouTube / legacy",
+      "inserted": true,
+      "errorCode": null,
+      "expected": "inserted",
+      "pass": true
+    },
+    {
+      "label": "no hash field #2 (w1)",
+      "inserted": true,
+      "errorCode": null,
+      "expected": "inserted",
+      "pass": true
+    },
+    {
+      "label": "hash null #1 (w1) — not a string, outside the partial filter",
+      "inserted": true,
+      "errorCode": null,
+      "expected": "inserted",
+      "pass": true
+    },
+    {
+      "label": "hash null #2 (w1)",
+      "inserted": true,
+      "errorCode": null,
+      "expected": "inserted",
+      "pass": true
+    },
+    {
+      "label": "re-insert (w1, h) after delete",
+      "inserted": true,
+      "errorCode": null,
+      "expected": "inserted",
+      "pass": true
+    }
+  ],
+  "explainUsesIndex": false,
+  "probeDatabaseDropped": true,
+  "allPass": true
+}

@@ -1,0 +1,9 @@
+{
+  "id": "B6",
+  "result": "Passed",
+  "detail": {
+    "apiStatus": 404,
+    "notFoundShown": true,
+    "switcherLabel": "Workspaces"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "invalid_non_youtube": {
+    "url": "https://vimeo.com/123456",
+    "seconds": 1.409,
+    "api": {
+      "status": 400,
+      "body": {
+        "error": "Enter a valid YouTube video URL starting with https:// (e.g. https://www.youtube.com/watch?v=... or https://youtu.be/...)."
+      }
+    },
+    "dialogOpen": true,
+    "dialogText": "Add course material Upload a PDF or link a YouTube video. Upload PDF Add YouTube URL YouTube URL Enter a valid YouTube video URL starting with https:// (e.g. https://www.youtube.com/watch?v=... or https://youtu.be/...). Add Material Close",
+    "toasts": []
+  },
+  "invalid_playlist": {
+    "url": "https://www.youtube.com/playlist?list=PL123",
+    "seconds": 1.41,
+    "api": {
+      "status": 400,
+      "body": {
+        "error": "Enter a valid YouTube video URL starting with https:// (e.g. https://www.youtube.com/watch?v=... or https://youtu.be/...)."
+      }
+    },
+    "dialogOpen": true,
+    "dialogText": "Add course material Upload a PDF or link a YouTube video. Upload PDF Add YouTube URL YouTube URL Enter a valid YouTube video URL starting with https:// (e.g. https://www.youtube.com/watch?v=... or https://youtu.be/...). Add Material Close",
+    "toasts": []
+  },
+  "fe_ok_be_refused_http": {
+    "url": "http://www.youtube.com/watch?v=bSrm9RXwBaI",
+    "seconds": 1.434,
+    "api": {
+      "status": 400,
+      "body": {
+        "error": "Enter a valid YouTube video URL starting with https:// (e.g. https://www.youtube.com/watch?v=... or https://youtu.be/...)."
+      }
+    },
+    "dialogOpen": true,
+    "dialogText": "Add course material Upload a PDF or link a YouTube video. Upload PDF Add YouTube URL YouTube URL Enter a valid YouTube video URL starting with https:// (e.g. https://www.youtube.com/watch?v=... or https://youtu.be/...). Add Material Close",
+    "toasts": []
+  },
+  "fe_ok_be_refused_short_id": {
+    "url": "https://youtu.be/abcdefgh",
+    "seconds": 1.424,
+    "api": {
+      "status": 400,
+      "body": {
+        "error": "Enter a valid YouTube video URL starting with https:// (e.g. https://www.youtube.com/watch?v=... or https://youtu.be/...)."
+      }
+    },
+    "dialogOpen": true,
+    "dialogText": "Add course material Upload a PDF or link a YouTube video. Upload PDF Add YouTube URL YouTube URL Enter a valid YouTube video URL starting with https:// (e.g. https://www.youtube.com/watch?v=... or https://youtu.be/...). Add Material Close",
+    "toasts": []
+  },
+  "unavailable_video": {
+    "url": "https://www.youtube.com/watch?v=00000000000",
+    "seconds": 1.976,
+    "api": {
+      "status": 201,
+      "body": {
+        "id": "6afe982f334875f9128d815a",
+        "originalName": "https://www.youtube.com/watch?v=00000000000",
+        "type": "youtube_url",
+        "status": "failed",
+        "processingError": "This YouTube video could not be processed. It may be private, unavailable, or have no captions. Please check the link or try another video.",
+        "storageUrl": "https://www.youtube.com/watch?v=00000000000",
+        "createdAt": "2026-11-19T06:33:19.607Z",
+        "sizeBytes": null
+      }
+    },
+    "dialogOpen": false,
+    "dialogText": null,
+    "toasts": [
+      "Link saved, but processing failed This YouTube video could not be processed. It may be private, unavailable, or have no captions. Please check the link or try another video."
+    ]
+  },
+  "materialsAfter": [
+    {
+      "id": "6afe982f334875f9128d815a",
+      "originalName": "https://www.youtube.com/watch?v=00000000000",
+      "type": "youtube_url",
+      "status": "failed",
+      "processingError": "This YouTube video could not be processed. It may be private, unavailable, or have no captions. Please check the link or try another video.",
+      "storageUrl": "https://www.youtube.com/watch?v=00000000000",
+      "createdAt": "2026-11-19T06:33:19.607Z",
+      "sizeBytes": null
+    }
+  ],
+  "materialsPanelText": "Back to Workspaces T4 YT failures 1795069989006 Your learning workspace E2E t4fail Current Lesson No lesson video yet Upload an MP4 or add a YouTube video to start learning. AI Tutor Good connection New chat New conversation Nov 19, 12:03 PM Using all workspace materials Ask your AI tutor Ask questions about your uploaded course material and learn faster. Explain this simply Summarize the material Key concepts Exam questions Explain with an example Compare two concepts Send Learning Materials Add Material https://www.youtube.com/watch?v=00000000000 Failed YouTube Nov 19, 2026 This YouTube video could not be processed. It may be private, unavailable, or have no captions. Please check the link or try another video. Retry Delete"
+}

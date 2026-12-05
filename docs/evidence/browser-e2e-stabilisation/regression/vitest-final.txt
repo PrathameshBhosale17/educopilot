@@ -1,0 +1,9 @@
+
+ RUN  v4.1.11 D:/Accion-Project/integration/team4c
+
+
+ Test Files  85 passed (85)
+      Tests  1078 passed (1078)
+   Start at  14:15:09
+   Duration  29.60s (transform 6.69s, setup 70.19s, import 42.96s, tests 54.65s, environment 232.24s)
+

@@ -1,0 +1,177 @@
+{
+  "_comment": "Canonical source text of every synthetic evaluation PDF. All organisations, people and numbers are FICTIONAL, so a correct answer can only come from the document (not from model prior knowledge). build_fixtures.mjs renders these pages to PDF with Chromium; scanned=true documents are rasterised to image-only PDFs (no text layer). Ground truth in dataset.py is validated against both this text and the text the production extractor recovers from the PDF.",
+  "documents": [
+    {
+      "id": "en_halvren",
+      "file": "halvren-basin-notes.pdf",
+      "title": "Halvren Basin Water Management - Course Notes",
+      "lang": "en",
+      "scanned": false,
+      "pages": [
+        [
+          "Halvren Basin Water Management - Course Notes",
+          "1. Introduction",
+          "The Halvren Basin covers 4,820 square kilometres. Its main river, the Tessaly River, is fed by three tributaries: the Orvik, the Mennet and the Calder.",
+          "The Halvren Basin Water Authority was founded in 1962 by the engineer Ilse Varnholt. The authority manages storage, irrigation and conservation for the whole basin."
+        ],
+        [
+          "2. Storage",
+          "The Korrin Dam was completed in 1978. According to its original design, the reservoir holds 2.3 billion cubic metres of water.",
+          "The spillway uses a stepped cascade design: water flows down a series of concrete steps, which dissipates its energy before it reaches the river bed.",
+          "The reservoir level is kept between 212 and 238 metres above sea level. When the level rises above 236 metres, the authority issues an amber alert. Above 238 metres it issues a red alert and begins a controlled release."
+        ],
+        [
+          "3. Irrigation and conservation",
+          "The Saltmere Canal distributes water to 41 villages. Between 2005 and 2015, drip irrigation reduced agricultural water use in the basin by 37 percent.",
+          "The authority follows three conservation principles: first, capture monsoon runoff; second, recharge groundwater through percolation ponds; third, price water by volume for industrial users.",
+          "A percolation pond is a shallow pond that holds rainwater long enough for it to soak into the ground and recharge the aquifer below.",
+          "Farmers receive the first 500 cubic metres of water per hectare free of charge each season."
+        ]
+      ]
+    },
+    {
+      "id": "en_korrin_bulletin",
+      "file": "korrin-dam-bulletin-2024.pdf",
+      "title": "Korrin Dam Safety Bulletin 2024",
+      "lang": "en",
+      "scanned": false,
+      "pages": [
+        [
+          "Korrin Dam Safety Bulletin - 2024",
+          "A sediment survey completed in 2023 found that silt has reduced the usable capacity of the Korrin Dam reservoir to 2.1 billion cubic metres. Earlier course materials list the original design capacity.",
+          "The chief dam inspector, Tomas Erlund, now carries out structural inspections every six months instead of once a year.",
+          "The amber alert level is unchanged by this bulletin."
+        ]
+      ]
+    },
+    {
+      "id": "en_brightwater",
+      "file": "brightwater-orchard-handbook.pdf",
+      "title": "Brightwater Orchard Cooperative - Member Handbook",
+      "lang": "en",
+      "scanned": false,
+      "pages": [
+        [
+          "Brightwater Orchard Cooperative - Member Handbook",
+          "The Brightwater Orchard Cooperative has 120 member families. Its signature apple variety, Ember Gold, is harvested in late September.",
+          "The orchards are irrigated with water drawn from the Saltmere Canal.",
+          "Each member family must contribute 12 days of shared labour per season."
+        ]
+      ]
+    },
+    {
+      "id": "hi_tarangpur",
+      "file": "tarangpur-saur-notes-hi.pdf",
+      "title": "तरंगपुर सौर सहकारी समिति - पाठ्य नोट्स",
+      "lang": "hi",
+      "scanned": false,
+      "pages": [
+        [
+          "तरंगपुर सौर सहकारी समिति - पाठ्य नोट्स",
+          "परिचय",
+          "तरंगपुर सौर सहकारी समिति की स्थापना वर्ष 2014 में हुई थी। इसकी संस्थापक अध्यक्ष श्रीमती विमला ठाकरान थीं। आज समिति के 312 सदस्य हैं और यह 18 गाँवों को बिजली देती है।",
+          "समिति का मुख्य उद्देश्य गाँवों में डीज़ल जनरेटर का उपयोग कम करना है। सदस्यों की वार्षिक बैठक हर वर्ष मार्च महीने में होती है।"
+        ],
+        [
+          "तकनीकी विवरण",
+          "समिति के सौर पैनलों की कुल क्षमता 4.5 मेगावाट है। सदस्यों को बिजली 3 रुपये प्रति यूनिट की दर से दी जाती है। पैनलों की सफ़ाई और रखरखाव हर तीन महीने में किया जाता है।",
+          "नेट मीटरिंग: जब किसी घर की छत के पैनल ज़रूरत से अधिक बिजली बनाते हैं, तो अतिरिक्त बिजली ग्रिड को भेज दी जाती है। इस बिजली की कीमत अगले महीने के बिल में से घटा दी जाती है। इसे नेट मीटरिंग कहते हैं।",
+          "बरसात के मौसम में बिजली उत्पादन लगभग 40 प्रतिशत घट जाता है, इसलिए समिति एक बैटरी भंडारण प्रणाली का उपयोग करती है।"
+        ]
+      ]
+    },
+    {
+      "id": "mr_velgaon",
+      "file": "velgaon-madhmashi-notes-mr.pdf",
+      "title": "वेलगाव मधमाशी पालन केंद्र - अभ्यास टिपणे",
+      "lang": "mr",
+      "scanned": false,
+      "pages": [
+        [
+          "वेलगाव मधमाशी पालन केंद्र - अभ्यास टिपणे",
+          "ओळख",
+          "वेलगाव मधमाशी पालन केंद्राची स्थापना 2011 साली झाली. केंद्राच्या संस्थापिका सरिता देशमुख आहेत. केंद्रात सध्या 260 मधपेट्या आहेत.",
+          "केंद्राचे वार्षिक मध उत्पादन सुमारे 3,400 किलो आहे. येथे मुख्यतः सातेरी जातीच्या मधमाश्या पाळल्या जातात."
+        ],
+        [
+          "परागीभवन आणि विक्री",
+          "परागीभवन: मधमाश्या फुलांमधील परागकण एका फुलापासून दुसऱ्या फुलापर्यंत नेतात. यामुळे शेतातील पिकांचे उत्पादन वाढते. केंद्राच्या आसपासच्या शेतकऱ्यांचे सूर्यफूल उत्पादन 25 टक्क्यांनी वाढले.",
+          "केंद्रातील मधाची विक्री किंमत प्रति किलो 450 रुपये आहे. दरवर्षी फेब्रुवारी महिन्यात शेतकऱ्यांसाठी प्रशिक्षण शिबिर घेतले जाते."
+        ]
+      ]
+    },
+    {
+      "id": "bn_nilpur",
+      "file": "nilpur-matsya-notes-bn.pdf",
+      "title": "নীলপুর মৎস্য চাষ সমবায় - পাঠ্য নোট",
+      "lang": "bn",
+      "scanned": false,
+      "pages": [
+        [
+          "নীলপুর মৎস্য চাষ সমবায় - পাঠ্য নোট",
+          "নীলপুর মৎস্য চাষ সমবায় ২০০৯ সালে প্রতিষ্ঠিত হয়। সমবায়ের প্রতিষ্ঠাতা ছিলেন অমলেন্দু সরকার। বর্তমানে সমবায়ের অধীনে ৮৫টি পুকুর আছে।",
+          "এখানে প্রধানত রুই, কাতলা এবং মৃগেল মাছ চাষ করা হয়। বছরে মোট মাছ উৎপাদন প্রায় ১২০ টন।",
+          "পুকুরের জলের মান পরীক্ষা প্রতি সপ্তাহে একবার করা হয়।"
+        ]
+      ]
+    },
+    {
+      "id": "ta_semmalai",
+      "file": "semmalai-theyilai-notes-ta.pdf",
+      "title": "செம்மலை தேயிலைத் தோட்டம் - பாடக் குறிப்புகள்",
+      "lang": "ta",
+      "scanned": false,
+      "pages": [
+        [
+          "செம்மலை தேயிலைத் தோட்டம் - பாடக் குறிப்புகள்",
+          "செம்மலை தேயிலைத் தோட்டம் 1998 ஆம் ஆண்டு தொடங்கப்பட்டது. இதன் நிறுவனர் திரு. அருள்மொழி வேலன். தோட்டத்தின் மொத்த பரப்பளவு 640 ஹெக்டேர்.",
+          "தோட்டத்தில் 1,150 தொழிலாளர்கள் பணிபுரிகின்றனர். தேயிலை இலைகள் ஒவ்வொரு 7 நாட்களுக்கு ஒருமுறை பறிக்கப்படுகின்றன.",
+          "இங்கு உற்பத்தி செய்யப்படும் தேயிலை முக்கியமாக ஜெர்மனிக்கு ஏற்றுமதி செய்யப்படுகிறது."
+        ]
+      ]
+    },
+    {
+      "id": "es_lunaria",
+      "file": "lunaria-cacao-apuntes-es.pdf",
+      "title": "Cooperativa Lunaria de Cacao - Apuntes del curso",
+      "lang": "es",
+      "scanned": false,
+      "pages": [
+        [
+          "Cooperativa Lunaria de Cacao - Apuntes del curso",
+          "La Cooperativa Lunaria de Cacao fue fundada en 2007 por Mariela Quintanar. Hoy agrupa a 94 familias productoras.",
+          "La fermentación de los granos dura seis días en cajas de madera de cedro. Después, los granos se secan al sol durante una semana.",
+          "La cooperativa exporta la mayor parte de su cacao a Bélgica."
+        ]
+      ]
+    },
+    {
+      "id": "en_orvane_scanned",
+      "file": "orvane-lighthouse-scanned.pdf",
+      "title": "Orvane Point Lighthouse - Field Notes (scanned)",
+      "lang": "en",
+      "scanned": true,
+      "pages": [
+        [
+          "Orvane Point Lighthouse - Field Notes",
+          "The Orvane Point Lighthouse was first lit in 1871. Its lantern flashes white every 12 seconds and is visible for 19 nautical miles.",
+          "The last resident keeper, Agnes Pelloway, left in 1994 when the light was automated."
+        ]
+      ]
+    },
+    {
+      "id": "hi_himgiri_scanned",
+      "file": "himgiri-varsha-scanned-hi.pdf",
+      "title": "हिमगिरि वर्षा मापन केंद्र - क्षेत्र नोट्स (स्कैन)",
+      "lang": "hi",
+      "scanned": true,
+      "pages": [
+        [
+          "हिमगिरि वर्षा मापन केंद्र - क्षेत्र नोट्स",
+          "हिमगिरि वर्षा मापन केंद्र की स्थापना 1987 में हुई थी। यहाँ औसत वार्षिक वर्षा 2,150 मिलीमीटर दर्ज की जाती है।",
+          "केंद्र में वर्षा का मापन दिन में दो बार, सुबह 8 बजे और शाम 5 बजे किया जाता है।"
+        ]
+      ]
+    }
+  ]
+}

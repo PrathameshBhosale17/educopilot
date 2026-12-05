@@ -1,0 +1,13 @@
+--- a/team4c/components/shared/WorkspaceSwitcher.tsx (before Task 7)
++++ b/team4c/components/shared/WorkspaceSwitcher.tsx
+@@ -55,7 +55,9 @@
+         >
+           <FolderKanban className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+           <span className="min-w-0 flex-1 truncate font-medium">
+-            {activeWorkspace?.name ?? (activeWorkspaceId ? "Loading…" : "Workspaces")}
++            {/* Task 7: "Loading…" only while the list loads. On a not-found or foreign workspace URL the
++                id never appears in the list, which used to leave "Loading…" on screen indefinitely. */}
++            {activeWorkspace?.name ?? (activeWorkspaceId && isLoading ? "Loading…" : "Workspaces")}
+           </span>
+           <ChevronsUpDown className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
+         </button>

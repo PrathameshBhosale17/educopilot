@@ -1,0 +1,49 @@
+{
+ "video": "https://youtu.be/wdaBwIv7Jso",
+ "ingest": {
+  "status": 200,
+  "chunks": 1121
+ },
+ "runs": [
+  {
+   "answer": "This video is about trigonometry, specifically about the identity sin² + cos² = 1, and how to use it to simplify expressions. [1] [2] [3] [4] [5] [6] [7] [8]",
+   "citations": 8,
+   "chunks": 5
+  },
+  {
+   "answer": "This video is about trigonometry, specifically about the identity sin² + cos² = 1 and its applications. [1] [2] [3] [4] [5] [6] [7] [8]",
+   "citations": 8,
+   "chunks": 5
+  },
+  {
+   "answer": "This video is about trigonometry, specifically about the identity sin² + cos² = 1 and its applications. [1] [2] [3] [4] [5] [6] [7] [8]",
+   "citations": 8,
+   "chunks": 5
+  }
+ ],
+ "traces": [
+  {
+   "raw": "{\n\"answer\": \"This video is about trigonometry, specifically about the identity sin² + cos² = 1, and how to use it to simplify expressions.\",\n\"citations\": [\"C1\", \"C2\", \"C3\", \"C4\", \"C5\", \"C6\", \"C7\", \"C8\"]\n}",
+   "evidence_items": 8,
+   "finalize_withheld": false,
+   "cited": 8
+  },
+  {
+   "raw": "{\n\"answer\": \"This video is about trigonometry, specifically about the identity sin² + cos² = 1 and its applications.\",\n\"citations\": [\"C1\", \"C2\", \"C3\", \"C4\", \"C5\", \"C6\", \"C7\", \"C8\"]\n}",
+   "evidence_items": 8,
+   "finalize_withheld": false,
+   "cited": 8
+  },
+  {
+   "raw": "{\n\"answer\": \"This video is about trigonometry, specifically about the identity sin² + cos² = 1 and its applications.\",\n\"citations\": [\"C1\", \"C2\", \"C3\", \"C4\", \"C5\", \"C6\", \"C7\", \"C8\"]\n}",
+   "evidence_items": 8,
+   "finalize_withheld": false,
+   "cited": 8
+  }
+ ],
+ "canonical_log": [
+  "TRACE {\"raw\": \"{\\n\\\"answer\\\": \\\"This video is about trigonometry, specifically about the identity sin² + cos² = 1, and how to use it to simplify expressions.\\\",\\n\\\"citations\\\": [\\\"C1\\\", \\\"C2\\\", \\\"C3\\\", \\\"C4\\\", \\\"C5\\\", \\\"C6\\\", \\\"C7\\\", \\\"C8\\\"]\\n}\", \"evidence_items\": 8, \"finalize_withheld\": false, \"cited\": 8}",
+  "TRACE {\"raw\": \"{\\n\\\"answer\\\": \\\"This video is about trigonometry, specifically about the identity sin² + cos² = 1 and its applications.\\\",\\n\\\"citations\\\": [\\\"C1\\\", \\\"C2\\\", \\\"C3\\\", \\\"C4\\\", \\\"C5\\\", \\\"C6\\\", \\\"C7\\\", \\\"C8\\\"]\\n}\", \"evidence_items\": 8, \"finalize_withheld\": false, \"cited\": 8}",
+  "TRACE {\"raw\": \"{\\n\\\"answer\\\": \\\"This video is about trigonometry, specifically about the identity sin² + cos² = 1 and its applications.\\\",\\n\\\"citations\\\": [\\\"C1\\\", \\\"C2\\\", \\\"C3\\\", \\\"C4\\\", \\\"C5\\\", \\\"C6\\\", \\\"C7\\\", \\\"C8\\\"]\\n}\", \"evidence_items\": 8, \"finalize_withheld\": false, \"cited\": 8}"
+ ]
+}

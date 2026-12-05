@@ -1,0 +1,171 @@
+{
+  "email": "e2e-t9prod-1795088134344-i1qt@example.test",
+  "results": [
+    {
+      "id": "P1",
+      "check": "Cold sign-up on a fresh production server lands on the dashboard",
+      "result": "Passed",
+      "detail": {
+        "finalPath": "/dashboard",
+        "credentialsPosts": [
+          "ok"
+        ],
+        "seconds": 1.484
+      }
+    },
+    {
+      "id": "P1b",
+      "check": "Cold sign-up needed no MissingCSRF retry in production (dev-only race)",
+      "result": "Passed",
+      "detail": {
+        "credentialsPosts": 1,
+        "errors": [
+          null
+        ]
+      }
+    },
+    {
+      "id": "P2",
+      "check": "Session + CSRF cookies HttpOnly, SameSite=Lax, Path=/ (Secure / __Secure- only on https)",
+      "result": "Passed",
+      "detail": {
+        "session": {
+          "name": "authjs.session-token",
+          "httpOnly": true,
+          "sameSite": "Lax",
+          "secure": false,
+          "path": "/",
+          "expiresInDays": 30
+        },
+        "csrf": {
+          "name": "authjs.csrf-token",
+          "httpOnly": true,
+          "sameSite": "Lax",
+          "secure": false
+        }
+      }
+    },
+    {
+      "id": "P3",
+      "check": "Security headers on pages, API and 404 (CSP, XFO DENY, nosniff, Referrer-Policy, Permissions-Policy, no X-Powered-By)",
+      "result": "Passed",
+      "detail": {
+        "/": {
+          "status": 200,
+          "csp": true,
+          "xfo": "DENY",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin",
+          "permissions": true,
+          "xPoweredBy": null,
+          "hsts": null,
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+        },
+        "/login": {
+          "status": 200,
+          "csp": true,
+          "xfo": "DENY",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin",
+          "permissions": true,
+          "xPoweredBy": null,
+          "hsts": null,
+          "cacheControl": "s-maxage=31536000"
+        },
+        "/dashboard": {
+          "status": 200,
+          "csp": true,
+          "xfo": "DENY",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin",
+          "permissions": true,
+          "xPoweredBy": null,
+          "hsts": null,
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+        },
+        "/api/workspaces": {
+          "status": 200,
+          "csp": true,
+          "xfo": "DENY",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin",
+          "permissions": true,
+          "xPoweredBy": null,
+          "hsts": null,
+          "cacheControl": null
+        },
+        "/api/network-check": {
+          "status": 200,
+          "csp": true,
+          "xfo": "DENY",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin",
+          "permissions": true,
+          "xPoweredBy": null,
+          "hsts": null,
+          "cacheControl": "no-store, no-cache, must-revalidate, max-age=0"
+        },
+        "/no-such-page": {
+          "status": 404,
+          "csp": true,
+          "xfo": "DENY",
+          "nosniff": "nosniff",
+          "referrer": "strict-origin-when-cross-origin",
+          "permissions": true,
+          "xPoweredBy": null,
+          "hsts": null,
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+        }
+      }
+    },
+    {
+      "id": "P3b",
+      "check": "HSTS header (only meaningful behind TLS)",
+      "result": "Observation",
+      "detail": "no Strict-Transport-Security header is set by the app; must be added at the TLS terminator"
+    },
+    {
+      "id": "P4",
+      "check": "Production error responses (404 page, unknown workspace, malformed chat body) are short, fixed, without stack traces or paths",
+      "result": "Passed",
+      "detail": {
+        "notFoundPage": 404,
+        "unknownWorkspace": 404,
+        "malformedChat": {
+          "status": 404,
+          "body": "{\"error\":\"Not found.\"}"
+        }
+      }
+    },
+    {
+      "id": "P5",
+      "check": "Logout via UI, then /dashboard -> 307 /login, API 401, no session",
+      "result": "Passed",
+      "detail": {
+        "loggedOut": true,
+        "dashboard": 307,
+        "location": "/login",
+        "api": 401,
+        "sessionUser": false
+      }
+    },
+    {
+      "id": "P6",
+      "check": "Login in a fresh browser context -> dashboard; session persists across reload",
+      "result": "Passed",
+      "detail": {
+        "credentialsPosts": [
+          "ok"
+        ]
+      }
+    },
+    {
+      "id": "P7",
+      "check": "Wrong password -> 'Invalid email or password.' and stays on /login",
+      "result": "Passed",
+      "detail": {
+        "message": "Invalid email or password. | "
+      }
+    }
+  ]
+}

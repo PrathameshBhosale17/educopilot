@@ -1,0 +1,29 @@
+[
+ {
+  "run": 1,
+  "raw_model_text": "This video appears to be about solving trigonometry problems, specifically cosec and sin values, and checking the values of different statements.",
+  "declines_before_change": false,
+  "declines_after_change": false,
+  "final_answer": "The available documents do not provide enough context to answer this question.",
+  "final_citations": 0,
+  "chunks_retrieved": 5
+ },
+ {
+  "run": 2,
+  "raw_model_text": "This video appears to be about solving trigonometry problems, specifically cosec and sin values, and checking the values of given statements.",
+  "declines_before_change": false,
+  "declines_after_change": false,
+  "final_answer": "The available documents do not provide enough context to answer this question.",
+  "final_citations": 0,
+  "chunks_retrieved": 5
+ },
+ {
+  "run": 3,
+  "raw_model_text": "This video appears to be about solving trigonometry problems, specifically cosec and sin values, and checking the values of given statements.",
+  "declines_before_change": false,
+  "declines_after_change": false,
+  "final_answer": "The available documents do not provide enough context to answer this question.",
+  "final_citations": 0,
+  "chunks_retrieved": 5
+ }
+]

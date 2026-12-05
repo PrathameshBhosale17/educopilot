@@ -1,0 +1,16 @@
+{
+  "A": {
+    "wsId": "6afe9c4707644f9e9d99d814",
+    "fileId": "6afe9c4b07644f9e9d99d815",
+    "storagePath": "/api/local-storage/6afe9c4707644f9e9d99d814/74efd245-341c-4def-a517-f3cc5e314d64-isolation-alpha-notes.pdf"
+  },
+  "B": {
+    "wsId": "6afe9c5007644f9e9d99d818",
+    "fileId": "6afe9c5207644f9e9d99d81a",
+    "storagePath": "/api/local-storage/6afe9c5007644f9e9d99d818/c6fbdaa5-939e-4713-b355-9a541f567c34-isolation-bravo-notes.pdf"
+  },
+  "B_deleted": {
+    "fileId": "6afe9c9007644f9e9d99d825",
+    "storagePath": "/api/local-storage/6afe9c5007644f9e9d99d818/0786d799-bdfd-41b2-af83-8c608763d155-bravo-throwaway.pdf"
+  }
+}

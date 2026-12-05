@@ -1,0 +1,131 @@
+▲ Next.js 16.3.5
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 276ms
+✓ Running next.config.ts took 52ms
+[auth] could not check whether a session was logged out (database unreachable)
+[auth] could not check whether a session was logged out (database unreachable)
+⨯ MongoServerSelectionError: read ECONNRESET
+    at ignore-listed frames {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'Single',
+    servers: Map(1) { '127.0.0.1:27018' => [ServerDescription] },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: null,
+    maxElectionId: null,
+    maxSetVersion: null,
+    commonWireVersion: 27,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: read ECONNRESET
+      at ignore-listed frames {
+    errorLabelSet: Set(4) {
+      'HandshakeError',
+      'SystemOverloadedError',
+      'RetryableError',
+      'ResetPool'
+    },
+    beforeHandshake: false,
+    [cause]: Error: read ECONNRESET
+        at ignore-listed frames {
+      errno: -4077,
+      code: 'ECONNRESET',
+      syscall: 'read'
+    }
+  }
+}
+[auth] could not check whether a session was logged out (database unreachable)
+[auth] could not check whether a session was logged out (database unreachable)
+[auth] could not check whether a session was logged out (database unreachable)
+⨯ MongoServerSelectionError: read ECONNRESET
+    at ignore-listed frames {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'Single',
+    servers: Map(1) { '127.0.0.1:27018' => [ServerDescription] },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: null,
+    maxElectionId: null,
+    maxSetVersion: null,
+    commonWireVersion: 27,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  digest: '2692277072',
+  [cause]: MongoNetworkError: read ECONNRESET
+      at ignore-listed frames {
+    errorLabelSet: Set(4) {
+      'HandshakeError',
+      'SystemOverloadedError',
+      'RetryableError',
+      'ResetPool'
+    },
+    beforeHandshake: false,
+    [cause]: Error: read ECONNRESET
+        at ignore-listed frames {
+      errno: -4077,
+      code: 'ECONNRESET',
+      syscall: 'read'
+    }
+  }
+}
+[auth] could not check whether a session was logged out (database unreachable)
+[auth] could not check whether a session was logged out (database unreachable)
+[auth] could not check whether a session was logged out (database unreachable)
+⨯ MongoServerSelectionError: read ECONNRESET
+    at ignore-listed frames {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'Single',
+    servers: Map(1) { '127.0.0.1:27018' => [ServerDescription] },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: null,
+    maxElectionId: null,
+    maxSetVersion: null,
+    commonWireVersion: 27,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  digest: '2692277072',
+  [cause]: MongoNetworkError: read ECONNRESET
+      at ignore-listed frames {
+    errorLabelSet: Set(4) {
+      'HandshakeError',
+      'SystemOverloadedError',
+      'RetryableError',
+      'ResetPool'
+    },
+    beforeHandshake: false,
+    [cause]: Error: read ECONNRESET
+        at ignore-listed frames {
+      errno: -4077,
+      code: 'ECONNRESET',
+      syscall: 'read'
+    }
+  }
+}
+[auth] could not check whether a session was logged out (database unreachable)
+[auth] sign-in could not reach the user store
+[31m[auth][error][0m CredentialsSignin: Read more at https://errors.authjs.dev#credentialssignin
+    at m (D:\t9prod\team4c-final\.next\server\chunks\996.js:1:662)
+    at async eO (D:\t9prod\team4c-final\.next\server\chunks\426.js:404:41023)
+    at async eX (D:\t9prod\team4c-final\.next\server\chunks\426.js:404:50760)
+    at async eZ (D:\t9prod\team4c-final\.next\server\chunks\426.js:404:55012)
+    at async rV.do (D:\Accion-Project\integration\team4c\node_modules\next\dist\compiled\next-server\app-route.runtime.prod.js:5:23405)
+    at async rV.handle (D:\Accion-Project\integration\team4c\node_modules\next\dist\compiled\next-server\app-route.runtime.prod.js:5:28801)
+    at async Y (D:\t9prod\team4c-final\.next\server\app\api\auth\[...nextauth]\route.js:1:5005)
+    at async rV.handleResponse (D:\Accion-Project\integration\team4c\node_modules\next\dist\compiled\next-server\app-route.runtime.prod.js:1:130273)
+    at async Z (D:\t9prod\team4c-final\.next\server\app\api\auth\[...nextauth]\route.js:1:6072)
+    at async Module.z (D:\t9prod\team4c-final\.next\server\app\api\auth\[...nextauth]\route.js:1:8107)
+[auth] could not check whether a session was logged out (database unreachable)

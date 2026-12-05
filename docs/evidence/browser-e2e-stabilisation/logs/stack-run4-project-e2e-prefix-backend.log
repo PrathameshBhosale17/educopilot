@@ -1,0 +1,31 @@
+INFO:     Started server process [32076]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+INFO:     127.0.0.1:54671 - "GET /api/v1/foundation HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63923 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63922 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62929 - "POST /v1/ingest HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62929 - "POST /api/v1/query/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62929 - "GET /api/v1/sessions/6470e535-d0ca-40c7-9149-77d3d95ff737/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62929 - "POST /api/v1/query/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61999 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62491 - "POST /v1/ingest HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62491 - "POST /api/v1/query/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52465 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52464 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52022 - "POST /v1/ingest HTTP/1.1" 200 OK
+ERROR: [youtube] wdaBwIv7Jso: Requested format is not available. Use --list-formats for a list of available formats
+INFO:     127.0.0.1:52022 - "POST /v1/ingest HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52022 - "POST /api/v1/query/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52022 - "POST /api/v1/query/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52022 - "GET /api/v1/sessions/0a4abc53-81ed-4378-b5be-d70773823dc2/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52022 - "POST /api/v1/query/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59318 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59319 - "GET / HTTP/1.1" 200 OK
+ERROR: [youtube] wdaBwIv7Jso: Requested format is not available. Use --list-formats for a list of available formats
+INFO:     127.0.0.1:49890 - "POST /v1/ingest HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49890 - "POST /api/v1/query/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55844 - "POST /api/v1/query/stream?draft=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55896 - "POST /api/v1/query/stream?draft=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55914 - "POST /api/v1/query/stream?draft=1 HTTP/1.1" 200 OK

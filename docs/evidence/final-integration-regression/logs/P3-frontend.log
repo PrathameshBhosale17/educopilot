@@ -1,0 +1,334 @@
+▲ Next.js 16.3.5
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 297ms
+✓ Running next.config.ts took 129ms
+[auth] could not check whether a session was logged out (database unreachable)
+[auth] could not check whether a session was logged out (database unreachable)
+[auth] could not check whether a session was logged out (database unreachable)
+⨯ MongoServerSelectionError: read ECONNRESET
+    at ignore-listed frames {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'Single',
+    servers: Map(1) { '127.0.0.1:27018' => [ServerDescription] },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: null,
+    maxElectionId: null,
+    maxSetVersion: null,
+    commonWireVersion: 27,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: read ECONNRESET
+      at ignore-listed frames {
+    errorLabelSet: Set(4) {
+      'HandshakeError',
+      'SystemOverloadedError',
+      'RetryableError',
+      'ResetPool'
+    },
+    beforeHandshake: false,
+    [cause]: Error: read ECONNRESET
+        at ignore-listed frames {
+      errno: -4077,
+      code: 'ECONNRESET',
+      syscall: 'read'
+    }
+  }
+}
+[auth] could not check whether a session was logged out (database unreachable)
+[auth] could not check whether a session was logged out (database unreachable)
+⨯ MongoServerSelectionError: read ECONNRESET
+    at ignore-listed frames {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'Single',
+    servers: Map(1) { '127.0.0.1:27018' => [ServerDescription] },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: null,
+    maxElectionId: null,
+    maxSetVersion: null,
+    commonWireVersion: 27,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  digest: '2692277072',
+  [cause]: MongoNetworkError: read ECONNRESET
+      at ignore-listed frames {
+    errorLabelSet: Set(4) {
+      'HandshakeError',
+      'SystemOverloadedError',
+      'RetryableError',
+      'ResetPool'
+    },
+    beforeHandshake: false,
+    [cause]: Error: read ECONNRESET
+        at ignore-listed frames {
+      errno: -4077,
+      code: 'ECONNRESET',
+      syscall: 'read'
+    }
+  }
+}
+[auth] could not check whether a session was logged out (database unreachable)
+[auth] could not check whether a session was logged out (database unreachable)
+⨯ MongoServerSelectionError: read ECONNRESET
+    at ignore-listed frames {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'Single',
+    servers: Map(1) { '127.0.0.1:27018' => [ServerDescription] },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: null,
+    maxElectionId: null,
+    maxSetVersion: null,
+    commonWireVersion: 27,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: read ECONNRESET
+      at ignore-listed frames {
+    errorLabelSet: Set(4) {
+      'HandshakeError',
+      'SystemOverloadedError',
+      'RetryableError',
+      'ResetPool'
+    },
+    beforeHandshake: false,
+    [cause]: Error: read ECONNRESET
+        at ignore-listed frames {
+      errno: -4077,
+      code: 'ECONNRESET',
+      syscall: 'read'
+    }
+  }
+}
+[auth] could not check whether a session was logged out (database unreachable)
+[auth] could not check whether a session was logged out (database unreachable)
+⨯ MongoServerSelectionError: read ECONNRESET
+    at ignore-listed frames {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'Single',
+    servers: Map(1) { '127.0.0.1:27018' => [ServerDescription] },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: null,
+    maxElectionId: null,
+    maxSetVersion: null,
+    commonWireVersion: 27,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: read ECONNRESET
+      at ignore-listed frames {
+    errorLabelSet: Set(4) {
+      'HandshakeError',
+      'SystemOverloadedError',
+      'RetryableError',
+      'ResetPool'
+    },
+    beforeHandshake: false,
+    [cause]: Error: read ECONNRESET
+        at ignore-listed frames {
+      errno: -4077,
+      code: 'ECONNRESET',
+      syscall: 'read'
+    }
+  }
+}
+[auth] could not check whether a session was logged out (database unreachable)
+⨯ MongoServerSelectionError: read ECONNRESET
+    at ignore-listed frames {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'Single',
+    servers: Map(1) { '127.0.0.1:27018' => [ServerDescription] },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: null,
+    maxElectionId: null,
+    maxSetVersion: null,
+    commonWireVersion: 27,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: read ECONNRESET
+      at ignore-listed frames {
+    errorLabelSet: Set(4) {
+      'HandshakeError',
+      'SystemOverloadedError',
+      'RetryableError',
+      'ResetPool'
+    },
+    beforeHandshake: false,
+    [cause]: Error: read ECONNRESET
+        at ignore-listed frames {
+      errno: -4077,
+      code: 'ECONNRESET',
+      syscall: 'read'
+    }
+  }
+}
+[auth] could not check whether a session was logged out (database unreachable)
+[auth] could not check whether a session was logged out (database unreachable)
+⨯ MongoServerSelectionError: read ECONNRESET
+    at ignore-listed frames {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'Single',
+    servers: Map(1) { '127.0.0.1:27018' => [ServerDescription] },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: null,
+    maxElectionId: null,
+    maxSetVersion: null,
+    commonWireVersion: 27,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: read ECONNRESET
+      at ignore-listed frames {
+    errorLabelSet: Set(4) {
+      'HandshakeError',
+      'SystemOverloadedError',
+      'RetryableError',
+      'ResetPool'
+    },
+    beforeHandshake: false,
+    [cause]: Error: read ECONNRESET
+        at ignore-listed frames {
+      errno: -4077,
+      code: 'ECONNRESET',
+      syscall: 'read'
+    }
+  }
+}
+[auth] could not check whether a session was logged out (database unreachable)
+[auth] could not check whether a session was logged out (database unreachable)
+[auth] could not check whether a session was logged out (database unreachable)
+⨯ MongoServerSelectionError: read ECONNRESET
+    at ignore-listed frames {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'Single',
+    servers: Map(1) { '127.0.0.1:27018' => [ServerDescription] },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: null,
+    maxElectionId: null,
+    maxSetVersion: null,
+    commonWireVersion: 27,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  digest: '2692277072',
+  [cause]: MongoNetworkError: read ECONNRESET
+      at ignore-listed frames {
+    errorLabelSet: Set(4) {
+      'HandshakeError',
+      'SystemOverloadedError',
+      'RetryableError',
+      'ResetPool'
+    },
+    beforeHandshake: false,
+    [cause]: Error: read ECONNRESET
+        at ignore-listed frames {
+      errno: -4077,
+      code: 'ECONNRESET',
+      syscall: 'read'
+    }
+  }
+}
+[auth] could not check whether a session was logged out (database unreachable)
+[auth] could not check whether a session was logged out (database unreachable)
+⨯ MongoServerSelectionError: read ECONNRESET
+    at ignore-listed frames {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'Single',
+    servers: Map(1) { '127.0.0.1:27018' => [ServerDescription] },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: null,
+    maxElectionId: null,
+    maxSetVersion: null,
+    commonWireVersion: 27,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: read ECONNRESET
+      at ignore-listed frames {
+    errorLabelSet: Set(4) {
+      'HandshakeError',
+      'SystemOverloadedError',
+      'RetryableError',
+      'ResetPool'
+    },
+    beforeHandshake: false,
+    [cause]: Error: read ECONNRESET
+        at ignore-listed frames {
+      errno: -4077,
+      code: 'ECONNRESET',
+      syscall: 'read'
+    }
+  }
+}
+[auth] could not check whether a session was logged out (database unreachable)
+[auth] could not check whether a session was logged out (database unreachable)
+[auth] could not check whether a session was logged out (database unreachable)
+⨯ MongoServerSelectionError: read ECONNRESET
+    at ignore-listed frames {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'Single',
+    servers: Map(1) { '127.0.0.1:27018' => [ServerDescription] },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: null,
+    maxElectionId: null,
+    maxSetVersion: null,
+    commonWireVersion: 27,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  digest: '2692277072',
+  [cause]: MongoNetworkError: read ECONNRESET
+      at ignore-listed frames {
+    errorLabelSet: Set(4) {
+      'HandshakeError',
+      'SystemOverloadedError',
+      'RetryableError',
+      'ResetPool'
+    },
+    beforeHandshake: false,
+    [cause]: Error: read ECONNRESET
+        at ignore-listed frames {
+      errno: -4077,
+      code: 'ECONNRESET',
+      syscall: 'read'
+    }
+  }
+}

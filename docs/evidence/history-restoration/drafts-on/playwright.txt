@@ -1,0 +1,7 @@
+
+Running 1 test using 1 worker
+
+  ✓  1 [chromium] › tests\e2e\history-restoration.spec.ts:112:7 › Conversation history restoration race › blocks sending until history is restored, then keeps the sent message and answer (23.0s)
+
+  1 passed (23.8s)
+exit=0

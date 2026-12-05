@@ -1,0 +1,88 @@
+--- a/team4c/lib/sessionRevocation.ts (before Task 8)
++++ b/team4c/lib/sessionRevocation.ts
+@@ -3,28 +3,77 @@
+ import type { SessionRevocationStore } from "@/lib/authCallbacks";
+ 
+ /**
+- * Task 7 — MongoDB-backed store for sessions ended by "Log out" (see lib/authCallbacks.ts).
++ * Task 7/8 — store for sessions ended by "Log out" (see lib/authCallbacks.ts).
+  *
+- * Failure policy: if MongoDB cannot be reached, `isRevoked` answers false (and logs) rather than
+- * signing everyone out — every authenticated route needs MongoDB anyway and fails on its own, and
+- * logging out still deletes the cookie as before. `revoke` errors are logged and swallowed for the
+- * same reason; Auth.js clears the cookie regardless.
++ * Durable record: MongoDB (`revokedsessions`, TTL on `expiresAt`), shared by every server instance.
++ *
++ * Task 8 (verified live with MongoDB made unreachable through a local fault proxy): the check used to
++ * fail open, so a stale copy of a logged-out session cookie was treated as signed in for as long as
++ * MongoDB was unreachable. Now every revocation is ALSO kept in this process's memory until the token
++ * expires, and memory is consulted first:
++ *   - a session logged out on this server stays rejected during an outage (this is the realistic case:
++ *     the logout race happens in the same process that handled the logout);
++ *   - a revocation that could not be written to MongoDB still takes effect on this server;
++ *   - for sessions this process has never seen revoked, an unreachable MongoDB still answers "not
++ *     revoked" rather than signing every user out on a transient blip — every data route needs MongoDB
++ *     and fails on its own (verified: 500, no data) and the record is checked again once it is back.
++ * Only opaque random ids are held; entries are dropped when their token would have expired anyway.
+  */
++const MAX_MEMORY_ENTRIES = 50_000;
++const revokedInMemory = new Map<string, number>(); // sid -> expiry (ms since epoch)
++
++function rememberRevoked(sid: string, expiresAt: Date, now = Date.now()) {
++  if (revokedInMemory.size >= MAX_MEMORY_ENTRIES) {
++    for (const [key, exp] of revokedInMemory) {
++      if (exp <= now) revokedInMemory.delete(key);
++    }
++    if (revokedInMemory.size >= MAX_MEMORY_ENTRIES) {
++      const oldest = revokedInMemory.keys().next().value;
++      if (oldest !== undefined) revokedInMemory.delete(oldest);
++    }
++  }
++  revokedInMemory.set(sid, expiresAt.getTime());
++}
++
++function revokedInMemoryNow(sid: string, now = Date.now()): boolean {
++  const exp = revokedInMemory.get(sid);
++  if (exp === undefined) return false;
++  if (exp <= now) {
++    revokedInMemory.delete(sid);
++    return false;
++  }
++  return true;
++}
++
++/** Test hook: forget the in-memory revocations. */
++export function __resetRevocationMemoryForTests() {
++  revokedInMemory.clear();
++}
++
+ export const mongoSessionRevocationStore: SessionRevocationStore = {
+   async revoke(sid, expiresAt) {
++    rememberRevoked(sid, expiresAt);
+     try {
+       await connectToDatabase();
+       await RevokedSessionModel.updateOne({ _id: sid }, { $set: { expiresAt } }, { upsert: true });
+     } catch {
+-      console.error("[auth] could not record a logged-out session");
++      console.error("[auth] could not record a logged-out session in the database (kept in memory)");
+     }
+   },
+   async isRevoked(sid) {
++    if (revokedInMemoryNow(sid)) {
++      return true;
++    }
+     try {
+       await connectToDatabase();
+-      return (await RevokedSessionModel.exists({ _id: sid })) !== null;
++      const record = await RevokedSessionModel.findById(sid).select("expiresAt").lean();
++      if (record) {
++        rememberRevoked(sid, new Date(record.expiresAt));
++        return true;
++      }
++      return false;
+     } catch {
+-      console.error("[auth] could not check whether a session was logged out");
++      console.error("[auth] could not check whether a session was logged out (database unreachable)");
+       return false;
+     }
+   },

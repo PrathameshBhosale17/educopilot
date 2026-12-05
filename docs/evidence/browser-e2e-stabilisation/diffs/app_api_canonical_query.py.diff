@@ -1,0 +1,84 @@
+--- a/app/api/canonical_query.py (before Task 7)
++++ b/app/api/canonical_query.py
+@@ -226,6 +226,17 @@
+     # Hindi: "दिए गए संदर्भ में इसकी कोई जानकारी नहीं है" (evidence word ... information/mention ... नहीं)
+     re.compile(r"(?:संदर्भ|दस्तावेज़?|सामग्री|ट्रांसक्रिप्ट|वीडियो|लेक्चर)[^.!?।]{0,60}(?:जानकारी|उल्लेख|विवरण|जवाब|उत्तर)"
+                r"[^.!?।]{0,20}नहीं"),
++    # Task 7 (found live 2026-11-19): declines that name no evidence word kept their citations.
++    # English: "No information was found about X" / "No relevant details are available". Only
++    # finding/availability verbs count, so "No information is lost ..." stays an answer.
++    re.compile(r"\bno\s+(?:relevant\s+|specific\s+|further\s+|additional\s+|other\s+)?(?:information|mention|details?|"
++               r"explanation|references?)\s+(?:was|is|were|are|could\s+be|can\s+be|has\s+been|have\s+been)\s+"
++               r"(?:found|available|provided|given|located|identified)\b", re.IGNORECASE),
++    # Hindi: "X के बारे में कोई जानकारी नहीं (मिली/है)" — "no information ABOUT X". The about-phrase is
++    # required, so lecture content such as "प्रोसेस को दूसरे प्रोसेस की कोई जानकारी नहीं होती" is not a decline.
++    re.compile(r"(?:के\s+बारे\s+में|के\s+विषय\s+में|इस\s+बारे\s+में)\s+(?:कोई|कुछ)\s+(?:भी\s+)?जानकारी\s+नहीं"),
++    # Hindi: "कोई (भी) जानकारी नहीं मिली / उपलब्ध नहीं" — "no information was found / is available".
++    re.compile(r"(?:कोई|कुछ)\s+(?:भी\s+)?जानकारी\s+(?:नहीं\s+मिल(?:ी|ती|\s+सकी|\s+पाई)|उपलब्ध\s+नहीं)"),
+ )
+ # A bare non-answer such as "Not mentioned." / "Unknown" / "I don't know" (seen live with citations attached).
+ _BARE_DECLINE = re.compile(r"^\W*(?:it is |this is )?(?:not (?:explicitly )?(?:mentioned|found|specified|stated|provided|"
+@@ -234,6 +245,27 @@
+                            r"(?:cannot|can't) (?:be )?(?:answered|determined)|(?:insufficient|not enough) (?:information|"
+                            r"context|evidence)|no relevant (?:information|content|context)(?: (?:found|available))?)\W*$",
+                            re.IGNORECASE)
++# Task 7 (found live 2026-11-19): a WHOLE answer that is only a Hindi non-answer ("नहीं" = "no", "पता नहीं" =
++# "don't know", "जानकारी नहीं है" = "no information") arrived with 7 citations: one common word passes the
++# support check. Whole-answer match only, so "नहीं, जावा में ... [1]" (an explained answer) is unaffected.
++# llama3 phrases these many ways ("नहीं बताया गया है" = "it has not been stated" was a second live variant), so
++# the rule is lexical rather than a phrase list: the whole answer contains "नहीं" and EVERY word is a non-content
++# word (negation, said/stated/given/found, information/answer/mention, pronouns, postpositions, auxiliaries).
++# Any content word ("कॉपी", "ऑब्जेक्ट", "डेडलॉक") or any Latin/number token makes it an answer, not a decline.
++_HI_NEGATION = frozenset({"नहीं", "नही", "नहीँ"})
++_HI_NON_CONTENT = _HI_NEGATION | frozenset("""
++है हैं था थी थे हो होता होती होते गया गई गए गयी किया की के का को में से पर भी ही तो और या
++कोई कुछ इस इसके इसका इसकी इसमें इसको इसे यह वह उस उसके उसका उसकी इन इनके उन उनके बारे विषय
++मुझे हमें मैं हम आप पता मालूम जानकारी उत्तर जवाब उल्लेख जिक्र विवरण उपलब्ध
++बताया बताई बताए दिया दी दिए कहा कही कहे लिखा लिखी मिला मिली मिले मिल सका सकी सके पाया पाई
++""".split())
++_HI_TOKEN = re.compile(r"[ऀ-ॣ०-ॿ]+|[A-Za-z0-9]+")   # the danda ।/॥ (U+0964/5) is punctuation
++
++
++def _bare_hindi_decline(text: str) -> bool:
++    tokens = _HI_TOKEN.findall(text)
++    return (bool(tokens) and any(t in _HI_NEGATION for t in tokens)
++            and all(t in _HI_NON_CONTENT for t in tokens))
+ # DF-02a: sentences that carry no content of their own: apologies/openers and offers to look elsewhere.
+ # Deliberately narrow (whole sentence, resource-directed suggestions only) so a real answer sentence never matches.
+ _FILLER = re.compile(
+@@ -266,7 +298,8 @@
+     only later notes a gap ("... [C1]. The context does not mention fibers.") is NOT a decline and
+     keeps its citations (intentional: it is a grounded partial answer).
+     """
+-    if _BARE_DECLINE.match(_CITE_MARK.sub(" ", (answer or "")[:200])):
++    bare = _CITE_MARK.sub(" ", (answer or "")[:200])
++    if _BARE_DECLINE.match(bare) or _bare_hindi_decline(bare):
+         return True
+     substantive = [s for s in _sentences(answer) if not _FILLER.match(s)]
+     if not substantive:
+@@ -377,10 +410,23 @@
+     return share
+ 
+ 
++_ECHO_STRIP = re.compile(r"[\W_]+", re.UNICODE)
++
++
++def _echoes_question(answer: str, question: str) -> bool:
++    """Task 7 (found live 2026-11-19): True when the answer only repeats the question ("कॉपी कंस्ट्रक्टर क्या
++    है? [1]...[7]"). Compared after removing citation markers, punctuation, case and spacing; an answer that
++    restates the question and then answers it is not an echo."""
++    def norm(text: str) -> str:
++        return _ECHO_STRIP.sub(" ", _CITE_MARK.sub(" ", text or "")).strip().casefold()
++    a = norm(answer)
++    return bool(a) and a == norm(question)
++
++
+ def _build_response(ctx, answer: str, cited: list, settings) -> tuple[dict, str, list]:
+     attributions = []
+-    if cited and answer != INSUFFICIENT_CONTEXT and _declines(answer):
+-        logger.info("answer declines on its evidence; citations withheld")
++    if cited and answer != INSUFFICIENT_CONTEXT and (_declines(answer) or _echoes_question(answer, ctx.query)):
++        logger.info("answer declines on its evidence (or only repeats the question); citations withheld")
+         cited = []
+     if cited and answer != INSUFFICIENT_CONTEXT:
+         support = _support(answer, cited)

@@ -1,0 +1,138 @@
+{
+  "email": "e2e-t9db-1795088266010-4wp0@example.test",
+  "results": [
+    {
+      "id": "DB1",
+      "check": "Three sequential submissions of identical content (third under another name) -> one record; 201 then 200/200 reusedExisting",
+      "result": "Passed",
+      "detail": {
+        "statuses": [
+          201,
+          200,
+          200
+        ],
+        "sameId": true,
+        "reused": [
+          false,
+          true,
+          true
+        ],
+        "records": 1,
+        "finalStatus": "ready"
+      }
+    },
+    {
+      "id": "DB2",
+      "check": "Retry with the same idempotency key reuses the record (201 then 200)",
+      "result": "Passed",
+      "detail": {
+        "statuses": [
+          201,
+          200
+        ],
+        "records": 2
+      }
+    },
+    {
+      "id": "DB3",
+      "check": "Five simultaneous identical uploads create exactly one record (one 201; others 409 'in progress' or 200 reuse)",
+      "result": "Passed",
+      "detail": {
+        "statuses": [
+          201,
+          409,
+          409,
+          409,
+          409
+        ],
+        "records": 1,
+        "finalStatus": "ready"
+      }
+    },
+    {
+      "id": "DB3b",
+      "check": "After the race settles, a further identical upload returns the single winner (200, reusedExisting)",
+      "result": "Passed",
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "id": "DB4",
+      "check": "Same file name with different content -> separate record (201)",
+      "result": "Passed",
+      "detail": {
+        "status": 201,
+        "records": 3
+      }
+    },
+    {
+      "id": "DB5",
+      "check": "Identical content in a different workspace -> independent record (201)",
+      "result": "Passed",
+      "detail": {
+        "status": 201,
+        "recordsB": 1,
+        "recordsA": 3
+      }
+    },
+    {
+      "id": "DB6",
+      "check": "Delete, then re-upload the same content -> deleted record gone; new record created (201) and Ready",
+      "result": "Passed",
+      "detail": {
+        "deleteStatus": 200,
+        "recordsAfterDelete": 0,
+        "reuploadStatus": 201,
+        "newId": true,
+        "state": "ready"
+      }
+    },
+    {
+      "id": "DB6b",
+      "check": "Deleting the already-deleted record again -> 404 (no effect on the new record)",
+      "result": "Passed",
+      "detail": {
+        "status": 404
+      }
+    },
+    {
+      "id": "DB7",
+      "check": "Failed upload, then identical content again -> same record retried (200), still one record, still Failed (no false Ready)",
+      "result": "Passed",
+      "detail": {
+        "first": "201:failed",
+        "second": "200:failed",
+        "records": 1
+      }
+    },
+    {
+      "id": "DB7b",
+      "check": "Explicit Retry on the failed record keeps one record and it stays Failed",
+      "result": "Passed",
+      "detail": {
+        "retryStatus": 200,
+        "records": 1
+      }
+    },
+    {
+      "id": "CLEAN",
+      "check": "Synthetic workspaces deleted through the app (DELETE 200, then GET 404)",
+      "result": "Passed",
+      "detail": {
+        "deleteStatus": {
+          "dup-seq": 200,
+          "dup-concurrent": 200,
+          "dup-other-ws": 200,
+          "dup-failed": 200
+        },
+        "getAfter": {
+          "dup-seq": 404,
+          "dup-concurrent": 404,
+          "dup-other-ws": 404,
+          "dup-failed": 404
+        }
+      }
+    }
+  ]
+}

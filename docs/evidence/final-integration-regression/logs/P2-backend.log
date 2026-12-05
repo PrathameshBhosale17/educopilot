@@ -1,0 +1,67 @@
+INFO:     Started server process [10588]
+INFO:     Waiting for application startup.
+ERROR:    Traceback (most recent call last):
+  File "D:\Accion-Project\integration\.venv\Lib\site-packages\portalocker\portalocker.py", line 49, in lock
+    win32file.LockFileEx(os_fh, mode, 0, -0x10000, __overlapped)
+pywintypes.error: (33, 'LockFileEx', 'The process cannot access the file because another process has locked a portion of the file.')
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Accion-Project\integration\.venv\Lib\site-packages\qdrant_client\local\qdrant_local.py", line 122, in _load
+    portalocker.lock(
+  File "D:\Accion-Project\integration\.venv\Lib\site-packages\portalocker\portalocker.py", line 54, in lock
+    raise exceptions.AlreadyLocked(
+portalocker.exceptions.AlreadyLocked: (1, 'The process cannot access the file because another process has locked a portion of the file.')
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Accion-Project\integration\.venv\Lib\site-packages\starlette\routing.py", line 693, in lifespan
+    async with self.lifespan_context(app) as maybe_state:
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 204, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Accion-Project\integration\.venv\Lib\site-packages\fastapi\routing.py", line 133, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 204, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Accion-Project\integration\.venv\Lib\site-packages\fastapi\routing.py", line 133, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 204, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Accion-Project\integration\.venv\Lib\site-packages\fastapi\routing.py", line 133, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 204, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Accion-Project\integration\.venv\Lib\site-packages\fastapi\routing.py", line 133, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 204, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Accion-Project\integration\.venv\Lib\site-packages\fastapi\routing.py", line 133, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 204, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Accion-Project\integration\.venv\Lib\site-packages\fastapi\routing.py", line 133, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 204, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Accion-Project\integration\app\main.py", line 80, in lifespan
+    vector_client = serialized(QdrantClient(path=local_path) if local_path else QdrantClient(":memory:"))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Accion-Project\integration\.venv\Lib\site-packages\qdrant_client\qdrant_client.py", line 127, in __init__
+    self._client = QdrantLocal(
+                   ^^^^^^^^^^^^
+  File "D:\Accion-Project\integration\.venv\Lib\site-packages\qdrant_client\local\qdrant_local.py", line 68, in __init__
+    self._load()
+  File "D:\Accion-Project\integration\.venv\Lib\site-packages\qdrant_client\local\qdrant_local.py", line 127, in _load
+    raise RuntimeError(
+RuntimeError: Storage folder data/qdrant is already accessed by another instance of Qdrant client. If you require concurrent access, use Qdrant server instead.
+
+ERROR:    Application startup failed. Exiting.

@@ -1,0 +1,79 @@
+--- a/team4c/lib/ingestion.ts (before Task 8)
++++ b/team4c/lib/ingestion.ts
+@@ -214,6 +214,9 @@
+        * genuinely new File. Callers use this to pick the HTTP status:
+        * 200 for a reuse, 201 only for an actual creation. */
+       reused: boolean;
++      /** Task 8: true when the reused File was found by identical content in the same workspace
++       * (rather than by the same upload's idempotency key). */
++      reusedByContent?: boolean;
+     };
+ 
+ /**
+@@ -250,7 +253,8 @@
+ export async function resolveUploadedFile(
+   workspaceId: string,
+   uploadIdempotencyKey: string | undefined,
+-  createFile: () => Promise<HydratedDocument<FileDoc>>
++  createFile: () => Promise<HydratedDocument<FileDoc>>,
++  contentSha256?: string
+ ): Promise<ResolvedUploadedFile> {
+   if (uploadIdempotencyKey) {
+     const existing = await FileModel.findOne({ workspaceId, uploadIdempotencyKey });
+@@ -259,25 +263,50 @@
+     }
+   }
+ 
++  // Task 8 — identical content already in THIS workspace is reused (never a second record, a second copy
++  // of the bytes or a second ingestion). Scoped by workspaceId, so another workspace is unaffected, and
++  // keyed by content, so the same file NAME with different content is a new File.
++  if (contentSha256) {
++    const sameContent = await FileModel.findOne({ workspaceId, contentSha256 });
++    if (sameContent) {
++      return resolveExistingAttempt(sameContent, true);
++    }
++  }
++
+   try {
+     const file = await createFile();
+     return { conflict: false, file, alreadyReady: false, reused: false };
+   } catch (error) {
+-    if (uploadIdempotencyKey && isDuplicateKeyError(error)) {
+-      const existing = await FileModel.findOne({ workspaceId, uploadIdempotencyKey });
+-      if (existing) {
+-        return resolveExistingAttempt(existing);
++    if (isDuplicateKeyError(error)) {
++      if (uploadIdempotencyKey) {
++        const existing = await FileModel.findOne({ workspaceId, uploadIdempotencyKey });
++        if (existing) {
++          return resolveExistingAttempt(existing);
++        }
++      }
++      // Task 8: a concurrent upload of the same content won the unique (workspaceId, contentSha256) index.
++      if (contentSha256) {
++        const sameContent = await FileModel.findOne({ workspaceId, contentSha256 });
++        if (sameContent) {
++          return resolveExistingAttempt(sameContent, true);
++        }
+       }
+     }
+     throw error;
+   }
+ }
+ 
+-function resolveExistingAttempt(existing: HydratedDocument<FileDoc>): ResolvedUploadedFile {
++function resolveExistingAttempt(existing: HydratedDocument<FileDoc>, sameContent = false): ResolvedUploadedFile {
+   if (existing.status === "uploading" || existing.status === "processing") {
+     return { conflict: true };
+   }
+   // "ready" -> alreadyReady: true (caller returns it as-is, no re-hand-off).
+   // "failed" -> alreadyReady: false (caller re-runs handOffToTeamA on it).
+-  return { conflict: false, file: existing, alreadyReady: existing.status === "ready", reused: true };
++  return {
++    conflict: false,
++    file: existing,
++    alreadyReady: existing.status === "ready",
++    reused: true,
++    ...(sameContent ? { reusedByContent: true } : {}),
++  };
+ }

@@ -1,0 +1,34 @@
+--- a/app/api/ingest_v1.py (before Task 8)
++++ b/app/api/ingest_v1.py
+@@ -194,6 +194,21 @@
+ _BLOCKED_ERRORS = ("RequestBlocked", "IpBlocked", "YouTubeRequestFailed", "PoTokenRequired")
+ 
+ 
++def _is_transport_failure(exc: BaseException) -> bool:
++    """Task 8: True for network/transport failures (YouTube unreachable), which must be reported as
++    ``fetch_failed`` ("try again later"), never as ``no_text`` ("no captions"). Previously only class NAMES
++    containing "Timeout"/"Connection" counted, so requests' ProxyError, SSLError (both ConnectionError
++    subclasses) and ChunkedEncodingError (connection dropped mid-download) were reported as missing captions."""
++    try:
++        import requests
++        transport = (requests.exceptions.ConnectionError, requests.exceptions.Timeout,
++                     requests.exceptions.ChunkedEncodingError)
++    except ImportError:                                           # pragma: no cover - requests ships with the library
++        transport = ()
++    import socket
++    return isinstance(exc, transport + (ConnectionError, TimeoutError, socket.timeout, socket.gaierror))
++
++
+ def fetch_youtube_transcript(url: str):
+     """``(segments, metadata, language_code)`` for a YouTube URL.
+ 
+@@ -232,7 +247,8 @@
+     except _JobFailed:
+         raise
+     except Exception as exc:  # noqa: BLE001 - library error classes differ between versions
+-        if type(exc).__name__ in _BLOCKED_ERRORS or "Timeout" in type(exc).__name__ or "Connection" in type(exc).__name__:
++        if (type(exc).__name__ in _BLOCKED_ERRORS or "Timeout" in type(exc).__name__
++                or "Connection" in type(exc).__name__ or _is_transport_failure(exc)):
+             raise _JobFailed("fetch_failed") from None
+         raise _JobFailed("no_text") from None
+     segments = [YouTubeSegment(start=float(i.get("start", 0)), duration=float(i.get("duration", 0)),

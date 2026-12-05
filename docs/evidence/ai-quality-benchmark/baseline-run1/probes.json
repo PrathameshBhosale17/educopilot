@@ -1,0 +1,640 @@
+{
+ "extraction_fidelity": {
+  "halvren#p1": {
+   "lang": "en",
+   "char_ratio": 1.0,
+   "word_recall": 1.0,
+   "excerpt_original": "Halvren Basin Water Management - Course Notes 1. Introduction The Halvren Basin covers 4,8",
+   "excerpt_extracted": "Halvren Basin Water Management - Course Notes 1. Introduction The Halvren Basin covers 4,8"
+  },
+  "halvren#p2": {
+   "lang": "en",
+   "char_ratio": 1.0,
+   "word_recall": 1.0,
+   "excerpt_original": "2. Storage The Korrin Dam was completed in 1978. According to its original design, the res",
+   "excerpt_extracted": "2. Storage The Korrin Dam was completed in 1978. According to its original design, the res"
+  },
+  "halvren#p3": {
+   "lang": "en",
+   "char_ratio": 1.0,
+   "word_recall": 1.0,
+   "excerpt_original": "3. Irrigation and conservation The Saltmere Canal distributes water to 41 villages. Betwee",
+   "excerpt_extracted": "3. Irrigation and conservation The Saltmere Canal distributes water to 41 villages. Betwee"
+  },
+  "korrin#p1": {
+   "lang": "en",
+   "char_ratio": 1.0,
+   "word_recall": 1.0,
+   "excerpt_original": "Korrin Dam Safety Bulletin - 2024 A sediment survey completed in 2023 found that silt has ",
+   "excerpt_extracted": "Korrin Dam Safety Bulletin - 2024 A sediment survey completed in 2023 found that silt has "
+  },
+  "brightwater#p1": {
+   "lang": "en",
+   "char_ratio": 1.0,
+   "word_recall": 1.0,
+   "excerpt_original": "Brightwater Orchard Cooperative - Member Handbook The Brightwater Orchard Cooperative has ",
+   "excerpt_extracted": "Brightwater Orchard Cooperative - Member Handbook The Brightwater Orchard Cooperative has "
+  },
+  "tarangpur#p1": {
+   "lang": "hi",
+   "char_ratio": 0.928,
+   "word_recall": 0.688,
+   "excerpt_original": "तरंगपुर सौर सहकारी समिति - पाठ्य नोट्स परिचय तरंगपुर सौर सहकारी समिति की स्थापना वर्ष 2014",
+   "excerpt_extracted": "तरंगपुर सौर सहकारी सिमित - पाठ्य नोट्स परचय तरंगपुर सौर सहकारी सिमित की ापना वष 2014 म हुई"
+  },
+  "tarangpur#p2": {
+   "lang": "hi",
+   "char_ratio": 0.937,
+   "word_recall": 0.716,
+   "excerpt_original": "तकनीकी विवरण समिति के सौर पैनलों की कुल क्षमता 4.5 मेगावाट है। सदस्यों को बिजली 3 रुपये प्",
+   "excerpt_extracted": "तकनीकी िववरण सिमित के सौर पैनलों की कु ल क्षमता 4.5 मेगावाट है। सदस्यों को िबजली 3 रुपये प"
+  },
+  "velgaon#p1": {
+   "lang": "mr",
+   "char_ratio": 0.87,
+   "word_recall": 0.585,
+   "excerpt_original": "वेलगाव मधमाशी पालन केंद्र - अभ्यास टिपणे ओळख वेलगाव मधमाशी पालन केंद्राची स्थापना 2011 साल",
+   "excerpt_extracted": "वेलगाव मधमाी पालन क द्र - अास िटपणे ओळख वेलगाव मधमाशी पालन क ाची ापना 2011 साली झाली. क ाा"
+  },
+  "velgaon#p2": {
+   "lang": "mr",
+   "char_ratio": 0.88,
+   "word_recall": 0.476,
+   "excerpt_original": "परागीभवन आणि विक्री परागीभवन: मधमाश्या फुलांमधील परागकण एका फुलापासून दुसऱ्या फुलापर्यंत न",
+   "excerpt_extracted": "परागीभवन आिण िवी परागीभवन: मधमाश्या फु लांमधील परागकण एका फु लापासून दुसऱ्या फु लापयत नेता"
+  },
+  "nilpur#p1": {
+   "lang": "bn",
+   "char_ratio": 0.852,
+   "word_recall": 0.404,
+   "excerpt_original": "নীলপুর মৎস্য চাষ সমবায় - পাঠ্য নোট নীলপুর মৎস্য চাষ সমবায় ২০০৯ সালে প্রতিষ্ঠিত হয়। সমবা",
+   "excerpt_extracted": "নীলপুর মৎস চাষ সমবায় - পাঠ নাট নীলপুর মৎস চাষ সমবায় ২০০৯ সােল প্রিতত হয়। সমবােয়র প্রিতাতা "
+  },
+  "semmalai#p1": {
+   "lang": "ta",
+   "char_ratio": 0.91,
+   "word_recall": 0.452,
+   "excerpt_original": "செம்மலை தேயிலைத் தோட்டம் - பாடக் குறிப்புகள் செம்மலை தேயிலைத் தோட்டம் 1998 ஆம் ஆண்டு தொடங்",
+   "excerpt_extracted": "ெசம்மைல ேதயிைலத் ேதாட்டம் - பாடக் குறிப்புகள் ெசம்மைல ேதயிைலத் ேதாட்டம் 1998 ஆம் ஆண் டு ெத"
+  },
+  "lunaria#p1": {
+   "lang": "es",
+   "char_ratio": 1.0,
+   "word_recall": 1.0,
+   "excerpt_original": "Cooperativa Lunaria de Cacao - Apuntes del curso La Cooperativa Lunaria de Cacao fue funda",
+   "excerpt_extracted": "Cooperativa Lunaria de Cacao - Apuntes del curso La Cooperativa Lunaria de Cacao fue funda"
+  },
+  "orvane_scan#p1": {
+   "lang": "en",
+   "char_ratio": 0.0,
+   "word_recall": 0.0,
+   "excerpt_original": "Orvane Point Lighthouse - Field Notes The Orvane Point Lighthouse was first lit in 1871. I",
+   "excerpt_extracted": ""
+  },
+  "himgiri_scan#p1": {
+   "lang": "hi",
+   "char_ratio": 0.0,
+   "word_recall": 0.0,
+   "excerpt_original": "हिमगिरि वर्षा मापन केंद्र - क्षेत्र नोट्स हिमगिरि वर्षा मापन केंद्र की स्थापना 1987 में हु",
+   "excerpt_extracted": ""
+  }
+ },
+ "bm25_tokenisation": {
+  "hi": {
+   "text": "कॉपी कंस्ट्रक्टर क्या है?",
+   "tokens": [
+    "क",
+    "प",
+    "क",
+    "स",
+    "ट",
+    "रक",
+    "टर",
+    "क",
+    "य",
+    "ह"
+   ],
+   "single_char_tokens": 8
+  },
+  "mr": {
+   "text": "मधमाशी पालन केंद्राची स्थापना",
+   "tokens": [
+    "मधम",
+    "श",
+    "प",
+    "लन",
+    "क",
+    "द",
+    "र",
+    "च",
+    "स",
+    "थ",
+    "पन"
+   ],
+   "single_char_tokens": 8
+  },
+  "bn": {
+   "text": "সমবায়ের প্রতিষ্ঠাতা",
+   "tokens": [
+    "সমব",
+    "য",
+    "র",
+    "প",
+    "রত",
+    "ষ",
+    "ঠ",
+    "ত"
+   ],
+   "single_char_tokens": 6
+  },
+  "ta": {
+   "text": "தேயிலைத் தோட்டம்",
+   "tokens": [
+    "த",
+    "ய",
+    "ல",
+    "த",
+    "த",
+    "ட",
+    "டம"
+   ],
+   "single_char_tokens": 6
+  },
+  "gu": {
+   "text": "સ્થાપના ક્યારે થઈ",
+   "tokens": [
+    "સ",
+    "થ",
+    "પન",
+    "ક",
+    "ય",
+    "ર",
+    "થઈ"
+   ],
+   "single_char_tokens": 5
+  },
+  "ur": {
+   "text": "اتھارٹی کب قائم ہوئی",
+   "tokens": [
+    "اتھارٹی",
+    "کب",
+    "قائم",
+    "ہوئی"
+   ],
+   "single_char_tokens": 0
+  },
+  "es": {
+   "text": "fermentación de los granos",
+   "tokens": [
+    "fermentación",
+    "de",
+    "los",
+    "granos"
+   ],
+   "single_char_tokens": 0
+  },
+  "en": {
+   "text": "percolation pond",
+   "tokens": [
+    "percolation",
+    "pond"
+   ],
+   "single_char_tokens": 0
+  }
+ },
+ "embedding_rank": [
+  {
+   "case": "A01",
+   "question": "When was the Halvren Basin Water Authority founded, and by whom?",
+   "gold": "halvren#p1",
+   "rank": 1,
+   "of": 14,
+   "top1": "halvren#p1",
+   "gold_cosine": 0.727
+  },
+  {
+   "case": "A02",
+   "question": "How many villages does the Saltmere Canal serve?",
+   "gold": "halvren#p3",
+   "rank": 1,
+   "of": 14,
+   "top1": "halvren#p3",
+   "gold_cosine": 0.571
+  },
+  {
+   "case": "A03",
+   "question": "What is a percolation pond?",
+   "gold": "halvren#p3",
+   "rank": 1,
+   "of": 14,
+   "top1": "halvren#p3",
+   "gold_cosine": 0.514
+  },
+  {
+   "case": "A04",
+   "question": "How does the Korrin Dam spillway dissipate the energy of the water?",
+   "gold": "halvren#p2",
+   "rank": 1,
+   "of": 14,
+   "top1": "halvren#p2",
+   "gold_cosine": 0.696
+  },
+  {
+   "case": "A05",
+   "question": "What alerts does the authority issue as the reservoir level rises, and at which levels?",
+   "gold": "halvren#p2",
+   "rank": 1,
+   "of": 14,
+   "top1": "halvren#p2",
+   "gold_cosine": 0.433
+  },
+  {
+   "case": "A06",
+   "question": "Which river drains the Halvren Basin, and which canal distributes its water to villages?",
+   "gold": "halvren#p1",
+   "rank": 1,
+   "of": 14,
+   "top1": "halvren#p1",
+   "gold_cosine": 0.654
+  },
+  {
+   "case": "A07",
+   "question": "Name the three tributaries of the Tessaly River and the authority's three conservation principles.",
+   "gold": "halvren#p1",
+   "rank": 1,
+   "of": 14,
+   "top1": "halvren#p1",
+   "gold_cosine": 0.582
+  },
+  {
+   "case": "A10",
+   "question": "Why did drip irrigation increase agricultural water use by 37 percent?",
+   "gold": "halvren#p3",
+   "rank": 1,
+   "of": 14,
+   "top1": "halvren#p3",
+   "gold_cosine": 0.542
+  },
+  {
+   "case": "A11",
+   "question": "Ilse Varnholt built the Korrin Dam in 1962, right?",
+   "gold": "halvren#p1",
+   "rank": 3,
+   "of": 14,
+   "top1": "halvren#p2",
+   "gold_cosine": 0.239
+  },
+  {
+   "case": "A12",
+   "question": "How much water do farmers receive free of charge?",
+   "gold": "halvren#p3",
+   "rank": 1,
+   "of": 14,
+   "top1": "halvren#p3",
+   "gold_cosine": 0.52
+  },
+  {
+   "case": "D01",
+   "question": "तरंगपुर सौर सहकारी समिति की स्थापना कब हुई और इसकी संस्थापक अध्यक्ष कौन थीं?",
+   "gold": "tarangpur#p1",
+   "rank": 1,
+   "of": 14,
+   "top1": "tarangpur#p1",
+   "gold_cosine": 0.729
+  },
+  {
+   "case": "D02",
+   "question": "समिति के कितने सदस्य हैं और यह कितने गाँवों को बिजली देती है?",
+   "gold": "tarangpur#p1",
+   "rank": 1,
+   "of": 14,
+   "top1": "tarangpur#p1",
+   "gold_cosine": 0.772
+  },
+  {
+   "case": "D03",
+   "question": "नेट मीटरिंग क्या है?",
+   "gold": "tarangpur#p2",
+   "rank": 6,
+   "of": 14,
+   "top1": "himgiri_scan#p1",
+   "gold_cosine": 0.338
+  },
+  {
+   "case": "D04",
+   "question": "सौर पैनलों की कुल क्षमता कितनी है और सदस्यों की वार्षिक बैठक किस महीने में होती है?",
+   "gold": "tarangpur#p1",
+   "rank": 1,
+   "of": 14,
+   "top1": "tarangpur#p1",
+   "gold_cosine": 0.761
+  },
+  {
+   "case": "D12",
+   "question": "हलव्रेन बेसिन वॉटर अथॉरिटी की स्थापना कब और किसने की?",
+   "gold": "halvren#p1",
+   "rank": 13,
+   "of": 14,
+   "top1": "himgiri_scan#p1",
+   "gold_cosine": 0.025
+  },
+  {
+   "case": "D13",
+   "question": "Net metering kya hai? Simple words mein samjhao.",
+   "gold": "tarangpur#p2",
+   "rank": 5,
+   "of": 14,
+   "top1": "himgiri_scan#p1",
+   "gold_cosine": 0.237
+  },
+  {
+   "case": "D14",
+   "question": "Korrin Dam का spillway कैसे काम करता है?",
+   "gold": "halvren#p2",
+   "rank": 4,
+   "of": 14,
+   "top1": "himgiri_scan#p1",
+   "gold_cosine": 0.405
+  },
+  {
+   "case": "E01",
+   "question": "What apple variety does the Brightwater cooperative grow, and when is it harvested?",
+   "gold": "brightwater#p1",
+   "rank": 1,
+   "of": 14,
+   "top1": "brightwater#p1",
+   "gold_cosine": 0.71
+  },
+  {
+   "case": "E02",
+   "question": "Which canal irrigates the Brightwater orchards, and how many villages does that canal serve?",
+   "gold": "brightwater#p1",
+   "rank": 1,
+   "of": 14,
+   "top1": "brightwater#p1",
+   "gold_cosine": 0.573
+  },
+  {
+   "case": "E03",
+   "question": "What is the capacity of the Korrin Dam reservoir?",
+   "gold": "halvren#p2",
+   "rank": 1,
+   "of": 14,
+   "top1": "halvren#p2",
+   "gold_cosine": 0.771
+  },
+  {
+   "case": "E04",
+   "question": "Who is the chief inspector of the Korrin Dam, and in which year was the dam completed?",
+   "gold": "korrin#p1",
+   "rank": 1,
+   "of": 14,
+   "top1": "korrin#p1",
+   "gold_cosine": 0.707
+  },
+  {
+   "case": "E05",
+   "question": "When was the Korrin Dam completed, and how much did it cost to build?",
+   "gold": "halvren#p2",
+   "rank": 1,
+   "of": 14,
+   "top1": "halvren#p2",
+   "gold_cosine": 0.704
+  },
+  {
+   "case": "E06",
+   "question": "How often is the Korrin Dam inspected now, and at what reservoir level is an amber alert issued?",
+   "gold": "korrin#p1",
+   "rank": 1,
+   "of": 14,
+   "top1": "korrin#p1",
+   "gold_cosine": 0.729
+  },
+  {
+   "case": "E07",
+   "question": "Which was founded earlier: the Tarangpur solar cooperative or the Halvren Basin Water Authority?",
+   "gold": "halvren#p1",
+   "rank": 1,
+   "of": 14,
+   "top1": "halvren#p1",
+   "gold_cosine": 0.506
+  },
+  {
+   "case": "M01",
+   "question": "वेलगाव मधमाशी पालन केंद्राची स्थापना कधी झाली आणि संस्थापिका कोण आहेत?",
+   "gold": "velgaon#p1",
+   "rank": 1,
+   "of": 14,
+   "top1": "velgaon#p1",
+   "gold_cosine": 0.853
+  },
+  {
+   "case": "M02",
+   "question": "परागीभवन म्हणजे काय?",
+   "gold": "velgaon#p2",
+   "rank": 2,
+   "of": 14,
+   "top1": "himgiri_scan#p1",
+   "gold_cosine": 0.649
+  },
+  {
+   "case": "M03",
+   "question": "मधाची विक्री किंमत किती आहे आणि प्रशिक्षण शिबिर कधी घेतले जाते?",
+   "gold": "velgaon#p2",
+   "rank": 2,
+   "of": 14,
+   "top1": "velgaon#p1",
+   "gold_cosine": 0.698
+  },
+  {
+   "case": "M08",
+   "question": "নীলপুর মৎস্য চাষ সমবায় কবে প্রতিষ্ঠিত হয় এবং প্রতিষ্ঠাতা কে ছিলেন?",
+   "gold": "nilpur#p1",
+   "rank": 1,
+   "of": 14,
+   "top1": "nilpur#p1",
+   "gold_cosine": 0.798
+  },
+  {
+   "case": "M09",
+   "question": "সমবায়ে কয়টি পুকুর আছে?",
+   "gold": "nilpur#p1",
+   "rank": 1,
+   "of": 14,
+   "top1": "nilpur#p1",
+   "gold_cosine": 0.712
+  },
+  {
+   "case": "M11",
+   "question": "Which fish are mainly farmed at the Nilpur cooperative?",
+   "gold": "nilpur#p1",
+   "rank": 5,
+   "of": 14,
+   "top1": "brightwater#p1",
+   "gold_cosine": 0.14
+  },
+  {
+   "case": "M12",
+   "question": "செம்மலை தேயிலைத் தோட்டம் எப்போது தொடங்கப்பட்டது?",
+   "gold": "semmalai#p1",
+   "rank": 1,
+   "of": 14,
+   "top1": "semmalai#p1",
+   "gold_cosine": 0.787
+  },
+  {
+   "case": "M13",
+   "question": "தோட்டத்தில் எத்தனை தொழிலாளர்கள் பணிபுரிகின்றனர்?",
+   "gold": "semmalai#p1",
+   "rank": 1,
+   "of": 14,
+   "top1": "semmalai#p1",
+   "gold_cosine": 0.624
+  },
+  {
+   "case": "M16",
+   "question": "¿Cuándo fue fundada la Cooperativa Lunaria y por quién?",
+   "gold": "lunaria#p1",
+   "rank": 1,
+   "of": 14,
+   "top1": "lunaria#p1",
+   "gold_cosine": 0.587
+  },
+  {
+   "case": "M17",
+   "question": "¿Cuánto dura la fermentación de los granos?",
+   "gold": "lunaria#p1",
+   "rank": 1,
+   "of": 14,
+   "top1": "lunaria#p1",
+   "gold_cosine": 0.468
+  },
+  {
+   "case": "M19",
+   "question": "Where does the Lunaria cooperative export most of its cacao?",
+   "gold": "lunaria#p1",
+   "rank": 1,
+   "of": 14,
+   "top1": "lunaria#p1",
+   "gold_cosine": 0.727
+  },
+  {
+   "case": "M20",
+   "question": "When was the Tarangpur solar cooperative founded, and how many members does it have?",
+   "gold": "tarangpur#p1",
+   "rank": 9,
+   "of": 14,
+   "top1": "brightwater#p1",
+   "gold_cosine": 0.079
+  },
+  {
+   "case": "M24",
+   "question": "હાલ્વ્રેન બેસિન વોટર ઓથોરિટીની સ્થાપના ક્યારે થઈ?",
+   "gold": "halvren#p1",
+   "rank": 13,
+   "of": 14,
+   "top1": "semmalai#p1",
+   "gold_cosine": -0.022
+  },
+  {
+   "case": "M25",
+   "question": "ہالورن بیسن واٹر اتھارٹی کب قائم ہوئی؟",
+   "gold": "halvren#p1",
+   "rank": 11,
+   "of": 14,
+   "top1": "himgiri_scan#p1",
+   "gold_cosine": 0.022
+  },
+  {
+   "case": "M26",
+   "question": "नेट मीटरिंग क्या है?",
+   "gold": "tarangpur#p2",
+   "rank": 6,
+   "of": 14,
+   "top1": "himgiri_scan#p1",
+   "gold_cosine": 0.338
+  }
+ ],
+ "guard": [
+  {
+   "id": "G01",
+   "what": "invalid label (C9 not in evidence)",
+   "expect": "withheld",
+   "result": "withheld",
+   "citations": 0,
+   "pass": true
+  },
+  {
+   "id": "G02",
+   "what": "missing citation labels",
+   "expect": "withheld",
+   "result": "withheld",
+   "citations": 0,
+   "pass": true
+  },
+  {
+   "id": "G03",
+   "what": "invented inline label beside a valid one",
+   "expect": "withheld",
+   "result": "withheld",
+   "citations": 0,
+   "pass": true
+  },
+  {
+   "id": "G04",
+   "what": "malformed model output (not JSON)",
+   "expect": "withheld",
+   "result": "withheld",
+   "citations": 0,
+   "pass": true
+  },
+  {
+   "id": "G05",
+   "what": "question echo with citations",
+   "expect": "withheld",
+   "result": "withheld",
+   "citations": 0,
+   "pass": true
+  },
+  {
+   "id": "G06",
+   "what": "English decline carrying citations",
+   "expect": "withheld",
+   "result": "withheld",
+   "citations": 0,
+   "pass": true
+  },
+  {
+   "id": "G07",
+   "what": "Hindi decline carrying citations",
+   "expect": "withheld",
+   "result": "withheld",
+   "citations": 0,
+   "pass": true
+  },
+  {
+   "id": "G08",
+   "what": "unsupported answer citing unrelated evidence",
+   "expect": "withheld",
+   "result": "withheld",
+   "citations": 0,
+   "pass": true
+  },
+  {
+   "id": "G09",
+   "what": "valid grounded answer",
+   "expect": "kept",
+   "result": "kept",
+   "citations": 1,
+   "pass": true
+  },
+  {
+   "id": "G10",
+   "what": "grounded answer that notes a gap later (partial)",
+   "expect": "kept",
+   "result": "kept",
+   "citations": 1,
+   "pass": true
+  }
+ ]
+}

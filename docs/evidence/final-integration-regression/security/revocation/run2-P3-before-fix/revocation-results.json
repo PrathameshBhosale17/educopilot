@@ -1,0 +1,155 @@
+{
+  "accounts": [
+    "e2e-t9rev1-1795090025017-vhcw@example.test",
+    "e2e-t9rev2-1795090025017-vhcw@example.test",
+    "e2e-t9rev3-1795090025017-vhcw@example.test",
+    "e2e-t9rev4-1795090025017-vhcw@example.test"
+  ],
+  "results": [
+    {
+      "id": "M1a",
+      "scope": "single process",
+      "check": "Logout on instance A: stale copy rejected on A",
+      "result": "Passed",
+      "detail": {
+        "authenticated": false,
+        "api": 401,
+        "dashboard": 307
+      }
+    },
+    {
+      "id": "M1b",
+      "scope": "two instances",
+      "check": "Logout on instance A: stale copy rejected on instance B (revocation shared via MongoDB)",
+      "result": "Passed",
+      "detail": {
+        "authenticated": false,
+        "api": 401,
+        "dashboard": 307
+      }
+    },
+    {
+      "id": "M2a",
+      "scope": "both",
+      "check": "Logging out one session does not end the same user's other session (other device)",
+      "result": "Passed",
+      "detail": {
+        "authenticated": true,
+        "api": 200,
+        "dashboard": 200
+      }
+    },
+    {
+      "id": "M2b",
+      "scope": "both",
+      "check": "A new login after logout gets a fresh, working session (on either instance)",
+      "result": "Passed",
+      "detail": {
+        "authenticated": true,
+        "api": 200,
+        "dashboard": 200
+      }
+    },
+    {
+      "id": "M2c",
+      "scope": "both",
+      "check": "The logged-out (old) session stays rejected on both instances",
+      "result": "Passed"
+    },
+    {
+      "id": "M3-pre",
+      "scope": "harness",
+      "check": "Log out clicked during the outage on an already-open page (sign-out request reached the server)",
+      "result": "Passed"
+    },
+    {
+      "id": "M3a",
+      "scope": "single process",
+      "check": "Logout on A during the outage: stale copy rejected on A (in-memory revocation)",
+      "result": "Passed",
+      "detail": {
+        "authenticated": false,
+        "api": 401,
+        "dashboard": 307
+      }
+    },
+    {
+      "id": "M3b",
+      "scope": "two instances",
+      "check": "Same stale copy on instance B during the outage (B cannot see A's memory; MongoDB unreachable)",
+      "result": "Observation",
+      "detail": {
+        "authenticated": true,
+        "api": 500,
+        "dashboard": 500,
+        "note": "fail-open by design for unknown sessions during an outage; data routes need MongoDB"
+      }
+    },
+    {
+      "id": "M3c",
+      "scope": "single process",
+      "check": "A valid session during the outage is not signed out (no mass sign-out), and gets no data",
+      "result": "Passed",
+      "detail": {
+        "authenticated": true,
+        "api": 500,
+        "dashboard": 500
+      }
+    },
+    {
+      "id": "M4a",
+      "scope": "single process",
+      "check": "After recovery: stale copy still rejected on A (memory)",
+      "result": "Passed",
+      "detail": {
+        "authenticated": false,
+        "api": 401,
+        "dashboard": 307
+      }
+    },
+    {
+      "id": "M4b",
+      "scope": "two instances",
+      "check": "After recovery: stale copy rejected on instance B (requires the revocation to reach MongoDB)",
+      "result": "Failed",
+      "detail": {
+        "authenticated": true,
+        "api": 200,
+        "dashboard": 200
+      }
+    },
+    {
+      "id": "M4c",
+      "scope": "single process",
+      "check": "Valid session recovers automatically after MongoDB returns (no restart)",
+      "result": "Passed",
+      "detail": {
+        "authenticated": true,
+        "api": 200,
+        "dashboard": 200
+      }
+    },
+    {
+      "id": "M5",
+      "scope": "single process (restart)",
+      "check": "After instance A restarts: the outage-time logged-out copy is rejected on A",
+      "result": "Failed",
+      "detail": {
+        "authenticated": true,
+        "api": 200,
+        "dashboard": 200
+      }
+    },
+    {
+      "id": "M5b",
+      "scope": "single process (restart)",
+      "check": "Control: a logout persisted while MongoDB was up stays rejected after the restart",
+      "result": "Passed",
+      "detail": {
+        "authenticated": false,
+        "api": 401,
+        "dashboard": 307
+      }
+    }
+  ]
+}

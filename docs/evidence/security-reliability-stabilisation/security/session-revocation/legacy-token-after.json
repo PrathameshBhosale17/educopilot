@@ -1,0 +1,8 @@
+{
+  "label": "after-fix",
+  "tokenHasSid": false,
+  "apiWorkspaces": 401,
+  "dashboard": 307,
+  "dashboardLocation": "/login",
+  "responseClearsSessionCookie": true
+}

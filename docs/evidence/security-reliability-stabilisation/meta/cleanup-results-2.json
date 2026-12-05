@@ -1,0 +1,13 @@
+[
+  {
+    "email": "e2e-t4fail-1795087032264-fn7t2e@example.test",
+    "workspacesBefore": 1,
+    "deleted": [
+      {
+        "name": "T4 YT failures 1795087034919",
+        "status": 200
+      }
+    ],
+    "workspacesAfter": 0
+  }
+]

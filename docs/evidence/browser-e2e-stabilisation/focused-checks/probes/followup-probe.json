@@ -1,0 +1,26 @@
+[
+ {
+  "trial": 1,
+  "first": "This document appears to be a course outline or textbook about computer science or operating systems, covering topics such as introduction, operating systems, and deadlock. [1] [2] [3]",
+  "followup": "This document appears to be a course outline or textbook about computer science or operating systems, covering topics such as introduction, operating systems, and deadlock. [1] [2] [3]",
+  "identical": true,
+  "first_citations": 3,
+  "followup_citations": 3
+ },
+ {
+  "trial": 2,
+  "first": "This document appears to be a course outline or textbook about computer science or operating systems, covering topics such as introduction, operating systems, and deadlock. [1] [2] [3]",
+  "followup": "This document appears to be a course outline or textbook about computer science or operating systems, covering topics such as introduction, operating systems, and deadlock. [1] [2] [3]",
+  "identical": true,
+  "first_citations": 3,
+  "followup_citations": 3
+ },
+ {
+  "trial": 3,
+  "first": "This document appears to be a course outline or textbook about computer science or operating systems, covering topics such as introduction, operating systems, and deadlock. [1] [2] [3]",
+  "followup": "This document appears to be a course outline or textbook about computer science or operating systems, covering topics such as introduction, operating systems, and deadlock. [1] [2] [3]",
+  "identical": true,
+  "first_citations": 3,
+  "followup_citations": 3
+ }
+]

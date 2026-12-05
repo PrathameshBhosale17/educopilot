@@ -1,0 +1,62 @@
+{
+ "question": "What is this video about?",
+ "runs": [
+  {
+   "run": 1,
+   "seconds": 9.9,
+   "withheld": true,
+   "reason": "model answered without any citation label (generator _finalize grounding rule: uncited -> withheld)",
+   "raw_draft_excerpt": "This video appears to be about trigonometric identities and their application in mathematics, specifically in the context of the NCERT (National Council of Educational Research and Training) curriculum.",
+   "raw_has_labels": false,
+   "final_answer_excerpt": "The available documents do not provide enough context to answer this question.",
+   "citations": 0,
+   "chunks_retrieved": 5
+  },
+  {
+   "run": 2,
+   "seconds": 11.0,
+   "withheld": true,
+   "reason": "model answered without any citation label (generator _finalize grounding rule: uncited -> withheld)",
+   "raw_draft_excerpt": "This video appears to be about trigonometric identities and their application in mathematics, specifically in the context of the NCERT (National Council of Educational Research and Training) curriculum.",
+   "raw_has_labels": false,
+   "final_answer_excerpt": "The available documents do not provide enough context to answer this question.",
+   "citations": 0,
+   "chunks_retrieved": 5
+  },
+  {
+   "run": 3,
+   "seconds": 10.6,
+   "withheld": true,
+   "reason": "model answered without any citation label (generator _finalize grounding rule: uncited -> withheld)",
+   "raw_draft_excerpt": "This video appears to be about trigonometric identities and their application in mathematics, specifically in the context of the NCERT (National Council of Educational Research and Training) curriculum.",
+   "raw_has_labels": false,
+   "final_answer_excerpt": "The available documents do not provide enough context to answer this question.",
+   "citations": 0,
+   "chunks_retrieved": 5
+  },
+  {
+   "run": 4,
+   "seconds": 10.8,
+   "withheld": true,
+   "reason": "model answered without any citation label (generator _finalize grounding rule: uncited -> withheld)",
+   "raw_draft_excerpt": "This video appears to be about trigonometric identities and their application in mathematics, specifically in the context of the NCERT (National Council of Educational Research and Training) curriculum.",
+   "raw_has_labels": false,
+   "final_answer_excerpt": "The available documents do not provide enough context to answer this question.",
+   "citations": 0,
+   "chunks_retrieved": 5
+  },
+  {
+   "run": 5,
+   "seconds": 10.7,
+   "withheld": true,
+   "reason": "model answered without any citation label (generator _finalize grounding rule: uncited -> withheld)",
+   "raw_draft_excerpt": "This video appears to be about trigonometric identities and their application in mathematics, specifically in the context of the NCERT (National Council of Educational Research and Training) curriculum.",
+   "raw_has_labels": false,
+   "final_answer_excerpt": "The available documents do not provide enough context to answer this question.",
+   "citations": 0,
+   "chunks_retrieved": 5
+  }
+ ],
+ "withheld": 5,
+ "of": 5
+}

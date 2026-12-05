@@ -1,0 +1,17 @@
+
+D:\Accion-Project\integration\team4c\components\chat\ChatPanel.tsx
+  92:26  warning  Compilation Skipped: Use of incompatible library
+
+This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized.
+
+D:\Accion-Project\integration\team4c\components\chat\ChatPanel.tsx:92:26
+  90 |   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  91 |
+> 92 |   const rowVirtualizer = useVirtualizer({
+     |                          ^^^^^^^^^^^^^^ TanStack Virtual's `useVirtualizer()` API returns functions that cannot be memoized safely
+  93 |     count: messages.length,
+  94 |     getScrollElement: () => scrollContainerRef.current,
+  95 |     // A reasonable starting estimate for a short text bubble; actual  react-hooks/incompatible-library
+
+✖ 1 problem (0 errors, 1 warning)
+

@@ -1,0 +1,365 @@
+
+> edu-copilot-team-c@0.1.0 dev
+> next dev -p 3000
+
+▲ Next.js 16.3.5 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.56.1:3000
+✓ Ready in 664ms
+✓ Running next.config.ts took 37ms
+
+ GET /login 200 in 629ms (next.js: 404ms, application-code: 226ms)
+ GET /login 200 in 44ms (next.js: 6ms, application-code: 38ms)
+ GET /api/auth/csrf 200 in 2.1s (next.js: 1517ms, application-code: 618ms)
+ GET /api/auth/session 200 in 17ms (next.js: 9ms, application-code: 8ms)
+ GET /login 200 in 50ms (next.js: 8ms, application-code: 42ms)
+ GET /api/auth/session 200 in 23ms (next.js: 10ms, application-code: 13ms)
+ GET /api/auth/session 200 in 13ms (next.js: 4ms, application-code: 9ms)
+ GET /api/auth/session 200 in 17ms (next.js: 5ms, application-code: 11ms)
+ GET /api/auth/session 200 in 16ms (next.js: 5ms, application-code: 11ms)
+ GET /api/auth/providers 200 in 18ms (next.js: 5ms, application-code: 13ms)
+ GET /api/auth/csrf 200 in 12ms (next.js: 5ms, application-code: 7ms)
+ POST /api/auth/callback/credentials? 200 in 308ms (next.js: 5ms, application-code: 303ms)
+ GET /api/auth/session 200 in 22ms (next.js: 3ms, application-code: 19ms)
+ GET /dashboard 200 in 458ms (next.js: 67ms, proxy.ts: 147ms, application-code: 245ms)
+ GET /dashboard 200 in 185ms (next.js: 7ms, proxy.ts: 74ms, application-code: 103ms)
+ GET /api/network-check?_=1795084585895 200 in 33ms (next.js: 25ms, application-code: 7ms)
+ GET /api/network-check?_=1795084585981 200 in 9ms (next.js: 3ms, application-code: 5ms)
+ GET /api/workspaces 200 in 109ms (next.js: 41ms, application-code: 69ms)
+ GET /api/network-check?payload=bandwidth&_=1795084585998 200 in 12ms (next.js: 3ms, application-code: 8ms)
+ GET /api/auth/csrf 200 in 9ms (next.js: 2ms, application-code: 7ms)
+ POST /api/auth/signout 200 in 17ms (next.js: 3ms, application-code: 14ms)
+ GET /api/auth/session 200 in 8ms (next.js: 2ms, application-code: 6ms)
+ GET / 200 in 131ms (next.js: 43ms, application-code: 88ms)
+ GET / 200 in 51ms (next.js: 6ms, application-code: 45ms)
+ GET /api/auth/session 200 in 8ms (next.js: 2ms, application-code: 5ms)
+ GET /api/workspaces 401 in 23ms (next.js: 3ms, application-code: 21ms)
+ GET /login 200 in 76ms (next.js: 7ms, application-code: 69ms)
+ GET /api/auth/session 200 in 27ms (next.js: 13ms, application-code: 14ms)
+ GET /api/auth/session 200 in 17ms (next.js: 5ms, application-code: 11ms)
+ GET /api/auth/session 200 in 15ms (next.js: 5ms, application-code: 10ms)
+ GET /api/auth/session 200 in 14ms (next.js: 4ms, application-code: 11ms)
+ GET /api/auth/providers 200 in 15ms (next.js: 5ms, application-code: 11ms)
+ GET /api/auth/csrf 200 in 14ms (next.js: 4ms, application-code: 10ms)
+ POST /api/auth/callback/credentials? 200 in 282ms (next.js: 4ms, application-code: 278ms)
+ GET /api/auth/session 200 in 24ms (next.js: 4ms, application-code: 20ms)
+ GET /dashboard 200 in 149ms (next.js: 8ms, proxy.ts: 15ms, application-code: 126ms)
+ GET /dashboard 200 in 170ms (next.js: 11ms, proxy.ts: 59ms, application-code: 100ms)
+ GET /api/network-check?_=1795084588069 200 in 16ms (next.js: 6ms, application-code: 10ms)
+ GET /api/network-check?_=1795084588119 200 in 14ms (next.js: 5ms, application-code: 9ms)
+ GET /api/auth/session 200 in 87ms (next.js: 4ms, application-code: 83ms)
+ GET /api/network-check?payload=bandwidth&_=1795084588138 200 in 16ms (next.js: 7ms, application-code: 9ms)
+ GET /api/workspaces 200 in 98ms (next.js: 6ms, application-code: 92ms)
+ GET /api/workspaces 200 in 41ms (next.js: 6ms, application-code: 35ms)
+ GET /dashboard 200 in 313ms (next.js: 7ms, proxy.ts: 13ms, application-code: 294ms)
+[auth] could not check whether a session was logged out
+ GET /api/auth/session 200 in 5.0s (next.js: 4ms, application-code: 5.0s)
+[auth] could not check whether a session was logged out
+⨯ MongoServerSelectionError: read ECONNRESET
+    at async GET (app\api\workspaces\route.ts:25:22)
+  23 |   await connectToDatabase();
+  24 |
+> 25 |   const workspaces = await WorkspaceModel.find({ userId: session.user.id }).sort({
+     |                      ^
+  26 |     createdAt: -1,
+  27 |   });
+  28 | {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'Single',
+    servers: Map(1) { '127.0.0.1:27018' => [ServerDescription] },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: null,
+    maxElectionId: null,
+    maxSetVersion: null,
+    commonWireVersion: 27,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: read ECONNRESET
+      at ignore-listed frames {
+    errorLabelSet: Set(4) {
+      'HandshakeError',
+      'SystemOverloadedError',
+      'RetryableError',
+      'ResetPool'
+    },
+    beforeHandshake: false,
+    [cause]: Error: read ECONNRESET
+        at ignore-listed frames {
+      errno: -4077,
+      code: 'ECONNRESET',
+      syscall: 'read'
+    }
+  }
+}
+ GET /api/workspaces 500 in 10.3s (next.js: 3ms, application-code: 10.3s)
+[auth] could not check whether a session was logged out
+[auth] could not check whether a session was logged out
+[auth] could not check whether a session was logged out
+⨯ MongoServerSelectionError: read ECONNRESET
+    at async DashboardPage (app\(dashboard)\dashboard\page.tsx:30:7)
+  28 |
+  29 |   const workspaces = session?.user?.id
+> 30 |     ? await WorkspaceModel.find({ userId: session.user.id }).sort({ createdAt: -1 })
+     |       ^
+  31 |     : [];
+  32 |
+  33 |   const workspaceIds = workspaces.map((w) => w._id as Types.ObjectId); {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'Single',
+    servers: Map(1) { '127.0.0.1:27018' => [ServerDescription] },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: null,
+    maxElectionId: null,
+    maxSetVersion: null,
+    commonWireVersion: 27,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  digest: '1442202892',
+  [cause]: MongoNetworkError: read ECONNRESET
+      at ignore-listed frames {
+    errorLabelSet: Set(4) {
+      'HandshakeError',
+      'SystemOverloadedError',
+      'RetryableError',
+      'ResetPool'
+    },
+    beforeHandshake: false,
+    [cause]: Error: read ECONNRESET
+        at ignore-listed frames {
+      errno: -4077,
+      code: 'ECONNRESET',
+      syscall: 'read'
+    }
+  }
+}
+ GET /dashboard 500 in 15.2s (next.js: 6ms, proxy.ts: 5.0s, application-code: 10.2s)
+[auth] could not check whether a session was logged out
+ GET /api/auth/session 200 in 5.0s (next.js: 21ms, application-code: 5.0s)
+[auth] could not check whether a session was logged out
+ GET /api/network-check?_=1795084633082 200 in 13ms (next.js: 7ms, application-code: 6ms)
+ GET /api/network-check?_=1795084633101 200 in 10ms (next.js: 4ms, application-code: 6ms)
+⨯ MongoServerSelectionError: read ECONNRESET
+    at async GET (app\api\workspaces\route.ts:25:22)
+  23 |   await connectToDatabase();
+  24 |
+> 25 |   const workspaces = await WorkspaceModel.find({ userId: session.user.id }).sort({
+     |                      ^
+  26 |     createdAt: -1,
+  27 |   });
+  28 | {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'Single',
+    servers: Map(1) { '127.0.0.1:27018' => [ServerDescription] },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: null,
+    maxElectionId: null,
+    maxSetVersion: null,
+    commonWireVersion: 27,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: read ECONNRESET
+      at ignore-listed frames {
+    errorLabelSet: Set(4) {
+      'HandshakeError',
+      'SystemOverloadedError',
+      'RetryableError',
+      'ResetPool'
+    },
+    beforeHandshake: false,
+    [cause]: Error: read ECONNRESET
+        at ignore-listed frames {
+      errno: -4077,
+      code: 'ECONNRESET',
+      syscall: 'read'
+    }
+  }
+}
+ GET /api/workspaces 500 in 10.0s (next.js: 5ms, application-code: 10.0s)
+[auth] could not check whether a session was logged out
+[auth] could not check whether a session was logged out
+[auth] could not check whether a session was logged out
+⨯ MongoServerSelectionError: read ECONNRESET
+    at async DashboardPage (app\(dashboard)\dashboard\page.tsx:30:7)
+  28 |
+  29 |   const workspaces = session?.user?.id
+> 30 |     ? await WorkspaceModel.find({ userId: session.user.id }).sort({ createdAt: -1 })
+     |       ^
+  31 |     : [];
+  32 |
+  33 |   const workspaceIds = workspaces.map((w) => w._id as Types.ObjectId); {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'Single',
+    servers: Map(1) { '127.0.0.1:27018' => [ServerDescription] },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: null,
+    maxElectionId: null,
+    maxSetVersion: null,
+    commonWireVersion: 27,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  digest: '1442202892',
+  [cause]: MongoNetworkError: read ECONNRESET
+      at ignore-listed frames {
+    errorLabelSet: Set(4) {
+      'HandshakeError',
+      'SystemOverloadedError',
+      'RetryableError',
+      'ResetPool'
+    },
+    beforeHandshake: false,
+    [cause]: Error: read ECONNRESET
+        at ignore-listed frames {
+      errno: -4077,
+      code: 'ECONNRESET',
+      syscall: 'read'
+    }
+  }
+}
+ GET /dashboard 500 in 15.2s (next.js: 17ms, proxy.ts: 5.0s, application-code: 10.1s)
+[auth] could not check whether a session was logged out
+[auth] could not check whether a session was logged out
+[auth] could not check whether a session was logged out
+⨯ MongoServerSelectionError: read ECONNRESET
+    at async DashboardPage (app\(dashboard)\dashboard\page.tsx:30:7)
+  28 |
+  29 |   const workspaces = session?.user?.id
+> 30 |     ? await WorkspaceModel.find({ userId: session.user.id }).sort({ createdAt: -1 })
+     |       ^
+  31 |     : [];
+  32 |
+  33 |   const workspaceIds = workspaces.map((w) => w._id as Types.ObjectId); {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'Single',
+    servers: Map(1) { '127.0.0.1:27018' => [ServerDescription] },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: null,
+    maxElectionId: null,
+    maxSetVersion: null,
+    commonWireVersion: 27,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  digest: '1442202892',
+  [cause]: MongoNetworkError: read ECONNRESET
+      at ignore-listed frames {
+    errorLabelSet: Set(4) {
+      'HandshakeError',
+      'SystemOverloadedError',
+      'RetryableError',
+      'ResetPool'
+    },
+    beforeHandshake: false,
+    [cause]: Error: read ECONNRESET
+        at ignore-listed frames {
+      errno: -4077,
+      code: 'ECONNRESET',
+      syscall: 'read'
+    }
+  }
+}
+ GET /dashboard 500 in 15.2s (next.js: 9ms, proxy.ts: 5.0s, application-code: 10.2s)
+[browser] MongoServerSelectionError: read ECONNRESET
+    at  DashboardPage (app\(dashboard)\dashboard\page.tsx:30:7)
+  28 |
+  29 |   const workspaces = session?.user?.id
+> 30 |     ? await WorkspaceModel.find({ userId: session.user.id }).sort({ createdAt: -1 })
+     |       ^
+  31 |     : [];
+  32 |
+  33 |   const workspaceIds = workspaces.map((w) => w._id as Types.ObjectId); (app/error.tsx:26:13)
+ GET /login 200 in 64ms (next.js: 7ms, application-code: 57ms)
+ GET /api/auth/session 200 in 27ms (next.js: 15ms, application-code: 11ms)
+ GET /api/auth/session 200 in 16ms (next.js: 5ms, application-code: 12ms)
+ GET /api/auth/session 200 in 14ms (next.js: 4ms, application-code: 10ms)
+ GET /api/auth/session 200 in 14ms (next.js: 5ms, application-code: 10ms)
+ GET /api/auth/providers 200 in 15ms (next.js: 5ms, application-code: 10ms)
+ GET /api/auth/csrf 200 in 17ms (next.js: 5ms, application-code: 12ms)
+[auth] could not check whether a session was logged out
+ GET /api/auth/session 200 in 5.1s (next.js: 9ms, application-code: 5.0s)
+[31m[auth][error][0m CallbackRouteError: Read more at https://errors.authjs.dev#callbackrouteerror
+[31m[auth][cause][0m: MongoServerSelectionError: read ECONNRESET
+    at Topology.selectServer (D:\Accion-Project\integration\team4c\node_modules\mongodb\lib\sdam\topology.js:348:38)
+    at async executeOperationWithRetries (D:\Accion-Project\integration\team4c\node_modules\mongodb\lib\operations\execute_operation.js:157:18)
+    at async executeOperation (D:\Accion-Project\integration\team4c\node_modules\mongodb\lib\operations\execute_operation.js:83:16)
+    at async FindCursor._initialize (D:\Accion-Project\integration\team4c\node_modules\mongodb\lib\cursor\find_cursor.js:62:26)
+    at async FindCursor.cursorInit (D:\Accion-Project\integration\team4c\node_modules\mongodb\lib\cursor\abstract_cursor.js:619:27)
+    at async FindCursor.fetchBatch (D:\Accion-Project\integration\team4c\node_modules\mongodb\lib\cursor\abstract_cursor.js:653:13)
+    at async FindCursor.next (D:\Accion-Project\integration\team4c\node_modules\mongodb\lib\cursor\abstract_cursor.js:325:17)
+    at async Collection.findOne (D:\Accion-Project\integration\team4c\node_modules\mongodb\lib\collection.js:313:24)
+    at async model.Query._findOne (D:\Accion-Project\integration\team4c\node_modules\mongoose\lib\query.js:2773:15)
+    at async maybeTracedQueryExec (D:\Accion-Project\integration\team4c\node_modules\mongoose\lib\query.js:4796:65)
+    at async authorizeCredentials (D:\Accion-Project\integration\team4c\.next\dev\server\chunks\[root-of-the-server]__10gwrq6._.js:453:18)
+    at async Module.callback (D:\Accion-Project\integration\team4c\.next\dev\server\chunks\node_modules_@auth_core_0gltlle._.js:1175:39)
+    at async AuthInternal (D:\Accion-Project\integration\team4c\.next\dev\server\chunks\node_modules_@auth_core_0gltlle._.js:2511:24)
+    at async Auth (D:\Accion-Project\integration\team4c\.next\dev\server\chunks\node_modules_@auth_core_0gltlle._.js:350:34)
+    at async AppRouteRouteModule.do (D:\Accion-Project\integration\team4c\node_modules\next\dist\compiled\next-server\app-route-turbo.runtime.dev.js:5:42793)
+    at async AppRouteRouteModule.handle (D:\Accion-Project\integration\team4c\node_modules\next\dist\compiled\next-server\app-route-turbo.runtime.dev.js:5:50547)
+    at async responseGenerator (D:\Accion-Project\integration\team4c\.next\dev\server\chunks\node_modules_next_06xpkpi._.js:5328:30)
+    at async AppRouteRouteModule.handleResponse (D:\Accion-Project\integration\team4c\node_modules\next\dist\compiled\next-server\app-route-turbo.runtime.dev.js:1:250435)
+    at async handleResponse (D:\Accion-Project\integration\team4c\.next\dev\server\chunks\node_modules_next_06xpkpi._.js:5400:32)
+    at async Module.handler (D:\Accion-Project\integration\team4c\.next\dev\server\chunks\node_modules_next_06xpkpi._.js:5520:9)
+    at async DevServer.renderToResponseWithComponentsImpl (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\base-server.js:1537:9)
+    at async DevServer.renderPageComponent (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\base-server.js:1589:24)
+    at async DevServer.renderToResponseImpl (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\base-server.js:1639:32)
+    at async DevServer.pipeImpl (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\base-server.js:1088:25)
+    at async NextNodeServer.handleCatchallRenderRequest (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\next-server.js:338:17)
+    at async DevServer.handleRequestImpl (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\base-server.js:979:17)
+    at async D:\Accion-Project\integration\team4c\node_modules\next\dist\server\dev\next-dev-server.js:426:20
+    at async Span.traceAsyncFn (D:\Accion-Project\integration\team4c\node_modules\next\dist\trace\trace.js:164:20)
+    at async DevServer.handleRequest (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\dev\next-dev-server.js:422:24)
+    at async invokeRender (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\lib\router-server.js:306:21)
+    at async handleRequest (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\lib\router-server.js:508:24)
+    at async requestHandlerImpl (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\lib\router-server.js:565:13)
+    at async Server.requestListener (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\lib\start-server.js:225:13)
+[31m[auth][details][0m: {
+  "errorLabelSet": {},
+  "beforeHandshake": false,
+  "provider": "credentials"
+}
+ POST /api/auth/callback/credentials? 200 in 5.0s (next.js: 5ms, application-code: 5.0s)
+ GET /api/auth/session 200 in 27ms (next.js: 17ms, application-code: 10ms)
+[auth] could not check whether a session was logged out
+ GET /api/auth/session 200 in 5.0s (next.js: 5ms, application-code: 5.0s)
+ GET /api/auth/session 200 in 28ms (next.js: 9ms, application-code: 19ms)
+ GET /api/workspaces 401 in 15ms (next.js: 4ms, application-code: 11ms)
+ GET /api/auth/session 200 in 16ms (next.js: 3ms, application-code: 13ms)
+ GET /api/workspaces 200 in 37ms (next.js: 5ms, application-code: 32ms)
+ GET /dashboard 200 in 183ms (next.js: 6ms, proxy.ts: 14ms, application-code: 163ms)
+ GET /dashboard 200 in 189ms (next.js: 9ms, proxy.ts: 12ms, application-code: 168ms)
+ GET /api/network-check?_=1795084690572 200 in 14ms (next.js: 6ms, application-code: 8ms)
+ GET /api/network-check?_=1795084690577 200 in 26ms (next.js: 18ms, application-code: 8ms)
+ GET /api/network-check?_=1795084690616 200 in 17ms (next.js: 8ms, application-code: 9ms)
+ GET /api/network-check?payload=bandwidth&_=1795084690655 200 in 16ms (next.js: 7ms, application-code: 9ms)
+ GET /api/workspaces 200 in 119ms (next.js: 4ms, application-code: 116ms)
+ GET /api/auth/session 200 in 77ms (next.js: 6ms, application-code: 71ms)
+ GET /api/auth/session 200 in 21ms (next.js: 4ms, application-code: 16ms)
+ GET /api/auth/session 200 in 21ms (next.js: 4ms, application-code: 16ms)
+ GET /api/auth/session 200 in 17ms (next.js: 4ms, application-code: 13ms)
+✓ Compiled in 100ms
+✓ Compiled in 54ms
+✓ Compiled in 62ms
+✓ Compiled in 109ms

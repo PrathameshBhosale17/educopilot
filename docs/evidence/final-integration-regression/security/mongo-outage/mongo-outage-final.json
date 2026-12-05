@@ -1,0 +1,58 @@
+{
+  "label": "final",
+  "a_loggedIn": true,
+  "a_afterLogout_mongoUp": {
+    "sessionStatus": 200,
+    "authenticatedPerSessionEndpoint": false,
+    "apiWorkspaces": 401,
+    "apiBody": "{\"error\":\"Unauthorized.\"}",
+    "dashboard": 307,
+    "dashboardLocation": "/login"
+  },
+  "b_beforeOutage": {
+    "sessionStatus": 200,
+    "authenticatedPerSessionEndpoint": true,
+    "apiWorkspaces": 200,
+    "apiBody": "[]",
+    "dashboard": 200,
+    "dashboardLocation": null
+  },
+  "a_staleCopy_mongoDown": {
+    "sessionStatus": 200,
+    "authenticatedPerSessionEndpoint": false,
+    "apiWorkspaces": 401,
+    "apiBody": "{\"error\":\"Unauthorized.\"}",
+    "dashboard": 307,
+    "dashboardLocation": "/login"
+  },
+  "b_validSession_mongoDown": {
+    "sessionStatus": 200,
+    "authenticatedPerSessionEndpoint": true,
+    "apiWorkspaces": 500,
+    "apiBody": "",
+    "dashboard": 500,
+    "dashboardLocation": null
+  },
+  "b_dashboardUi_mongoDown": "Something went wrong An unexpected error occurred. You can try again. Try again",
+  "c_loginAttempt_mongoDown": {
+    "finalPath": "/login",
+    "message": "Sign-in is temporarily unavailable. Please try again in a moment. | "
+  },
+  "a_staleCopy_afterRecovery": {
+    "sessionStatus": 200,
+    "authenticatedPerSessionEndpoint": false,
+    "apiWorkspaces": 401,
+    "apiBody": "{\"error\":\"Unauthorized.\"}",
+    "dashboard": 307,
+    "dashboardLocation": "/login"
+  },
+  "b_validSession_afterRecovery": {
+    "sessionStatus": 200,
+    "authenticatedPerSessionEndpoint": true,
+    "apiWorkspaces": 200,
+    "apiBody": "[]",
+    "dashboard": 200,
+    "dashboardLocation": null
+  },
+  "b_dashboardUi_afterRecovery": "EduCopilot Workspaces Workspaces E E2E t9 revoke e2e-t9rev2-1795090327860-3130@example.test Welcome, E2E t9 revoke You don't have any workspaces yet. Create Workspace Your Workspaces No workspaces yet"
+}

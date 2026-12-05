@@ -1,0 +1,11 @@
+--- a/team4c/tests/component/workspace-material-selection.test.tsx (before Task 7)
++++ b/team4c/tests/component/workspace-material-selection.test.tsx
+@@ -221,7 +221,7 @@
+     // independently reachable, confirming no invalid nested-interactive-
+     // element markup was introduced by this fix.
+     expect(screen.getByRole("button", { name: "Play Lecture.mp4" })).toBeInTheDocument();
+-    expect(screen.getAllByRole("button", { name: "Delete" }).length).toBeGreaterThan(0);
++    expect(screen.getByRole("button", { name: "Delete Lecture.mp4" })).toBeInTheDocument();
+   });
+ });
+ 

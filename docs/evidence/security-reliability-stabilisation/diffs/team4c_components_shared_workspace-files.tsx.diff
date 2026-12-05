@@ -1,0 +1,29 @@
+--- a/team4c/components/shared/workspace-files.tsx (before Task 8)
++++ b/team4c/components/shared/workspace-files.tsx
+@@ -285,6 +285,7 @@
+         originalName?: string;
+         status?: MaterialSummary["status"];
+         processingError?: string | null;
++        reusedExisting?: boolean;
+       } | null = null;
+       try {
+         data = JSON.parse(xhr.responseText);
+@@ -321,9 +322,16 @@
+       // (its own MaterialCard now offers a "Retry" action for exactly this
+       // case), but the toast must not claim success for something that
+       // didn't actually finish.
+-      setMaterials((prev) => [data as MaterialSummary, ...prev]);
++      // Task 8: identical content already in this workspace is reused by the API, so the returned
++      // material may already be listed — replace it instead of adding a second card.
++      setMaterials((prev) => [data as MaterialSummary, ...prev.filter((m) => m.id !== data?.id)]);
+       useAppStore.getState().removeUpload(uploadId);
+-      if (data?.status === "failed") {
++      if (data?.reusedExisting && data.status !== "failed") {
++        toast({
++          title: "Already in this workspace",
++          description: `This file's content is already here as "${data.originalName}", so it was not added again.`,
++        });
++      } else if (data?.status === "failed") {
+         toast({
+           title: "Upload saved, but processing failed",
+           description: data.processingError ?? "You can retry processing from the materials list.",

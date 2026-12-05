@@ -1,0 +1,1 @@
+launch 2026-11-19T11:16:40.8084424Z YouTube unreachable: HTTPS_PROXY=http://127.0.0.1:9, NO_PROXY=localhost,127.0.0.1 (process env only)

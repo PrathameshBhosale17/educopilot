@@ -1,0 +1,173 @@
+[
+  {
+    "email": "e2e-t7-1795088352327-xs0j@example.test",
+    "workspacesBefore": 2,
+    "deleted": [
+      {
+        "name": "T7 Brasko 1795088352327-xs0j",
+        "status": 200
+      },
+      {
+        "name": "T7 Velmora 1795088352327-xs0j",
+        "status": 200
+      }
+    ],
+    "workspacesAfter": 0
+  },
+  {
+    "email": "e2e-t7-1795088434495-0otx@example.test",
+    "workspacesBefore": 1,
+    "deleted": [
+      {
+        "name": "T7 Velmora 1795088434495-0otx",
+        "status": 200
+      }
+    ],
+    "workspacesAfter": 0
+  },
+  {
+    "email": "e2e-t8-1795088910842-6vv8@example.test",
+    "workspacesBefore": 5,
+    "deleted": [
+      {
+        "name": "<img src=x onerror=alert(1)> T8 1795088910842-6vv8",
+        "status": 200
+      },
+      {
+        "name": "T8 reliability 1795088910842-6vv8",
+        "status": 200
+      },
+      {
+        "name": "T8 concurrent 1795088910842-6vv8",
+        "status": 200
+      },
+      {
+        "name": "T8 dedupe B 1795088910842-6vv8",
+        "status": 200
+      },
+      {
+        "name": "T8 dedupe A 1795088910842-6vv8",
+        "status": 200
+      }
+    ],
+    "workspacesAfter": 0
+  },
+  {
+    "email": "e2e-t9prod-1795088134344-i1qt@example.test",
+    "workspacesBefore": 0,
+    "deleted": [],
+    "workspacesAfter": 0
+  },
+  {
+    "email": "e2e-t9db-1795088266010-4wp0@example.test",
+    "workspacesBefore": 0,
+    "deleted": [],
+    "workspacesAfter": 0
+  },
+  {
+    "email": "e2e-t9db-1795088306502-2x6f@example.test",
+    "workspacesBefore": 0,
+    "deleted": [],
+    "workspacesAfter": 0
+  },
+  {
+    "email": "e2e-t9journey-1795090606677-rtee@example.test",
+    "workspacesBefore": 0,
+    "deleted": [],
+    "workspacesAfter": 0
+  },
+  {
+    "email": "e2e-isoa-1795088817650-ey55nc@example.test",
+    "workspacesBefore": 1,
+    "deleted": [
+      {
+        "name": "ISO-A-1795088817650-ey55nc",
+        "status": 200
+      }
+    ],
+    "workspacesAfter": 0
+  },
+  {
+    "email": "e2e-isob-1795088817650-ey55nc@example.test",
+    "workspacesBefore": 1,
+    "deleted": [
+      {
+        "name": "ISO-B-1795088817650-ey55nc",
+        "status": 200
+      }
+    ],
+    "workspacesAfter": 0
+  },
+  {
+    "email": "e2e-t9rev1-1795089798056-aurs@example.test",
+    "workspacesBefore": 0,
+    "deleted": [],
+    "workspacesAfter": 0
+  },
+  {
+    "email": "e2e-t9rev2-1795089798056-aurs@example.test",
+    "workspacesBefore": 0,
+    "deleted": [],
+    "workspacesAfter": 0
+  },
+  {
+    "email": "e2e-t9rev3-1795089798056-aurs@example.test",
+    "workspacesBefore": 0,
+    "deleted": [],
+    "workspacesAfter": 0
+  },
+  {
+    "email": "e2e-t9rev4-1795089798056-aurs@example.test",
+    "workspacesBefore": 0,
+    "deleted": [],
+    "workspacesAfter": 0
+  },
+  {
+    "email": "e2e-t9rev1-1795090025017-vhcw@example.test",
+    "workspacesBefore": 0,
+    "deleted": [],
+    "workspacesAfter": 0
+  },
+  {
+    "email": "e2e-t9rev2-1795090025017-vhcw@example.test",
+    "workspacesBefore": 0,
+    "deleted": [],
+    "workspacesAfter": 0
+  },
+  {
+    "email": "e2e-t9rev3-1795090025017-vhcw@example.test",
+    "workspacesBefore": 0,
+    "deleted": [],
+    "workspacesAfter": 0
+  },
+  {
+    "email": "e2e-t9rev4-1795090025017-vhcw@example.test",
+    "workspacesBefore": 0,
+    "deleted": [],
+    "workspacesAfter": 0
+  },
+  {
+    "email": "e2e-t9rev1-1795090327860-3130@example.test",
+    "workspacesBefore": 0,
+    "deleted": [],
+    "workspacesAfter": 0
+  },
+  {
+    "email": "e2e-t9rev2-1795090327860-3130@example.test",
+    "workspacesBefore": 0,
+    "deleted": [],
+    "workspacesAfter": 0
+  },
+  {
+    "email": "e2e-t9rev3-1795090327860-3130@example.test",
+    "workspacesBefore": 0,
+    "deleted": [],
+    "workspacesAfter": 0
+  },
+  {
+    "email": "e2e-t9rev4-1795090327860-3130@example.test",
+    "workspacesBefore": 0,
+    "deleted": [],
+    "workspacesAfter": 0
+  }
+]

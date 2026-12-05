@@ -1,0 +1,37 @@
+{
+  "youtube_unreachable": {
+    "url": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+    "seconds": 5.1,
+    "api": {
+      "status": 201,
+      "body": {
+        "id": "6afedac15ac56803e71a6370",
+        "originalName": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "type": "youtube_url",
+        "status": "failed",
+        "processingError": "We couldn't fetch this video's captions from YouTube right now. Please try again in a few minutes.",
+        "storageUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "createdAt": "2026-11-19T11:17:21.285Z",
+        "sizeBytes": null
+      }
+    },
+    "dialogOpen": false,
+    "dialogText": null,
+    "toasts": [
+      "Link saved, but processing failed We couldn't fetch this video's captions from YouTube right now. Please try again in a few minutes."
+    ]
+  },
+  "materialsAfter": [
+    {
+      "id": "6afedac15ac56803e71a6370",
+      "originalName": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+      "type": "youtube_url",
+      "status": "failed",
+      "processingError": "We couldn't fetch this video's captions from YouTube right now. Please try again in a few minutes.",
+      "storageUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+      "createdAt": "2026-11-19T11:17:21.285Z",
+      "sizeBytes": null
+    }
+  ],
+  "materialsPanelText": "Back to Workspaces T4 YT failures 1795087034919 Your learning workspace E2E t4fail Current Lesson No lesson video yet Upload an MP4 or add a YouTube video to start learning. AI Tutor Good connection New chat New conversation Nov 19, 4:47 PM Using all workspace materials Ask your AI tutor Ask questions about your uploaded course material and learn faster. Explain this simply Summarize the material Key concepts Exam questions Explain with an example Compare two concepts Send Learning Materials Add Material https://www.youtube.com/watch?v=bSrm9RXwBaI Failed YouTube Nov 19, 2026 We couldn't fetch this video's captions from YouTube right now. Please try again in a few minutes. Retry Delete"
+}

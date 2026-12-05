@@ -1,0 +1,7 @@
+INFO:     Started server process [21200]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+INFO:     127.0.0.1:55086 - "GET /api/v1/foundation HTTP/1.1" 200 OK
+ingest job failed: no_text
+INFO:     127.0.0.1:57729 - "POST /v1/ingest HTTP/1.1" 422 Unprocessable Entity

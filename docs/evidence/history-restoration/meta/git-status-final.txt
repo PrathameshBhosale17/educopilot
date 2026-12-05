@@ -1,0 +1,38 @@
+ M .env.example
+ M app/api/ingestion.py
+ M app/core/config.py
+ M app/main.py
+ M app/services/conversation.py
+ M app/services/hybrid_retriever.py
+ M app/services/llm_generator.py
+ M app/services/ollama.py
+ M app/services/vector_store.py
+ M requirements.txt
+?? app/api/canonical_query.py
+?? app/api/ingest_v1.py
+?? app/core/auth.py
+?? app/core/errors.py
+?? app/models/canonical.py
+?? app/services/ingest_store.py
+?? app/services/local_qdrant.py
+?? app/services/source_fetch.py
+?? docs/Team4C_Streaming_UX_Fixes_Browser_Verification_Report.md
+?? team4c/
+?? tests/_p8_support.py
+?? tests/test_canonical_models.py
+?? tests/test_canonical_query.py
+?? tests/test_canonical_sessions.py
+?? tests/test_concurrent_vector_writes.py
+?? tests/test_decline_citations.py
+?? tests/test_document_delete.py
+?? tests/test_embed_context_split.py
+?? tests/test_generation_retrieval.py
+?? tests/test_ingest_store.py
+?? tests/test_ingest_v1.py
+?? tests/test_llm_stream.py
+?? tests/test_service_auth.py
+?? tests/test_service_auth_interop.py
+?? tests/test_source_fetch.py
+?? tests/test_stream_drafts.py
+?? tests/test_workspace_isolation.py
+?? tests/test_youtube_ingest_v1.py

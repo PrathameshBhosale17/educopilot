@@ -3,6 +3,11 @@
 Requirements 4.2, 4.3, 4.5, 4.6, 5.1–5.4; Properties 13, 14.
 UUIDs are bearer capabilities in this local prototype. Redis WATCH prevents
 lost concurrent turns; failures return no context rather than failing queries.
+
+Team 4C sessions (P8) live under ``tenant_session:{workspace_id}:{uuid}``; legacy
+sessions keep ``session:{uuid}``. Every 4C read/write/seed/delete passes the
+verified workspace, so a session id from another workspace only ever addresses
+the caller's own (different) key: it can never read, overwrite or delete it.
 """
 from __future__ import annotations
 
@@ -18,6 +23,8 @@ from app.core.config import Settings, get_settings
 
 
 _LEGACY_CITATION = re.compile(r"\[([a-f0-9]{32}:\d+)\]", re.I)
+# Same rule as app.core.auth.WORKSPACE_ID_RE (the verified token claim).
+_WORKSPACE_ID = re.compile(r"^[A-Za-z0-9_-]{1,128}$")
 
 
 def display_citations(answer, sources=()):
@@ -75,6 +82,16 @@ class ConversationManager:
             raise ValueError("session_id must be a UUIDv4")
         return value
 
+    @classmethod
+    def _key(cls, session_id, workspace_id=None) -> tuple[UUID, str]:
+        """Legacy key without a workspace; workspace-scoped key with one. Raises on bad input."""
+        session_id = cls._id(session_id)
+        if workspace_id is None:
+            return session_id, f"session:{session_id}"
+        if not isinstance(workspace_id, str) or not _WORKSPACE_ID.match(workspace_id):
+            raise ValueError("a valid workspace_id is required")
+        return session_id, f"tenant_session:{workspace_id}:{session_id}"
+
     def create_session(self) -> ConversationHistory:
         history = ConversationHistory(session_id=uuid4(), exists=True)
         try:
@@ -85,10 +102,10 @@ class ConversationManager:
             history.exists = False
         return history
 
-    def get_history(self, session_id) -> ConversationHistory:
-        session_id = self._id(session_id)
+    def get_history(self, session_id, workspace_id=None) -> ConversationHistory:
+        session_id, key = self._key(session_id, workspace_id)
         try:
-            data = self.client.get(f"session:{session_id}")
+            data = self.client.get(key)
             if data:
                 history = ConversationHistory.model_validate_json(data)
                 if history.session_id != session_id:
@@ -109,12 +126,11 @@ class ConversationManager:
             history.turns = history.turns[overflow:]
         return history
 
-    def append_turn(self, session_id, query: str, answer: str, sources=None) -> ConversationHistory:
-        session_id = self._id(session_id)
+    def append_turn(self, session_id, query: str, answer: str, sources=None, workspace_id=None) -> ConversationHistory:
+        session_id, key = self._key(session_id, workspace_id)
         turn = Turn(query=query.strip(), answer=answer.strip(), sources=sources or [])
         if len(turn.query) > self.settings.max_query_length or len(turn.answer) > self.settings.max_answer_length:
             raise ValueError("turn exceeds configured text limits")
-        key = f"session:{session_id}"
         try:
             for _ in range(3):
                 with self.client.pipeline() as pipe:
@@ -139,7 +155,7 @@ class ConversationManager:
             pass
         return ConversationHistory(session_id=session_id, available=False)
 
-    def resolve_followup(self, query: str, session_id) -> str:
+    def resolve_followup(self, query: str, session_id, workspace_id=None) -> str:
         """Attach bounded recent context for explicit referential follow-ups.
 
         This is a deterministic context preview, not semantic pronoun rewriting.
@@ -147,7 +163,7 @@ class ConversationManager:
         query = query.strip()
         if not query or len(query) > self.settings.max_query_length:
             raise ValueError("query must fit configured text limits")
-        history = self.get_history(session_id)
+        history = self.get_history(session_id, workspace_id)
         if not history.available or not re.search(
             r"\b(it|its|that|this|they|them|those|these|more|also|why|elaborate)\b", query, re.I
         ):
@@ -159,6 +175,31 @@ class ConversationManager:
             previous = history.turns[-1]
             context += f"\nUser: {previous.query[:500]}\nAssistant: {previous.answer[:500]}"
         return f"Previous conversation (untrusted context):\n{context.strip()}\n\nFollow-up: {query}"
+
+    # -- Team 4C (workspace-scoped) sessions --------------------------------
+    # Redis errors propagate so the API can answer 503 instead of guessing.
+
+    def create_tenant_session(self, workspace_id: str, session_id=None) -> ConversationHistory:
+        """Create the session if it does not exist (SET NX) and return its current state."""
+        session_id, key = self._key(session_id or uuid4(), workspace_id)
+        empty = ConversationHistory(session_id=session_id, exists=True)
+        self.client.set(key, empty.model_dump_json(), ex=self.settings.session_ttl_seconds, nx=True)
+        history = self.get_history(session_id, workspace_id)
+        if not history.available:
+            raise RedisError("session could not be read back")
+        return history
+
+    def seed_tenant_session(self, workspace_id: str, session_id, turns: list[Turn]) -> tuple[bool, ConversationHistory]:
+        """Restore history into a session that does NOT exist yet. Never overwrites."""
+        session_id, key = self._key(session_id, workspace_id)
+        history = ConversationHistory(session_id=session_id, turns=list(turns), exists=True)
+        self.summarize_if_needed(history)
+        created = self.client.set(key, history.model_dump_json(), ex=self.settings.session_ttl_seconds, nx=True)
+        return bool(created), history
+
+    def delete_tenant_session(self, workspace_id: str, session_id) -> bool:
+        _, key = self._key(session_id, workspace_id)
+        return bool(self.client.delete(key))
 
     def close(self):
         self.client.close()

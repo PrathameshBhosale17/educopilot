@@ -1,0 +1,58 @@
+{
+  "label": "before-fix",
+  "a_loggedIn": true,
+  "a_afterLogout_mongoUp": {
+    "sessionStatus": 200,
+    "authenticatedPerSessionEndpoint": false,
+    "apiWorkspaces": 401,
+    "apiBody": "{\"error\":\"Unauthorized.\"}",
+    "dashboard": 307,
+    "dashboardLocation": "/login"
+  },
+  "b_beforeOutage": {
+    "sessionStatus": 200,
+    "authenticatedPerSessionEndpoint": true,
+    "apiWorkspaces": 200,
+    "apiBody": "[]",
+    "dashboard": 200,
+    "dashboardLocation": null
+  },
+  "a_staleCopy_mongoDown": {
+    "sessionStatus": 200,
+    "authenticatedPerSessionEndpoint": true,
+    "apiWorkspaces": 500,
+    "apiBody": "",
+    "dashboard": 500,
+    "dashboardLocation": null
+  },
+  "b_validSession_mongoDown": {
+    "sessionStatus": 200,
+    "authenticatedPerSessionEndpoint": true,
+    "apiWorkspaces": 500,
+    "apiBody": "",
+    "dashboard": 500,
+    "dashboardLocation": null
+  },
+  "b_dashboardUi_mongoDown": "Something went wrong An unexpected error occurred. You can try again. Try again",
+  "c_loginAttempt_mongoDown": {
+    "finalPath": "/login",
+    "message": "Invalid email or password. | "
+  },
+  "a_staleCopy_afterRecovery": {
+    "sessionStatus": 200,
+    "authenticatedPerSessionEndpoint": false,
+    "apiWorkspaces": 401,
+    "apiBody": "{\"error\":\"Unauthorized.\"}",
+    "dashboard": 307,
+    "dashboardLocation": "/login"
+  },
+  "b_validSession_afterRecovery": {
+    "sessionStatus": 200,
+    "authenticatedPerSessionEndpoint": true,
+    "apiWorkspaces": 200,
+    "apiBody": "[]",
+    "dashboard": 200,
+    "dashboardLocation": null
+  },
+  "b_dashboardUi_afterRecovery": "EduCopilot Workspaces Workspaces E E2E t7 student e2e-t7-1795076570722-pssf@example.test Welcome, E2E t7 student You don't have any workspaces yet. Create Workspace Your Workspaces No workspaces yet C"
+}

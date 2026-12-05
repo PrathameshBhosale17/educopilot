@@ -1,0 +1,102 @@
+{
+  "setCookieForSessionByResponse": [
+    {
+      "path": "/api/auth/callback/credentials",
+      "status": 200,
+      "sessionCookieSet": true,
+      "cleared": false
+    },
+    {
+      "path": "/api/auth/session",
+      "status": 200,
+      "sessionCookieSet": true,
+      "cleared": false
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "sessionCookieSet": true,
+      "cleared": false
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "sessionCookieSet": true,
+      "cleared": false
+    },
+    {
+      "path": "/workspace/6afea978a6329ea1d8741bc8",
+      "status": 200,
+      "sessionCookieSet": true,
+      "cleared": false
+    },
+    {
+      "path": "/api/auth/session",
+      "status": 200,
+      "sessionCookieSet": true,
+      "cleared": false
+    },
+    {
+      "path": "/api/auth/session",
+      "status": 200,
+      "sessionCookieSet": true,
+      "cleared": false
+    },
+    {
+      "path": "/api/auth/session",
+      "status": 200,
+      "sessionCookieSet": true,
+      "cleared": false
+    },
+    {
+      "path": "/api/auth/session",
+      "status": 200,
+      "sessionCookieSet": true,
+      "cleared": false
+    }
+  ],
+  "plainLogout": {
+    "sessionCookieAfter": false,
+    "apiAfter": 401
+  },
+  "logoutWithLateResponse": {
+    "sessionCookieRightAfterLogout": false,
+    "sessionCookieAfterLateResponse": false,
+    "apiAfter": 401,
+    "workspacePageAfter": {
+      "finalPath": "/login",
+      "status": 200
+    },
+    "sessionSetCookiesDuringLogout": [
+      {
+        "path": "/api/auth/signout",
+        "status": 200,
+        "sessionCookieSet": false,
+        "cleared": true
+      }
+    ]
+  },
+  "logoutWithLateSessionRefresh": {
+    "sessionCookieRightAfterLogout": false,
+    "sessionCookieAfterLateResponse": false,
+    "apiAfter": 401,
+    "workspacePageAfter": {
+      "finalPath": "/login",
+      "status": 200
+    },
+    "sessionSetCookies": [
+      {
+        "path": "/api/auth/signout",
+        "status": 200,
+        "sessionCookieSet": false,
+        "cleared": true
+      },
+      {
+        "path": "/workspace/6afea978a6329ea1d8741bc8",
+        "status": 307,
+        "sessionCookieSet": false,
+        "cleared": true
+      }
+    ]
+  }
+}

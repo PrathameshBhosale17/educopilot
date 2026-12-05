@@ -1,0 +1,26 @@
+{
+ "is_followup_detected_by_DF01": true,
+ "variants": {
+  "current prompt, original follow-up": {
+   "first": "This document appears to be course notes on computer science or a related field, covering topics such as operating systems and deadlocks. [1] [2]",
+   "followup": "This document appears to be course notes on computer science or a related field, covering topics such as operating systems and deadlocks. [1] [2] [3]",
+   "similarity": 0.99,
+   "mentions_new_detail": false,
+   "followup_citations": 3
+  },
+  "current prompt, explicit follow-up": {
+   "first": "This document appears to be course notes on computer science or a related field, covering topics such as operating systems and deadlocks. [1] [2]",
+   "followup": "The document appears to be course notes on computer science or a related field, covering topics such as operating systems and deadlocks. Specifically, it mentions different types of operating systems and defines a deadlock as a situation where processes wait for each other forever. [1] [2]",
+   "similarity": 0.66,
+   "mentions_new_detail": true,
+   "followup_citations": 2
+  },
+  "proposed prompt, explicit follow-up": {
+   "first": "This document appears to be course notes on computer science or a related field, covering topics such as operating systems and deadlocks. [1] [2] [3]",
+   "followup": "The document appears to be about computer science, specifically operating systems and deadlocks, with a focus on classification and definitions. [1] [2]",
+   "similarity": 0.61,
+   "mentions_new_detail": false,
+   "followup_citations": 2
+  }
+ }
+}

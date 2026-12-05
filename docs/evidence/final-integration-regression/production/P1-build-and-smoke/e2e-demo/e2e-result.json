@@ -1,0 +1,64 @@
+{
+  "started": "2026-11-19T17:05:54",
+  "steps": [
+    {
+      "step": "signup",
+      "ok": true,
+      "status": 201
+    },
+    {
+      "step": "login",
+      "ok": true,
+      "status": 302
+    },
+    {
+      "step": "create_workspace",
+      "ok": true,
+      "status": 201
+    },
+    {
+      "step": "upload_and_ingest",
+      "ok": true,
+      "status": 201,
+      "file_status": "ready",
+      "processing_error": null,
+      "seconds": 1.4
+    },
+    {
+      "step": "create_conversation",
+      "ok": true,
+      "status": 201
+    },
+    {
+      "step": "chat",
+      "ok": true,
+      "status": 200,
+      "errors": [],
+      "seconds": 15.3,
+      "body_excerpt": null
+    },
+    {
+      "step": "citation_page_check",
+      "ok": true,
+      "expected_page": 3,
+      "cited_pages": [
+        3
+      ],
+      "answer_mentions_fact": true
+    }
+  ],
+  "passed": true,
+  "question": "Who was the chief engineer of the Aurora Bridge, and when was it completed?",
+  "answer": "Mira Castellan, 1932 [1]",
+  "citations": [
+    {
+      "fileId": "6afedf1d2f6c0c11761e3e9d",
+      "type": "pdf_page",
+      "location": 3,
+      "label": "educopilot-demo.pdf, page 3",
+      "relevanceScore": 1,
+      "chunkId": "6afedf1d2f6c0c11761e3e9d:g1:2"
+    }
+  ],
+  "finished": "2026-11-19T17:06:14"
+}

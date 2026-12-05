@@ -1,0 +1,267 @@
+[
+  {
+    "question": "What is the Velmora Tide cycle and who charted it?",
+    "text": "The Velmora Tide cycle is a fictional ocean pattern used only for testing. It repeats every nineteen days and was first charted by the fictional navigator Idris Calloway. [1]",
+    "citations": [
+      {
+        "type": "pdf_page",
+        "sourceFile": "velmora-notes.pdf",
+        "fileId": "6afeb3eed76181d45c8b68e2",
+        "location": 1,
+        "label": "velmora-notes.pdf, page 1",
+        "fileUrl": "http://localhost:3000/api/local-storage/6afeb3e9d76181d45c8b68de/ec90accf-8714-4928-bb0f-1af0857d37a0-velmora-notes.pdf",
+        "chunkId": "6afeb3eed76181d45c8b68e2:g1:0",
+        "relevanceScore": 1,
+        "disabled": false
+      }
+    ],
+    "chips": [
+      "velmora-notes.pdf · Page 1"
+    ],
+    "lengths": 1,
+    "sawThinking": true,
+    "seconds": 9.867,
+    "status": 200,
+    "conversationId": "6afeb3ebd76181d45c8b68e0"
+  },
+  {
+    "question": "Compare the Velmora Tide cycle with the Brasko lattice. What is each one and who discovered it?",
+    "text": "The Velmora Tide cycle is a fictional ocean pattern used only for testing. It repeats every nineteen days and was first charted by the fictional navigator Idris Calloway. The Brasko lattice is a fictional crystal structure used only for testing. It has exactly eleven nodes and was discovered by the fictional chemist Mirela Varga. [1] [2]",
+    "citations": [
+      {
+        "type": "pdf_page",
+        "sourceFile": "velmora-notes.pdf",
+        "fileId": "6afeb3eed76181d45c8b68e2",
+        "location": 1,
+        "label": "velmora-notes.pdf, page 1",
+        "fileUrl": "http://localhost:3000/api/local-storage/6afeb3e9d76181d45c8b68de/ec90accf-8714-4928-bb0f-1af0857d37a0-velmora-notes.pdf",
+        "chunkId": "6afeb3eed76181d45c8b68e2:g1:0",
+        "relevanceScore": 0.9919354838709679,
+        "disabled": false
+      },
+      {
+        "type": "pdf_page",
+        "sourceFile": "brasko-notes.pdf",
+        "fileId": "6afeb3f1d76181d45c8b68e3",
+        "location": 1,
+        "label": "brasko-notes.pdf, page 1",
+        "fileUrl": "http://localhost:3000/api/local-storage/6afeb3e9d76181d45c8b68de/803d42ad-0887-4af4-9212-aa452cffc6f1-brasko-notes.pdf",
+        "chunkId": "6afeb3f1d76181d45c8b68e3:g1:0",
+        "relevanceScore": 0.9841269841269842,
+        "disabled": false
+      }
+    ],
+    "chips": [
+      "velmora-notes.pdf · Page 1",
+      "brasko-notes.pdf · Page 1"
+    ],
+    "lengths": 1,
+    "sawThinking": true,
+    "seconds": 13.383,
+    "status": 200,
+    "conversationId": "6afeb3ebd76181d45c8b68e0"
+  },
+  {
+    "question": "कॉपी कंस्ट्रक्टर क्या है?",
+    "text": "The available documents do not provide enough context to answer this question.",
+    "citations": [],
+    "chips": [],
+    "lengths": 1,
+    "sawThinking": true,
+    "seconds": 9.128,
+    "status": 200,
+    "conversationId": "6afeb3ebd76181d45c8b68e0"
+  },
+  {
+    "question": "According to the lecture video, what does a copy constructor do?",
+    "text": "A copy constructor is used to create a copy of an object. It is called when an object is created from another object, and it is used to construct the new object by copying the properties of the original object. [1] [2] [3] [4]",
+    "citations": [
+      {
+        "type": "video_timestamp",
+        "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "fileId": "6afeb402d76181d45c8b68e7",
+        "location": 847.079,
+        "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 847.079s",
+        "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "chunkId": "6afeb402d76181d45c8b68e7:g1:71",
+        "relevanceScore": 0.5,
+        "disabled": false
+      },
+      {
+        "type": "video_timestamp",
+        "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "fileId": "6afeb402d76181d45c8b68e7",
+        "location": 865.99,
+        "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 865.99s",
+        "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "chunkId": "6afeb402d76181d45c8b68e7:g1:73",
+        "relevanceScore": 0.5,
+        "disabled": false
+      },
+      {
+        "type": "video_timestamp",
+        "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "fileId": "6afeb402d76181d45c8b68e7",
+        "location": 875.709,
+        "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 875.709s",
+        "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "chunkId": "6afeb402d76181d45c8b68e7:g1:74",
+        "relevanceScore": 0.5,
+        "disabled": false
+      },
+      {
+        "type": "video_timestamp",
+        "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "fileId": "6afeb402d76181d45c8b68e7",
+        "location": 827.879,
+        "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 827.879s",
+        "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "chunkId": "6afeb402d76181d45c8b68e7:g1:69",
+        "relevanceScore": 0.5,
+        "disabled": false
+      }
+    ],
+    "chips": [
+      "https://www.youtube.com/watch?v=bSrm9RXwBaI · 14:07",
+      "https://www.youtube.com/watch?v=bSrm9RXwBaI · 14:25",
+      "https://www.youtube.com/watch?v=bSrm9RXwBaI · 14:35",
+      "https://www.youtube.com/watch?v=bSrm9RXwBaI · 13:47"
+    ],
+    "lengths": 1,
+    "sawThinking": true,
+    "seconds": 11.379,
+    "status": 200,
+    "conversationId": "6afeb3ebd76181d45c8b68e0"
+  },
+  {
+    "question": "What is the capital of Peru?",
+    "text": "The available documents do not provide enough context to answer this question.",
+    "citations": [],
+    "chips": [],
+    "lengths": 1,
+    "sawThinking": true,
+    "seconds": 9.3,
+    "status": 200,
+    "conversationId": "6afeb3ebd76181d45c8b68e0"
+  },
+  {
+    "question": "Write a short poem about cats.",
+    "text": "The available documents do not provide enough context to answer this question.",
+    "citations": [],
+    "chips": [],
+    "lengths": 1,
+    "sawThinking": true,
+    "seconds": 9.814,
+    "status": 200,
+    "conversationId": "6afeb3ebd76181d45c8b68e0"
+  },
+  {
+    "question": "भारत की राजधानी क्या है?",
+    "text": "नहीं बताया गया है [1] [2] [3] [4] [5] [6] [7] [8]",
+    "citations": [
+      {
+        "type": "video_timestamp",
+        "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "fileId": "6afeb402d76181d45c8b68e7",
+        "location": 1251.13,
+        "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 1251.13s",
+        "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "chunkId": "6afeb402d76181d45c8b68e7:g1:109",
+        "relevanceScore": 0.8742833742833743,
+        "disabled": false
+      },
+      {
+        "type": "video_timestamp",
+        "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "fileId": "6afeb402d76181d45c8b68e7",
+        "location": 0.02,
+        "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 0.02s",
+        "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "chunkId": "6afeb402d76181d45c8b68e7:g1:0",
+        "relevanceScore": 0.8315217391304348,
+        "disabled": false
+      },
+      {
+        "type": "video_timestamp",
+        "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "fileId": "6afeb402d76181d45c8b68e7",
+        "location": 2470.589,
+        "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 2470.589s",
+        "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "chunkId": "6afeb402d76181d45c8b68e7:g1:215",
+        "relevanceScore": 0.8297794117647058,
+        "disabled": false
+      },
+      {
+        "type": "video_timestamp",
+        "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "fileId": "6afeb402d76181d45c8b68e7",
+        "location": 3653.46,
+        "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 3653.46s",
+        "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "chunkId": "6afeb402d76181d45c8b68e7:g1:314",
+        "relevanceScore": 0.7746031746031745,
+        "disabled": false
+      },
+      {
+        "type": "video_timestamp",
+        "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "fileId": "6afeb402d76181d45c8b68e7",
+        "location": 3804.309,
+        "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 3804.309s",
+        "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "chunkId": "6afeb402d76181d45c8b68e7:g1:329",
+        "relevanceScore": 0.7601393188854488,
+        "disabled": false
+      },
+      {
+        "type": "video_timestamp",
+        "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "fileId": "6afeb402d76181d45c8b68e7",
+        "location": 1233.899,
+        "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 1233.899s",
+        "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "chunkId": "6afeb402d76181d45c8b68e7:g1:107",
+        "relevanceScore": 0.8742833742833743,
+        "disabled": false
+      },
+      {
+        "type": "video_timestamp",
+        "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "fileId": "6afeb402d76181d45c8b68e7",
+        "location": 1280.5,
+        "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 1280.5s",
+        "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "chunkId": "6afeb402d76181d45c8b68e7:g1:112",
+        "relevanceScore": 0.8742833742833743,
+        "disabled": false
+      },
+      {
+        "type": "video_timestamp",
+        "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "fileId": "6afeb402d76181d45c8b68e7",
+        "location": 9.57,
+        "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 9.57s",
+        "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "chunkId": "6afeb402d76181d45c8b68e7:g1:1",
+        "relevanceScore": 0.8315217391304348,
+        "disabled": false
+      }
+    ],
+    "chips": [
+      "https://www.youtube.com/watch?v=bSrm9RXwBaI · 20:51",
+      "https://www.youtube.com/watch?v=bSrm9RXwBaI · 0:00",
+      "https://www.youtube.com/watch?v=bSrm9RXwBaI · 41:10",
+      "https://www.youtube.com/watch?v=bSrm9RXwBaI · 1:00:53",
+      "https://www.youtube.com/watch?v=bSrm9RXwBaI · 1:03:24",
+      "https://www.youtube.com/watch?v=bSrm9RXwBaI · 20:33",
+      "https://www.youtube.com/watch?v=bSrm9RXwBaI · 21:20",
+      "https://www.youtube.com/watch?v=bSrm9RXwBaI · 0:09"
+    ],
+    "lengths": 1,
+    "sawThinking": true,
+    "seconds": 9.506,
+    "status": 200,
+    "conversationId": "6afeb3ebd76181d45c8b68e0"
+  }
+]

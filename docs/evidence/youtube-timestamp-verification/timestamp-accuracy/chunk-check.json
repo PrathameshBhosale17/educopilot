@@ -1,0 +1,44 @@
+{
+ "ground_truth": "D:/Accion-Project/.work/testdata/youtube/bSrm9RXwBaI.hi.json",
+ "chunks_total": 348,
+ "cited": [
+  {
+   "live_chunk_id_suffix": "g1:87",
+   "reproduced_index": 87,
+   "start": 1026.08,
+   "end": 1037.81,
+   "contains_copy_constructor": false,
+   "text": "सबसे पहले आ गया है ना उसके बाद आ गई है एच तुमने क्या देखा कि पैरामीटराइज्ड कंस्ट्रक्टर में 12 मीटर हमने पास कर दिए और उसके बाद उसने क्या किया उसको ऑब्जेक्ट"
+  },
+  {
+   "live_chunk_id_suffix": "g1:88",
+   "reproduced_index": 88,
+   "start": 1035.47,
+   "end": 1047.3799999999999,
+   "contains_copy_constructor": true,
+   "text": "में साइन कर लिया एंड फाइनली हमारे पास इन्फॉर्मेशन प्रिंट होंगे फंक्शन से अब तीसरी टिप और कंस्ट्रक्टर्स होते हैं कॉपी कंस्ट्रक्टर सी प्लस प्लस है कौन से पाया"
+  },
+  {
+   "live_chunk_id_suffix": "g1:90",
+   "reproduced_index": 90,
+   "start": 1054.31,
+   "end": 1067.54,
+   "contains_copy_constructor": false,
+   "text": "user-defined करते हैं टॉपिक ट्रैक्टर का सिंपल काम होता है कि एक ऑब्जेक्ट को कॉपी करके दूसरे ऑब्जेक्ट में डाल देना जैसे अगर मान लीजिए यहां पर पैरामीटर्स में"
+  },
+  {
+   "live_chunk_id_suffix": "g1:99",
+   "reproduced_index": 99,
+   "start": 1162.43,
+   "end": 1171.8500000000001,
+   "contains_copy_constructor": false,
+   "text": "डाइरैक्टली क्या-क्या S1 की प्रॉपर्टी इसको S2 को साइन कर दिया तो इसी तरीके से घर में और इसी कॉपी बनानी होती है तो कुछ इस तरीके से कंस्ट्रक्टर बना लेते हैं"
+  }
+ ],
+ "keyword_occurrences_copy_constructor": [
+  1045.58,
+  1051.85,
+  1130.69,
+  1138.0
+ ]
+}

@@ -1,0 +1,523 @@
+
+> edu-copilot-team-c@0.1.0 dev
+> next dev -p 3000
+
+▲ Next.js 16.3.5 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.56.1:3000
+✓ Ready in 656ms
+✓ Running next.config.ts took 35ms
+
+ GET /login 200 in 581ms (next.js: 348ms, application-code: 233ms)
+ GET /login 200 in 48ms (next.js: 6ms, application-code: 42ms)
+ GET /api/auth/session 200 in 3.0s (next.js: 2.1s, application-code: 900ms)
+ GET /api/auth/providers 200 in 2.9s (next.js: 1991ms, application-code: 902ms)
+ GET /api/auth/session 200 in 39ms (next.js: 14ms, application-code: 25ms)
+ GET /api/auth/csrf 200 in 40ms (next.js: 25ms, application-code: 15ms)
+ GET /api/auth/session 200 in 14ms (next.js: 5ms, application-code: 9ms)
+[31m[auth][error][0m MissingCSRF: CSRF token was missing during an action callback. Read more at https://errors.authjs.dev#missingcsrf
+    at validateCSRF (D:\Accion-Project\integration\team4c\.next\dev\server\chunks\node_modules_@auth_core_0gltlle._.js:1892:11)
+    at AuthInternal (D:\Accion-Project\integration\team4c\.next\dev\server\chunks\node_modules_@auth_core_0gltlle._.js:2510:222)
+    at async Auth (D:\Accion-Project\integration\team4c\.next\dev\server\chunks\node_modules_@auth_core_0gltlle._.js:350:34)
+    at async AppRouteRouteModule.do (D:\Accion-Project\integration\team4c\node_modules\next\dist\compiled\next-server\app-route-turbo.runtime.dev.js:5:42793)
+    at async AppRouteRouteModule.handle (D:\Accion-Project\integration\team4c\node_modules\next\dist\compiled\next-server\app-route-turbo.runtime.dev.js:5:50547)
+    at async responseGenerator (D:\Accion-Project\integration\team4c\.next\dev\server\chunks\node_modules_next_06xpkpi._.js:5328:30)
+    at async AppRouteRouteModule.handleResponse (D:\Accion-Project\integration\team4c\node_modules\next\dist\compiled\next-server\app-route-turbo.runtime.dev.js:1:250435)
+    at async handleResponse (D:\Accion-Project\integration\team4c\.next\dev\server\chunks\node_modules_next_06xpkpi._.js:5400:32)
+    at async Module.handler (D:\Accion-Project\integration\team4c\.next\dev\server\chunks\node_modules_next_06xpkpi._.js:5520:9)
+    at async DevServer.renderToResponseWithComponentsImpl (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\base-server.js:1537:9)
+    at async DevServer.renderPageComponent (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\base-server.js:1589:24)
+    at async DevServer.renderToResponseImpl (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\base-server.js:1639:32)
+    at async DevServer.pipeImpl (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\base-server.js:1088:25)
+    at async NextNodeServer.handleCatchallRenderRequest (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\next-server.js:338:17)
+    at async DevServer.handleRequestImpl (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\base-server.js:979:17)
+    at async D:\Accion-Project\integration\team4c\node_modules\next\dist\server\dev\next-dev-server.js:426:20
+    at async Span.traceAsyncFn (D:\Accion-Project\integration\team4c\node_modules\next\dist\trace\trace.js:164:20)
+    at async DevServer.handleRequest (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\dev\next-dev-server.js:422:24)
+    at async invokeRender (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\lib\router-server.js:306:21)
+    at async handleRequest (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\lib\router-server.js:508:24)
+    at async requestHandlerImpl (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\lib\router-server.js:565:13)
+    at async Server.requestListener (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\lib\start-server.js:225:13)
+ POST /api/auth/callback/credentials? 200 in 19ms (next.js: 5ms, application-code: 14ms)
+ GET /api/auth/session 200 in 16ms (next.js: 5ms, application-code: 11ms)
+ GET /api/auth/session 200 in 15ms (next.js: 4ms, application-code: 11ms)
+ GET /api/auth/providers 200 in 12ms (next.js: 3ms, application-code: 9ms)
+ GET /api/auth/csrf 200 in 14ms (next.js: 3ms, application-code: 11ms)
+ POST /api/auth/callback/credentials? 200 in 312ms (next.js: 3ms, application-code: 309ms)
+ GET /api/auth/session 200 in 24ms (next.js: 4ms, application-code: 20ms)
+ GET /dashboard 200 in 446ms (next.js: 71ms, proxy.ts: 134ms, application-code: 242ms)
+ GET /dashboard 200 in 196ms (next.js: 11ms, proxy.ts: 80ms, application-code: 106ms)
+ GET /api/network-check?_=1795085084613 200 in 30ms (next.js: 24ms, application-code: 7ms)
+ GET /api/network-check?_=1795085084689 200 in 10ms (next.js: 3ms, application-code: 7ms)
+ GET /api/workspaces 200 in 100ms (next.js: 38ms, application-code: 62ms)
+ GET /login 200 in 43ms (next.js: 4ms, application-code: 39ms)
+ GET /api/auth/session 200 in 12ms (next.js: 4ms, application-code: 8ms)
+ GET /api/auth/session 200 in 11ms (next.js: 3ms, application-code: 9ms)
+ GET /api/auth/session 200 in 13ms (next.js: 4ms, application-code: 8ms)
+ GET /api/auth/session 200 in 11ms (next.js: 4ms, application-code: 7ms)
+ GET /api/auth/providers 200 in 11ms (next.js: 4ms, application-code: 7ms)
+ GET /api/auth/csrf 200 in 11ms (next.js: 3ms, application-code: 8ms)
+ POST /api/auth/callback/credentials? 200 in 253ms (next.js: 3ms, application-code: 250ms)
+ GET /api/auth/session 200 in 30ms (next.js: 13ms, application-code: 17ms)
+ GET /dashboard 200 in 120ms (next.js: 6ms, proxy.ts: 12ms, application-code: 103ms)
+ GET /dashboard 200 in 158ms (next.js: 8ms, proxy.ts: 47ms, application-code: 103ms)
+ GET /api/network-check?_=1795085085824 200 in 23ms (next.js: 16ms, application-code: 7ms)
+ GET /api/network-check?_=1795085085861 200 in 8ms (next.js: 3ms, application-code: 5ms)
+ GET /api/workspaces 200 in 58ms (next.js: 5ms, application-code: 53ms)
+ GET /api/network-check?payload=bandwidth&_=1795085085874 200 in 10ms (next.js: 3ms, application-code: 7ms)
+ GET /api/workspaces 401 in 14ms (next.js: 3ms, application-code: 11ms)
+ GET /login 200 in 49ms (next.js: 5ms, application-code: 44ms)
+ GET /api/auth/session 200 in 17ms (next.js: 9ms, application-code: 8ms)
+ GET /api/auth/session 200 in 10ms (next.js: 3ms, application-code: 7ms)
+ GET /api/auth/session 200 in 13ms (next.js: 4ms, application-code: 9ms)
+ GET /api/auth/session 200 in 12ms (next.js: 5ms, application-code: 8ms)
+ GET /api/auth/providers 200 in 12ms (next.js: 5ms, application-code: 8ms)
+ GET /api/auth/csrf 200 in 12ms (next.js: 4ms, application-code: 9ms)
+ POST /api/auth/callback/credentials? 200 in 250ms (next.js: 4ms, application-code: 246ms)
+ GET /api/auth/session 200 in 18ms (next.js: 3ms, application-code: 15ms)
+ GET /dashboard 200 in 142ms (next.js: 8ms, proxy.ts: 12ms, application-code: 122ms)
+ GET /dashboard 200 in 175ms (next.js: 9ms, proxy.ts: 63ms, application-code: 103ms)
+ GET /api/network-check?_=1795085111213 200 in 8ms (next.js: 3ms, application-code: 5ms)
+ GET /api/network-check?_=1795085111236 200 in 7ms (next.js: 3ms, application-code: 4ms)
+ GET /api/network-check?payload=bandwidth&_=1795085111246 200 in 7ms (next.js: 2ms, application-code: 5ms)
+ GET /api/workspaces 200 in 46ms (next.js: 5ms, application-code: 41ms)
+ GET /api/auth/csrf 200 in 11ms (next.js: 3ms, application-code: 8ms)
+ POST /api/auth/signout 200 in 16ms (next.js: 3ms, application-code: 13ms)
+ GET /api/auth/session 200 in 10ms (next.js: 3ms, application-code: 7ms)
+ GET / 200 in 131ms (next.js: 48ms, application-code: 83ms)
+ GET / 200 in 45ms (next.js: 8ms, application-code: 37ms)
+ GET /api/auth/session 200 in 10ms (next.js: 3ms, application-code: 6ms)
+ GET /api/workspaces 401 in 19ms (next.js: 3ms, application-code: 16ms)
+ GET /login 200 in 59ms (next.js: 6ms, application-code: 53ms)
+ GET /api/auth/session 200 in 15ms (next.js: 4ms, application-code: 11ms)
+ GET /api/auth/session 200 in 16ms (next.js: 4ms, application-code: 11ms)
+ GET /api/auth/session 200 in 17ms (next.js: 5ms, application-code: 12ms)
+ GET /api/auth/session 200 in 16ms (next.js: 5ms, application-code: 11ms)
+ GET /api/auth/providers 200 in 13ms (next.js: 4ms, application-code: 8ms)
+ GET /api/auth/csrf 200 in 15ms (next.js: 5ms, application-code: 10ms)
+ POST /api/auth/callback/credentials? 200 in 289ms (next.js: 5ms, application-code: 285ms)
+ GET /api/auth/session 200 in 36ms (next.js: 14ms, application-code: 23ms)
+ GET /dashboard 200 in 149ms (next.js: 9ms, proxy.ts: 16ms, application-code: 123ms)
+ GET /dashboard 200 in 184ms (next.js: 10ms, proxy.ts: 58ms, application-code: 116ms)
+ GET /api/network-check?_=1795085113349 200 in 14ms (next.js: 5ms, application-code: 9ms)
+ GET /api/network-check?_=1795085113397 200 in 14ms (next.js: 5ms, application-code: 9ms)
+ GET /api/auth/session 200 in 83ms (next.js: 4ms, application-code: 79ms)
+ GET /api/network-check?payload=bandwidth&_=1795085113415 200 in 13ms (next.js: 5ms, application-code: 8ms)
+ GET /api/workspaces 200 in 90ms (next.js: 5ms, application-code: 85ms)
+ GET /api/workspaces 200 in 28ms (next.js: 5ms, application-code: 23ms)
+ GET /dashboard 200 in 297ms (next.js: 7ms, proxy.ts: 11ms, application-code: 278ms)
+ GET /api/auth/session 200 in 19ms (next.js: 5ms, application-code: 14ms)
+ GET /api/workspaces 401 in 19ms (next.js: 4ms, application-code: 15ms)
+[auth] could not check whether a session was logged out (database unreachable)
+ GET /api/auth/session 200 in 5.0s (next.js: 3ms, application-code: 5.0s)
+[auth] could not check whether a session was logged out (database unreachable)
+⨯ MongoServerSelectionError: read ECONNRESET
+    at async GET (app\api\workspaces\route.ts:25:22)
+  23 |   await connectToDatabase();
+  24 |
+> 25 |   const workspaces = await WorkspaceModel.find({ userId: session.user.id }).sort({
+     |                      ^
+  26 |     createdAt: -1,
+  27 |   });
+  28 | {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'Single',
+    servers: Map(1) { '127.0.0.1:27018' => [ServerDescription] },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: null,
+    maxElectionId: null,
+    maxSetVersion: null,
+    commonWireVersion: 27,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  [cause]: MongoNetworkError: read ECONNRESET
+      at ignore-listed frames {
+    errorLabelSet: Set(4) {
+      'HandshakeError',
+      'SystemOverloadedError',
+      'RetryableError',
+      'ResetPool'
+    },
+    beforeHandshake: false,
+    [cause]: Error: read ECONNRESET
+        at ignore-listed frames {
+      errno: -4077,
+      code: 'ECONNRESET',
+      syscall: 'read'
+    }
+  }
+}
+ GET /api/workspaces 500 in 10.3s (next.js: 4ms, application-code: 10.3s)
+[auth] could not check whether a session was logged out (database unreachable)
+[auth] could not check whether a session was logged out (database unreachable)
+[auth] could not check whether a session was logged out (database unreachable)
+⨯ MongoServerSelectionError: read ECONNRESET
+    at async DashboardPage (app\(dashboard)\dashboard\page.tsx:30:7)
+  28 |
+  29 |   const workspaces = session?.user?.id
+> 30 |     ? await WorkspaceModel.find({ userId: session.user.id }).sort({ createdAt: -1 })
+     |       ^
+  31 |     : [];
+  32 |
+  33 |   const workspaceIds = workspaces.map((w) => w._id as Types.ObjectId); {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'Single',
+    servers: Map(1) { '127.0.0.1:27018' => [ServerDescription] },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: null,
+    maxElectionId: null,
+    maxSetVersion: null,
+    commonWireVersion: 27,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  digest: '1442202892',
+  [cause]: MongoNetworkError: read ECONNRESET
+      at ignore-listed frames {
+    errorLabelSet: Set(4) {
+      'HandshakeError',
+      'SystemOverloadedError',
+      'RetryableError',
+      'ResetPool'
+    },
+    beforeHandshake: false,
+    [cause]: Error: read ECONNRESET
+        at ignore-listed frames {
+      errno: -4077,
+      code: 'ECONNRESET',
+      syscall: 'read'
+    }
+  }
+}
+ GET /dashboard 500 in 15.2s (next.js: 8ms, proxy.ts: 5.0s, application-code: 10.2s)
+[auth] could not check whether a session was logged out (database unreachable)
+[auth] could not check whether a session was logged out (database unreachable)
+[auth] could not check whether a session was logged out (database unreachable)
+ GET /api/network-check?_=1795085158353 200 in 16ms (next.js: 8ms, application-code: 8ms)
+ GET /api/network-check?_=1795085158373 200 in 8ms (next.js: 3ms, application-code: 5ms)
+⨯ MongoServerSelectionError: read ECONNRESET
+    at async DashboardPage (app\(dashboard)\dashboard\page.tsx:30:7)
+  28 |
+  29 |   const workspaces = session?.user?.id
+> 30 |     ? await WorkspaceModel.find({ userId: session.user.id }).sort({ createdAt: -1 })
+     |       ^
+  31 |     : [];
+  32 |
+  33 |   const workspaceIds = workspaces.map((w) => w._id as Types.ObjectId); {
+  errorLabelSet: Set(0) {},
+  reason: TopologyDescription {
+    type: 'Single',
+    servers: Map(1) { '127.0.0.1:27018' => [ServerDescription] },
+    stale: false,
+    compatible: true,
+    heartbeatFrequencyMS: 10000,
+    localThresholdMS: 15,
+    setName: null,
+    maxElectionId: null,
+    maxSetVersion: null,
+    commonWireVersion: 27,
+    logicalSessionTimeoutMinutes: null
+  },
+  code: undefined,
+  digest: '1442202892',
+  [cause]: MongoNetworkError: read ECONNRESET
+      at ignore-listed frames {
+    errorLabelSet: Set(4) {
+      'HandshakeError',
+      'SystemOverloadedError',
+      'RetryableError',
+      'ResetPool'
+    },
+    beforeHandshake: false,
+    [cause]: Error: read ECONNRESET
+        at ignore-listed frames {
+      errno: -4077,
+      code: 'ECONNRESET',
+      syscall: 'read'
+    }
+  }
+}
+ GET /dashboard 500 in 15.2s (next.js: 21ms, proxy.ts: 5.0s, application-code: 10.2s)
+[browser] MongoServerSelectionError: read ECONNRESET
+    at  DashboardPage (app\(dashboard)\dashboard\page.tsx:30:7)
+  28 |
+  29 |   const workspaces = session?.user?.id
+> 30 |     ? await WorkspaceModel.find({ userId: session.user.id }).sort({ createdAt: -1 })
+     |       ^
+  31 |     : [];
+  32 |
+  33 |   const workspaceIds = workspaces.map((w) => w._id as Types.ObjectId); (app/error.tsx:26:13)
+ GET /login 200 in 58ms (next.js: 7ms, application-code: 52ms)
+ GET /api/auth/session 200 in 22ms (next.js: 11ms, application-code: 10ms)
+ GET /api/auth/session 200 in 15ms (next.js: 5ms, application-code: 10ms)
+ GET /api/auth/session 200 in 16ms (next.js: 5ms, application-code: 11ms)
+ GET /api/auth/session 200 in 15ms (next.js: 5ms, application-code: 10ms)
+ GET /api/auth/providers 200 in 17ms (next.js: 5ms, application-code: 11ms)
+ GET /api/auth/csrf 200 in 15ms (next.js: 4ms, application-code: 10ms)
+[auth] could not check whether a session was logged out (database unreachable)
+ GET /api/auth/session 200 in 5.1s (next.js: 15ms, application-code: 5.0s)
+[auth] sign-in could not reach the user store
+[31m[auth][error][0m CredentialsSignin: Read more at https://errors.authjs.dev#credentialssignin
+    at authorizeCredentials (D:\Accion-Project\integration\team4c\.next\dev\server\chunks\[root-of-the-server]__10gwrq6._.js:472:15)
+    at async Module.callback (D:\Accion-Project\integration\team4c\.next\dev\server\chunks\node_modules_@auth_core_0gltlle._.js:1175:39)
+    at async AuthInternal (D:\Accion-Project\integration\team4c\.next\dev\server\chunks\node_modules_@auth_core_0gltlle._.js:2511:24)
+    at async Auth (D:\Accion-Project\integration\team4c\.next\dev\server\chunks\node_modules_@auth_core_0gltlle._.js:350:34)
+    at async AppRouteRouteModule.do (D:\Accion-Project\integration\team4c\node_modules\next\dist\compiled\next-server\app-route-turbo.runtime.dev.js:5:42793)
+    at async AppRouteRouteModule.handle (D:\Accion-Project\integration\team4c\node_modules\next\dist\compiled\next-server\app-route-turbo.runtime.dev.js:5:50547)
+    at async responseGenerator (D:\Accion-Project\integration\team4c\.next\dev\server\chunks\node_modules_next_06xpkpi._.js:5328:30)
+    at async AppRouteRouteModule.handleResponse (D:\Accion-Project\integration\team4c\node_modules\next\dist\compiled\next-server\app-route-turbo.runtime.dev.js:1:250435)
+    at async handleResponse (D:\Accion-Project\integration\team4c\.next\dev\server\chunks\node_modules_next_06xpkpi._.js:5400:32)
+    at async Module.handler (D:\Accion-Project\integration\team4c\.next\dev\server\chunks\node_modules_next_06xpkpi._.js:5520:9)
+    at async DevServer.renderToResponseWithComponentsImpl (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\base-server.js:1537:9)
+    at async DevServer.renderPageComponent (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\base-server.js:1589:24)
+    at async DevServer.renderToResponseImpl (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\base-server.js:1639:32)
+    at async DevServer.pipeImpl (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\base-server.js:1088:25)
+    at async NextNodeServer.handleCatchallRenderRequest (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\next-server.js:338:17)
+    at async DevServer.handleRequestImpl (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\base-server.js:979:17)
+    at async D:\Accion-Project\integration\team4c\node_modules\next\dist\server\dev\next-dev-server.js:426:20
+    at async Span.traceAsyncFn (D:\Accion-Project\integration\team4c\node_modules\next\dist\trace\trace.js:164:20)
+    at async DevServer.handleRequest (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\dev\next-dev-server.js:422:24)
+    at async invokeRender (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\lib\router-server.js:306:21)
+    at async handleRequest (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\lib\router-server.js:508:24)
+    at async requestHandlerImpl (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\lib\router-server.js:565:13)
+    at async Server.requestListener (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\lib\start-server.js:225:13)
+ POST /api/auth/callback/credentials? 200 in 5.0s (next.js: 4ms, application-code: 5.0s)
+ GET /api/auth/session 200 in 28ms (next.js: 16ms, application-code: 12ms)
+[auth] could not check whether a session was logged out (database unreachable)
+ GET /api/auth/session 200 in 5.0s (next.js: 5ms, application-code: 5.0s)
+ GET /api/auth/session 200 in 16ms (next.js: 8ms, application-code: 8ms)
+ GET /api/workspaces 401 in 23ms (next.js: 10ms, application-code: 13ms)
+ GET /api/auth/session 200 in 26ms (next.js: 3ms, application-code: 23ms)
+ GET /api/workspaces 200 in 21ms (next.js: 3ms, application-code: 19ms)
+ GET /dashboard 200 in 173ms (next.js: 6ms, proxy.ts: 13ms, application-code: 153ms)
+ GET /dashboard 200 in 198ms (next.js: 9ms, proxy.ts: 18ms, application-code: 171ms)
+ GET /api/network-check?_=1795085185488 200 in 12ms (next.js: 5ms, application-code: 8ms)
+ GET /api/network-check?_=1795085185492 200 in 22ms (next.js: 15ms, application-code: 7ms)
+ GET /api/network-check?_=1795085185527 200 in 13ms (next.js: 4ms, application-code: 8ms)
+ GET /api/network-check?payload=bandwidth&_=1795085185556 200 in 13ms (next.js: 4ms, application-code: 9ms)
+ GET /api/workspaces 200 in 89ms (next.js: 3ms, application-code: 86ms)
+ GET /api/auth/session 200 in 50ms (next.js: 3ms, application-code: 47ms)
+ GET /api/auth/session 200 in 16ms (next.js: 3ms, application-code: 12ms)
+ GET /api/auth/session 200 in 15ms (next.js: 3ms, application-code: 12ms)
+ GET /api/auth/session 200 in 21ms (next.js: 4ms, application-code: 17ms)
+ GET /signup 200 in 77ms (next.js: 27ms, application-code: 50ms)
+ GET /api/auth/session 200 in 16ms (next.js: 8ms, application-code: 8ms)
+ GET /api/auth/session 200 in 10ms (next.js: 3ms, application-code: 7ms)
+ GET /api/auth/session 200 in 11ms (next.js: 3ms, application-code: 8ms)
+ GET /api/auth/session 200 in 11ms (next.js: 4ms, application-code: 7ms)
+ POST /api/auth/signup 201 in 299ms (next.js: 35ms, application-code: 265ms)
+ GET /api/auth/providers 200 in 15ms (next.js: 4ms, application-code: 11ms)
+ GET /api/auth/csrf 200 in 14ms (next.js: 4ms, application-code: 10ms)
+ POST /api/auth/callback/credentials? 200 in 261ms (next.js: 4ms, application-code: 256ms)
+ GET /api/auth/session 200 in 20ms (next.js: 4ms, application-code: 15ms)
+ GET /dashboard 200 in 102ms (next.js: 9ms, proxy.ts: 11ms, application-code: 82ms)
+ GET /dashboard 200 in 140ms (next.js: 12ms, proxy.ts: 52ms, application-code: 77ms)
+ GET /api/network-check?_=1795085200747 200 in 10ms (next.js: 3ms, application-code: 6ms)
+ GET /api/network-check?_=1795085200771 200 in 7ms (next.js: 2ms, application-code: 4ms)
+ GET /api/network-check?payload=bandwidth&_=1795085200787 200 in 8ms (next.js: 4ms, application-code: 5ms)
+ GET /api/workspaces 200 in 58ms (next.js: 4ms, application-code: 54ms)
+ POST /api/workspaces 201 in 48ms (next.js: 12ms, application-code: 35ms)
+ POST /api/workspaces 201 in 22ms (next.js: 2ms, application-code: 20ms)
+ GET /api/local-storage/6afed390eda94954109cf156/4fddcbc6-4360-4443-9ff2-a5292a58eb6c-velmora-notes.pdf?capability=REDACTED 200 in 1403ms (next.js: 1392ms, application-code: 11ms)
+ POST /api/workspaces/6afed390eda94954109cf156/files 201 in 3.8s (next.js: 1430ms, application-code: 2.4s)
+ POST /api/workspaces/6afed390eda94954109cf156/files 200 in 35ms (next.js: 8ms, application-code: 27ms)
+ GET /api/workspaces/6afed390eda94954109cf156/files 200 in 31ms (next.js: 3ms, application-code: 28ms)
+ GET /api/workspaces/6afed390eda94954109cf156/files 200 in 39ms (next.js: 4ms, application-code: 35ms)
+ GET /api/local-storage/6afed390eda94954109cf156/864f4705-391a-490e-a1ca-76ad3302c58e-velmora-notes.pdf?capability=REDACTED 200 in 19ms (next.js: 8ms, application-code: 11ms)
+ POST /api/workspaces/6afed390eda94954109cf156/files 201 in 613ms (next.js: 3ms, application-code: 611ms)
+ GET /api/workspaces/6afed390eda94954109cf156/files 200 in 23ms (next.js: 2ms, application-code: 20ms)
+ GET /api/workspaces/6afed390eda94954109cf156/files 200 in 29ms (next.js: 2ms, application-code: 27ms)
+ GET /api/local-storage/6afed390eda94954109cf157/ff46413f-e884-413d-951e-04ff35d0ba35-velmora-notes.pdf?capability=REDACTED 200 in 9ms (next.js: 3ms, application-code: 6ms)
+ POST /api/workspaces/6afed390eda94954109cf157/files 201 in 607ms (next.js: 3ms, application-code: 604ms)
+ GET /api/workspaces/6afed390eda94954109cf157/files 200 in 33ms (next.js: 3ms, application-code: 29ms)
+ GET /api/workspaces/6afed390eda94954109cf157/files 200 in 24ms (next.js: 3ms, application-code: 21ms)
+ POST /api/workspaces 201 in 18ms (next.js: 3ms, application-code: 16ms)
+ POST /api/workspaces/6afed396eda94954109cf15b/files 409 in 48ms (next.js: 4ms, application-code: 45ms)
+ POST /api/workspaces/6afed396eda94954109cf15b/files 409 in 53ms (next.js: 12ms, application-code: 41ms)
+ GET /api/local-storage/6afed396eda94954109cf15b/26bebfb5-b7b3-4a61-9502-e46ab2d38221-brasko-notes.pdf?capability=REDACTED 200 in 10ms (next.js: 3ms, application-code: 7ms)
+ POST /api/workspaces/6afed396eda94954109cf15b/files 201 in 634ms (next.js: 8ms, application-code: 626ms)
+ GET /api/workspaces/6afed396eda94954109cf15b/files 200 in 37ms (next.js: 7ms, application-code: 30ms)
+ GET /workspace/6afed390eda94954109cf156 200 in 1515ms (next.js: 1125ms, proxy.ts: 8ms, application-code: 382ms)
+ GET /api/network-check?_=1795085210616 200 in 9ms (next.js: 4ms, application-code: 4ms)
+ GET /api/network-check?_=1795085210624 200 in 8ms (next.js: 4ms, application-code: 4ms)
+ GET /api/network-check?_=1795085210656 200 in 13ms (next.js: 5ms, application-code: 9ms)
+ GET /api/workspaces 200 in 137ms (next.js: 3ms, application-code: 134ms)
+ GET /api/network-check?payload=bandwidth&_=1795085210742 200 in 15ms (next.js: 8ms, application-code: 7ms)
+ GET /api/auth/session 200 in 123ms (next.js: 66ms, application-code: 57ms)
+ GET /api/workspaces/6afed390eda94954109cf156/files 200 in 129ms (next.js: 8ms, application-code: 121ms)
+ GET /api/auth/session 200 in 38ms (next.js: 3ms, application-code: 35ms)
+ GET /api/workspaces/6afed390eda94954109cf156/files 200 in 40ms (next.js: 4ms, application-code: 37ms)
+ GET /api/auth/session 200 in 39ms (next.js: 9ms, application-code: 30ms)
+ POST /api/workspaces/6afed390eda94954109cf156/files 200 in 46ms (next.js: 4ms, application-code: 42ms)
+ GET /api/auth/session 200 in 27ms (next.js: 3ms, application-code: 24ms)
+ GET /workspace/6afed390eda94954109cf156 200 in 123ms (next.js: 16ms, proxy.ts: 12ms, application-code: 95ms)
+ GET /api/workspaces/6afed390eda94954109cf156/files 200 in 33ms (next.js: 3ms, application-code: 31ms)
+ GET /api/workspaces/6afed390eda94954109cf156/files 200 in 23ms (next.js: 3ms, application-code: 20ms)
+ GET /api/workspaces/6afed390eda94954109cf156/conversations 200 in 1726ms (next.js: 1690ms, application-code: 35ms)
+ GET /api/workspaces/6afed390eda94954109cf156/conversations?limit=1 200 in 1726ms (next.js: 1690ms, application-code: 36ms)
+ POST /api/workspaces/6afed390eda94954109cf156/conversations 201 in 32ms (next.js: 7ms, application-code: 25ms)
+ GET /api/workspaces/6afed390eda94954109cf156/conversations 200 in 91ms (next.js: 3ms, application-code: 87ms)
+ GET /api/conversations/6afed39ceda94954109cf15d/messages?workspaceId=6afed390eda94954109cf156 200 in 1430ms (next.js: 1406ms, application-code: 24ms)
+ GET /api/conversations/6afed39ceda94954109cf15d/scope 200 in 1465ms (next.js: 1447ms, application-code: 18ms)
+(node:35552) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ POST /api/chat 200 in 14.1s (next.js: 107ms, application-code: 14.0s)
+ GET /api/workspaces/6afed390eda94954109cf156/conversations 200 in 58ms (next.js: 15ms, application-code: 42ms)
+ POST /api/workspaces 201 in 30ms (next.js: 6ms, application-code: 25ms)
+ GET /api/local-storage/6afed3aceda94954109cf160/aeac0094-7552-4230-a4ca-8aa500101d52-orrin-notes.pdf?capability=REDACTED 200 in 28ms (next.js: 14ms, application-code: 14ms)
+ GET /api/local-storage/6afed3aceda94954109cf160/03d2aac4-e62e-4746-b369-f19fe93ce461-brasko-notes.pdf?capability=REDACTED 200 in 18ms (next.js: 5ms, application-code: 13ms)
+ POST /api/workspaces/6afed3aceda94954109cf160/files 201 in 1714ms (next.js: 13ms, application-code: 1701ms)
+ GET /api/local-storage/6afed3aceda94954109cf160/e6eb9e83-377a-4786-9995-ba868234420a-tamsk-notes.pdf?capability=REDACTED 200 in 18ms (next.js: 4ms, application-code: 13ms)
+ POST /api/workspaces/6afed3aceda94954109cf160/files 201 in 1963ms (next.js: 5ms, application-code: 1957ms)
+ POST /api/workspaces/6afed3aceda94954109cf160/files 201 in 2.5s (next.js: 5ms, application-code: 2.5s)
+ GET /api/workspaces/6afed3aceda94954109cf160/files 200 in 38ms (next.js: 9ms, application-code: 29ms)
+ GET /workspace/6afed3aceda94954109cf160 200 in 286ms (next.js: 20ms, proxy.ts: 15ms, application-code: 251ms)
+ GET /api/network-check?_=1795085231600 200 in 17ms (next.js: 9ms, application-code: 8ms)
+ GET /api/network-check?_=1795085231611 200 in 16ms (next.js: 8ms, application-code: 8ms)
+ GET /api/network-check?_=1795085231670 200 in 17ms (next.js: 8ms, application-code: 9ms)
+ GET /api/workspaces 200 in 199ms (next.js: 6ms, application-code: 193ms)
+ GET /api/network-check?payload=bandwidth&_=1795085231776 200 in 24ms (next.js: 13ms, application-code: 11ms)
+ GET /api/auth/session 200 in 173ms (next.js: 42ms, application-code: 131ms)
+ GET /api/workspaces/6afed3aceda94954109cf160/files 200 in 235ms (next.js: 34ms, application-code: 201ms)
+ GET /api/workspaces/6afed3aceda94954109cf160/conversations 200 in 255ms (next.js: 23ms, application-code: 232ms)
+ GET /api/workspaces/6afed3aceda94954109cf160/conversations?limit=1 200 in 239ms (next.js: 24ms, application-code: 215ms)
+ GET /api/auth/session 200 in 116ms (next.js: 53ms, application-code: 64ms)
+ GET /api/workspaces/6afed3aceda94954109cf160/files 200 in 70ms (next.js: 6ms, application-code: 64ms)
+ POST /api/workspaces/6afed3aceda94954109cf160/conversations 201 in 59ms (next.js: 6ms, application-code: 53ms)
+ GET /api/auth/session 200 in 41ms (next.js: 8ms, application-code: 34ms)
+ GET /api/conversations/6afed3b0eda94954109cf164/scope 200 in 169ms (next.js: 30ms, application-code: 139ms)
+ GET /api/auth/session 200 in 103ms (next.js: 7ms, application-code: 96ms)
+ GET /api/workspaces/6afed3aceda94954109cf160/conversations 200 in 182ms (next.js: 8ms, application-code: 174ms)
+ GET /api/conversations/6afed3b0eda94954109cf164/messages?workspaceId=6afed3aceda94954109cf160 200 in 181ms (next.js: 38ms, application-code: 143ms)
+ GET /workspace/6afed3aceda94954109cf160 200 in 371ms (next.js: 23ms, proxy.ts: 20ms, application-code: 328ms)
+ POST /api/workspaces/6afed3aceda94954109cf160/files 200 in 1905ms (next.js: 12ms, application-code: 1893ms)
+ GET /api/workspaces/6afed3aceda94954109cf160/files 200 in 41ms (next.js: 15ms, application-code: 26ms)
+ GET /api/network-check?_=1795085234491 200 in 18ms (next.js: 10ms, application-code: 8ms)
+ GET /api/network-check?_=1795085234503 200 in 12ms (next.js: 5ms, application-code: 7ms)
+ GET /api/network-check?_=1795085234568 200 in 19ms (next.js: 11ms, application-code: 8ms)
+ GET /api/workspaces 200 in 169ms (next.js: 4ms, application-code: 165ms)
+ GET /api/network-check?payload=bandwidth&_=1795085234645 200 in 21ms (next.js: 13ms, application-code: 8ms)
+ GET /api/auth/session 200 in 150ms (next.js: 56ms, application-code: 95ms)
+ GET /api/workspaces/6afed3aceda94954109cf160/files 200 in 159ms (next.js: 26ms, application-code: 133ms)
+ GET /api/workspaces/6afed3aceda94954109cf160/conversations 200 in 166ms (next.js: 16ms, application-code: 150ms)
+ GET /api/workspaces/6afed3aceda94954109cf160/conversations?limit=1 200 in 183ms (next.js: 37ms, application-code: 146ms)
+ GET /api/auth/session 200 in 137ms (next.js: 9ms, application-code: 128ms)
+ GET /api/workspaces/6afed3aceda94954109cf160/files 200 in 162ms (next.js: 20ms, application-code: 142ms)
+ GET /api/conversations/6afed3b0eda94954109cf164/scope 200 in 175ms (next.js: 34ms, application-code: 140ms)
+ GET /api/workspaces/6afed3aceda94954109cf160/conversations 200 in 181ms (next.js: 8ms, application-code: 173ms)
+ GET /api/conversations/6afed3b0eda94954109cf164/messages?workspaceId=6afed3aceda94954109cf160 200 in 190ms (next.js: 55ms, application-code: 134ms)
+ GET /api/auth/session 200 in 57ms (next.js: 9ms, application-code: 49ms)
+ GET /api/auth/session 200 in 26ms (next.js: 6ms, application-code: 21ms)
+ GET /api/workspaces/6afed3aceda94954109cf160/files 200 in 37ms (next.js: 12ms, application-code: 25ms)
+ GET /api/workspaces/6afed3aceda94954109cf160/files 200 in 85ms (next.js: 24ms, application-code: 62ms)
+ GET /api/workspaces/6afed3aceda94954109cf160/files 200 in 47ms (next.js: 6ms, application-code: 41ms)
+ GET /api/workspaces/6afed3aceda94954109cf160/files 200 in 70ms (next.js: 38ms, application-code: 32ms)
+ GET /api/workspaces/6afed3aceda94954109cf160/files 200 in 43ms (next.js: 12ms, application-code: 30ms)
+ GET /api/workspaces/6afed3aceda94954109cf160/files 200 in 40ms (next.js: 4ms, application-code: 36ms)
+ GET /api/workspaces/6afed3aceda94954109cf160/files 200 in 41ms (next.js: 13ms, application-code: 28ms)
+ GET /api/workspaces/6afed3aceda94954109cf160/files 200 in 50ms (next.js: 19ms, application-code: 31ms)
+ GET /api/workspaces/6afed3aceda94954109cf160/files 200 in 44ms (next.js: 4ms, application-code: 40ms)
+ GET /api/workspaces/6afed3aceda94954109cf160/files 200 in 42ms (next.js: 8ms, application-code: 34ms)
+ GET /workspace/6afed3aceda94954109cf160 200 in 272ms (next.js: 17ms, proxy.ts: 13ms, application-code: 242ms)
+ GET /api/workspaces/6afed3aceda94954109cf160/files 200 in 36ms (next.js: 5ms, application-code: 30ms)
+ GET /api/network-check?_=1795085249410 200 in 13ms (next.js: 5ms, application-code: 8ms)
+ GET /api/workspaces 200 in 81ms (next.js: 5ms, application-code: 76ms)
+ GET /api/network-check?_=1795085249471 200 in 19ms (next.js: 12ms, application-code: 7ms)
+ GET /api/workspaces/6afed3aceda94954109cf160/files 200 in 160ms (next.js: 5ms, application-code: 155ms)
+ GET /api/network-check?_=1795085249595 200 in 16ms (next.js: 8ms, application-code: 8ms)
+ GET /api/auth/session 200 in 148ms (next.js: 75ms, application-code: 73ms)
+ GET /api/network-check?payload=bandwidth&_=1795085249629 200 in 18ms (next.js: 9ms, application-code: 9ms)
+ GET /api/workspaces/6afed3aceda94954109cf160/conversations 200 in 184ms (next.js: 32ms, application-code: 152ms)
+ GET /api/workspaces/6afed3aceda94954109cf160/files 200 in 192ms (next.js: 43ms, application-code: 149ms)
+ GET /api/workspaces/6afed3aceda94954109cf160/conversations?limit=1 200 in 199ms (next.js: 54ms, application-code: 145ms)
+ GET /api/auth/session 200 in 156ms (next.js: 12ms, application-code: 144ms)
+ GET /api/workspaces/6afed3aceda94954109cf160/files 200 in 204ms (next.js: 7ms, application-code: 197ms)
+ GET /api/conversations/6afed3b0eda94954109cf164/scope 200 in 194ms (next.js: 37ms, application-code: 158ms)
+ GET /api/workspaces/6afed3aceda94954109cf160/conversations 200 in 200ms (next.js: 15ms, application-code: 185ms)
+ GET /api/conversations/6afed3b0eda94954109cf164/messages?workspaceId=6afed3aceda94954109cf160 200 in 313ms (next.js: 59ms, application-code: 254ms)
+ GET /api/auth/session 200 in 261ms (next.js: 17ms, application-code: 244ms)
+ GET /dashboard 200 in 641ms (next.js: 44ms, proxy.ts: 175ms, application-code: 422ms)
+ GET /api/auth/session 200 in 80ms (next.js: 46ms, application-code: 35ms)
+ GET /api/auth/csrf 200 in 18ms (next.js: 5ms, application-code: 13ms)
+[31m[auth][error][0m CredentialsSignin: Read more at https://errors.authjs.dev#credentialssignin
+    at Module.callback (D:\Accion-Project\integration\team4c\.next\dev\server\chunks\node_modules_@auth_core_0gltlle._.js:1182:30)
+    at async AuthInternal (D:\Accion-Project\integration\team4c\.next\dev\server\chunks\node_modules_@auth_core_0gltlle._.js:2511:24)
+    at async Auth (D:\Accion-Project\integration\team4c\.next\dev\server\chunks\node_modules_@auth_core_0gltlle._.js:350:34)
+    at async AppRouteRouteModule.do (D:\Accion-Project\integration\team4c\node_modules\next\dist\compiled\next-server\app-route-turbo.runtime.dev.js:5:42793)
+    at async AppRouteRouteModule.handle (D:\Accion-Project\integration\team4c\node_modules\next\dist\compiled\next-server\app-route-turbo.runtime.dev.js:5:50547)
+    at async responseGenerator (D:\Accion-Project\integration\team4c\.next\dev\server\chunks\node_modules_next_06xpkpi._.js:5328:30)
+    at async AppRouteRouteModule.handleResponse (D:\Accion-Project\integration\team4c\node_modules\next\dist\compiled\next-server\app-route-turbo.runtime.dev.js:1:250435)
+    at async handleResponse (D:\Accion-Project\integration\team4c\.next\dev\server\chunks\node_modules_next_06xpkpi._.js:5400:32)
+    at async Module.handler (D:\Accion-Project\integration\team4c\.next\dev\server\chunks\node_modules_next_06xpkpi._.js:5520:9)
+    at async DevServer.renderToResponseWithComponentsImpl (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\base-server.js:1537:9)
+    at async DevServer.renderPageComponent (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\base-server.js:1589:24)
+    at async DevServer.renderToResponseImpl (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\base-server.js:1639:32)
+    at async DevServer.pipeImpl (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\base-server.js:1088:25)
+    at async NextNodeServer.handleCatchallRenderRequest (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\next-server.js:338:17)
+    at async DevServer.handleRequestImpl (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\base-server.js:979:17)
+    at async D:\Accion-Project\integration\team4c\node_modules\next\dist\server\dev\next-dev-server.js:426:20
+    at async Span.traceAsyncFn (D:\Accion-Project\integration\team4c\node_modules\next\dist\trace\trace.js:164:20)
+    at async DevServer.handleRequest (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\dev\next-dev-server.js:422:24)
+    at async invokeRender (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\lib\router-server.js:306:21)
+    at async handleRequest (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\lib\router-server.js:508:24)
+    at async requestHandlerImpl (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\lib\router-server.js:565:13)
+    at async Server.requestListener (D:\Accion-Project\integration\team4c\node_modules\next\dist\server\lib\start-server.js:225:13)
+ POST /api/auth/callback/credentials 302 in 24ms (next.js: 6ms, application-code: 18ms)
+ GET /api/auth/session 200 in 21ms (next.js: 7ms, application-code: 14ms)
+⨯ TypeError: input.email?.trim is not a function
+    at validateSignupInput (lib\validation.ts:45:30)
+    at POST (app\api\auth\signup\route.ts:32:48)
+  43 |
+  44 |   const name = input.name?.trim() ?? "";
+> 45 |   const email = input.email?.trim() ?? "";
+     |                              ^
+  46 |   const password = input.password ?? "";
+  47 |   const confirmPassword = input.confirmPassword ?? "";
+  48 |
+ POST /api/auth/signup 500 in 120ms (next.js: 4ms, application-code: 116ms)
+ POST /api/workspaces 201 in 40ms (next.js: 4ms, application-code: 36ms)
+[browser] VIDEOJS: WARN: videojs.createTimeRange is deprecated and will be removed in 9.0; please use videojs.time.createTimeRanges instead.
+ GET /dashboard 200 in 304ms (next.js: 13ms, proxy.ts: 19ms, application-code: 272ms)
+ GET /api/network-check?_=1795085251317 200 in 18ms (next.js: 9ms, application-code: 9ms)
+ GET /api/network-check?_=1795085251324 200 in 22ms (next.js: 14ms, application-code: 9ms)
+ GET /api/network-check?_=1795085251386 200 in 13ms (next.js: 5ms, application-code: 8ms)
+ GET /api/workspaces 200 in 119ms (next.js: 6ms, application-code: 113ms)
+ GET /api/network-check?payload=bandwidth&_=1795085251428 200 in 17ms (next.js: 8ms, application-code: 9ms)
+ GET /api/auth/session 200 in 72ms (next.js: 15ms, application-code: 57ms)
+ GET /api/auth/session 200 in 24ms (next.js: 4ms, application-code: 19ms)
+ GET /api/auth/session 200 in 28ms (next.js: 5ms, application-code: 23ms)
+ GET /api/auth/session 200 in 22ms (next.js: 5ms, application-code: 18ms)
+ GET /workspace/6afed3c2eda94954109cf166 200 in 304ms (next.js: 30ms, proxy.ts: 23ms, application-code: 251ms)
+ GET /api/network-check?_=1795085253250 200 in 15ms (next.js: 7ms, application-code: 8ms)
+ GET /api/network-check?_=1795085253261 200 in 13ms (next.js: 5ms, application-code: 8ms)
+ GET /api/network-check?_=1795085253321 200 in 15ms (next.js: 7ms, application-code: 8ms)
+ GET /api/workspaces 200 in 172ms (next.js: 5ms, application-code: 167ms)
+ GET /api/network-check?payload=bandwidth&_=1795085253409 200 in 18ms (next.js: 9ms, application-code: 9ms)
+ GET /api/auth/session 200 in 128ms (next.js: 43ms, application-code: 85ms)
+ GET /api/workspaces/6afed3c2eda94954109cf166/files 200 in 160ms (next.js: 34ms, application-code: 126ms)
+ GET /api/workspaces/6afed3c2eda94954109cf166/conversations 200 in 167ms (next.js: 16ms, application-code: 151ms)
+ GET /api/workspaces/6afed3c2eda94954109cf166/conversations?limit=1 200 in 172ms (next.js: 44ms, application-code: 128ms)
+ GET /api/auth/session 200 in 60ms (next.js: 5ms, application-code: 55ms)
+ GET /api/workspaces/6afed3c2eda94954109cf166/files 200 in 61ms (next.js: 6ms, application-code: 55ms)
+ POST /api/workspaces/6afed3c2eda94954109cf166/conversations 201 in 66ms (next.js: 6ms, application-code: 60ms)
+ GET /api/auth/session 200 in 67ms (next.js: 7ms, application-code: 60ms)
+ GET /api/workspaces/6afed3c2eda94954109cf166/files 200 in 135ms (next.js: 5ms, application-code: 130ms)
+ GET /api/conversations/6afed3c5eda94954109cf167/scope 200 in 143ms (next.js: 30ms, application-code: 113ms)
+ GET /api/workspaces/6afed3c2eda94954109cf166/conversations 200 in 149ms (next.js: 11ms, application-code: 138ms)
+ GET /api/conversations/6afed3c5eda94954109cf167/messages?workspaceId=6afed3c2eda94954109cf166 200 in 155ms (next.js: 48ms, application-code: 106ms)
+ GET /api/auth/session 200 in 85ms (next.js: 10ms, application-code: 75ms)
+ GET /api/workspaces/not-an-id 404 in 1541ms (next.js: 1525ms, application-code: 16ms)
+ POST /api/workspaces/6afed3c2eda94954109cf166/files 400 in 35ms (next.js: 8ms, application-code: 27ms)
+ POST /api/chat 404 in 25ms (next.js: 4ms, application-code: 21ms)
+ POST /api/auth/signup 400 in 16ms (next.js: 8ms, application-code: 8ms)
+ GET / 200 in 144ms (next.js: 6ms, application-code: 138ms)
+ GET / 200 in 90ms (next.js: 4ms, application-code: 86ms)

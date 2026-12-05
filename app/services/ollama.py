@@ -4,6 +4,7 @@ This adds conversational generation, not Phase 2's grounded retrieval pipeline.
 Existing Ollama servers are reused; only a child owned by this app is stopped.
 """
 import asyncio
+import json
 import logging
 import os
 from pathlib import Path
@@ -145,6 +146,61 @@ class OllamaChat:
             raise LLMUnavailable('Ollama took too long. Try again, or increase OLLAMA_TIMEOUT_SECONDS in .env.') from exc
         except (httpx.HTTPError, ValueError, KeyError, TypeError) as exc:
             raise LLMUnavailable('Ollama could not generate a reply. Check that the server and model are available, then try again.') from exc
+
+    async def stream_messages(self, messages, timeout=None, response_format=None):
+        """Yield the model's output pieces as they arrive (Ollama ``stream: true``).
+
+        Same model lock, options, output schema and overall deadline as ``send_messages``;
+        the deadline covers waiting for the lock and every chunk. On timeout, transport
+        error, an error line from Ollama or early close by the caller, the HTTP stream is
+        closed and the lock is released. Errors are raised as ``LLMUnavailable`` only.
+        """
+        if self.status != 'ready':
+            raise LLMUnavailable(self.detail)
+        loop = asyncio.get_running_loop()
+        deadline = loop.time() + (timeout or self.settings.ollama_timeout_seconds)
+
+        def remaining():
+            left = deadline - loop.time()
+            if left <= 0:
+                raise asyncio.TimeoutError()
+            return left
+
+        try:
+            await asyncio.wait_for(self.lock.acquire(), timeout=remaining())
+        except asyncio.TimeoutError as exc:
+            raise LLMUnavailable('Ollama took too long. Try again, or increase OLLAMA_TIMEOUT_SECONDS in .env.') from exc
+        try:
+            payload = {'model': self.settings.ollama_model, 'messages': messages,
+                       **({'format': response_format} if response_format else {}),
+                       'stream': True, 'options': {'num_predict': self.settings.ollama_max_tokens,
+                                                   'num_ctx': self.settings.ollama_context_tokens, 'temperature': 0}}
+            async with self.client.stream('POST', 'api/chat', json=payload) as response:
+                response.raise_for_status()
+                lines = response.aiter_lines()
+                while True:
+                    try:
+                        line = await asyncio.wait_for(lines.__anext__(), timeout=remaining())
+                    except StopAsyncIteration:
+                        break
+                    if not line.strip():
+                        continue
+                    data = json.loads(line)
+                    if not isinstance(data, dict) or data.get('error'):
+                        raise ValueError('model error')
+                    piece = (data.get('message') or {}).get('content') or ''
+                    if not isinstance(piece, str):
+                        raise ValueError('invalid chunk')
+                    if piece:
+                        yield piece
+                    if data.get('done'):
+                        break
+        except (httpx.TimeoutException, asyncio.TimeoutError) as exc:
+            raise LLMUnavailable('Ollama took too long. Try again, or increase OLLAMA_TIMEOUT_SECONDS in .env.') from exc
+        except (httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError) as exc:
+            raise LLMUnavailable('Ollama could not generate a reply. Check that the server and model are available, then try again.') from exc
+        finally:
+            self.lock.release()
 
     async def close(self):
         if self.task:

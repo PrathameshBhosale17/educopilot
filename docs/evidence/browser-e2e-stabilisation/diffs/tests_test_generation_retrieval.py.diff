@@ -1,0 +1,14 @@
+--- a/tests/test_generation_retrieval.py (before Task 7)
++++ b/tests/test_generation_retrieval.py
+@@ -22,7 +22,10 @@
+ from tests._p8_support import A, B, FakeChat, answer_json, auth, p8_app, query_body, settings_for
+ 
+ MODES = ["keyword", "semantic", "hybrid"]
+-CITED = answer_json("Zebra facts [C1].", ["C1"])
++# Task 7: was "Zebra facts [C1]." for the query "Zebra facts" - an exact echo of the query, which is now withheld as
++# a non-answer (canonical_query._echoes_question). Same content words ("zebra", "facts"; "here" is a stopword), so
++# every support-check result in this file is unchanged; these tests are about generation scoping, not wording.
++CITED = answer_json("Zebra facts are here [C1].", ["C1"])
+ 
+ 
+ # ----------------------------------------------------------------- helpers

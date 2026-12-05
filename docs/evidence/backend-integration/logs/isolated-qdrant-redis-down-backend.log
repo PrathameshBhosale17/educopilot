@@ -1,0 +1,10 @@
+INFO:     Started server process [12024]
+INFO:     Waiting for application startup.
+D:\Accion-Project\integration\.venv\Lib\site-packages\qdrant_client\qdrant_remote.py:130: UserWarning: Api key is used with an insecure connection.
+  warnings.warn("Api key is used with an insecure connection.")
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8002 (Press CTRL+C to quit)
+INFO:     127.0.0.1:53992 - "GET /api/v1/foundation HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54001 - "GET /api/v1/foundation HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54004 - "POST /api/v1/query HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:54006 - "DELETE /v1/documents/doc-reliability-1 HTTP/1.1" 503 Service Unavailable

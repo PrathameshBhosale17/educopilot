@@ -17,11 +17,50 @@ Security controls (Phase 1, plan.md "Security controls for this phase"):
 
 from __future__ import annotations
 
+import re
 from functools import lru_cache
 
 from typing import Literal
+from urllib.parse import urlsplit
 from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+# --- Team 4C ingestion source origins (P9a) -------------------------------
+LOOPBACK_HOSTS = frozenset({"localhost", "127.0.0.1", "[::1]"})
+_ORIGIN_HOST_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*$")
+MAX_INGEST_ORIGINS = 20
+
+
+def normalize_ingest_origin(value: str) -> str:
+    """Return ``scheme://host:port`` for an exact origin, or raise ``ValueError``.
+
+    Only ``http``/``https`` with an ASCII host name or IPv4 address (or ``[::1]``);
+    no user info, path, query or fragment. Plain ``http`` is allowed only for
+    loopback hosts. The port is always explicit, so comparisons are exact.
+    """
+    raw = value.strip() if isinstance(value, str) else ""
+    if not raw or len(raw) > 300 or any(ch in raw for ch in "\\@?#") or not raw.isascii():
+        raise ValueError("an ingest origin must be exactly scheme://host[:port]")
+    parts = urlsplit(raw)
+    scheme = parts.scheme.lower()
+    if scheme not in ("http", "https") or parts.path not in ("", "/") or parts.query or parts.fragment:
+        raise ValueError("an ingest origin must be exactly scheme://host[:port]")
+    try:
+        port = parts.port
+    except ValueError:
+        raise ValueError("an ingest origin has an invalid port") from None
+    host = (parts.hostname or "").lower()
+    if host == "::1":
+        host = "[::1]"
+    elif not _ORIGIN_HOST_RE.match(host):
+        raise ValueError("an ingest origin must name a plain host")
+    port = port or (443 if scheme == "https" else 80)
+    if not 1 <= port <= 65535:
+        raise ValueError("an ingest origin has an invalid port")
+    if scheme == "http" and host not in LOOPBACK_HOSTS:
+        raise ValueError("plain http ingest origins are allowed only for loopback hosts")
+    return f"{scheme}://{host}:{port}"
 
 
 class Settings(BaseSettings):
@@ -138,12 +177,63 @@ class Settings(BaseSettings):
     vision_url: str = Field(default="https://generativelanguage.googleapis.com/v1beta/openai")
     vision_model: str = Field(default="gemini-2.0-flash", min_length=1)
 
+    # --- Internal service JWT verification (Team 4C -> 4A/4B) -----------
+    # Public keys only (a JWKS file outside the repository). Missing or invalid
+    # values disable every Team 4C-facing route with 503 (fail closed); legacy
+    # workbench routes are unaffected.
+    service_jwt_jwks_file: str | None = None
+    service_jwt_issuer: str | None = None
+    service_jwt_leeway_seconds: int = Field(default=30, ge=0, le=120)
+    service_jwt_max_ttl_seconds: int = Field(default=300, ge=30, le=3600)
+    service_jwt_replay_cache_size: int = Field(default=100_000, ge=100, le=1_000_000)
+
+    # --- Team 4C asynchronous ingestion (P9) ------------------------------
+    # Durable job records, the per-workspace generation registry and fetched
+    # source files live under INGEST_DATA_DIR (default: inside the git-ignored
+    # /data folder). INGEST_ALLOWED_ORIGINS is a comma-separated list of exact
+    # origins (scheme://host[:port]) that PDF/MP4 sources may be fetched from;
+    # empty (the default) allows none. Plain http only for loopback hosts.
+    # YouTube ingestion stays off unless INGEST_YOUTUBE_ENABLED=true. Size
+    # limits reuse MEDIA_MAX_BYTES (PDF) and VIDEO_MAX_UPLOAD_MB (MP4).
+    ingest_data_dir: str = Field(default="data/ingest", min_length=1, max_length=240)
+    ingest_allowed_origins: str = Field(default="", max_length=4000)
+    ingest_youtube_enabled: bool = False
+    ingest_fetch_connect_timeout_seconds: float = Field(default=10.0, gt=0, le=60)
+    ingest_fetch_total_timeout_seconds: float = Field(default=120.0, gt=0, le=1800)
+    ingest_fetch_concurrency: int = Field(default=2, ge=1, le=4)
+    ingest_queue_max: int = Field(default=20, ge=1, le=200)
+    ingest_job_retention_days: int = Field(default=7, ge=1, le=90)
+
+    # --- Team 4C production hardening (Task 10, app/core/production.py) ---
+    # ENVIRONMENT=production serves only Team 4C's service-token routes and /healthz.
+    # LEGACY_WORKBENCH_ENABLED: unset = workbench on in development; false = off.
+    # Ignored in production, where the workbench is always off.
+    legacy_workbench_enabled: bool | None = None
+
+    @field_validator("legacy_workbench_enabled", mode="before")
+    @classmethod
+    def _empty_flag_is_unset(cls, value):
+        # `LEGACY_WORKBENCH_ENABLED=` (empty, as in .env.example) means "use the default".
+        return None if isinstance(value, str) and not value.strip() else value
+
     @field_validator("qdrant_url", "redis_url", "ollama_url")
     @classmethod
     def _must_be_nonempty_url(cls, value: str) -> str:
         if not value or not value.strip():
             raise ValueError("URL settings must not be empty")
         return value.strip()
+
+    @field_validator("ingest_allowed_origins")
+    @classmethod
+    def _valid_ingest_origins(cls, value: str) -> str:
+        origins = [normalize_ingest_origin(part) for part in value.split(",") if part.strip()]
+        if len(origins) > MAX_INGEST_ORIGINS:
+            raise ValueError(f"at most {MAX_INGEST_ORIGINS} ingest origins are allowed")
+        return ",".join(dict.fromkeys(origins))
+
+    def ingest_origins(self) -> tuple[str, ...]:
+        """The normalized allow-list (empty tuple = no PDF/MP4 source is allowed)."""
+        return tuple(origin for origin in self.ingest_allowed_origins.split(",") if origin)
 
     @field_validator("top_k_max")
     @classmethod

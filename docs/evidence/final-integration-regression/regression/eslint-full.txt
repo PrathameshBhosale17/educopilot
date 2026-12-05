@@ -1,0 +1,36 @@
+
+D:\Accion-Project\integration\team4c\components\chat\ChatPanel.tsx
+  92:26  warning  Compilation Skipped: Use of incompatible library
+
+This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized.
+
+D:\Accion-Project\integration\team4c\components\chat\ChatPanel.tsx:92:26
+  90 |   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  91 |
+> 92 |   const rowVirtualizer = useVirtualizer({
+     |                          ^^^^^^^^^^^^^^ TanStack Virtual's `useVirtualizer()` API returns functions that cannot be memoized safely
+  93 |     count: messages.length,
+  94 |     getScrollElement: () => scrollContainerRef.current,
+  95 |     // A reasonable starting estimate for a short text bubble; actual  react-hooks/incompatible-library
+
+D:\Accion-Project\integration\team4c\services\teamA\client.ts
+  92:21  warning  '_ingestionId' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\Accion-Project\integration\team4c\tests\unit\m5-conversations-route.test.ts
+  113:20  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  131:20  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  167:20  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\Accion-Project\integration\team4c\tests\unit\m5-ragSession.test.ts
+   75:63  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   75:76  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   95:63  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   95:76  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  124:63  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  124:76  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\Accion-Project\integration\team4c\tests\unit\useSourceScope.test.tsx
+  49:49  warning  'init' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 12 problems (9 errors, 3 warnings)
+

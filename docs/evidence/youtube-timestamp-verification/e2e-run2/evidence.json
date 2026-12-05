@@ -1,0 +1,241 @@
+{
+  "videoUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+  "questions": [
+    "कॉपी कंस्ट्रक्टर क्या है?",
+    "What is a copy constructor according to this lecture?"
+  ],
+  "steps": [
+    {
+      "at": "2026-11-19T06:26:16.939Z",
+      "step": "workspace",
+      "data": {
+        "href": "/workspace/6afe9688334875f9128d8149"
+      }
+    },
+    {
+      "at": "2026-11-19T06:26:18.048Z",
+      "step": "files POST request",
+      "data": {
+        "path": "/api/workspaces/6afe9688334875f9128d8149/files",
+        "type": "youtube_url",
+        "youtubeUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI"
+      }
+    },
+    {
+      "at": "2026-11-19T06:26:35.868Z",
+      "step": "files POST response",
+      "data": {
+        "status": 201,
+        "body": {
+          "id": "6afe968a334875f9128d814b",
+          "originalName": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+          "type": "youtube_url",
+          "status": "ready",
+          "processingError": null,
+          "storageUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+          "createdAt": "2026-11-19T06:26:18.079Z",
+          "sizeBytes": null
+        }
+      }
+    },
+    {
+      "at": "2026-11-19T06:26:35.902Z",
+      "step": "ready",
+      "data": {
+        "seconds": 17.914
+      }
+    },
+    {
+      "at": "2026-11-19T06:26:36.039Z",
+      "step": "files GET after ready",
+      "data": [
+        {
+          "id": "6afe968a334875f9128d814b",
+          "originalName": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+          "type": "youtube_url",
+          "status": "ready",
+          "processingError": null,
+          "storageUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+          "createdAt": "2026-11-19T06:26:18.079Z",
+          "sizeBytes": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-19T06:26:45.781Z",
+      "step": "answer 0",
+      "data": {
+        "question": "कॉपी कंस्ट्रक्टर क्या है?",
+        "seconds": 9.554,
+        "answerText": "https://www.youtube.com/watch?v=bSrm9RXwBaI\n· 17:15",
+        "chips": [
+          "https://www.youtube.com/watch?v=bSrm9RXwBaI · 17:15"
+        ]
+      }
+    },
+    {
+      "at": "2026-11-19T06:27:02.275Z",
+      "step": "answer 1",
+      "data": {
+        "question": "What is a copy constructor according to this lecture?",
+        "seconds": 16.325,
+        "answerText": "https://www.youtube.com/watch?v=bSrm9RXwBaI\n· 19:22",
+        "chips": [
+          "https://www.youtube.com/watch?v=bSrm9RXwBaI · 17:15",
+          "https://www.youtube.com/watch?v=bSrm9RXwBaI · 19:22"
+        ]
+      }
+    },
+    {
+      "at": "2026-11-19T06:27:02.370Z",
+      "step": "chip count (all answers)",
+      "data": 2
+    },
+    {
+      "at": "2026-11-19T06:27:14.992Z",
+      "step": "click-through",
+      "data": [
+        {
+          "index": 0,
+          "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI · 17:15",
+          "after1500ms": {
+            "iframeSrc": "https://www.youtube.com/embed/bSrm9RXwBaI?controls=0&modestbranding=1&rel=0&showinfo=0&loop=0&fs=0&hl=en&enablejsapi=1&origin=http%3A%2F%2Flocalhost%3A3000&widgetid=1&forigin=http%3A%2F%2Flocalhost%3A3000%2Fworkspace%2F6afe9688334875f9128d8149&aoriginsup=1&vf=4",
+            "currentTimeDisplay": "17:15",
+            "durationDisplay": "1:06:27",
+            "seekAriaValueText": "0:17:15 of 1:06:27",
+            "errorOverlay": null
+          },
+          "after6s": {
+            "iframeSrc": "https://www.youtube.com/embed/bSrm9RXwBaI?controls=0&modestbranding=1&rel=0&showinfo=0&loop=0&fs=0&hl=en&enablejsapi=1&origin=http%3A%2F%2Flocalhost%3A3000&widgetid=1&forigin=http%3A%2F%2Flocalhost%3A3000%2Fworkspace%2F6afe9688334875f9128d8149&aoriginsup=1&vf=4",
+            "currentTimeDisplay": "17:20",
+            "durationDisplay": "1:06:27",
+            "seekAriaValueText": "0:17:20 of 1:06:27",
+            "errorOverlay": null
+          }
+        },
+        {
+          "index": 1,
+          "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI · 19:22",
+          "after1500ms": {
+            "iframeSrc": "https://www.youtube.com/embed/bSrm9RXwBaI?controls=0&modestbranding=1&rel=0&showinfo=0&loop=0&fs=0&hl=en&enablejsapi=1&origin=http%3A%2F%2Flocalhost%3A3000&widgetid=1&forigin=http%3A%2F%2Flocalhost%3A3000%2Fworkspace%2F6afe9688334875f9128d8149&aoriginsup=1&vf=4",
+            "currentTimeDisplay": "19:23",
+            "durationDisplay": "1:06:27",
+            "seekAriaValueText": "0:19:23 of 1:06:27",
+            "errorOverlay": null
+          },
+          "after6s": {
+            "iframeSrc": "https://www.youtube.com/embed/bSrm9RXwBaI?controls=0&modestbranding=1&rel=0&showinfo=0&loop=0&fs=0&hl=en&enablejsapi=1&origin=http%3A%2F%2Flocalhost%3A3000&widgetid=1&forigin=http%3A%2F%2Flocalhost%3A3000%2Fworkspace%2F6afe9688334875f9128d8149&aoriginsup=1&vf=4",
+            "currentTimeDisplay": "19:28",
+            "durationDisplay": "1:06:27",
+            "seekAriaValueText": "0:19:28 of 1:06:27",
+            "errorOverlay": null
+          }
+        }
+      ]
+    },
+    {
+      "at": "2026-11-19T06:27:19.661Z",
+      "step": "after reload (before reopening)",
+      "data": {
+        "chips": [],
+        "player": {
+          "iframeSrc": "https://www.youtube.com/embed/bSrm9RXwBaI?controls=0&modestbranding=1&rel=0&showinfo=0&loop=0&fs=0&hl=en&enablejsapi=1&origin=http%3A%2F%2Flocalhost%3A3000&widgetid=1&forigin=http%3A%2F%2Flocalhost%3A3000%2Fworkspace%2F6afe9688334875f9128d8149&aoriginsup=1&vf=4",
+          "currentTimeDisplay": "0:00",
+          "durationDisplay": "1:06:27",
+          "seekAriaValueText": "0:00:00 of 1:06:27",
+          "errorOverlay": null
+        },
+        "sidebarHasConversation": 1
+      }
+    },
+    {
+      "at": "2026-11-19T06:27:24.861Z",
+      "step": "after reopening conversation",
+      "data": {
+        "chips": [
+          "https://www.youtube.com/watch?v=bSrm9RXwBaI · 17:15",
+          "https://www.youtube.com/watch?v=bSrm9RXwBaI · 19:22"
+        ]
+      }
+    },
+    {
+      "at": "2026-11-19T06:27:31.186Z",
+      "step": "click after reload",
+      "data": {
+        "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI · 17:15",
+        "after1500ms": {
+          "iframeSrc": "https://www.youtube.com/embed/bSrm9RXwBaI?controls=0&modestbranding=1&rel=0&showinfo=0&loop=0&fs=0&hl=en&enablejsapi=1&origin=http%3A%2F%2Flocalhost%3A3000&widgetid=1&forigin=http%3A%2F%2Flocalhost%3A3000%2Fworkspace%2F6afe9688334875f9128d8149&aoriginsup=1&vf=4",
+          "currentTimeDisplay": "17:16",
+          "durationDisplay": "1:06:26",
+          "seekAriaValueText": "0:17:16 of 1:06:26",
+          "errorOverlay": null
+        },
+        "after6s": {
+          "iframeSrc": "https://www.youtube.com/embed/bSrm9RXwBaI?controls=0&modestbranding=1&rel=0&showinfo=0&loop=0&fs=0&hl=en&enablejsapi=1&origin=http%3A%2F%2Flocalhost%3A3000&widgetid=1&forigin=http%3A%2F%2Flocalhost%3A3000%2Fworkspace%2F6afe9688334875f9128d8149&aoriginsup=1&vf=4",
+          "currentTimeDisplay": "17:21",
+          "durationDisplay": "1:06:26",
+          "seekAriaValueText": "0:17:21 of 1:06:26",
+          "errorOverlay": null
+        }
+      }
+    },
+    {
+      "at": "2026-11-19T06:27:31.302Z",
+      "step": "stored messages",
+      "data": {
+        "status": 200,
+        "body": {
+          "conversationId": "6afe9689334875f9128d814a",
+          "messages": [
+            {
+              "id": "6afe96a3334875f9128d814c",
+              "role": "user",
+              "content": "कॉपी कंस्ट्रक्टर क्या है?",
+              "createdAt": "2026-11-19T06:26:43.764Z"
+            },
+            {
+              "id": "6afe96a3334875f9128d814d",
+              "role": "assistant",
+              "content": "कॉपी कंस्ट्रक्टर सी प्लस प्लस है कौन से पाया [1]",
+              "createdAt": "2026-11-19T06:26:43.769Z",
+              "citations": [
+                {
+                  "type": "video_timestamp",
+                  "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+                  "fileId": "6afe968a334875f9128d814b",
+                  "location": 1035.47,
+                  "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 1035.47s",
+                  "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+                  "disabled": false
+                }
+              ]
+            },
+            {
+              "id": "6afe96b4334875f9128d814e",
+              "role": "user",
+              "content": "What is a copy constructor according to this lecture?",
+              "createdAt": "2026-11-19T06:27:00.072Z"
+            },
+            {
+              "id": "6afe96b4334875f9128d814f",
+              "role": "assistant",
+              "content": "डाइरैक्टली क्या-क्या S1 की प्रॉपर्टी इसको S2 को साइन कर दिया तो इसी तरीके से घर में और इसी कॉपी बनानी होती है तो कुछ इस तरीके से कंस्ट्रक्टर बना लेते हैं [1]",
+              "createdAt": "2026-11-19T06:27:00.076Z",
+              "citations": [
+                {
+                  "type": "video_timestamp",
+                  "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+                  "fileId": "6afe968a334875f9128d814b",
+                  "location": 1162.43,
+                  "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 1162.43s",
+                  "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+                  "disabled": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

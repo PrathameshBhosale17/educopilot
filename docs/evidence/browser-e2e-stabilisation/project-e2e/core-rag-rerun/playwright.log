@@ -1,0 +1,29 @@
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › tests\e2e\core-rag.spec.ts:61:7 › Journey B — core RAG (upload, chat, answer, citation) › upload a PDF, wait for ready, ask a question, get a grounded answer with a citation (19.2s)
+
+
+  1) [chromium] › tests\e2e\core-rag.spec.ts:61:7 › Journey B — core RAG (upload, chat, answer, citation) › upload a PDF, wait for ready, ask a question, get a grounded answer with a citation 
+
+    Error: expect(received).not.toBe(expected) // Object.is equality
+
+    Expected: not "This document appears to be a course outline or textbook about computer science or operating systems, covering topics such as introduction, operating systems, and deadlock. [1] [2] [3]"
+
+      169 |     await expect(assistantBubbles).toHaveCount(2);
+      170 |     const secondAnswerText = await secondAnswerBubble.textContent();
+    > 171 |     expect(secondAnswerText).not.toBe(firstAnswerText);
+          |                                  ^
+      172 |
+      173 |     // --- Phase 6D Step 14: refresh/persistence (Mongo-backed) ---
+      174 |     //
+        at D:\Accion-Project\integration\team4c\tests\e2e\core-rag.spec.ts:171:34
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    <SCRATCH>\task7\run\pw-output-project\core-rag-Journey-B-—-core--bede4-nded-answer-with-a-citation-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: <SCRATCH>\task7\run\pw-output-project\core-rag-Journey-B-—-core--bede4-nded-answer-with-a-citation-chromium\error-context.md
+
+  1 failed
+    [chromium] › tests\e2e\core-rag.spec.ts:61:7 › Journey B — core RAG (upload, chat, answer, citation) › upload a PDF, wait for ready, ask a question, get a grounded answer with a citation 

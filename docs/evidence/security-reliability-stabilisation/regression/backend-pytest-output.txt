@@ -1,0 +1,56 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.0, pytest-8.3.4, pluggy-1.7.0
+rootdir: D:\Accion-Project\integration
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.15.1, hypothesis-6.123.2, asyncio-0.25.0, mock-3.14.0
+asyncio: mode=Mode.AUTO, asyncio_default_fixture_loop_scope=function
+collected 694 items
+
+tests\test_api.py .............                                          [  1%]
+tests\test_canonical_models.py ...................                       [  4%]
+tests\test_canonical_query.py .......................................... [ 10%]
+...................................                                      [ 15%]
+tests\test_canonical_sessions.py ........                                [ 16%]
+tests\test_concurrent_vector_writes.py ......                            [ 17%]
+tests\test_decline_citations.py ........................................ [ 23%]
+...............................................                          [ 30%]
+tests\test_decline_no_evidence_word.py ................................. [ 35%]
+....................                                                     [ 37%]
+tests\test_document_delete.py ............                               [ 39%]
+tests\test_embed_context_split.py ...                                    [ 40%]
+tests\test_generation_retrieval.py ..................................... [ 45%]
+.......                                                                  [ 46%]
+tests\test_ingest_store.py .............................                 [ 50%]
+tests\test_ingest_v1.py ........................                         [ 54%]
+tests\test_ingestion.py ......                                           [ 54%]
+tests\test_laya_decision.py .....                                        [ 55%]
+tests\test_llm_stream.py ............................                    [ 59%]
+tests\test_ollama.py ........                                            [ 60%]
+tests\test_phase1_properties.py ..................                       [ 63%]
+tests\test_phase2.py ....................                                [ 66%]
+tests\test_schemas.py ....................                               [ 69%]
+tests\test_service_auth.py ............................................. [ 75%]
+.....                                                                    [ 76%]
+tests\test_service_auth_interop.py ssss                                  [ 76%]
+tests\test_source_fetch.py ............................................  [ 83%]
+tests\test_stream_drafts.py ....................                         [ 86%]
+tests\test_vector_store.py ......................                        [ 89%]
+tests\test_videos.py ...                                                 [ 89%]
+tests\test_workspace_isolation.py .............................          [ 93%]
+tests\test_youtube_ingest_v1.py .........................                [ 97%]
+tests\test_youtube_transport_classification.py .................         [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\testclient.py:40
+  D:\Accion-Project\integration\.venv\Lib\site-packages\starlette\testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: <SCRATCH>\task8\regression\backend-junit.xml -
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_service_auth_interop.py:46: INTEROP_TOKENS_FILE not set (provided by the P6 script)
+SKIPPED [1] tests\test_service_auth_interop.py:54: INTEROP_TOKENS_FILE not set (provided by the P6 script)
+SKIPPED [1] tests\test_service_auth_interop.py:61: INTEROP_TOKENS_FILE not set (provided by the P6 script)
+SKIPPED [1] tests\test_service_auth_interop.py:70: TEAM4C_JWKS_FILE not set (provided by the P6 script)
+================= 690 passed, 4 skipped, 1 warning in 41.39s ==================

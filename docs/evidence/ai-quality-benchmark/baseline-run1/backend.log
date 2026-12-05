@@ -1,0 +1,5 @@
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:app.ingest_v1:ingest job failed: no_text
+WARNING:app.ingest_v1:ingest job failed: no_text
+WARNING:app.ingest_v1:ingest job failed: no_text

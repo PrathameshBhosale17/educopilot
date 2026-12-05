@@ -23,6 +23,14 @@ Security controls (Phase 1, plan.md):
   exhaustion a `VectorStoreUnavailable` exception is raised rather than
   letting a raw client/network exception propagate (avoids leaking
   internal connection details to callers).
+
+Workspace isolation (P7):
+- Team 4C (tenant) chunks live only in ``tenant_*`` collections and are written,
+  searched, scrolled and deleted only through the ``*tenant*`` methods below,
+  which always filter by a verified ``workspace_id`` (``RetrievalScope``).
+- Every other caller reaches Qdrant through ``self._client``, a guard that
+  refuses any operation naming a ``tenant_*`` collection. Legacy (unscoped)
+  data in ``embedded_*`` collections is left exactly as it is.
 """
 
 from __future__ import annotations
@@ -34,8 +42,8 @@ import re
 from itertools import islice
 from uuid import uuid5, NAMESPACE_URL
 from grpc import RpcError, StatusCode
-from dataclasses import dataclass
-from typing import Any, Iterable
+from dataclasses import dataclass, field
+from typing import Any, Iterable, Mapping
 
 from qdrant_client import QdrantClient
 from qdrant_client.http.exceptions import ResponseHandlingException, UnexpectedResponse
@@ -43,7 +51,11 @@ from qdrant_client.models import (
     Distance,
     FieldCondition,
     Filter,
+    IsEmptyCondition,
+    MatchAny,
     MatchValue,
+    PayloadField,
+    PayloadSchemaType,
     PointStruct,
     VectorParams,
 )
@@ -62,7 +74,17 @@ _TRANSIENT_ERRORS: tuple[type[BaseException], ...] = (
 
 
 # Payload keys owned by the service; caller metadata may never set them.
-_RESERVED_PAYLOAD_KEYS = frozenset({"document_id", "text", "chunk_id"})
+_RESERVED_PAYLOAD_KEYS = frozenset({"document_id", "text", "chunk_id", "workspace_id"})
+
+TENANT_PREFIX = "tenant_"
+_TENANT_COLLECTION_RE = re.compile(r"^tenant_[A-Za-z0-9_-]{1,121}$")
+# Same rule as app.core.auth.WORKSPACE_ID_RE (the verified token claim).
+_WORKSPACE_ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,128}$")
+_SCOPE_DOCUMENT_ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,128}$")
+_MAX_SCOPE_DOCUMENTS = 100
+# P9b: upper bound on active generations carried in one scope (one entry per citable document).
+_MAX_SCOPE_GENERATIONS = 10_000
+_MAX_GENERATION = 1_000_000
 
 
 def _build_payload(chunk: "ChunkPayload") -> dict[str, Any]:
@@ -73,7 +95,153 @@ def _build_payload(chunk: "ChunkPayload") -> dict[str, Any]:
     values win.
     """
 
-    return {**chunk.metadata, "document_id": chunk.document_id, "text": chunk.text, "chunk_id": chunk.chunk_id}
+    payload = {**chunk.metadata, "document_id": chunk.document_id, "text": chunk.text, "chunk_id": chunk.chunk_id}
+    if chunk.workspace_id is not None:
+        payload["workspace_id"] = chunk.workspace_id
+    return payload
+
+
+def _check_workspace_id(workspace_id: Any) -> str:
+    if not isinstance(workspace_id, str) or not _WORKSPACE_ID_RE.match(workspace_id):
+        raise ChunkValidationError("a valid workspace_id is required")
+    return workspace_id
+
+
+@dataclass(frozen=True, slots=True)
+class RetrievalScope:
+    """The only way to read tenant data: one verified workspace, optionally a document subset.
+
+    ``document_ids=None`` means the whole workspace (never wider); an empty tuple
+    means no eligible documents (callers return nothing without querying).
+
+    ``generations`` (P9b) is the workspace's snapshot of ``{document_id: active_generation}``
+    from the ingest registry. ``None`` keeps the pre-P9b behaviour (no generation check).
+    When given (even empty), a chunk is eligible only if:
+
+    - it carries a ``generation`` equal to its document's active generation, or
+    - it carries no ``generation`` at all (legacy chunk) AND its document has no active
+      generation (a registered document's legacy chunks are superseded, never mixed in).
+
+    Stale, superseded, unpublished and deleted generations are therefore never returned.
+    """
+
+    workspace_id: str
+    document_ids: tuple[str, ...] | None = None
+    generations: tuple[tuple[str, int], ...] | None = None
+    _active: dict = field(default=None, init=False, repr=False, compare=False, hash=False)
+
+    def __post_init__(self) -> None:
+        _check_workspace_id(self.workspace_id)
+        if self.document_ids is not None:
+            if not isinstance(self.document_ids, tuple) or len(self.document_ids) > _MAX_SCOPE_DOCUMENTS:
+                raise ChunkValidationError("document_ids must be a tuple of at most 100 ids")
+            for document_id in self.document_ids:
+                if not isinstance(document_id, str) or not _SCOPE_DOCUMENT_ID_RE.match(document_id):
+                    raise ChunkValidationError("invalid document id in scope")
+        if self.generations is not None:
+            raw = self.generations
+            if isinstance(raw, Mapping):
+                pairs = list(raw.items())
+            elif isinstance(raw, (tuple, list)):
+                pairs = list(raw)
+            else:
+                raise ChunkValidationError("generations must be a mapping of document id to generation")
+            if len(pairs) > _MAX_SCOPE_GENERATIONS:
+                raise ChunkValidationError("too many active generations in scope")
+            active: dict[str, int] = {}
+            for pair in pairs:
+                if not isinstance(pair, tuple) or len(pair) != 2:
+                    raise ChunkValidationError("invalid generation entry in scope")
+                document_id, generation = pair
+                if not isinstance(document_id, str) or not _SCOPE_DOCUMENT_ID_RE.match(document_id):
+                    raise ChunkValidationError("invalid document id in generation scope")
+                if (not isinstance(generation, int) or isinstance(generation, bool)
+                        or not 1 <= generation <= _MAX_GENERATION):
+                    raise ChunkValidationError("invalid generation in scope")
+                if document_id in active:
+                    raise ChunkValidationError("duplicate document id in generation scope")
+                active[document_id] = generation
+            object.__setattr__(self, "generations", tuple(sorted(active.items())))
+            object.__setattr__(self, "_active", active)
+
+    def active_generation(self, document_id: str) -> int | None:
+        """The document's active generation in this scope (None if untracked or unrestricted)."""
+        return None if self._active is None else self._active.get(document_id)
+
+    def allows(self, result: RetrievalResult) -> bool:
+        if result.metadata.get("workspace_id") != self.workspace_id:
+            return False
+        if self.document_ids is not None and result.document_id not in self.document_ids:
+            return False
+        if self._active is None:
+            return True
+        generation = result.metadata.get("generation")
+        if generation is None:
+            return result.document_id not in self._active
+        if not isinstance(generation, int) or isinstance(generation, bool):
+            return False
+        return self._active.get(result.document_id) == generation
+
+
+def _refuse_tenant_target(args: tuple, kwargs: dict) -> None:
+    targets = [kwargs.get("collection_name")]
+    if args and isinstance(args[0], str):
+        targets.append(args[0])
+    for target in targets:
+        if isinstance(target, str) and target.startswith(TENANT_PREFIX):
+            raise ChunkValidationError("tenant collections are not accessible through this path")
+
+
+class _GuardedMethod:
+    """A client method seen through the guard.
+
+    Calling it runs the tenant check first. Reading a public attribute (for
+    example a test mock's ``assert_not_called`` or ``call_args``) is forwarded
+    to the real method. Private/dunder attributes such as ``__self__`` or
+    ``__func__`` are NOT forwarded, so the unguarded client cannot be reached
+    through the wrapper.
+    """
+
+    __slots__ = ("_method",)
+
+    def __init__(self, method: Any) -> None:
+        object.__setattr__(self, "_method", method)
+
+    def __call__(self, *args: Any, **kwargs: Any) -> Any:
+        _refuse_tenant_target(args, kwargs)
+        return self._method(*args, **kwargs)
+
+    def __getattr__(self, name: str) -> Any:
+        if name.startswith("_"):
+            raise AttributeError(name)
+        return getattr(self._method, name)
+
+    def __setattr__(self, name: str, value: Any) -> None:
+        if name.startswith("_"):
+            raise AttributeError(name)
+        setattr(self._method, name, value)
+
+
+class _LegacyClientGuard:
+    """Wraps the Qdrant client for every caller outside the tenant methods.
+
+    Any client call naming a ``tenant_*`` collection (keyword ``collection_name``
+    or a positional string first argument) is refused before it reaches Qdrant,
+    so legacy routes, ``collection_filter`` and direct ``store._client`` users
+    can never read, write, search or delete tenant data. Private attributes of
+    the client (which would expose its unguarded internals) are not forwarded.
+    """
+
+    def __init__(self, client: Any) -> None:
+        self._inner = client
+
+    def __getattr__(self, name: str) -> Any:
+        if name.startswith("_"):
+            raise AttributeError(name)
+        attribute = getattr(self._inner, name)
+        if not callable(attribute):
+            return attribute
+        return _GuardedMethod(attribute)
 
 
 class VectorStoreUnavailable(RuntimeError):
@@ -104,6 +272,8 @@ class ChunkPayload:
     text: str
     vector: list[float]
     metadata: dict[str, Any]
+    # Set only for tenant (Team 4C) chunks, from the verified token. Never from metadata.
+    workspace_id: str | None = None
 
 
 def _validate_chunk(chunk: ChunkPayload, settings: Settings) -> None:
@@ -191,13 +361,15 @@ class VectorStoreManager:
         settings: Settings | None = None,
     ) -> None:
         self._settings = settings or get_settings()
-        self._client = client or QdrantClient(
+        self._raw_client = client or QdrantClient(
             url=self._settings.qdrant_url,
             api_key=self._settings.qdrant_api_key,
             prefer_grpc=self._settings.qdrant_prefer_grpc,
             grpc_port=self._settings.qdrant_grpc_port,
             timeout=self._settings.qdrant_timeout_seconds,
         )
+        # Everything except the tenant methods goes through the guard.
+        self._client = _LegacyClientGuard(self._raw_client)
 
     # -- Retry helper --------------------------------------------------
 
@@ -254,10 +426,12 @@ class VectorStoreManager:
         name = self._settings.default_collection if name is None else name
         if not isinstance(name, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,128}", name):
             raise ChunkValidationError("invalid collection name")
+        if name.startswith(TENANT_PREFIX):
+            raise ChunkValidationError("tenant collections are not accessible through this path")
         return name
 
     def close(self) -> None:
-        self._client.close()
+        self._raw_client.close()
 
     def ensure_collection(self, collection_name: str | None = None) -> None:
         """Create the target collection if it does not already exist.
@@ -290,6 +464,8 @@ class VectorStoreManager:
         """Validate and upsert a single chunk. Requirement 1.1."""
 
         _validate_chunk(chunk, self._settings)
+        if chunk.workspace_id is not None:
+            raise ChunkValidationError("workspace chunks must be written with upsert_tenant_batch")
         name = self._collection(collection_name)
         point = PointStruct(
             id=str(uuid5(NAMESPACE_URL, chunk.chunk_id)),
@@ -331,6 +507,8 @@ class VectorStoreManager:
 
         for chunk in chunk_list:
             _validate_chunk(chunk, self._settings)
+            if chunk.workspace_id is not None:
+                raise ChunkValidationError("workspace chunks must be written with upsert_tenant_batch")
 
         name = self._collection(collection_name)
         points = [
@@ -436,19 +614,171 @@ class VectorStoreManager:
             query_filter=query_filter,
             with_payload=True,
         )
+        return [_to_result(point, float(point.score)) for point in results]
 
-        retrieval_results: list[RetrievalResult] = []
-        for point in results:
-            payload = dict(point.payload or {})
-            text = payload.pop("text", "")
-            doc_id = payload.pop("document_id", "")
-            retrieval_results.append(
-                RetrievalResult(
-                    chunk_id=str(payload.pop("chunk_id", point.id)),
-                    document_id=str(doc_id),
-                    text=text,
-                    score=float(point.score),
-                    metadata=payload,
-                )
+    # -- Tenant (workspace-scoped) access ------------------------------------
+    #
+    # The only methods that touch tenant_* collections. Each requires a valid
+    # workspace and always filters by it; nothing here can run unscoped.
+
+    def _tenant(self, name: str) -> str:
+        if not isinstance(name, str) or not _TENANT_COLLECTION_RE.match(name):
+            raise ChunkValidationError("invalid tenant collection name")
+        return name
+
+    @staticmethod
+    def tenant_filter(scope: RetrievalScope) -> Filter:
+        if not isinstance(scope, RetrievalScope):
+            raise ChunkValidationError("a verified workspace scope is required")
+        must = [FieldCondition(key="workspace_id", match=MatchValue(value=scope.workspace_id))]
+        if scope.document_ids is not None:
+            if not scope.document_ids:
+                raise ChunkValidationError("empty document scope must not be queried")
+            must.append(FieldCondition(key="document_id", match=MatchAny(any=list(scope.document_ids))))
+        if scope.generations is None:
+            return Filter(must=must)
+        # P9b: server-side generation filter, so stale chunks never consume top_k.
+        wanted = scope.generations if scope.document_ids is None else tuple(
+            (doc, gen) for doc, gen in scope.generations if doc in scope.document_ids)
+        should: list[Any] = [
+            Filter(must=[FieldCondition(key="document_id", match=MatchValue(value=doc)),
+                         FieldCondition(key="generation", match=MatchValue(value=gen))])
+            for doc, gen in wanted
+        ]
+        tracked = [doc for doc, _ in wanted]
+        should.append(Filter(
+            must=[IsEmptyCondition(is_empty=PayloadField(key="generation"))],
+            must_not=[FieldCondition(key="document_id", match=MatchAny(any=tracked))] if tracked else None,
+        ))
+        return Filter(must=must, should=should)
+
+    def tenant_collection_exists(self, collection_name: str) -> bool:
+        name = self._tenant(collection_name)
+        listing = self._with_retry("list", self._raw_client.get_collections)
+        return name in {c.name for c in listing.collections}
+
+    def tenant_vector_params(self, collection_name: str) -> Any:
+        name = self._tenant(collection_name)
+        info = self._with_retry("info", self._raw_client.get_collection, name)
+        return info.config.params.vectors
+
+    def ensure_tenant_collection(self, collection_name: str) -> None:
+        name = self._tenant(collection_name)
+
+        def _op() -> None:
+            existing = {c.name for c in self._raw_client.get_collections().collections}
+            if name in existing:
+                config = self._raw_client.get_collection(name).config.params.vectors
+                if not isinstance(config, VectorParams) or config.size != self._settings.vector_size or config.distance.value != self._settings.distance_metric:
+                    raise ChunkValidationError("existing collection vector configuration does not match settings")
+                return
+            distance = getattr(Distance, self._settings.distance_metric.upper(), Distance.COSINE)
+            self._raw_client.create_collection(
+                collection_name=name,
+                vectors_config=VectorParams(size=self._settings.vector_size, distance=distance),
             )
-        return retrieval_results
+            for field in ("workspace_id", "document_id"):
+                self._raw_client.create_payload_index(
+                    collection_name=name, field_name=field, field_schema=PayloadSchemaType.KEYWORD)
+
+        self._with_retry("ensure_tenant_collection", _op)
+
+    def upsert_tenant_batch(self, collection_name: str, workspace_id: str, chunks: Iterable[ChunkPayload]) -> int:
+        """Write chunks for ONE verified workspace. Point ids include the workspace,
+        so identical content in two workspaces never collides or overwrites."""
+        _check_workspace_id(workspace_id)
+        name = self._tenant(collection_name)
+        cap = min(1000, self._settings.vector_store_batch_cap)
+        chunk_list = list(islice(chunks, cap + 1))
+        if len(chunk_list) > cap:
+            raise ChunkValidationError(f"batch size {len(chunk_list)} exceeds server-enforced cap of {cap}")
+        if not chunk_list:
+            return 0
+        for chunk in chunk_list:
+            _validate_chunk(chunk, self._settings)
+            if chunk.workspace_id != workspace_id:
+                raise ChunkValidationError("every chunk must belong to the verified workspace")
+        points = [
+            PointStruct(id=str(uuid5(NAMESPACE_URL, f"{workspace_id}\x1f{c.chunk_id}")), vector=c.vector,
+                        payload=_build_payload(c))
+            for c in chunk_list
+        ]
+        self._with_retry("upsert_tenant_batch", self._raw_client.upsert, collection_name=name, points=points, wait=True)
+        return len(points)
+
+    def tenant_corpus(self, collection_name: str, scope: RetrievalScope, cap: int) -> list[RetrievalResult]:
+        """All chunks of the scope (for BM25 and context expansion); never wider."""
+        name = self._tenant(collection_name)
+        scroll_filter = self.tenant_filter(scope)
+        chunks: list[RetrievalResult] = []
+        offset = None
+        while True:
+            points, offset = self._with_retry("scroll_tenant", self._raw_client.scroll, collection_name=name,
+                                              scroll_filter=scroll_filter, offset=offset, limit=256,
+                                              with_payload=True, with_vectors=False)
+            for point in points:
+                result = _to_result(point, 0.0)
+                if scope.allows(result):
+                    chunks.append(result)
+                else:
+                    logger.error("tenant scroll returned an out-of-scope point; dropped")
+            if len(chunks) > cap:
+                raise ValueError("Collection exceeds configured retrieval corpus cap.")
+            if offset is None:
+                return chunks
+
+    def search_tenant(self, collection_name: str, query_vector: list[float], top_k: int,
+                      scope: RetrievalScope, score_threshold: float | None = None) -> list[RetrievalResult]:
+        name = self._tenant(collection_name)
+        query_filter = self.tenant_filter(scope)
+        if not isinstance(top_k, int) or isinstance(top_k, bool) or top_k < 1 or top_k > self._settings.top_k_max:
+            raise ValueError("top_k out of range")
+        if not isinstance(query_vector, list) or len(query_vector) != self._settings.vector_size or not all(
+                isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) for v in query_vector):
+            raise ValueError("invalid query_vector")
+        results = self._with_retry("search_tenant", self._raw_client.search, collection_name=name,
+                                   query_vector=query_vector, limit=top_k, score_threshold=score_threshold,
+                                   query_filter=query_filter, with_payload=True)
+        out = []
+        for point in results:
+            result = _to_result(point, float(point.score))
+            if scope.allows(result):
+                out.append(result)
+            else:
+                logger.error("tenant search returned an out-of-scope point; dropped")
+        return out
+
+    def delete_tenant_document(self, collection_name: str, workspace_id: str, document_id: str,
+                               keep_generation: int | None = None) -> None:
+        """Delete one workspace's document (optionally all generations except one).
+        Always filtered by workspace AND document: another workspace's identical
+        document id is never touched."""
+        _check_workspace_id(workspace_id)
+        name = self._tenant(collection_name)
+        if not isinstance(document_id, str) or not _SCOPE_DOCUMENT_ID_RE.match(document_id):
+            raise ChunkValidationError("invalid document_id")
+        must_not = []
+        if keep_generation is not None:
+            if not isinstance(keep_generation, int) or isinstance(keep_generation, bool) or keep_generation < 0:
+                raise ChunkValidationError("keep_generation must be a non-negative integer")
+            must_not.append(FieldCondition(key="generation", match=MatchValue(value=keep_generation)))
+        delete_filter = Filter(
+            must=[FieldCondition(key="workspace_id", match=MatchValue(value=workspace_id)),
+                  FieldCondition(key="document_id", match=MatchValue(value=document_id))],
+            must_not=must_not or None,
+        )
+        self._with_retry("delete_tenant_document", self._raw_client.delete, collection_name=name,
+                         points_selector=delete_filter, wait=True)
+
+
+def _to_result(point: Any, score: float) -> RetrievalResult:
+    payload = dict(point.payload or {})
+    text = payload.pop("text", "")
+    doc_id = payload.pop("document_id", "")
+    return RetrievalResult(
+        chunk_id=str(payload.pop("chunk_id", point.id)),
+        document_id=str(doc_id),
+        text=text,
+        score=score,
+        metadata=payload,
+    )

@@ -1,0 +1,11 @@
+{
+  "id": "G1b",
+  "result": "Passed",
+  "detail": {
+    "sawDraft": true,
+    "distinctDraftLengths": 39,
+    "draftVisibleAtEnd": false,
+    "finalAnswer": "The Velmora Tide cycle is a fictional ocean pattern that repeats every nineteen days. It was first charted by the fictional navigator Idris Calloway. During the Velmora Tide cycle, the water turns a pale violet colour. [",
+    "chips": 2
+  }
+}

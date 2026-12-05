@@ -1,4 +1,11 @@
-"""Scoped keyword/vector retrieval and normalized RRF. Req 2.1-2.7; P3-7."""
+"""Scoped keyword/vector retrieval and normalized RRF. Req 2.1-2.7; P3-7.
+
+Two entry points:
+- ``retrieve``        legacy, unscoped, ``embedded_*`` collections only (tenant collections refused);
+- ``retrieve_scoped`` Team 4C data: requires a ``RetrievalScope`` (verified workspace); vector
+  search, BM25, neighbour and OKF expansion all use only that workspace's chunks. There is no
+  fallback from one to the other.
+"""
 import asyncio
 import posixpath
 import re
@@ -6,9 +13,46 @@ from dataclasses import replace
 
 from starlette.concurrency import run_in_threadpool
 
-from app.api.ingestion import embedding_collection
+from app.api.ingestion import embedding_collection, tenant_embedding_collection
 from app.models.schemas import RetrievalResult, SearchMode
 from app.services.bm25_index import BM25Index
+from app.services.vector_store import TENANT_PREFIX, RetrievalScope
+
+
+_LATIN_LETTER = re.compile(r"[A-Za-z]")
+_SCRIPT_LETTER = re.compile(r"[^\W\d_]")
+
+
+def semantic_blind(text: str) -> bool:
+    """True for text the English-only embedding model cannot judge: mostly non-Latin letters, such as a
+    Hindi lecture transcript in Devanagari. (Python's ``\\w`` skips Indic vowel signs, so counting letters
+    this way slightly under-counts Indic text, which only makes this test stricter.)"""
+    letters = len(_SCRIPT_LETTER.findall(text or ""))
+    return letters >= 20 and len(_LATIN_LETTER.findall(text)) < letters / 2
+
+
+def keyword_ranked_fusion(semantic, keyword, k=60):
+    """Normalized RRF of the two channels, except that a chunk the embedding model cannot judge
+    (``semantic_blind``) is scored by its keyword rank alone, normalized to that single channel.
+
+    With plain RRF a chunk must rank in BOTH channels to reach the 0.5 score threshold (only a channel's
+    #1 gets there alone), so a Hindi transcript, found by keywords but invisible to the English-only
+    embedder, could never be cited except for its single best keyword hit. English chunks are fused
+    exactly as before.
+    """
+    fused = reciprocal_rank_fusion([semantic, keyword], k)
+    keyword_rank = {}
+    for rank, chunk in enumerate(keyword, 1):
+        keyword_rank.setdefault(chunk.chunk_id, rank)
+    out = []
+    for chunk in fused:
+        if semantic_blind(chunk.text):
+            rank = keyword_rank.get(chunk.chunk_id)
+            if rank is None:
+                continue                      # an embedding-only hit on text the embedder cannot read
+            chunk = replace(chunk, score=(1 / (k + rank)) / (1 / (k + 1)))
+        out.append(chunk)
+    return sorted(out, key=lambda c: (-c.score, c.chunk_id))
 
 
 def reciprocal_rank_fusion(rankings, k=60):
@@ -46,37 +90,83 @@ class HybridRetriever:
             if offset is None:
                 return chunks
 
-    async def retrieve(self, query, config, decision=None):
+    def _check(self, query, config):
         if not query.strip() or len(query) > self.settings.max_query_length or config.top_k > self.settings.top_k_max:
             raise ValueError('Invalid retrieval request.')
+
+    @staticmethod
+    def _empty(decision):
+        return ([], [], {"status": "no_candidates", "baseline_ids": [], "selected_ids": [], "latency_ms": 0, "scores": []}) if decision else ([], [])
+
+    async def retrieve(self, query, config, decision=None):
+        """Legacy, unscoped retrieval over embedded_* collections only."""
+        self._check(query, config)
+        if config.collection_filter and str(config.collection_filter).startswith(TENANT_PREFIX):
+            raise ValueError('Unknown collection.')
         names = await run_in_threadpool(self.store._with_retry, 'list', self.store._client.get_collections)
         allowed = {c.name for c in names.collections}
         collection = config.collection_filter or embedding_collection(self.settings)
         if collection not in allowed:
             if config.collection_filter:
                 raise ValueError('Unknown collection.')
-            return ([], [], {"status": "no_candidates", "baseline_ids": [], "selected_ids": [], "latency_ms": 0, "scores": []}) if decision else ([], [])
+            return self._empty(decision)
         corpus = await run_in_threadpool(self.corpus, collection)
+
+        async def vector_params():
+            info = await run_in_threadpool(self.store._with_retry, 'info', self.store._client.get_collection, collection)
+            return info.config.params.vectors
+
+        async def vector_search(vector, limit):
+            return await run_in_threadpool(self.store.search_similar, vector, limit, None, collection)
+
+        return await self._rank(query, config, decision, corpus, vector_params, vector_search, None)
+
+    async def retrieve_scoped(self, query, config, scope, decision=None):
+        """Team 4C retrieval: only the verified workspace (and optional document subset)."""
+        if not isinstance(scope, RetrievalScope):
+            raise ValueError('A verified workspace scope is required.')
+        self._check(query, config)
+        if config.collection_filter:
+            raise ValueError('collection_filter is not allowed with a workspace scope.')
+        if scope.document_ids is not None and len(scope.document_ids) == 0:
+            return self._empty(decision)                    # no eligible sources: query nothing
+        collection = tenant_embedding_collection(self.settings)
+        if not await run_in_threadpool(self.store.tenant_collection_exists, collection):
+            return self._empty(decision)
+        corpus = await run_in_threadpool(self.store.tenant_corpus, collection, scope,
+                                         self.settings.retrieval_corpus_cap)
+
+        async def vector_params():
+            return await run_in_threadpool(self.store.tenant_vector_params, collection)
+
+        async def vector_search(vector, limit):
+            return await run_in_threadpool(self.store.search_tenant, collection, vector, limit, scope)
+
+        return await self._rank(query, config, decision, corpus, vector_params, vector_search, scope)
+
+    async def _rank(self, query, config, decision, corpus, vector_params, vector_search, scope):
         # Empty OKF concepts exist only as export markers. They must not be
         # treated as evidence by keyword, vector, or neighbor retrieval.
         searchable = [chunk for chunk in corpus if chunk.text.strip() and not chunk.metadata.get('okf_empty_body')]
+        if scope is not None:
+            searchable = [chunk for chunk in searchable if scope.allows(chunk)]
         limit = self.settings.top_k_max
 
         async def semantic():
-            info = await run_in_threadpool(self.store._with_retry, 'info', self.store._client.get_collection, collection)
-            params = info.config.params.vectors
+            params = await vector_params()
             if getattr(params, 'size', None) != self.settings.vector_size or getattr(params, 'distance', None) != 'Cosine':
                 raise ValueError('Semantic retrieval requires matching dimensions and cosine distance.')
             vector = await self.embedder.encode(query)
-            results = await run_in_threadpool(self.store.search_similar, vector, limit, None, collection)
+            results = await vector_search(vector, limit)
             return [replace(r, score=max(0., min(1., r.score))) for r in results
-                    if r.text.strip() and not r.metadata.get('okf_empty_body')]
+                    if r.text.strip() and not r.metadata.get('okf_empty_body')
+                    and (scope is None or scope.allows(r))]
 
         async def keyword():
             return await run_in_threadpool(lambda: BM25Index(searchable).search(query, limit))
 
         if config.search_mode == SearchMode.HYBRID:
-            ranked = reciprocal_rank_fusion(await asyncio.gather(semantic(), keyword()))
+            ranked = keyword_ranked_fusion(*await asyncio.gather(semantic(), keyword()))
         elif config.search_mode == SearchMode.SEMANTIC:
             ranked = await semantic()
         else:
@@ -119,4 +209,8 @@ class HybridRetriever:
                         and chunk.chunk_id not in seen):
                     context.append(replace(chunk, score=hit.score))
                     seen.add(chunk.chunk_id)
+        if scope is not None:
+            # Final check: nothing outside the verified scope can leave this function.
+            selected = [r for r in selected if scope.allows(r)]
+            context = [r for r in context if scope.allows(r)]
         return (selected, context, report) if decision else (selected, context)

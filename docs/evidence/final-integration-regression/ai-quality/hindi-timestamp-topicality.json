@@ -1,0 +1,30 @@
+{
+ "term_at_cited_time": {
+  "H1": {
+   "citations": 1,
+   "on_topic": 1
+  },
+  "H2": {
+   "citations": 2,
+   "on_topic": 0
+  },
+  "H3": {
+   "citations": 3,
+   "on_topic": 3
+  },
+  "H4": {
+   "citations": 1,
+   "on_topic": 0
+  },
+  "H7": {
+   "citations": 1,
+   "on_topic": 1
+  }
+ },
+ "copy_constructor_caption_starts": [
+  1045.6,
+  1051.8,
+  1130.7,
+  1138.0
+ ]
+}

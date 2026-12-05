@@ -1,0 +1,1226 @@
+{
+ "note": "Sanitized reconstruction from preserved traces; placeholders in <angle brackets>.",
+ "cases": [
+  {
+   "label": "LIVE-2 (fallback live)",
+   "source_file": "live.jsonl",
+   "1_browser_to_nextjs": {
+    "method": "POST",
+    "path": "/api/chat",
+    "body": {
+     "workspaceId": "6ae341d218df46d51df19597",
+     "conversationId": "6affd4a74dc8f8d860b8bd01",
+     "messages": "<AI SDK UIMessage list; last user text = query>",
+     "videoTimestamp": null
+    }
+   },
+   "2_nextjs_to_backend": {
+    "method": "POST",
+    "path": "/api/v1/query/stream",
+    "headers": {
+     "Authorization": "Bearer <service JWT: aud=team4b-query, workspace_id=6ae341d218df46d51df19597>"
+    },
+    "body": {
+     "query": "types of os?",
+     "session_id": "<ragSessionId>",
+     "retrieval_config": {
+      "document_ids": [
+       "6ae341db18df46d51df19599"
+      ]
+     }
+    }
+   },
+   "3_backend_pipeline": {
+    "history_turns": [
+     "what is os?"
+    ],
+    "is_followup": false,
+    "retrieval_query": "types of os?",
+    "bm25_hits": 0,
+    "semantic_top5": [
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:38",
+      "t": 314.8,
+      "cosine": 0.1513
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:32",
+      "t": 255.68,
+      "cosine": 0.1453
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:39",
+      "t": 319.759,
+      "cosine": 0.0988
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:201",
+      "t": 1646.32,
+      "cosine": 0.0832
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:174",
+      "t": 1435.36,
+      "cosine": 0.0773
+     }
+    ],
+    "selected_top_k": [
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:38",
+      "t": 314.8,
+      "rrf_normalised": 0.5
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:32",
+      "t": 255.68,
+      "rrf_normalised": 0.4919
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:39",
+      "t": 319.759,
+      "rrf_normalised": 0.4841
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:201",
+      "t": 1646.32,
+      "rrf_normalised": 0.4766
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:174",
+      "t": 1435.36,
+      "rrf_normalised": 0.4692
+     }
+    ],
+    "context_chunks": 28,
+    "evidence_included": 8,
+    "evidence_omitted": 20,
+    "evidence_times": [
+     314.8,
+     255.68,
+     319.759,
+     1646.32,
+     1435.36,
+     343.12,
+     296.72,
+     307.84
+    ],
+    "evidence_bytes": 6884,
+    "model_raw_json": "{\"answer\": \"Operating Systems (OS) can be broadly classified into several types, including:\\n\\n1. **Single-user operating systems**: Designed for individual use, these OS are typically used for personal computers and laptops.\\n\\n2. **Multi-user operating systems**: Designed for multiple users, these OS are typically used for servers and mainframes.\\n\\n3. **Real-time operating systems**: Designed for applications that require predictable and fast responses, these OS are typically used for embedded systems and control systems.\\n\\n4. **Embedded operating systems**: Designed for embedded systems, these OS are typically used for devices such as routers, set-top boxes, and other consumer electronics.\\n\\n5. **Mobile operating systems**: Designed for mobile devices such as smartphones and tablets, these OS are typically used for mobile devices.\\n\\n6. **Distributed operating systems**: Designed for distributed systems, these OS are typically used for clusters and grids.\\n\\n7. **Hybrid operating systems**: Designed for hybrid systems, these OS are typically used for systems that combine different types of devices and applications.\\n\\n8. **Specialized operating systems**: Designed for specific industries or applications, these OS are typically used for systems that require specialized functionality.\\n\\n9. **Open-source operating systems**: Designed to be open-source, these OS are typically used for systems that require customization and modification.\\n\\n10. **Proprietary operating systems**: Designed to be proprietary, these OS are typically used for systems that require secrecy and security.\\n\\n\", \"citations\": [\"C1\", \"C2\", \"C3\", \"C4\", \"C5\", \"C6\", \"C7\", \"C8\"]}",
+    "after_citation_mapping": {
+     "answer": "Operating Systems (OS) can be broadly classified into several types, including:\n\n1. **Single-user operating systems**: Designed for individual use, these OS are typically used for personal computers and laptops.\n\n2. **Multi-user operating systems**: Designed for multiple users, these OS are typically used for servers and mainframes.\n\n3. **Real-time operating systems**: Designed for applications that require predictable and fast responses, these OS are typically used for embedded systems and control systems.\n\n4. **Embedded operating systems**: Designed for embedded systems, these OS are typically used for devices such as routers, set-top boxes, and other consumer electronics.\n\n5. **Mobile operating systems**: Designed for mobile devices such as smartphones and tablets, these OS are typically used for mobile devices.\n\n6. **Distributed operating systems**: Designed for distributed systems, these OS are typically used for clusters and grids.\n\n7. **Hybrid operating systems**: Designed for hybrid systems, these OS are typically used for systems that combine different types of devices and applications.\n\n8. **Specialized operating systems**: Designed for specific industries or applications, these OS are typically used for systems that require specialized functionality.\n\n9. **Open-source operating systems**: Designed to be open-source, these OS are typically used for systems that require customization and modification.\n\n10. **Proprietary operating systems**: Designed to be proprietary, these OS are typically used for systems that require secrecy and security.\n\n [1] [2] [3] [4] [5] [6] [7] [8]",
+     "cited_times": [
+      314.8,
+      255.68,
+      319.759,
+      1646.32,
+      1435.36,
+      343.12,
+      296.72,
+      307.84
+     ]
+    },
+    "validation": {
+     "declines": false,
+     "echoes_question": false,
+     "support": 0.11764705882352941,
+     "MIN_SUPPORT": 0.25
+    }
+   },
+   "4_backend_done_event": {
+    "type": "done",
+    "answer": "The available documents do not provide enough context to answer this question.",
+    "source_attribution_times": [],
+    "retrieval_metadata": {
+     "grounded": false,
+     "chunks_retrieved": 5,
+     "model": "llama3:latest",
+     "search_mode": "hybrid"
+    }
+   }
+  },
+  {
+   "label": "LIVE-3 (fallback live)",
+   "source_file": "live.jsonl",
+   "1_browser_to_nextjs": {
+    "method": "POST",
+    "path": "/api/chat",
+    "body": {
+     "workspaceId": "6ae341d218df46d51df19597",
+     "conversationId": "6affd4a74dc8f8d860b8bd01",
+     "messages": "<AI SDK UIMessage list; last user text = query>",
+     "videoTimestamp": null
+    }
+   },
+   "2_nextjs_to_backend": {
+    "method": "POST",
+    "path": "/api/v1/query/stream",
+    "headers": {
+     "Authorization": "Bearer <service JWT: aud=team4b-query, workspace_id=6ae341d218df46d51df19597>"
+    },
+    "body": {
+     "query": "Explain the functions of an operating system",
+     "session_id": "<ragSessionId>",
+     "retrieval_config": {
+      "document_ids": [
+       "6ae341db18df46d51df19599"
+      ]
+     }
+    }
+   },
+   "3_backend_pipeline": {
+    "history_turns": [
+     "what is os?",
+     "types of os?"
+    ],
+    "is_followup": false,
+    "retrieval_query": "Explain the functions of an operating system",
+    "bm25_hits": 0,
+    "semantic_top5": [
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:38",
+      "t": 314.8,
+      "cosine": 0.1611
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:39",
+      "t": 319.759,
+      "cosine": 0.1141
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:32",
+      "t": 255.68,
+      "cosine": 0.1079
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:201",
+      "t": 1646.32,
+      "cosine": 0.102
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:174",
+      "t": 1435.36,
+      "cosine": 0.1003
+     }
+    ],
+    "selected_top_k": [
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:38",
+      "t": 314.8,
+      "rrf_normalised": 0.5
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:39",
+      "t": 319.759,
+      "rrf_normalised": 0.4919
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:32",
+      "t": 255.68,
+      "rrf_normalised": 0.4841
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:201",
+      "t": 1646.32,
+      "rrf_normalised": 0.4766
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:174",
+      "t": 1435.36,
+      "rrf_normalised": 0.4692
+     }
+    ],
+    "context_chunks": 28,
+    "evidence_included": 8,
+    "evidence_omitted": 20,
+    "evidence_times": [
+     314.8,
+     319.759,
+     255.68,
+     1646.32,
+     1435.36,
+     343.12,
+     296.72,
+     307.84
+    ],
+    "evidence_bytes": 7006,
+    "model_raw_json": "{\"answer\": \"An operating system (OS) is a software that manages computer hardware resources and provides common services to computer programs. It acts as an intermediary between the user and the computer hardware, allowing users to interact with the computer without having to understand the underlying hardware details. The main functions of an operating system are: \\n\\n* Process management: The OS manages the creation, execution, and termination of processes (programs) running on the computer.\\n* Memory management: The OS manages the allocation and deallocation of memory for running programs.\\n* File system management: The OS provides a file system that allows programs to read and write files to storage devices.\\n* Input/Output (I/O) management: The OS manages the input/output operations between devices such as keyboards, displays, and storage devices.\\n* Security: The OS provides mechanisms for controlling access to computer resources and enforcing security policies.\\n* Interrupt handling: The OS handles interrupts generated by hardware devices, such as keyboard presses or disk completion.\\n* Resource allocation: The OS manages the allocation and deallocation of system resources such as CPU time, memory, and I/O devices.\\n* Error handling: The OS provides mechanisms for handling errors that occur during program execution.\\n\\nThese functions enable the OS to provide a platform for running applications and interacting with the user.\", \"citations\": [\"C1\", \"C2\", \"C3\", \"C4\", \"C5\", \"C6\", \"C7\", \"C8\"]}",
+    "after_citation_mapping": {
+     "answer": "An operating system (OS) is a software that manages computer hardware resources and provides common services to computer programs. It acts as an intermediary between the user and the computer hardware, allowing users to interact with the computer without having to understand the underlying hardware details. The main functions of an operating system are: \n\n* Process management: The OS manages the creation, execution, and termination of processes (programs) running on the computer.\n* Memory management: The OS manages the allocation and deallocation of memory for running programs.\n* File system management: The OS provides a file system that allows programs to read and write files to storage devices.\n* Input/Output (I/O) management: The OS manages the input/output operations between devices such as keyboards, displays, and storage devices.\n* Security: The OS provides mechanisms for controlling access to computer resources and enforcing security policies.\n* Interrupt handling: The OS handles interrupts generated by hardware devices, such as keyboard presses or disk completion.\n* Resource allocation: The OS manages the allocation and deallocation of system resources such as CPU time, memory, and I/O devices.\n* Error handling: The OS provides mechanisms for handling errors that occur during program execution.\n\nThese functions enable the OS to provide a platform for running applications and interacting with the user. [1] [2] [3] [4] [5] [6] [7] [8]",
+     "cited_times": [
+      314.8,
+      319.759,
+      255.68,
+      1646.32,
+      1435.36,
+      343.12,
+      296.72,
+      307.84
+     ]
+    },
+    "validation": {
+     "declines": false,
+     "echoes_question": false,
+     "support": 0.20833333333333334,
+     "MIN_SUPPORT": 0.25
+    }
+   },
+   "4_backend_done_event": {
+    "type": "done",
+    "answer": "The available documents do not provide enough context to answer this question.",
+    "source_attribution_times": [],
+    "retrieval_metadata": {
+     "grounded": false,
+     "chunks_retrieved": 5,
+     "model": "llama3:latest",
+     "search_mode": "hybrid"
+    }
+   }
+  },
+  {
+   "label": "LIVE-1 (succeeded live)",
+   "source_file": "live.jsonl",
+   "1_browser_to_nextjs": {
+    "method": "POST",
+    "path": "/api/chat",
+    "body": {
+     "workspaceId": "6ae341d218df46d51df19597",
+     "conversationId": "6affd4a74dc8f8d860b8bd01",
+     "messages": "<AI SDK UIMessage list; last user text = query>",
+     "videoTimestamp": null
+    }
+   },
+   "2_nextjs_to_backend": {
+    "method": "POST",
+    "path": "/api/v1/query/stream",
+    "headers": {
+     "Authorization": "Bearer <service JWT: aud=team4b-query, workspace_id=6ae341d218df46d51df19597>"
+    },
+    "body": {
+     "query": "what is os?",
+     "session_id": "<ragSessionId>",
+     "retrieval_config": {
+      "document_ids": [
+       "6ae341db18df46d51df19599"
+      ]
+     }
+    }
+   },
+   "3_backend_pipeline": {
+    "history_turns": [],
+    "is_followup": true,
+    "retrieval_query": "what is os?",
+    "bm25_hits": 0,
+    "semantic_top5": [
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:32",
+      "t": 255.68,
+      "cosine": 0.2117
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:38",
+      "t": 314.8,
+      "cosine": 0.2022
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:39",
+      "t": 319.759,
+      "cosine": 0.1499
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:201",
+      "t": 1646.32,
+      "cosine": 0.1109
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:132",
+      "t": 1102.559,
+      "cosine": 0.0993
+     }
+    ],
+    "selected_top_k": [
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:32",
+      "t": 255.68,
+      "rrf_normalised": 0.5
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:38",
+      "t": 314.8,
+      "rrf_normalised": 0.4919
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:39",
+      "t": 319.759,
+      "rrf_normalised": 0.4841
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:201",
+      "t": 1646.32,
+      "rrf_normalised": 0.4766
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:132",
+      "t": 1102.559,
+      "rrf_normalised": 0.4692
+     }
+    ],
+    "context_chunks": 28,
+    "evidence_included": 8,
+    "evidence_omitted": 20,
+    "evidence_times": [
+     255.68,
+     314.8,
+     319.759,
+     1646.32,
+     1102.559,
+     268.08,
+     276.639,
+     250.72
+    ],
+    "evidence_bytes": 6808,
+    "model_raw_json": "{\n\"answer\": \"ऑपरेटिंग सिस्टम (Operating System) एक प्लेटफार्म प्रोवाइड करता है जिसके ऊपर हर एप्लीकेशन प्रोग्राम्स के लिए एक्सेस हो सकता है।\",\n\"citations\": [\"C1\", \"C6\", \"C7\"]\n}",
+    "after_citation_mapping": {
+     "answer": "ऑपरेटिंग सिस्टम (Operating System) एक प्लेटफार्म प्रोवाइड करता है जिसके ऊपर हर एप्लीकेशन प्रोग्राम्स के लिए एक्सेस हो सकता है। [1] [2] [3]",
+     "cited_times": [
+      255.68,
+      268.08,
+      276.639
+     ]
+    },
+    "validation": {
+     "declines": false,
+     "echoes_question": false,
+     "support": 0.9166666666666666,
+     "MIN_SUPPORT": 0.25
+    }
+   },
+   "4_backend_done_event": {
+    "type": "done",
+    "answer": "ऑपरेटिंग सिस्टम (Operating System) एक प्लेटफार्म प्रोवाइड करता है जिसके ऊपर हर एप्लीकेशन प्रोग्राम्स के लिए एक्सेस हो सकता है। [1] [2] [3]",
+    "source_attribution_times": [
+     255.68,
+     268.08,
+     276.639
+    ],
+    "retrieval_metadata": {
+     "grounded": true,
+     "chunks_retrieved": 5,
+     "model": "llama3:latest",
+     "search_mode": "hybrid"
+    }
+   }
+  },
+  {
+   "label": "A",
+   "source_file": "scope.jsonl",
+   "1_browser_to_nextjs": {
+    "method": "POST",
+    "path": "/api/chat",
+    "body": {
+     "workspaceId": "6ae341d218df46d51df19597",
+     "conversationId": "6affd4a74dc8f8d860b8bd01",
+     "messages": "<AI SDK UIMessage list; last user text = query>",
+     "videoTimestamp": null
+    }
+   },
+   "2_nextjs_to_backend": {
+    "method": "POST",
+    "path": "/api/v1/query/stream",
+    "headers": {
+     "Authorization": "Bearer <service JWT: aud=team4b-query, workspace_id=6ae341d218df46d51df19597>"
+    },
+    "body": {
+     "query": "types of os?",
+     "session_id": "<ragSessionId>",
+     "retrieval_config": {
+      "document_ids": [
+       "6ae341db18df46d51df19599"
+      ]
+     }
+    }
+   },
+   "3_backend_pipeline": {
+    "history_turns": [],
+    "is_followup": false,
+    "retrieval_query": "types of os?",
+    "bm25_hits": 0,
+    "semantic_top5": [
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:38",
+      "t": 314.8,
+      "cosine": 0.1513
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:32",
+      "t": 255.68,
+      "cosine": 0.1453
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:39",
+      "t": 319.759,
+      "cosine": 0.0988
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:201",
+      "t": 1646.32,
+      "cosine": 0.0832
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:174",
+      "t": 1435.36,
+      "cosine": 0.0773
+     }
+    ],
+    "selected_top_k": [
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:38",
+      "t": 314.8,
+      "rrf_normalised": 0.5
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:32",
+      "t": 255.68,
+      "rrf_normalised": 0.4919
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:39",
+      "t": 319.759,
+      "rrf_normalised": 0.4841
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:201",
+      "t": 1646.32,
+      "rrf_normalised": 0.4766
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:174",
+      "t": 1435.36,
+      "rrf_normalised": 0.4692
+     }
+    ],
+    "context_chunks": 28,
+    "evidence_included": 8,
+    "evidence_omitted": 20,
+    "evidence_times": [
+     314.8,
+     255.68,
+     319.759,
+     1646.32,
+     1435.36,
+     343.12,
+     296.72,
+     307.84
+    ],
+    "evidence_bytes": 6884,
+    "model_raw_json": "{\"answer\": \"Operating Systems (OS) can be broadly classified into several types, including:\\n\\n1. **Single-user operating systems**: Designed for individual use, these OS are typically used for personal computers and laptops.\\n\\n2. **Multi-user operating systems**: Designed for multiple users, these OS are typically used for servers and mainframes.\\n\\n3. **Real-time operating systems**: Designed for applications that require predictable and fast responses, these OS are typically used for embedded systems and control systems.\\n\\n4. **Embedded operating systems**: Designed for specific hardware platforms, these OS are typically used for devices such as routers, set-top boxes, and other appliances.\\n\\n5. **Mobile operating systems**: Designed for mobile devices such as smartphones and tablets, these OS are typically used for mobile devices.\\n\\n6. **Distributed operating systems**: Designed for distributed computing environments, these OS are typically used for clusters and grids.\\n\\n7. **Hybrid operating systems**: Designed to combine the benefits of different types of OS, these OS are typically used for specialized applications.\\n\\n8. **Specialized operating systems**: Designed for specific industries or applications, these OS are typically used for specialized purposes.\\n\\n9. **Open-source operating systems**: Designed to be freely available and modifiable, these OS are typically used for personal computers and servers.\\n\\n10. **Proprietary operating systems**: Designed to be owned and controlled by a single entity, these OS are typically used for commercial applications.\\n\\n\", \"citations\": [\"C1\", \"C2\", \"C3\", \"C4\", \"C5\", \"C6\", \"C7\", \"C8\"]}",
+    "after_citation_mapping": {
+     "answer": "Operating Systems (OS) can be broadly classified into several types, including:\n\n1. **Single-user operating systems**: Designed for individual use, these OS are typically used for personal computers and laptops.\n\n2. **Multi-user operating systems**: Designed for multiple users, these OS are typically used for servers and mainframes.\n\n3. **Real-time operating systems**: Designed for applications that require predictable and fast responses, these OS are typically used for embedded systems and control systems.\n\n4. **Embedded operating systems**: Designed for specific hardware platforms, these OS are typically used for devices such as routers, set-top boxes, and other appliances.\n\n5. **Mobile operating systems**: Designed for mobile devices such as smartphones and tablets, these OS are typically used for mobile devices.\n\n6. **Distributed operating systems**: Designed for distributed computing environments, these OS are typically used for clusters and grids.\n\n7. **Hybrid operating systems**: Designed to combine the benefits of different types of OS, these OS are typically used for specialized applications.\n\n8. **Specialized operating systems**: Designed for specific industries or applications, these OS are typically used for specialized purposes.\n\n9. **Open-source operating systems**: Designed to be freely available and modifiable, these OS are typically used for personal computers and servers.\n\n10. **Proprietary operating systems**: Designed to be owned and controlled by a single entity, these OS are typically used for commercial applications.\n\n [1] [2] [3] [4] [5] [6] [7] [8]",
+     "cited_times": [
+      314.8,
+      255.68,
+      319.759,
+      1646.32,
+      1435.36,
+      343.12,
+      296.72,
+      307.84
+     ]
+    },
+    "validation": {
+     "declines": false,
+     "echoes_question": false,
+     "support": 0.1694915254237288,
+     "MIN_SUPPORT": 0.25
+    }
+   },
+   "4_backend_done_event": {
+    "type": "done",
+    "answer": "The available documents do not provide enough context to answer this question.",
+    "source_attribution_times": [],
+    "retrieval_metadata": {
+     "grounded": false,
+     "chunks_retrieved": 5,
+     "model": "llama3:latest",
+     "search_mode": "hybrid"
+    }
+   }
+  },
+  {
+   "label": "B",
+   "source_file": "scope.jsonl",
+   "1_browser_to_nextjs": {
+    "method": "POST",
+    "path": "/api/chat",
+    "body": {
+     "workspaceId": "6ae341d218df46d51df19597",
+     "conversationId": "6affd4a74dc8f8d860b8bd01",
+     "messages": "<AI SDK UIMessage list; last user text = query>",
+     "videoTimestamp": null
+    }
+   },
+   "2_nextjs_to_backend": {
+    "method": "POST",
+    "path": "/api/v1/query/stream",
+    "headers": {
+     "Authorization": "Bearer <service JWT: aud=team4b-query, workspace_id=6ae341d218df46d51df19597>"
+    },
+    "body": {
+     "query": "types of os?",
+     "session_id": "<ragSessionId>",
+     "retrieval_config": null
+    }
+   },
+   "3_backend_pipeline": {
+    "history_turns": [],
+    "is_followup": false,
+    "retrieval_query": "types of os?",
+    "bm25_hits": 0,
+    "semantic_top5": [
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:38",
+      "t": 314.8,
+      "cosine": 0.1513
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:32",
+      "t": 255.68,
+      "cosine": 0.1453
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:39",
+      "t": 319.759,
+      "cosine": 0.0988
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:201",
+      "t": 1646.32,
+      "cosine": 0.0832
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:174",
+      "t": 1435.36,
+      "cosine": 0.0773
+     }
+    ],
+    "selected_top_k": [
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:38",
+      "t": 314.8,
+      "rrf_normalised": 0.5
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:32",
+      "t": 255.68,
+      "rrf_normalised": 0.4919
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:39",
+      "t": 319.759,
+      "rrf_normalised": 0.4841
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:201",
+      "t": 1646.32,
+      "rrf_normalised": 0.4766
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:174",
+      "t": 1435.36,
+      "rrf_normalised": 0.4692
+     }
+    ],
+    "context_chunks": 28,
+    "evidence_included": 8,
+    "evidence_omitted": 20,
+    "evidence_times": [
+     314.8,
+     255.68,
+     319.759,
+     1646.32,
+     1435.36,
+     343.12,
+     296.72,
+     307.84
+    ],
+    "evidence_bytes": 6884,
+    "model_raw_json": "{\"answer\": \"Operating Systems (OS) can be broadly classified into several types, including:\\n\\n1. **Single-user operating systems**: Designed for individual use, these OS are typically used for personal computers and laptops.\\n\\n2. **Multi-user operating systems**: Designed for multiple users, these OS are typically used for servers and mainframes.\\n\\n3. **Real-time operating systems**: Designed for applications that require predictable and fast responses, these OS are typically used for embedded systems, robots, and other devices that require real-time processing.\\n\\n4. **Embedded operating systems**: Designed for embedded systems, these OS are typically used for devices such as smartphones, tablets, and other consumer electronics.\\n\\n5. **Mobile operating systems**: Designed for mobile devices, these OS are typically used for smartphones, tablets, and other mobile devices.\\n\\n6. **Distributed operating systems**: Designed for distributed systems, these OS are typically used for clusters, grids, and other distributed computing environments.\\n\\n7. **Hybrid operating systems**: Designed for hybrid environments, these OS are typically used for cloud computing, virtualization, and other hybrid environments.\\n\\n8. **Specialized operating systems**: Designed for specific industries or applications, these OS are typically used for industries such as healthcare, finance, and manufacturing.\\n\\n9. **Open-source operating systems**: Designed to be open-source, these OS are typically used for development, testing, and deployment of software applications.\\n\\n10. **Proprietary operating systems**: Designed to be proprietary, these OS are typically used for commercial applications, such as gaming consoles and other proprietary devices.\\n\\n\", \"citations\": [\"C1\", \"C2\", \"C3\", \"C4\", \"C5\", \"C6\", \"C7\", \"C8\"]}",
+    "after_citation_mapping": {
+     "answer": "Operating Systems (OS) can be broadly classified into several types, including:\n\n1. **Single-user operating systems**: Designed for individual use, these OS are typically used for personal computers and laptops.\n\n2. **Multi-user operating systems**: Designed for multiple users, these OS are typically used for servers and mainframes.\n\n3. **Real-time operating systems**: Designed for applications that require predictable and fast responses, these OS are typically used for embedded systems, robots, and other devices that require real-time processing.\n\n4. **Embedded operating systems**: Designed for embedded systems, these OS are typically used for devices such as smartphones, tablets, and other consumer electronics.\n\n5. **Mobile operating systems**: Designed for mobile devices, these OS are typically used for smartphones, tablets, and other mobile devices.\n\n6. **Distributed operating systems**: Designed for distributed systems, these OS are typically used for clusters, grids, and other distributed computing environments.\n\n7. **Hybrid operating systems**: Designed for hybrid environments, these OS are typically used for cloud computing, virtualization, and other hybrid environments.\n\n8. **Specialized operating systems**: Designed for specific industries or applications, these OS are typically used for industries such as healthcare, finance, and manufacturing.\n\n9. **Open-source operating systems**: Designed to be open-source, these OS are typically used for development, testing, and deployment of software applications.\n\n10. **Proprietary operating systems**: Designed to be proprietary, these OS are typically used for commercial applications, such as gaming consoles and other proprietary devices.\n\n [1] [2] [3] [4] [5] [6] [7] [8]",
+     "cited_times": [
+      314.8,
+      255.68,
+      319.759,
+      1646.32,
+      1435.36,
+      343.12,
+      296.72,
+      307.84
+     ]
+    },
+    "validation": {
+     "declines": false,
+     "echoes_question": false,
+     "support": 0.14285714285714285,
+     "MIN_SUPPORT": 0.25
+    }
+   },
+   "4_backend_done_event": {
+    "type": "done",
+    "answer": "The available documents do not provide enough context to answer this question.",
+    "source_attribution_times": [],
+    "retrieval_metadata": {
+     "grounded": false,
+     "chunks_retrieved": 5,
+     "model": "llama3:latest",
+     "search_mode": "hybrid"
+    }
+   }
+  },
+  {
+   "label": "C",
+   "source_file": "scope.jsonl",
+   "1_browser_to_nextjs": {
+    "method": "POST",
+    "path": "/api/chat",
+    "body": {
+     "workspaceId": "6ae341d218df46d51df19597",
+     "conversationId": "6affd4a74dc8f8d860b8bd01",
+     "messages": "<AI SDK UIMessage list; last user text = query>",
+     "videoTimestamp": null
+    }
+   },
+   "2_nextjs_to_backend": {
+    "method": "POST",
+    "path": "/api/v1/query/stream",
+    "headers": {
+     "Authorization": "Bearer <service JWT: aud=team4b-query, workspace_id=6ae341d218df46d51df19597>"
+    },
+    "body": {
+     "query": "Explain the functions of an operating system",
+     "session_id": "<ragSessionId>",
+     "retrieval_config": {
+      "document_ids": [
+       "6ae341db18df46d51df19599"
+      ]
+     }
+    }
+   },
+   "3_backend_pipeline": {
+    "history_turns": [],
+    "is_followup": false,
+    "retrieval_query": "Explain the functions of an operating system",
+    "bm25_hits": 0,
+    "semantic_top5": [
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:38",
+      "t": 314.8,
+      "cosine": 0.1611
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:39",
+      "t": 319.759,
+      "cosine": 0.1141
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:32",
+      "t": 255.68,
+      "cosine": 0.1079
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:201",
+      "t": 1646.32,
+      "cosine": 0.102
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:174",
+      "t": 1435.36,
+      "cosine": 0.1003
+     }
+    ],
+    "selected_top_k": [
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:38",
+      "t": 314.8,
+      "rrf_normalised": 0.5
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:39",
+      "t": 319.759,
+      "rrf_normalised": 0.4919
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:32",
+      "t": 255.68,
+      "rrf_normalised": 0.4841
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:201",
+      "t": 1646.32,
+      "rrf_normalised": 0.4766
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:174",
+      "t": 1435.36,
+      "rrf_normalised": 0.4692
+     }
+    ],
+    "context_chunks": 28,
+    "evidence_included": 8,
+    "evidence_omitted": 20,
+    "evidence_times": [
+     314.8,
+     319.759,
+     255.68,
+     1646.32,
+     1435.36,
+     343.12,
+     296.72,
+     307.84
+    ],
+    "evidence_bytes": 6916,
+    "model_raw_json": "{\"answer\": \"An operating system (OS) is a software that manages computer hardware resources and provides common services to computer programs. Its primary functions include:\", \"citations\": [\"C7\", \"C8\"] }",
+    "after_citation_mapping": {
+     "answer": "An operating system (OS) is a software that manages computer hardware resources and provides common services to computer programs. Its primary functions include: [1] [2]",
+     "cited_times": [
+      296.72,
+      307.84
+     ]
+    },
+    "validation": {
+     "declines": false,
+     "echoes_question": false,
+     "support": 0.21428571428571427,
+     "MIN_SUPPORT": 0.25
+    }
+   },
+   "4_backend_done_event": {
+    "type": "done",
+    "answer": "The available documents do not provide enough context to answer this question.",
+    "source_attribution_times": [],
+    "retrieval_metadata": {
+     "grounded": false,
+     "chunks_retrieved": 5,
+     "model": "llama3:latest",
+     "search_mode": "hybrid"
+    }
+   }
+  },
+  {
+   "label": "D",
+   "source_file": "scope.jsonl",
+   "1_browser_to_nextjs": {
+    "method": "POST",
+    "path": "/api/chat",
+    "body": {
+     "workspaceId": "6ae341d218df46d51df19597",
+     "conversationId": "6affd4a74dc8f8d860b8bd01",
+     "messages": "<AI SDK UIMessage list; last user text = query>",
+     "videoTimestamp": null
+    }
+   },
+   "2_nextjs_to_backend": {
+    "method": "POST",
+    "path": "/api/v1/query/stream",
+    "headers": {
+     "Authorization": "Bearer <service JWT: aud=team4b-query, workspace_id=6ae341d218df46d51df19597>"
+    },
+    "body": {
+     "query": "Explain the functions of an operating system",
+     "session_id": "<ragSessionId>",
+     "retrieval_config": null
+    }
+   },
+   "3_backend_pipeline": {
+    "history_turns": [],
+    "is_followup": false,
+    "retrieval_query": "Explain the functions of an operating system",
+    "bm25_hits": 0,
+    "semantic_top5": [
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:38",
+      "t": 314.8,
+      "cosine": 0.1611
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:39",
+      "t": 319.759,
+      "cosine": 0.1141
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:32",
+      "t": 255.68,
+      "cosine": 0.1079
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:201",
+      "t": 1646.32,
+      "cosine": 0.102
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:174",
+      "t": 1435.36,
+      "cosine": 0.1003
+     }
+    ],
+    "selected_top_k": [
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:38",
+      "t": 314.8,
+      "rrf_normalised": 0.5
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:39",
+      "t": 319.759,
+      "rrf_normalised": 0.4919
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:32",
+      "t": 255.68,
+      "rrf_normalised": 0.4841
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:201",
+      "t": 1646.32,
+      "rrf_normalised": 0.4766
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:174",
+      "t": 1435.36,
+      "rrf_normalised": 0.4692
+     }
+    ],
+    "context_chunks": 28,
+    "evidence_included": 8,
+    "evidence_omitted": 20,
+    "evidence_times": [
+     314.8,
+     319.759,
+     255.68,
+     1646.32,
+     1435.36,
+     343.12,
+     296.72,
+     307.84
+    ],
+    "evidence_bytes": 6916,
+    "model_raw_json": "{\"answer\": \"An operating system (OS) is a software that manages computer hardware resources and provides common services to computer programs. Its primary functions include:\", \"citations\": [\"C7\", \"C8\"] }",
+    "after_citation_mapping": {
+     "answer": "An operating system (OS) is a software that manages computer hardware resources and provides common services to computer programs. Its primary functions include: [1] [2]",
+     "cited_times": [
+      296.72,
+      307.84
+     ]
+    },
+    "validation": {
+     "declines": false,
+     "echoes_question": false,
+     "support": 0.21428571428571427,
+     "MIN_SUPPORT": 0.25
+    }
+   },
+   "4_backend_done_event": {
+    "type": "done",
+    "answer": "The available documents do not provide enough context to answer this question.",
+    "source_attribution_times": [],
+    "retrieval_metadata": {
+     "grounded": false,
+     "chunks_retrieved": 5,
+     "model": "llama3:latest",
+     "search_mode": "hybrid"
+    }
+   }
+  },
+  {
+   "label": "LIVE-4",
+   "source_file": "scope.jsonl",
+   "1_browser_to_nextjs": {
+    "method": "POST",
+    "path": "/api/chat",
+    "body": {
+     "workspaceId": "6ae341d218df46d51df19597",
+     "conversationId": "6affd4a74dc8f8d860b8bd01",
+     "messages": "<AI SDK UIMessage list; last user text = query>",
+     "videoTimestamp": null
+    }
+   },
+   "2_nextjs_to_backend": {
+    "method": "POST",
+    "path": "/api/v1/query/stream",
+    "headers": {
+     "Authorization": "Bearer <service JWT: aud=team4b-query, workspace_id=6ae341d218df46d51df19597>"
+    },
+    "body": {
+     "query": "types of os?",
+     "session_id": "<ragSessionId>",
+     "retrieval_config": {
+      "document_ids": [
+       "6ae341db18df46d51df19599"
+      ]
+     }
+    }
+   },
+   "3_backend_pipeline": {
+    "history_turns": [
+     "what is os?",
+     "types of os?",
+     "Explain the functions of an operating system"
+    ],
+    "is_followup": false,
+    "retrieval_query": "types of os?",
+    "bm25_hits": 0,
+    "semantic_top5": [
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:38",
+      "t": 314.8,
+      "cosine": 0.1513
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:32",
+      "t": 255.68,
+      "cosine": 0.1453
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:39",
+      "t": 319.759,
+      "cosine": 0.0988
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:201",
+      "t": 1646.32,
+      "cosine": 0.0832
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:174",
+      "t": 1435.36,
+      "cosine": 0.0773
+     }
+    ],
+    "selected_top_k": [
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:38",
+      "t": 314.8,
+      "rrf_normalised": 0.5
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:32",
+      "t": 255.68,
+      "rrf_normalised": 0.4919
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:39",
+      "t": 319.759,
+      "rrf_normalised": 0.4841
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:201",
+      "t": 1646.32,
+      "rrf_normalised": 0.4766
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:174",
+      "t": 1435.36,
+      "rrf_normalised": 0.4692
+     }
+    ],
+    "context_chunks": 28,
+    "evidence_included": 8,
+    "evidence_omitted": 20,
+    "evidence_times": [
+     314.8,
+     255.68,
+     319.759,
+     1646.32,
+     1435.36,
+     343.12,
+     296.72,
+     307.84
+    ],
+    "evidence_bytes": 7006,
+    "model_raw_json": "{\"answer\": \"Operating systems provide a platform for various applications to run on. They manage hardware resources such as CPU, memory, and storage. They also provide a layer of abstraction between the hardware and the applications, allowing for better resource utilization and improved system performance. Some common types of operating systems include:\\n\\n* Desktop operating systems: These are designed for personal computers and provide a graphical user interface (GUI) for interacting with the system. Examples include Windows and macOS.\\n* Mobile operating systems: These are designed for mobile devices such as smartphones and tablets. Examples include Android and iOS.\\n* Server operating systems: These are designed for servers and provide a command-line interface (CLI) for managing the system. Examples include Windows Server and Linux.\\n* Embedded operating systems: These are designed for embedded systems such as appliances and automotive systems. Examples include VxWorks and QNX.\\n\\n\", \"citations\": [\"C1\", \"C2\", \"C3\", \"C4\", \"C5\", \"C6\", \"C7\", \"C8\"]}",
+    "after_citation_mapping": {
+     "answer": "Operating systems provide a platform for various applications to run on. They manage hardware resources such as CPU, memory, and storage. They also provide a layer of abstraction between the hardware and the applications, allowing for better resource utilization and improved system performance. Some common types of operating systems include:\n\n* Desktop operating systems: These are designed for personal computers and provide a graphical user interface (GUI) for interacting with the system. Examples include Windows and macOS.\n* Mobile operating systems: These are designed for mobile devices such as smartphones and tablets. Examples include Android and iOS.\n* Server operating systems: These are designed for servers and provide a command-line interface (CLI) for managing the system. Examples include Windows Server and Linux.\n* Embedded operating systems: These are designed for embedded systems such as appliances and automotive systems. Examples include VxWorks and QNX.\n\n [1] [2] [3] [4] [5] [6] [7] [8]",
+     "cited_times": [
+      314.8,
+      255.68,
+      319.759,
+      1646.32,
+      1435.36,
+      343.12,
+      296.72,
+      307.84
+     ]
+    },
+    "validation": {
+     "declines": false,
+     "echoes_question": false,
+     "support": 0.34782608695652173,
+     "MIN_SUPPORT": 0.25
+    }
+   },
+   "4_backend_done_event": {
+    "type": "done",
+    "answer": "Operating systems provide a platform for various applications to run on. They manage hardware resources such as CPU, memory, and storage. They also provide a layer of abstraction between the hardware and the applications, allowing for better resource utilization and improved system performance. Some common types of operating systems include:\n\n* Desktop operating systems: These are designed for personal computers and provide a graphical user interface (GUI) for interacting with the system. Examples include Windows and macOS.\n* Mobile operating systems: These are designed for mobile devices such as smartphones and tablets. Examples include Android and iOS.\n* Server operating systems: These are designed for servers and provide a command-line interface (CLI) for managing the system. Examples include Windows Server and Linux.\n* Embedded operating systems: These are designed for embedded systems such as appliances and automotive systems. Examples include VxWorks and QNX.\n\n [1] [2] [3] [4] [5] [6] [7] [8]",
+    "source_attribution_times": [
+     314.8,
+     255.68,
+     319.759,
+     1646.32,
+     1435.36,
+     343.12,
+     296.72,
+     307.84
+    ],
+    "retrieval_metadata": {
+     "grounded": true,
+     "chunks_retrieved": 5,
+     "model": "llama3:latest",
+     "search_mode": "hybrid"
+    }
+   }
+  },
+  {
+   "label": "LIVE-4N",
+   "source_file": "scope.jsonl",
+   "1_browser_to_nextjs": {
+    "method": "POST",
+    "path": "/api/chat",
+    "body": {
+     "workspaceId": "6ae341d218df46d51df19597",
+     "conversationId": "6affd4a74dc8f8d860b8bd01",
+     "messages": "<AI SDK UIMessage list; last user text = query>",
+     "videoTimestamp": null
+    }
+   },
+   "2_nextjs_to_backend": {
+    "method": "POST",
+    "path": "/api/v1/query/stream",
+    "headers": {
+     "Authorization": "Bearer <service JWT: aud=team4b-query, workspace_id=6ae341d218df46d51df19597>"
+    },
+    "body": {
+     "query": "types of os?",
+     "session_id": "<ragSessionId>",
+     "retrieval_config": null
+    }
+   },
+   "3_backend_pipeline": {
+    "history_turns": [
+     "what is os?",
+     "types of os?",
+     "Explain the functions of an operating system"
+    ],
+    "is_followup": false,
+    "retrieval_query": "types of os?",
+    "bm25_hits": 0,
+    "semantic_top5": [
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:38",
+      "t": 314.8,
+      "cosine": 0.1513
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:32",
+      "t": 255.68,
+      "cosine": 0.1453
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:39",
+      "t": 319.759,
+      "cosine": 0.0988
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:201",
+      "t": 1646.32,
+      "cosine": 0.0832
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:174",
+      "t": 1435.36,
+      "cosine": 0.0773
+     }
+    ],
+    "selected_top_k": [
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:38",
+      "t": 314.8,
+      "rrf_normalised": 0.5
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:32",
+      "t": 255.68,
+      "rrf_normalised": 0.4919
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:39",
+      "t": 319.759,
+      "rrf_normalised": 0.4841
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:201",
+      "t": 1646.32,
+      "rrf_normalised": 0.4766
+     },
+     {
+      "chunk_id": "6ae341db18df46d51df19599:g1:174",
+      "t": 1435.36,
+      "rrf_normalised": 0.4692
+     }
+    ],
+    "context_chunks": 28,
+    "evidence_included": 8,
+    "evidence_omitted": 20,
+    "evidence_times": [
+     314.8,
+     255.68,
+     319.759,
+     1646.32,
+     1435.36,
+     343.12,
+     296.72,
+     307.84
+    ],
+    "evidence_bytes": 7006,
+    "model_raw_json": "{\"answer\": \"Operating systems provide a platform for various applications to run on. They manage hardware resources such as CPU, memory, and storage. They also provide a layer of abstraction between the hardware and the applications, allowing for better resource utilization and improved system performance. Some common types of operating systems include:\\n\\n* Desktop operating systems: These are designed for personal computers and provide a graphical user interface (GUI) for interacting with the system. Examples include Windows and macOS.\\n* Mobile operating systems: These are designed for mobile devices such as smartphones and tablets. Examples include Android and iOS.\\n* Server operating systems: These are designed for servers and provide a command-line interface (CLI) for managing the system. Examples include Windows Server and Linux.\\n* Embedded operating systems: These are designed for embedded systems such as appliances and automotive systems. Examples include VxWorks and QNX.\\n\\n\", \"citations\": [\"C1\", \"C2\", \"C3\", \"C4\", \"C5\", \"C6\", \"C7\", \"C8\"]}",
+    "after_citation_mapping": {
+     "answer": "Operating systems provide a platform for various applications to run on. They manage hardware resources such as CPU, memory, and storage. They also provide a layer of abstraction between the hardware and the applications, allowing for better resource utilization and improved system performance. Some common types of operating systems include:\n\n* Desktop operating systems: These are designed for personal computers and provide a graphical user interface (GUI) for interacting with the system. Examples include Windows and macOS.\n* Mobile operating systems: These are designed for mobile devices such as smartphones and tablets. Examples include Android and iOS.\n* Server operating systems: These are designed for servers and provide a command-line interface (CLI) for managing the system. Examples include Windows Server and Linux.\n* Embedded operating systems: These are designed for embedded systems such as appliances and automotive systems. Examples include VxWorks and QNX.\n\n [1] [2] [3] [4] [5] [6] [7] [8]",
+     "cited_times": [
+      314.8,
+      255.68,
+      319.759,
+      1646.32,
+      1435.36,
+      343.12,
+      296.72,
+      307.84
+     ]
+    },
+    "validation": {
+     "declines": false,
+     "echoes_question": false,
+     "support": 0.34782608695652173,
+     "MIN_SUPPORT": 0.25
+    }
+   },
+   "4_backend_done_event": {
+    "type": "done",
+    "answer": "Operating systems provide a platform for various applications to run on. They manage hardware resources such as CPU, memory, and storage. They also provide a layer of abstraction between the hardware and the applications, allowing for better resource utilization and improved system performance. Some common types of operating systems include:\n\n* Desktop operating systems: These are designed for personal computers and provide a graphical user interface (GUI) for interacting with the system. Examples include Windows and macOS.\n* Mobile operating systems: These are designed for mobile devices such as smartphones and tablets. Examples include Android and iOS.\n* Server operating systems: These are designed for servers and provide a command-line interface (CLI) for managing the system. Examples include Windows Server and Linux.\n* Embedded operating systems: These are designed for embedded systems such as appliances and automotive systems. Examples include VxWorks and QNX.\n\n [1] [2] [3] [4] [5] [6] [7] [8]",
+    "source_attribution_times": [
+     314.8,
+     255.68,
+     319.759,
+     1646.32,
+     1435.36,
+     343.12,
+     296.72,
+     307.84
+    ],
+    "retrieval_metadata": {
+     "grounded": true,
+     "chunks_retrieved": 5,
+     "model": "llama3:latest",
+     "search_mode": "hybrid"
+    }
+   }
+  }
+ ]
+}

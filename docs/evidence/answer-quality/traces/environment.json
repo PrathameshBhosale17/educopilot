@@ -1,0 +1,13 @@
+{
+ "recorded_at": "2026-11-20",
+ "note": "Safe-to-disclose configuration of the running stack and the reproduction. No secrets, keys, URIs or user data.",
+ "models": {
+  "answer_model": {"name": "llama3:latest", "digest_prefix": "365c0bd3c000", "family": "llama", "parameters": "8.0B", "quantization": "Q4_0", "format": "gguf", "size_bytes": 4661224676},
+  "embedding_model": {"name": "all-minilm:latest", "digest_prefix": "1b226e2802db", "family": "bert", "parameters": "23M", "quantization": "F16", "format": "gguf", "size_bytes": 45960996, "vector_size": 384, "distance": "Cosine"}
+ },
+ "runtime_versions": {"ollama": "0.40.16", "python": "3.11.0", "fastapi": "0.115.6", "starlette": "0.41.3", "qdrant-client": "1.12.2", "rank-bm25": "0.2.2", "httpx": "0.28.1", "pydantic": "2.10.4", "fakeredis": "2.26.2", "redis": "5.2.1", "node": "v22.17.1", "mongoose": "9.9.3", "next": "16.3.5", "ai": "7.0.70", "@ai-sdk/react": "4.0.73"},
+ "backend_settings_from_launcher": {"STORAGE_MODE": "local", "EMBEDDING_MODEL": "all-minilm", "VECTOR_SIZE": 384, "DISTANCE_METRIC": "Cosine", "OLLAMA_MODEL": "llama3:latest", "OLLAMA_CONTEXT_TOKENS": 8192, "OLLAMA_TIMEOUT_SECONDS": 300, "RAG_GENERATION_TIMEOUT_SECONDS": 300, "SCORE_THRESHOLD_DEFAULT": 0.25, "LAYA_ENABLED": false, "INGEST_YOUTUBE_ENABLED": true},
+ "backend_defaults_in_effect": {"top_k_default": 5, "top_k_max": 50, "window_size_default": 3, "search_mode": "hybrid (BM25 + vector, RRF k=60, normalised)", "ollama_max_tokens": 512, "evidence_byte_budget": "8192 - 512 - 512 = 7168 UTF-8 bytes", "temperature": 0, "MIN_SUPPORT": 0.25, "max_query_length": 2000, "chunk_max_chars": 1200, "retrieval_corpus_cap": 10000},
+ "material": {"workspace_id": "6ae341d218df46d51df19597", "document_id": "6ae341db18df46d51df19599", "source": "https://youtu.be/KlwNyagHWuk", "caption_language": "hi", "chunks": 688, "active_generation": 1, "last_segment_start_seconds": 5903.84, "tenant_collection": "tenant_c58c1cea65fd_384", "collection_points_all_workspaces": 22180},
+ "sources": {"launcher": ".work/demo/start-demo-prod.ps1 (backend env block)", "defaults": "app/core/config.py", "MIN_SUPPORT": "app/api/canonical_query.py l.323", "budget": "app/services/llm_generator.py _prepare", "model_details": "Ollama GET /api/tags, /api/version", "packages": "importlib.metadata in integration/.venv; team4c/node_modules package.json"}
+}

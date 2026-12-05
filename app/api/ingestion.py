@@ -24,6 +24,12 @@ def embedding_collection(settings):
     return 'embedded_' + hashlib.sha256(identity.encode()).hexdigest()[:12] + '_' + str(settings.vector_size)
 
 
+def tenant_embedding_collection(settings):
+    """Team 4C (workspace-scoped) chunks for the same embedding model/profile. Only the
+    VectorStoreManager *tenant* methods may touch it; legacy paths are refused."""
+    return 'tenant_' + embedding_collection(settings)[len('embedded_'):]
+
+
 class SimilarityInput(BaseModel):
     model_config = ConfigDict(extra='forbid', allow_inf_nan=False)
     query: str = Field(min_length=1, max_length=2000)

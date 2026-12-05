@@ -1,0 +1,42 @@
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › tests\e2e\history-restoration.spec.ts:112:7 › Conversation history restoration race › blocks sending until history is restored, then keeps the sent message and answer (42.7s)
+
+
+  1) [chromium] › tests\e2e\history-restoration.spec.ts:112:7 › Conversation history restoration race › blocks sending until history is restored, then keeps the sent message and answer 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('ul[aria-live="polite"]').getByText('In one or two sentences, what is this document about?', { exact: true })
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 10000ms
+      - waiting for locator('ul[aria-live="polite"]').getByText('In one or two sentences, what is this document about?', { exact: true })
+
+
+      235 |     const reloadWindow = await observeRestoreWindow(page, timeline, t0, "reload");
+      236 |     await reload2;
+    > 237 |     await expect(chatMessage(page, QUESTION)).toBeVisible({ timeout: 10_000 });
+          |                                               ^
+      238 |     await expect(assistantBubbles.last()).not.toHaveText("");
+      239 |     await page.screenshot({ path: path.join(dir, "04-after-reload.png") });
+      240 |
+        at D:\Accion-Project\integration\team4c\tests\e2e\history-restoration.spec.ts:237:47
+
+    Error Context: <SCRATCH>\verify\run-drafts-true-rerun\pw-output\history-restoration-Conver-6dede-the-sent-message-and-answer-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    <SCRATCH>\verify\run-drafts-true-rerun\pw-output\history-restoration-Conver-6dede-the-sent-message-and-answer-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace <SCRATCH>\verify\run-drafts-true-rerun\pw-output\history-restoration-Conver-6dede-the-sent-message-and-answer-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests\e2e\history-restoration.spec.ts:112:7 › Conversation history restoration race › blocks sending until history is restored, then keeps the sent message and answer 
+exit=1

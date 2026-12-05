@@ -1,0 +1,6 @@
+
+Running 1 test using 1 worker
+
+  ✓  1 [chromium] › <SCRATCH>\task7\e2e\b6.spec.ts:7:5 › B6 not-found page and switcher label (28.3s)
+
+  1 passed (28.9s)

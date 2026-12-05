@@ -1,0 +1,69 @@
+{
+ "addition": " Write the answer in your own words, in complete sentences, in the language of the question; evidence may be an automatic speech transcript, so do not copy it verbatim. When the question asks for more about an earlier answer, add supported details from the evidence that the earlier answer did not include, and never repeat an earlier answer. Every statement taken from evidence must carry its label, such as [C1].",
+ "model": "llama3:latest",
+ "options": {
+  "temperature": 0,
+  "num_ctx": 8192,
+  "num_predict": 512
+ },
+ "experiments": {
+  "current": {
+   "1_followup": {
+    "first": "This document appears to be course notes on computer science or a related field, covering topics such as operating systems and deadlocks. [1] [2]",
+    "followup": "This document appears to be course notes on computer science or a related field, covering topics such as operating systems and deadlocks. [1] [2] [3]",
+    "followup_identical_to_first": false,
+    "similarity": 0.99,
+    "followup_withheld": false,
+    "followup_citations": 3,
+    "seconds": [
+     12.2,
+     3.7
+    ]
+   },
+   "2_hindi_question": {
+    "answer": "कॉपी कंस्ट्रक्टर एक ऑब्जेक्ट को कॉपी करके दूसरे ऑब्जेक्ट में डाल देने का काम करता है [1] [2]",
+    "withheld": false,
+    "citations": 2,
+    "longest_verbatim_share": 0.62,
+    "raw_has_labels": false,
+    "seconds": 5.7
+   },
+   "3_english_question_on_hindi_captions": {
+    "answer": "The lecture discusses the copy constructor, stating that it is used to copy an object into another object. It is demonstrated with an example, where a parameterized constructor is used to create an object, and then the copy constructor is used to copy that object into another object. [1] [2] [3] [4]",
+    "withheld": false,
+    "citations": 4,
+    "raw": "{\"answer\": \"The lecture discusses the copy constructor, stating that it is used to copy an object into another object. It is demonstrated with an example, where a parameterized constructor is used to create an object, and then the copy constructor is used to copy that object into another object.\", \"citations\": [\"C1\", \"C2\", \"C3\", \"C4\"]}",
+    "seconds": 8.4
+   }
+  },
+  "proposed": {
+   "1_followup": {
+    "first": "This document appears to be course notes on computer science or a related field, covering topics such as operating systems and deadlocks. [1] [2] [3]",
+    "followup": "This document appears to be course notes on computer science or a related field, covering topics such as operating systems and deadlocks. [1] [2] [3]",
+    "followup_identical_to_first": true,
+    "similarity": 1.0,
+    "followup_withheld": false,
+    "followup_citations": 3,
+    "seconds": [
+     4.0,
+     3.9
+    ]
+   },
+   "2_hindi_question": {
+    "answer": "A copy constructor is used to create a copy of an object. [1] [2] [3]",
+    "withheld": false,
+    "citations": 3,
+    "longest_verbatim_share": 0.05,
+    "raw_has_labels": false,
+    "seconds": 3.7
+   },
+   "3_english_question_on_hindi_captions": {
+    "answer": "The lecture explains that the copy constructor is used to copy an object into another object. It is a simple operation that involves copying the parameters of the original object into the new object. The lecture also mentions that the copy constructor is used to create a copy of an object and then assign it to another object. [1] [2]",
+    "withheld": false,
+    "citations": 2,
+    "raw": "{\"answer\": \"The lecture explains that the copy constructor is used to copy an object into another object. It is a simple operation that involves copying the parameters of the original object into the new object. The lecture also mentions that the copy constructor is used to create a copy of an object and then assign it to another object.\", \"citations\": [\"C2\", \"C3\"]}",
+    "seconds": 8.1
+   }
+  }
+ }
+}

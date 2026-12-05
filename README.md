@@ -1,5 +1,10 @@
 # FORBERAG — Advanced RAG & Semantic Search
 
+> **The integrated EduCopilot app** (Next.js frontend in `team4c/` + this FastAPI backend on port 8001) starts with
+> `powershell -ExecutionPolicy Bypass -File .\start-educopilot.ps1` (needs MongoDB and Ollama running).
+> Start reading at [docs/EduCopilot_Documentation_Index.md](docs/EduCopilot_Documentation_Index.md).
+> The rest of this README describes the original Phase 1 backend workbench.
+
 Phase 1 foundation for the Accion Labs prototype, with a FastAPI application and responsive web UI. See [plan.md](plan.md) for the roadmap and [the Phase 1 review](docs/phase1-review.md) for verification and limits.
 
 ## Run locally (Windows PowerShell)

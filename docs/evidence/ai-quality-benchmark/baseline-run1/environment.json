@@ -1,0 +1,64 @@
+{
+ "started": "2026-11-19T22:02:29+0530",
+ "git_head": "23f955eb486bb8c3d00d02c75619066933fb407c",
+ "git_branch": "integration/4c-contract",
+ "pipeline_file_sha256": {
+  "app/services/llm_generator.py": "1b7a2ee3618f0fce17c86694ac5b229fea7e6e2a82de40b965a37e2f66efcff3",
+  "app/api/canonical_query.py": "7710e3d07a10f856abd523d350b9a51bc623ed5caadbe1f988e5a511f317806e",
+  "app/services/hybrid_retriever.py": "223dbedb884f63389f5f05ee2b56ce6ec8698a6f90bb846106e9e411a3b2f54d",
+  "app/services/bm25_index.py": "1f7535c3715e136c22a7115ce84d6f5496339fff9be5fec86cbcb4ff1826ec71",
+  "app/api/ingest_v1.py": "14101b889383ff9a56ede999d8c3198a1d3e79170a4f1731ebf22bcb2dc14d5e",
+  "app/services/chunking.py": "ccd785523da6c325ce6c5f6568641b33c6b7126f4c1b49b8baafaaf5ac10b08d",
+  "app/services/ollama.py": "8c2039df0a9ae713b5f9c34d162ec0152aa44a276eb4fb0a68b6c04c2440f7a8",
+  "app/api/ingestion.py": "6d5490a2c669a3da874416c6c901e8e92fb3f83cfddf4e4d46d27e7e2e943049",
+  "app/core/config.py": "7d9301becbe90f7642d137636dd4cb63dd2d9a4a5f971ef387997373f1cc3c49",
+  "app/services/conversation.py": "081cf6dbb5d8943aaba083a91e9a518326618467ad5b63044264970dc998e685",
+  "app/services/vector_store.py": "4148c1d7c542f4724325f885da975d87940f191b365638a824714e1c6013a218"
+ },
+ "models": {
+  "all-minilm:latest": {
+   "digest": "1b226e2802dbb772b5fc32a58f103ca1804ef7501331012de126ab22f67475ef",
+   "parameter_size": "23M",
+   "quantization": "F16"
+  },
+  "llama3:latest": {
+   "digest": "365c0bd3c000a25d28ddbf732fe1c6add414de7275464c4e4d1c3b5fcb5d8ad1",
+   "parameter_size": "8.0B",
+   "quantization": "Q4_0"
+  },
+  "ollama_version": "0.40.16"
+ },
+ "settings": {
+  "STORAGE_MODE": "demo",
+  "EMBEDDING_MODEL": "all-minilm",
+  "VECTOR_SIZE": "384",
+  "DISTANCE_METRIC": "Cosine",
+  "EMBED_API_URL": "",
+  "OLLAMA_URL": "http://localhost:11434",
+  "OLLAMA_MODEL": "llama3:latest",
+  "OLLAMA_ENABLED": "true",
+  "OLLAMA_AUTO_START": "false",
+  "OLLAMA_AUTO_PULL": "false",
+  "OLLAMA_TIMEOUT_SECONDS": "300",
+  "OLLAMA_CONTEXT_TOKENS": "8192",
+  "RAG_GENERATION_TIMEOUT_SECONDS": "300",
+  "SCORE_THRESHOLD_DEFAULT": "0.25",
+  "LAYA_ENABLED": "false",
+  "INGEST_YOUTUBE_ENABLED": "true",
+  "MEDIA_MAX_BYTES": "52428800"
+ },
+ "generation_options": {
+  "temperature": 0,
+  "num_predict": 512,
+  "num_ctx": 8192
+ },
+ "python": "3.11.0",
+ "platform": "Windows-10-10.0.26300-SP0",
+ "libraries": {
+  "pypdf": "5.1.0",
+  "youtube_transcript_api": "1.2.4",
+  "rank_bm25": "0.2.2",
+  "qdrant_client": "1.12.2",
+  "fastapi": "0.115.6"
+ }
+}

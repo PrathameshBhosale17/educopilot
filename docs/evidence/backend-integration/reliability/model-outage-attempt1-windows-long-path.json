@@ -1,0 +1,77 @@
+[
+  {
+    "scenario": "gen-down",
+    "check": "ingest succeeds while only generation is down (embeddings work)",
+    "result": "Failed",
+    "detail": {
+      "status": 503,
+      "state": null,
+      "chunks_indexed": null
+    }
+  },
+  {
+    "scenario": "gen-down",
+    "check": "query with generation down -> 503-class error envelope, no fabricated answer, no internals",
+    "result": "Failed",
+    "detail": {
+      "status": 200,
+      "body": {
+        "answer": "The available documents do not provide enough context to answer this question.",
+        "session_id": "77415a52-5b50-4b08-88a9-5452c300909f",
+        "source_attributions": [],
+        "retrieval_metadata": {
+          "chunks_retrieved": 0,
+          "grounded": false,
+          "model": "llama3:latest",
+          "search_mode": "hybrid"
+        }
+      },
+      "seconds": 0.0
+    }
+  },
+  {
+    "scenario": "gen-down",
+    "check": "stream with generation down -> terminal {type:error, detail} event (or HTTP error), no done",
+    "result": "Failed",
+    "detail": {
+      "status": 200,
+      "lines": 1,
+      "last": {
+        "answer": "The available documents do not provide enough context to answer this question.",
+        "session_id": "c3a3387f-2868-49aa-8e6c-ba2a86eeb25a",
+        "source_attributions": [],
+        "retrieval_metadata": {
+          "chunks_retrieved": 0,
+          "grounded": false,
+          "model": "llama3:latest",
+          "search_mode": "hybrid"
+        },
+        "type": "done"
+      },
+      "seconds": 0.0
+    }
+  },
+  {
+    "scenario": "embed-down",
+    "check": "ingest with embeddings down -> 502 envelope (Team 4C maps 502 to 'try again later')",
+    "result": "Failed",
+    "detail": {
+      "status": 503,
+      "body": {
+        "error": {
+          "code": "upstream_unavailable",
+          "message": "A required backend service is unavailable. Try again later."
+        }
+      }
+    }
+  },
+  {
+    "scenario": "embed-down",
+    "check": "failed ingestion leaves nothing retrievable (no partial chunks)",
+    "result": "Passed",
+    "detail": {
+      "status": 200,
+      "chunks_retrieved": 0
+    }
+  }
+]

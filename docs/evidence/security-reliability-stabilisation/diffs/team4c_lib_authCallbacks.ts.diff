@@ -1,0 +1,28 @@
+--- a/team4c/lib/authCallbacks.ts (before Task 8)
++++ b/team4c/lib/authCallbacks.ts
+@@ -11,8 +11,8 @@
+  *   - `events.signOut` records that `sid` as revoked until the token's own expiry;
+  *   - the `jwt` callback returns null for a revoked `sid`, which makes Auth.js delete the cookie and
+  *     treat the request as signed out — so a re-set stale copy is useless.
+- * Tokens issued before this change have no `sid`; they keep working until they expire (nobody is
+- * logged out by the deployment), but they cannot be revoked this way.
++ * Task 8: tokens without a `sid` (issued before this mechanism existed) are rejected, because they can
++ * never be revoked; their holders sign in once more.
+  */
+ export interface SessionRevocationStore {
+   revoke(sid: string, expiresAt: Date): Promise<void>;
+@@ -37,7 +37,13 @@
+       token.sid = newSid();
+       return token;
+     }
+-    if (typeof token.sid === "string" && (await store.isRevoked(token.sid))) {
++    // Task 8: a token without a session id (issued before Task 7) cannot be revoked, so a stale copy of it
++    // could outlive "Log out" for its whole 30-day lifetime (verified live: such a token was accepted).
++    // It is rejected; the holder signs in once and gets a revocable session.
++    if (typeof token.sid !== "string" || !token.sid) {
++      return null;
++    }
++    if (await store.isRevoked(token.sid)) {
+       return null;
+     }
+     return token;

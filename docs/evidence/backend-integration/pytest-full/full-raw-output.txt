@@ -1,0 +1,69 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.0, pytest-8.3.4, pluggy-1.7.0
+rootdir: D:\Accion-Project\integration
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.15.1, hypothesis-6.123.2, asyncio-0.25.0, mock-3.14.0
+asyncio: mode=Mode.AUTO, asyncio_default_fixture_loop_scope=function
+collected 624 items
+
+tests\test_api.py .............                                          [  2%]
+tests\test_canonical_models.py ...................                       [  5%]
+tests\test_canonical_query.py .......................................... [ 11%]
+...................................                                      [ 17%]
+tests\test_canonical_sessions.py ........                                [ 18%]
+tests\test_concurrent_vector_writes.py ......                            [ 19%]
+tests\test_decline_citations.py ........................................ [ 26%]
+...............................................                          [ 33%]
+tests\test_document_delete.py ............                               [ 35%]
+tests\test_embed_context_split.py ...                                    [ 36%]
+tests\test_generation_retrieval.py ..................................... [ 41%]
+.......                                                                  [ 43%]
+tests\test_ingest_store.py .............................                 [ 47%]
+tests\test_ingest_v1.py ........................                         [ 51%]
+tests\test_ingestion.py ......                                           [ 52%]
+tests\test_laya_decision.py .....                                        [ 53%]
+tests\test_llm_stream.py ............................                    [ 57%]
+tests\test_ollama.py ........                                            [ 59%]
+tests\test_phase1_properties.py ..................                       [ 62%]
+tests\test_phase2.py ....................                                [ 65%]
+tests\test_schemas.py ....................                               [ 68%]
+tests\test_service_auth.py ............................................. [ 75%]
+.....                                                                    [ 76%]
+tests\test_service_auth_interop.py ssss                                  [ 77%]
+tests\test_source_fetch.py ............................................  [ 84%]
+tests\test_stream_drafts.py ....................                         [ 87%]
+tests\test_vector_store.py ......................                        [ 90%]
+tests\test_videos.py ...                                                 [ 91%]
+tests\test_workspace_isolation.py .............................          [ 95%]
+tests\test_youtube_ingest_v1.py .........................                [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\testclient.py:40
+  D:\Accion-Project\integration\.venv\Lib\site-packages\starlette\testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: <SCRATCH>\task6\pytest\full-junit.xml -
+============================ slowest 15 durations =============================
+10.54s call     tests/test_concurrent_vector_writes.py::test_serialized_client_survives_parallel_deletes_and_disk_matches_memory
+2.58s call     tests/test_concurrent_vector_writes.py::test_parallel_document_deletes_all_succeed_and_nothing_stays_searchable
+2.02s call     tests/test_concurrent_vector_writes.py::test_parallel_ingest_and_delete_in_two_workspaces
+0.55s call     tests/test_ingest_v1.py::test_failed_reingest_keeps_the_previous_generation_citable
+0.45s call     tests/test_youtube_ingest_v1.py::test_metadata_title_is_sanitised_and_has_a_fallback
+0.45s call     tests/test_ingest_store.py::test_recover_requeues_intact_jobs_and_interrupts_the_rest
+0.39s call     tests/test_ingest_v1.py::test_reingest_replaces_the_previous_generation
+0.38s call     tests/test_ingest_v1.py::test_restart_fails_interrupted_jobs_so_the_document_can_be_resubmitted
+0.37s call     tests/test_document_delete.py::test_reupload_after_delete_gets_a_new_generation_and_is_citable
+0.37s call     tests/test_youtube_ingest_v1.py::test_transcript_failures_fail_the_job_and_index_nothing[fetch_failed-502]
+0.37s call     tests/test_youtube_ingest_v1.py::test_resubmitting_the_same_video_replaces_chunks_without_duplicates
+0.36s call     tests/test_ingest_v1.py::test_same_document_id_in_two_workspaces_is_independent
+0.36s call     tests/test_youtube_ingest_v1.py::test_transcript_failures_fail_the_job_and_index_nothing[no_text-422]
+0.35s call     tests/test_ingest_store.py::test_recover_removes_only_its_own_leftovers
+0.35s call     tests/test_youtube_ingest_v1.py::test_transcript_failures_fail_the_job_and_index_nothing[internal-503]
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_service_auth_interop.py:46: INTEROP_TOKENS_FILE not set (provided by the P6 script)
+SKIPPED [1] tests\test_service_auth_interop.py:54: INTEROP_TOKENS_FILE not set (provided by the P6 script)
+SKIPPED [1] tests\test_service_auth_interop.py:61: INTEROP_TOKENS_FILE not set (provided by the P6 script)
+SKIPPED [1] tests\test_service_auth_interop.py:70: TEAM4C_JWKS_FILE not set (provided by the P6 script)
+================= 620 passed, 4 skipped, 1 warning in 47.67s ==================

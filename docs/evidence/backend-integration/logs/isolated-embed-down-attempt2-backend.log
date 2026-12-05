@@ -1,0 +1,8 @@
+INFO:     Started server process [14540]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8002 (Press CTRL+C to quit)
+INFO:     127.0.0.1:63603 - "GET /api/v1/foundation HTTP/1.1" 200 OK
+ingest job failed: embed_failed
+INFO:     127.0.0.1:63609 - "POST /v1/ingest HTTP/1.1" 502 Bad Gateway
+INFO:     127.0.0.1:63612 - "POST /api/v1/query HTTP/1.1" 200 OK

@@ -1,0 +1,44 @@
+{
+  "at": "2026-11-19T11:38:40.751Z",
+  "workspaces": {
+    "dup-seq": {
+      "records": 3,
+      "allHaveSha256": true,
+      "distinctHashes": 3,
+      "maxPerHash": 1,
+      "statuses": [
+        "ready",
+        "ready",
+        "ready"
+      ]
+    },
+    "dup-concurrent": {
+      "records": 1,
+      "allHaveSha256": true,
+      "distinctHashes": 1,
+      "maxPerHash": 1,
+      "statuses": [
+        "ready"
+      ]
+    },
+    "dup-other-ws": {
+      "records": 1,
+      "allHaveSha256": true,
+      "distinctHashes": 1,
+      "maxPerHash": 1,
+      "statuses": [
+        "ready"
+      ]
+    },
+    "dup-failed": {
+      "records": 1,
+      "allHaveSha256": true,
+      "distinctHashes": 1,
+      "maxPerHash": 1,
+      "statuses": [
+        "failed"
+      ]
+    }
+  },
+  "sameContentInBothWorkspaces": true
+}

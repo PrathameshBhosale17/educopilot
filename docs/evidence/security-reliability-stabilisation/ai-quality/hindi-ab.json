@@ -1,0 +1,38 @@
+{
+ "कॉपी कंस्ट्रक्टर क्या है? | current": {
+  "answer": "कॉपी कंस्ट्रक्टर एक ऑब्जेक्ट को कॉपी करके दूसरे ऑब्जेक्ट में डाल देने का काम करता है [1] [2]",
+  "citations": 2,
+  "devanagari": true,
+  "longest_verbatim_share": 0.62
+ },
+ "कॉपी कंस्ट्रक्टर क्या है? | paraphrase": {
+  "answer": "A copy constructor is a constructor that creates a copy of an object. [1] [2] [3]",
+  "citations": 3,
+  "devanagari": false,
+  "longest_verbatim_share": 0.01
+ },
+ "कॉपी कंस्ट्रक्टर क्या है? | paraphrase+same-language": {
+  "answer": "कॉपी कंस्ट्रक्टर एक प्रकार का कंस्ट्रक्टर है जिसका उपयोग एक ऑब्जेक्ट को कॉपी करके दूसरे ऑब्जेक्ट में डालने के लिए किया जाता है। [1]",
+  "citations": 1,
+  "devanagari": true,
+  "longest_verbatim_share": 0.38
+ },
+ "कॉपी कंस्ट्रक्टर का उपयोग क्यों किया जाता है? | current": {
+  "answer": "कॉपी कंस्टラク्टर का उपयोग किया जाता है क्योंकि एक ऑब्जेक्ट को कॉपी करके दूसरे ऑब्जेक्ट में डाल देना होता है [1]",
+  "citations": 1,
+  "devanagari": true,
+  "longest_verbatim_share": 0.53
+ },
+ "कॉपी कंस्ट्रक्टर का उपयोग क्यों किया जाता है? | paraphrase": {
+  "answer": "कॉपी कंस्ट्रक्टर का उपयोग किया जाता है क्योंकि यह एक ऑब्जेक्ट को कॉपी करके दूसरे ऑब्जेक्ट में डाल देने की सुविधा प्रदान करता है, जैसा कि सूत्र C3 में उल्लेख किया गया है। [1]",
+  "citations": 1,
+  "devanagari": true,
+  "longest_verbatim_share": 0.31
+ },
+ "कॉपी कंस्ट्रक्टर का उपयोग क्यों किया जाता है? | paraphrase+same-language": {
+  "answer": "कॉपी कंस्ट्रक्टर का उपयोग किया जाता है क्योंकि यह एक ऑब्जेक्ट को कॉपी करके दूसरे ऑब्जेक्ट में डाल देने की सुविधा प्रदान करता है, जैसा कि सूत्र C3 में उल्लेख किया गया है। [1]",
+  "citations": 1,
+  "devanagari": true,
+  "longest_verbatim_share": 0.31
+ }
+}

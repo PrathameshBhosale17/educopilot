@@ -1,0 +1,27 @@
+==========================================================================================
+LIVE-1 (succeeded live) | 'what is os?' | hist=0 | cfg=DOC
+  followup=True rq='what is os?'
+  bm25_hits=0 sem_top_cos=[0.2117, 0.2022, 0.1499, 0.1109, 0.0993]
+  selected=[(255.68, 'f19599:g1:32'), (314.8, 'f19599:g1:38'), (319.759, 'f19599:g1:39'), (1646.32, '19599:g1:201'), (1102.559, '19599:g1:132')]
+  context=28 included=8 omitted=20 times=[255.68, 314.8, 319.759, 1646.32, 1102.559, 268.08, 276.639, 250.72]
+  model_raw: { "answer": "ऑपरेटिंग सिस्टम (Operating System) एक प्लेटफार्म प्रोवाइड करता है जिसके ऊपर हर एप्लीकेशन प्रोग्राम्स के लिए एक्सेस हो सकता है।", "citations": ["C1", "C6", "C7"] }
+  checks={'declines': False, 'echoes_question': False, 'support': 0.9166666666666666, 'MIN_SUPPORT': 0.25}
+  FINAL grounded=True n_cites=3 answer='ऑपरेटिंग सिस्टम (Operating System) एक प्लेटफार्म प्रोवाइड करता है जिसके ऊपर हर एप्लीकेशन प्रोग्राम्स के लिए एक्सेस हो सकता है। [1] [2] [3]'
+==========================================================================================
+LIVE-2 (fallback live) | 'types of os?' | hist=1 | cfg=DOC
+  followup=False rq='types of os?'
+  bm25_hits=0 sem_top_cos=[0.1513, 0.1453, 0.0988, 0.0832, 0.0773]
+  selected=[(314.8, 'f19599:g1:38'), (255.68, 'f19599:g1:32'), (319.759, 'f19599:g1:39'), (1646.32, '19599:g1:201'), (1435.36, '19599:g1:174')]
+  context=28 included=8 omitted=20 times=[314.8, 255.68, 319.759, 1646.32, 1435.36, 343.12, 296.72, 307.84]
+  model_raw: {"answer": "Operating Systems (OS) can be broadly classified into several types, including:\n\n1. **Single-user operating systems**: Designed for individual use, these OS are typically used for personal computers and laptops.\n\n2. **Multi-user operating systems**: Designed for multiple users, these OS are typically used for ser
+  checks={'declines': False, 'echoes_question': False, 'support': 0.11764705882352941, 'MIN_SUPPORT': 0.25}
+  FINAL grounded=False n_cites=0 answer='The available documents do not provide enough context to answer this question.'
+==========================================================================================
+LIVE-3 (fallback live) | 'Explain the functions of an operating system' | hist=2 | cfg=DOC
+  followup=False rq='Explain the functions of an operating system'
+  bm25_hits=0 sem_top_cos=[0.1611, 0.1141, 0.1079, 0.102, 0.1003]
+  selected=[(314.8, 'f19599:g1:38'), (319.759, 'f19599:g1:39'), (255.68, 'f19599:g1:32'), (1646.32, '19599:g1:201'), (1435.36, '19599:g1:174')]
+  context=28 included=8 omitted=20 times=[314.8, 319.759, 255.68, 1646.32, 1435.36, 343.12, 296.72, 307.84]
+  model_raw: {"answer": "An operating system (OS) is a software that manages computer hardware resources and provides common services to computer programs. It acts as an intermediary between the user and the computer hardware, allowing users to interact with the computer without having to understand the underlying hardware details. The main 
+  checks={'declines': False, 'echoes_question': False, 'support': 0.20833333333333334, 'MIN_SUPPORT': 0.25}
+  FINAL grounded=False n_cites=0 answer='The available documents do not provide enough context to answer this question.'

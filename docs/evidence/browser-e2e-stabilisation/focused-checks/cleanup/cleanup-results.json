@@ -1,0 +1,87 @@
+[
+  {
+    "email": "e2e-t7-1795074690052-4a9h@example.test",
+    "workspacesBefore": 2,
+    "deleted": [
+      {
+        "name": "T7 Brasko 1795074690052-4a9h",
+        "status": 200
+      },
+      {
+        "name": "T7 Velmora 1795074690052-4a9h",
+        "status": 200
+      }
+    ],
+    "workspacesAfter": 0
+  },
+  {
+    "email": "e2e-t7-1795076570722-pssf@example.test",
+    "workspacesBefore": 1,
+    "deleted": [
+      {
+        "name": "T7 Velmora 1795076570722-pssf",
+        "status": 200
+      }
+    ],
+    "workspacesAfter": 0
+  },
+  {
+    "email": "e2e-t7-1795077077940-n73y@example.test",
+    "workspacesBefore": 1,
+    "deleted": [
+      {
+        "name": "T7 Velmora 1795077077940-n73y",
+        "status": 200
+      }
+    ],
+    "workspacesAfter": 0
+  },
+  {
+    "email": "e2e-t7-1795077495764-v62y@example.test",
+    "workspacesBefore": 1,
+    "deleted": [
+      {
+        "name": "T7 Velmora 1795077495764-v62y",
+        "status": 200
+      }
+    ],
+    "workspacesAfter": 0
+  },
+  {
+    "email": "e2e-t7-1795073715294-1am0@example.test",
+    "workspacesBefore": 1,
+    "deleted": [
+      {
+        "name": "T7 Velmora 1795073715294-1am0",
+        "status": 200
+      }
+    ],
+    "workspacesAfter": 0
+  },
+  {
+    "email": "e2e-t7-1795073887745-bnkp@example.test",
+    "workspacesBefore": 2,
+    "deleted": [
+      {
+        "name": "T7 Brasko 1795073887745-bnkp",
+        "status": 200
+      },
+      {
+        "name": "T7 Velmora 1795073887745-bnkp",
+        "status": 200
+      }
+    ],
+    "workspacesAfter": 0
+  },
+  {
+    "email": "e2e-t7-1795074405017-hs09@example.test",
+    "workspacesBefore": 1,
+    "deleted": [
+      {
+        "name": "T7 Velmora 1795074405017-hs09",
+        "status": 200
+      }
+    ],
+    "workspacesAfter": 0
+  }
+]

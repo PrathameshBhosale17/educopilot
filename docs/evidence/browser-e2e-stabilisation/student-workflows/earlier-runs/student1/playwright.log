@@ -1,0 +1,56 @@
+
+Running 9 tests using 1 worker
+
+Passed        A1 Protected page redirects to /login when logged out
+Failed        A2 Required-field validation shown without submitting
+Failed        A3 Email format, password length and confirmation mismatch validated
+Passed        A4 Valid sign-up creates the account and reaches the dashboard
+Passed        B1 New user sees an empty-dashboard state
+Passed        A5 Session persists across reload
+Passed        A6 Logout ends the session (dashboard redirects to login)
+Passed        A7 Invalid credentials show a friendly error and stay logged out
+Passed        A8 Duplicate email is rejected with a clear message
+Passed        A9 Login rate limit shows a friendly message
+Passed        A10 Valid login after failed attempts on a different email still works
+  ✓  1 [chromium] › <SCRATCH>\task7\e2e\student.spec.ts:122:5 › A. Authentication (19.2s)
+  ✘  2 [chromium] › <SCRATCH>\task7\e2e\student.spec.ts:191:5 › B. Workspaces (657ms)
+  -  3 [chromium] › <SCRATCH>\task7\e2e\student.spec.ts:219:5 › C. PDF ingestion
+  -  4 [chromium] › <SCRATCH>\task7\e2e\student.spec.ts:315:5 › D. YouTube ingestion
+  -  5 [chromium] › <SCRATCH>\task7\e2e\student.spec.ts:358:5 › E/F/G. Chat, citations and streaming
+  -  6 [chromium] › <SCRATCH>\task7\e2e\student.spec.ts:472:5 › H. Conversation history
+  -  7 [chromium] › <SCRATCH>\task7\e2e\student.spec.ts:509:5 › I. Deletion
+  -  8 [chromium] › <SCRATCH>\task7\e2e\student.spec.ts:535:5 › U. UI, responsive and accessibility basics
+  -  9 [chromium] › <SCRATCH>\task7\e2e\student.spec.ts:595:5 › A11. Sign-up rate limit (last: blocks further sign-ups for this email)
+
+
+  1) [chromium] › <SCRATCH>\task7\e2e\student.spec.ts:191:5 › B. Workspaces 
+
+    Error: locator.waitFor: Error: strict mode violation: getByText('T7 Velmora 1795073715294-1am0', { exact: true }) resolved to 2 elements:
+        1) <div title="T7 Velmora 1795073715294-1am0" class="font-semibold leading-none tracking-tight truncate pt-1">T7 Velmora 1795073715294-1am0</div> aka getByTitle('T7 Velmora 1795073715294-1am0')
+        2) <p class="mt-0.5 text-muted-foreground">T7 Velmora 1795073715294-1am0</p> aka getByRole('status').getByText('T7 Velmora 1795073715294-1am0')
+
+    Call log:
+      - waiting for getByText('T7 Velmora 1795073715294-1am0', { exact: true }) to be visible
+
+
+      195 |     await page.getByLabel("Workspace name").fill(name);
+      196 |     await page.getByRole("dialog").getByRole("button", { name: "Create Workspace" }).click();
+    > 197 |     await page.getByText(name, { exact: true }).waitFor();
+          |                                                 ^
+      198 |   }
+      199 |   rec("B2", "Workspace", "Two workspaces created and listed", (await page.getByText(WS1, { exact: true }).count()) === 1 && (await page.getByText(WS2, { exact: true }).count()) === 1);
+      200 |   await openWorkspace(WS1);
+        at <SCRATCH>\task7\e2e\student.spec.ts:197:49
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    <SCRATCH>\task7\run\pw-output\student-B-Workspaces-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: <SCRATCH>\task7\run\pw-output\student-B-Workspaces-chromium\error-context.md
+
+    Error Context: <SCRATCH>\task7\run\pw-output\student-B-Workspaces-chromium\error-context.md
+
+  1 failed
+    [chromium] › <SCRATCH>\task7\e2e\student.spec.ts:191:5 › B. Workspaces 
+  7 did not run
+  1 passed (20.8s)

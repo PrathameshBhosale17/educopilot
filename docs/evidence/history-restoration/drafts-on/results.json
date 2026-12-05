@@ -1,0 +1,167 @@
+{
+  "results": {
+    "historyDelayMs": 2000,
+    "initialLoad": {
+      "conversationId": "6afdf0036924bf7dd493f01f",
+      "samplesDuringRestore": 11,
+      "allInputSamplesDisabled": true,
+      "allSendSamplesDisabled": true,
+      "loadingIndicatorSeen": true,
+      "forcedSendAttempted": true,
+      "chatPostsBeforeRestore": 0,
+      "msFromHistoryResponseToEnabled": 6
+    },
+    "sendMsAfterEnabled": 119,
+    "draftAreaObserved": true,
+    "afterAnswer": {
+      "userMessageVisible": true,
+      "assistantAnswerChars": 152
+    },
+    "returnViaSidebar": {
+      "conversationId": "6afdf0036924bf7dd493f01f",
+      "sameConversation": true,
+      "msBetweenLeavingAndRestored": 4588,
+      "allInputSamplesDisabled": true,
+      "bothMessagesShown": true
+    },
+    "afterReload": {
+      "landingConversationId": "6afdf00d6924bf7dd493f023",
+      "landingIsQuestionConversation": false,
+      "reopenedConversationId": "6afdf0036924bf7dd493f01f",
+      "allInputSamplesDisabledDuringReopen": true,
+      "assistantAnswerVisible": true,
+      "sameConversation": true,
+      "userMessageVisible": true,
+      "savedRoles": [
+        "user",
+        "assistant"
+      ],
+      "savedUserMessageMatches": true
+    },
+    "chatPosts": 1
+  },
+  "timeline": [
+    {
+      "at": 4225,
+      "event": "PDF ready"
+    },
+    {
+      "at": 5117,
+      "event": "initial load: history request",
+      "detail": {
+        "conversationId": "6afdf0036924bf7dd493f01f"
+      }
+    },
+    {
+      "at": 5377,
+      "event": "initial load: forced send attempt during restoration"
+    },
+    {
+      "at": 7349,
+      "event": "initial load: history response",
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "at": 7355,
+      "event": "initial load: input enabled",
+      "detail": {
+        "msAfterResponse": 6
+      }
+    },
+    {
+      "at": 7470,
+      "event": "POST /api/chat"
+    },
+    {
+      "at": 7474,
+      "event": "sent",
+      "detail": {
+        "msAfterEnabled": 119
+      }
+    },
+    {
+      "at": 12911,
+      "event": "answer complete",
+      "detail": {
+        "chars": 152
+      }
+    },
+    {
+      "at": 15388,
+      "event": "return via sidebar: history request",
+      "detail": {
+        "conversationId": "6afdf0036924bf7dd493f01f"
+      }
+    },
+    {
+      "at": 15608,
+      "event": "return via sidebar: forced send attempt during restoration"
+    },
+    {
+      "at": 17540,
+      "event": "return via sidebar: history response",
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "at": 17545,
+      "event": "return via sidebar: input enabled",
+      "detail": {
+        "msAfterResponse": 5
+      }
+    },
+    {
+      "at": 18318,
+      "event": "reload (landing conversation): history request",
+      "detail": {
+        "conversationId": "6afdf00d6924bf7dd493f023"
+      }
+    },
+    {
+      "at": 18594,
+      "event": "reload (landing conversation): forced send attempt during restoration"
+    },
+    {
+      "at": 20563,
+      "event": "reload (landing conversation): history response",
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "at": 20569,
+      "event": "reload (landing conversation): input enabled",
+      "detail": {
+        "msAfterResponse": 6
+      }
+    },
+    {
+      "at": 20607,
+      "event": "after reload, reopened via sidebar: history request",
+      "detail": {
+        "conversationId": "6afdf0036924bf7dd493f01f"
+      }
+    },
+    {
+      "at": 20833,
+      "event": "after reload, reopened via sidebar: forced send attempt during restoration"
+    },
+    {
+      "at": 22766,
+      "event": "after reload, reopened via sidebar: history response",
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "at": 22771,
+      "event": "after reload, reopened via sidebar: input enabled",
+      "detail": {
+        "msAfterResponse": 5
+      }
+    }
+  ]
+}

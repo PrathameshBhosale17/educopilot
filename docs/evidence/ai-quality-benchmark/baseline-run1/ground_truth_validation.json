@@ -1,0 +1,632 @@
+[
+ {
+  "case": "A01",
+  "src": "halvren",
+  "page": 1,
+  "ok": true,
+  "missing_in_source": [],
+  "survives_production_extraction": true,
+  "lost_in_extraction": []
+ },
+ {
+  "case": "A02",
+  "src": "halvren",
+  "page": 3,
+  "ok": true,
+  "missing_in_source": [],
+  "survives_production_extraction": true,
+  "lost_in_extraction": []
+ },
+ {
+  "case": "A03",
+  "src": "halvren",
+  "page": 3,
+  "ok": true,
+  "missing_in_source": [],
+  "survives_production_extraction": true,
+  "lost_in_extraction": []
+ },
+ {
+  "case": "A04",
+  "src": "halvren",
+  "page": 2,
+  "ok": true,
+  "missing_in_source": [],
+  "survives_production_extraction": true,
+  "lost_in_extraction": []
+ },
+ {
+  "case": "A05",
+  "src": "halvren",
+  "page": 2,
+  "ok": true,
+  "missing_in_source": [],
+  "survives_production_extraction": true,
+  "lost_in_extraction": []
+ },
+ {
+  "case": "A06",
+  "src": "halvren",
+  "page": 1,
+  "ok": true,
+  "missing_in_source": [],
+  "survives_production_extraction": true,
+  "lost_in_extraction": []
+ },
+ {
+  "case": "A06",
+  "src": "halvren",
+  "page": 3,
+  "ok": true,
+  "missing_in_source": [],
+  "survives_production_extraction": true,
+  "lost_in_extraction": []
+ },
+ {
+  "case": "A07",
+  "src": "halvren",
+  "page": 1,
+  "ok": true,
+  "missing_in_source": [],
+  "survives_production_extraction": true,
+  "lost_in_extraction": []
+ },
+ {
+  "case": "A07",
+  "src": "halvren",
+  "page": 3,
+  "ok": true,
+  "missing_in_source": [],
+  "survives_production_extraction": true,
+  "lost_in_extraction": []
+ },
+ {
+  "case": "A10",
+  "src": "halvren",
+  "page": 3,
+  "ok": true,
+  "missing_in_source": [],
+  "survives_production_extraction": true,
+  "lost_in_extraction": []
+ },
+ {
+  "case": "A11",
+  "src": "halvren",
+  "page": 1,
+  "ok": true,
+  "missing_in_source": [],
+  "survives_production_extraction": true,
+  "lost_in_extraction": []
+ },
+ {
+  "case": "A11",
+  "src": "halvren",
+  "page": 2,
+  "ok": true,
+  "missing_in_source": [],
+  "survives_production_extraction": true,
+  "lost_in_extraction": []
+ },
+ {
+  "case": "A12",
+  "src": "halvren",
+  "page": 3,
+  "ok": true,
+  "missing_in_source": [],
+  "survives_production_extraction": true,
+  "lost_in_extraction": []
+ },
+ {
+  "case": "B01",
+  "src": "yt_en_deadlock",
+  "t": [
+   245,
+   400
+  ],
+  "ok": true,
+  "missing_in_source": [],
+  "caption_excerpt": "not be able to change their state indefinitely because the resources requested are being held by another waiting process. Now such a situation is called deadlock. Now there are four conditions, necess"
+ },
+ {
+  "case": "B02",
+  "src": "yt_en_deadlock",
+  "t": [
+   425,
+   490
+  ],
+  "ok": true,
+  "missing_in_source": [],
+  "caption_excerpt": "satisfied for the deadlock to occur. Next, how you can identify that system is in a deadlock state or not? So you can use a resource allocation graph which will help us to identify whether the system "
+ },
+ {
+  "case": "B03",
+  "src": "yt_en_deadlock",
+  "t": [
+   0,
+   60
+  ],
+  "ok": true,
+  "missing_in_source": [],
+  "caption_excerpt": "Hello everyone. The topic for today is deadlock in operating system. So before getting into the definition of what is a deadlock, I explain you the concept with the help of an example. Let us suppose "
+ },
+ {
+  "case": "B03",
+  "src": "yt_en_deadlock",
+  "t": [
+   178,
+   262
+  ],
+  "ok": true,
+  "missing_in_source": [],
+  "caption_excerpt": "is a deadlock state. Now just remember this diagram and we'll go back to the definition part. Now what is the definition of deadlock from this scenario? So deadlock is a situation which occurs when a "
+ },
+ {
+  "case": "B05",
+  "src": "yt_en_vaccine",
+  "t": [
+   0,
+   40
+  ],
+  "ok": true,
+  "missing_in_source": [],
+  "caption_excerpt": "In 1796, the scientist Edward Jenner injected material from a cowpox virus\ninto an eight-year-old boy with a hunch that this would provide\nthe protection needed to save people from deadly outbreaks\nof"
+ },
+ {
+  "case": "B06",
+  "src": "yt_en_vaccine",
+  "t": [
+   140,
+   200
+  ],
+  "ok": true,
+  "missing_in_source": [],
+  "caption_excerpt": "These are made of the pathogen itself\nbut a much weaker and tamer version. Next, we have inactive vaccines,\nin which the pathogens have been killed. The weakening and inactivation\nin both types of vac"
+ },
+ {
+  "case": "B07",
+  "src": "yt_en_vaccine",
+  "t": [
+   125,
+   245
+  ],
+  "ok": true,
+  "missing_in_source": [],
+  "caption_excerpt": "scientists use vaccines to trigger\nthe body's adaptive immune system, without exposing humans\nto the full strength disease. This has resulted in many vaccines,\nwhich each work uniquely, separated into"
+ },
+ {
+  "case": "B08",
+  "src": "yt_xlat_deadlock",
+  "t": [
+   190,
+   270
+  ],
+  "ok": true,
+  "missing_in_source": [],
+  "caption_excerpt": ", it only requests as many as it needs to perform its task. But the number of resources a process requests should never exceed. The total number of resources available in the system. Suppose a process"
+ },
+ {
+  "case": "B09",
+  "src": "yt_xlat_deadlock",
+  "t": [
+   255,
+   310
+  ],
+  "ok": true,
+  "missing_in_source": [],
+  "caption_excerpt": "whatever it needs to print. And the third type, Release, when it has completed the use of its resource properly. Its task is complete, the printing is finished, so it will release this resource so tha"
+ },
+ {
+  "case": "C07",
+  "src": "brightwater",
+  "page": 1,
+  "ok": true,
+  "missing_in_source": [],
+  "survives_production_extraction": true,
+  "lost_in_extraction": []
+ },
+ {
+  "case": "C11",
+  "src": "tarangpur",
+  "page": 2,
+  "ok": true,
+  "missing_in_source": [],
+  "survives_production_extraction": false,
+  "lost_in_extraction": [
+   "ग्रिड",
+   "बिल"
+  ]
+ },
+ {
+  "case": "C12",
+  "src": "yt_hi_oop",
+  "t": [
+   800,
+   1060
+  ],
+  "ok": true,
+  "missing_in_source": [],
+  "caption_excerpt": "काम होता है आपके ऑब्जेक्ट्स को कंस्ट्रक्ट करना उनको बनाना अब जावा के अंदर कंस्ट्रक्टर्स तीन टाइप के होते हैं नहीं अपडेट्स को तीन तरीके से हम बना सकते हैं पहले टाइप के कंस्ट्रक्टर्स होते हैं नॉन पैरामी"
+ },
+ {
+  "case": "D01",
+  "src": "tarangpur",
+  "page": 1,
+  "ok": true,
+  "missing_in_source": [],
+  "survives_production_extraction": false,
+  "lost_in_extraction": [
+   "विमला ठाकरान"
+  ]
+ },
+ {
+  "case": "D02",
+  "src": "tarangpur",
+  "page": 1,
+  "ok": true,
+  "missing_in_source": [],
+  "survives_production_extraction": true,
+  "lost_in_extraction": []
+ },
+ {
+  "case": "D03",
+  "src": "tarangpur",
+  "page": 2,
+  "ok": true,
+  "missing_in_source": [],
+  "survives_production_extraction": false,
+  "lost_in_extraction": [
+   "नेट मीटरिंग",
+   "ग्रिड",
+   "बिल"
+  ]
+ },
+ {
+  "case": "D04",
+  "src": "tarangpur",
+  "page": 2,
+  "ok": true,
+  "missing_in_source": [],
+  "survives_production_extraction": true,
+  "lost_in_extraction": []
+ },
+ {
+  "case": "D04",
+  "src": "tarangpur",
+  "page": 1,
+  "ok": true,
+  "missing_in_source": [],
+  "survives_production_extraction": false,
+  "lost_in_extraction": [
+   "मार्च"
+  ]
+ },
+ {
+  "case": "D06",
+  "src": "yt_hi_oop",
+  "t": [
+   800,
+   820
+  ],
+  "ok": true,
+  "missing_in_source": [],
+  "caption_excerpt": "काम होता है आपके ऑब्जेक्ट्स को कंस्ट्रक्ट करना उनको बनाना अब जावा के अंदर कंस्ट्रक्टर्स तीन टाइप के होते हैं नहीं अपडेट्स को तीन तरीके से हम बना सकते हैं पहले टाइप के कंस्ट्रक्टर्स होते हैं नॉन पैरामी"
+ },
+ {
+  "case": "D06",
+  "src": "yt_hi_oop",
+  "t": [
+   800,
+   1060
+  ],
+  "ok": true,
+  "missing_in_source": [],
+  "caption_excerpt": "काम होता है आपके ऑब्जेक्ट्स को कंस्ट्रक्ट करना उनको बनाना अब जावा के अंदर कंस्ट्रक्टर्स तीन टाइप के होते हैं नहीं अपडेट्स को तीन तरीके से हम बना सकते हैं पहले टाइप के कंस्ट्रक्टर्स होते हैं नॉन पैरामी"
+ },
+ {
+  "case": "D07",
+  "src": "yt_hi_oop",
+  "t": [
+   805,
+   880
+  ],
+  "ok": true,
+  "missing_in_source": [],
+  "caption_excerpt": "अंदर कंस्ट्रक्टर्स तीन टाइप के होते हैं नहीं अपडेट्स को तीन तरीके से हम बना सकते हैं पहले टाइप के कंस्ट्रक्टर्स होते हैं नॉन पैरामीटराइज्ड कंस्ट्रक्ट्स वह कंस्ट्रक्टर्स वह फंक्शंस इन के अंदर पैरामीटर्"
+ },
+ {
+  "case": "D08",
+  "src": "yt_hi_oop",
+  "t": [
+   1040,
+   1100
+  ],
+  "ok": true,
+  "missing_in_source": [],
+  "caption_excerpt": "में साइन कर लिया एंड फाइनली हमारे पास इन्फॉर्मेशन प्रिंट होंगे फंक्शन से अब तीसरी टिप और कंस्ट्रक्टर्स होते हैं कॉपी कंस्ट्रक्टर सी प्लस प्लस है कौन से पाया है सी प्लस के अंदर कॉपी कंस्ट्रक्टर्स होते "
+ },
+ {
+  "case": "D09",
+  "src": "yt_hi_oop",
+  "t": [
+   1225,
+   1280
+  ],
+  "ok": true,
+  "missing_in_source": [],
+  "caption_excerpt": "प्रोग्राम्स बहुत स्मार्ट है 80 Plus के अंदर तो जैसे हम कंस्ट्रक्टर लिखते हैं वैसे हमें और फंक्शन लिख सकते हैं जिसका एक्टर नाम से लेकिन जावा के अंदर यह कहानी सुन ऑटोमेटिक होता है यह में डिस्ट्रिक्ट अभी"
+ },
+ {
+  "case": "D10",
+  "src": "yt_hi_oop",
+  "t": [
+   1265,
+   1305
+  ],
+  "ok": true,
+  "missing_in_source": [],
+  "caption_excerpt": "ज्यादा में डिस्ट्रिक्ट नहीं लिखते क्योंकि जावा के अंदर होता है गार्बेज कलेक्टर अब इस कांटेस्ट कम डिस्कस करने वाले हैं उसका नाम है पॉलीमोरफ़िज्म पॉलीमोरफ़िज्म दो शब्दों से मिलकर बना लें पॉली और पिंपल ई"
+ },
+ {
+  "case": "D12",
+  "src": "halvren",
+  "page": 1,
+  "ok": true,
+  "missing_in_source": [],
+  "survives_production_extraction": true,
+  "lost_in_extraction": []
+ },
+ {
+  "case": "E01",
+  "src": "brightwater",
+  "page": 1,
+  "ok": true,
+  "missing_in_source": [],
+  "survives_production_extraction": true,
+  "lost_in_extraction": []
+ },
+ {
+  "case": "E02",
+  "src": "brightwater",
+  "page": 1,
+  "ok": true,
+  "missing_in_source": [],
+  "survives_production_extraction": true,
+  "lost_in_extraction": []
+ },
+ {
+  "case": "E02",
+  "src": "halvren",
+  "page": 3,
+  "ok": true,
+  "missing_in_source": [],
+  "survives_production_extraction": true,
+  "lost_in_extraction": []
+ },
+ {
+  "case": "E03",
+  "src": "halvren",
+  "page": 2,
+  "ok": true,
+  "missing_in_source": [],
+  "survives_production_extraction": true,
+  "lost_in_extraction": []
+ },
+ {
+  "case": "E03",
+  "src": "korrin",
+  "page": 1,
+  "ok": true,
+  "missing_in_source": [],
+  "survives_production_extraction": true,
+  "lost_in_extraction": []
+ },
+ {
+  "case": "E04",
+  "src": "korrin",
+  "page": 1,
+  "ok": true,
+  "missing_in_source": [],
+  "survives_production_extraction": true,
+  "lost_in_extraction": []
+ },
+ {
+  "case": "E04",
+  "src": "halvren",
+  "page": 2,
+  "ok": true,
+  "missing_in_source": [],
+  "survives_production_extraction": true,
+  "lost_in_extraction": []
+ },
+ {
+  "case": "E06",
+  "src": "korrin",
+  "page": 1,
+  "ok": true,
+  "missing_in_source": [],
+  "survives_production_extraction": true,
+  "lost_in_extraction": []
+ },
+ {
+  "case": "E06",
+  "src": "halvren",
+  "page": 2,
+  "ok": true,
+  "missing_in_source": [],
+  "survives_production_extraction": true,
+  "lost_in_extraction": []
+ },
+ {
+  "case": "E07",
+  "src": "halvren",
+  "page": 1,
+  "ok": true,
+  "missing_in_source": [],
+  "survives_production_extraction": true,
+  "lost_in_extraction": []
+ },
+ {
+  "case": "E07",
+  "src": "tarangpur",
+  "page": 1,
+  "ok": true,
+  "missing_in_source": [],
+  "survives_production_extraction": true,
+  "lost_in_extraction": []
+ },
+ {
+  "case": "E08",
+  "src": "yt_en_deadlock",
+  "t": [
+   260,
+   310
+  ],
+  "ok": true,
+  "missing_in_source": [],
+  "caption_excerpt": "conditions which should be satisfied at all times for the deadlock to occur. The four conditions are mutual exclusion, hold and wait, no preemption and circular wait. Now what do you mean by mutual ex"
+ },
+ {
+  "case": "E08",
+  "src": "yt_en_vaccine",
+  "t": [
+   0,
+   40
+  ],
+  "ok": true,
+  "missing_in_source": [],
+  "caption_excerpt": "In 1796, the scientist Edward Jenner injected material from a cowpox virus\ninto an eight-year-old boy with a hunch that this would provide\nthe protection needed to save people from deadly outbreaks\nof"
+ },
+ {
+  "case": "M01",
+  "src": "velgaon",
+  "page": 1,
+  "ok": true,
+  "missing_in_source": [],
+  "survives_production_extraction": false,
+  "lost_in_extraction": [
+   "सरिता देशमुख"
+  ]
+ },
+ {
+  "case": "M02",
+  "src": "velgaon",
+  "page": 2,
+  "ok": true,
+  "missing_in_source": [],
+  "survives_production_extraction": false,
+  "lost_in_extraction": [
+   "फुलापासून"
+  ]
+ },
+ {
+  "case": "M03",
+  "src": "velgaon",
+  "page": 2,
+  "ok": true,
+  "missing_in_source": [],
+  "survives_production_extraction": false,
+  "lost_in_extraction": [
+   "फेब्रुवारी"
+  ]
+ },
+ {
+  "case": "M05",
+  "src": "yt_mr_photo",
+  "t": [
+   30,
+   85
+  ],
+  "ok": true,
+  "missing_in_source": [],
+  "caption_excerpt": "होते या सगळ्या गोष्टीचे उत्तर या फोटोसिंथेसिस प्रक्रियेमध्ये आहे कसं तर ते बघूया बघा मित्रांनो ज्या वनस्पती असतात त्या वनस्पतीला अन्न तयार करण्याची गरज असते तर ते अन्न कसं तयार करतात बघा आता सूर्यापास"
+ },
+ {
+  "case": "M06",
+  "src": "yt_mr_photo",
+  "t": [
+   70,
+   106
+  ],
+  "ok": true,
+  "missing_in_source": [],
+  "caption_excerpt": "त्याच्या मदतीने म्हणजे कार्बन डायऑक्साईड आणि पाणी यांच्या मदतीने सूर्यप्रकाशाच्या आणि क्लोरोफिलच्या उपस्थितीमध्ये फोटोसिंथेसिस ची प्रक्रिया पार पडते आणि प्रक्रिया पार पडल्यानंतर वनस्पती काय निर्मित कर"
+ },
+ {
+  "case": "M08",
+  "src": "nilpur",
+  "page": 1,
+  "ok": true,
+  "missing_in_source": [],
+  "survives_production_extraction": false,
+  "lost_in_extraction": [
+   "অমলেন্দু সরকার"
+  ]
+ },
+ {
+  "case": "M09",
+  "src": "nilpur",
+  "page": 1,
+  "ok": true,
+  "missing_in_source": [],
+  "survives_production_extraction": false,
+  "lost_in_extraction": [
+   "৮৫টি পুকুর"
+  ]
+ },
+ {
+  "case": "M11",
+  "src": "nilpur",
+  "page": 1,
+  "ok": true,
+  "missing_in_source": [],
+  "survives_production_extraction": false,
+  "lost_in_extraction": [
+   "মৃগেল"
+  ]
+ },
+ {
+  "case": "M12",
+  "src": "semmalai",
+  "page": 1,
+  "ok": true,
+  "missing_in_source": [],
+  "survives_production_extraction": true,
+  "lost_in_extraction": []
+ },
+ {
+  "case": "M13",
+  "src": "semmalai",
+  "page": 1,
+  "ok": true,
+  "missing_in_source": [],
+  "survives_production_extraction": true,
+  "lost_in_extraction": []
+ },
+ {
+  "case": "M16",
+  "src": "lunaria",
+  "page": 1,
+  "ok": true,
+  "missing_in_source": [],
+  "survives_production_extraction": true,
+  "lost_in_extraction": []
+ },
+ {
+  "case": "M17",
+  "src": "lunaria",
+  "page": 1,
+  "ok": true,
+  "missing_in_source": [],
+  "survives_production_extraction": true,
+  "lost_in_extraction": []
+ },
+ {
+  "case": "M19",
+  "src": "lunaria",
+  "page": 1,
+  "ok": true,
+  "missing_in_source": [],
+  "survives_production_extraction": true,
+  "lost_in_extraction": []
+ }
+]

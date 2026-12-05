@@ -1,0 +1,5 @@
+# Verification evidence is checksummed (see evidence/*/SHA256SUMS.txt).
+# Store and check out these files byte-for-byte on every OS, so the
+# published checksums stay valid regardless of core.autocrlf.
+evidence/** -text
+Team4C_*.md -text

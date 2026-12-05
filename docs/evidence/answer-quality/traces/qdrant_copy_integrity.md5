@@ -1,0 +1,7 @@
+# MD5 of the live backend vector store (data/qdrant, .lock excluded) and of the scratchpad copy used for the reproduction
+## original (integration/data/qdrant)
+cd14eaa67e0b2e3689b7c2d349b87435 *./collection/tenant_c58c1cea65fd_384/storage.sqlite
+621d7200d9fdc0da0a7c1bb82882f562 *./meta.json
+## copy
+cd14eaa67e0b2e3689b7c2d349b87435 *./collection/tenant_c58c1cea65fd_384/storage.sqlite
+621d7200d9fdc0da0a7c1bb82882f562 *./meta.json

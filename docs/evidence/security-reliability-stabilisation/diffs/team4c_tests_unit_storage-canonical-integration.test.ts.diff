@@ -1,0 +1,13 @@
+--- a/team4c/tests/unit/storage-canonical-integration.test.ts (before Task 8)
++++ b/team4c/tests/unit/storage-canonical-integration.test.ts
+@@ -44,7 +44,9 @@
+ }));
+ 
+ vi.mock("@/models/File", () => ({
+-  FileModel: { create: vi.fn() },
++  // Task 8: the upload route now looks up identical content in the workspace first (content dedupe);
++  // these tests are about storage URLs, so that lookup finds nothing.
++  FileModel: { create: vi.fn(), findOne: vi.fn().mockResolvedValue(null) },
+ }));
+ 
+ vi.mock("@/services/teamA", () => ({

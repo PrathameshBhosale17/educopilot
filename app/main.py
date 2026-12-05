@@ -7,18 +7,27 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
+from fastapi.exception_handlers import http_exception_handler
+from starlette.exceptions import HTTPException as StarletteHTTPException
 from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
-from pydantic import BaseModel, ConfigDict, Field, UUID4
+from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, UUID4, ValidationError
 from qdrant_client import QdrantClient
 from redis.exceptions import RedisError
 
+from app.core.auth import build_service_jwt_verifier
 from app.core.config import Settings, get_settings
+from app.core.errors import ApiError, code_for_status, error_response, is_canonical_path
+from app.core.production import (blocked_response, is_production, legacy_workbench_enabled, route_allowed,
+                                 validate_production_settings)
 from app.models.schemas import RetrievalConfig
 from app.services.conversation import ConversationManager
 from app.services.ollama import OllamaChat, LLMUnavailable
 from app.services.vector_store import ChunkPayload, VectorStoreManager, VectorStoreUnavailable, ChunkValidationError
+
+
+_UUID4_ADAPTER = TypeAdapter(UUID4)
 
 
 class Input(BaseModel):
@@ -58,8 +67,11 @@ class ChatInput(FollowupInput):
     retrieval_config: RetrievalConfig = Field(default_factory=RetrievalConfig)
 
 
-def create_app(settings: Settings | None = None, vector_client=None, redis_client=None):
+def create_app(settings: Settings | None = None, vector_client=None, redis_client=None, ingest_store=None):
     settings = settings or get_settings()
+    # Task 10: an unsafe production configuration stops startup (names settings, never values).
+    validate_production_settings(settings)
+    production = is_production(settings)
 
     @asynccontextmanager
     async def lifespan(app):
@@ -67,7 +79,10 @@ def create_app(settings: Settings | None = None, vector_client=None, redis_clien
         if settings.storage_mode in {"local", "demo"}:
             from fakeredis import FakeRedis
             local_path = settings.qdrant_local_path or ("data/qdrant" if settings.storage_mode == "local" else None)
-            vector_client = vector_client if vector_client is not None else (QdrantClient(path=local_path) if local_path else QdrantClient(":memory:"))
+            if vector_client is None:
+                # Embedded Qdrant is not thread-safe: serialize every call (app/services/local_qdrant.py).
+                from app.services.local_qdrant import serialized
+                vector_client = serialized(QdrantClient(path=local_path) if local_path else QdrantClient(":memory:"))
             redis_client = redis_client if redis_client is not None else FakeRedis(decode_responses=True)
         app.state.vectors = VectorStoreManager(vector_client, settings)
         app.state.conversations = ConversationManager(redis_client, settings)
@@ -90,7 +105,9 @@ def create_app(settings: Settings | None = None, vector_client=None, redis_clien
             app.state.vectors.close()
             app.state.conversations.close()
 
-    app = FastAPI(title="FORBERAG · RAG Foundation", version="0.1.0", lifespan=lifespan)
+    # Task 10: no OpenAPI schema or interactive docs in production.
+    docs_off = {"docs_url": None, "redoc_url": None, "openapi_url": None} if production else {}
+    app = FastAPI(title="FORBERAG · RAG Foundation", version="0.1.0", lifespan=lifespan, **docs_off)
     from app.api.ingestion import router
     app.include_router(router)
     from app.api.okf import router as okf_router
@@ -99,7 +116,17 @@ def create_app(settings: Settings | None = None, vector_client=None, redis_clien
     app.include_router(video_router)
     from app.api.youtube import router as youtube_router
     app.include_router(youtube_router)
+    # Team 4C query/stream/seed/delete (P8); every route requires a team4b-query service token.
+    from app.api.canonical_query import router as canonical_query_router, tenant_history
+    app.include_router(canonical_query_router)
+    # Team 4C synchronous PDF ingestion (P9c-min); every route requires a team4a-ingestion token.
+    from app.api.ingest_v1 import router as ingest_v1_router
+    app.include_router(ingest_v1_router)
     app.state.settings = settings
+    # P9b: generation registry used by canonical query retrieval (None = opened lazily if present).
+    app.state.ingest_store = ingest_store
+    # Team 4C service-token verifier; None = not configured -> canonical routes answer 503.
+    app.state.service_jwt = build_service_jwt_verifier(settings)
 
     @app.middleware("http")
     async def safeguards(request, call_next):
@@ -110,6 +137,8 @@ def create_app(settings: Settings | None = None, vector_client=None, redis_clien
             async for part in request.stream():
                 body.extend(part)
                 if len(body) > 16 * 1024 * 1024:
+                    if is_canonical_path(request.url.path):
+                        return error_response(413, "payload_too_large")
                     return JSONResponse({"detail": "Request body exceeds 16 MiB"}, status_code=413)
             request._body = bytes(body)
         response = await call_next(request)
@@ -122,16 +151,55 @@ def create_app(settings: Settings | None = None, vector_client=None, redis_clien
             response.headers["Content-Security-Policy"] = "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; img-src 'self' data: https://fastapi.tiangolo.com; font-src 'self' https://fonts.gstatic.com; frame-ancestors 'none'; base-uri 'self'"
         return response
 
+    if not legacy_workbench_enabled(settings):
+        # Task 10 (app/core/production.py): registered last, so it runs first -- a route that is not
+        # allowlisted answers 404 before any body is read or any handler runs. Fails closed.
+        @app.middleware("http")
+        async def production_route_allowlist(request, call_next):
+            if not route_allowed(request.method, request.url.path, "authorization" in request.headers):
+                return blocked_response()
+            return await call_next(request)
+
+    @app.get("/healthz", include_in_schema=False)
+    def healthz():
+        # Liveness only: no configuration, versions, dependency names or states.
+        return {"status": "ok"}
+
+    @app.exception_handler(ApiError)
+    async def api_error(request, exc):
+        return error_response(exc.status, exc.code, headers=exc.headers or None)
+
+    @app.exception_handler(StarletteHTTPException)
+    async def http_error(request, exc):
+        if is_canonical_path(request.url.path):
+            return error_response(exc.status_code, code_for_status(exc.status_code),
+                                  headers=getattr(exc, "headers", None))
+        return await http_exception_handler(request, exc)
+
+    @app.exception_handler(Exception)
+    async def unexpected_error(request, exc):
+        # Never return exception text. Starlette still logs the traceback server-side.
+        if is_canonical_path(request.url.path):
+            return error_response(500, "internal")
+        return PlainTextResponse("Internal Server Error", status_code=500)
+
     @app.exception_handler(RequestValidationError)
     async def invalid_request(request, exc):
+        if is_canonical_path(request.url.path):
+            fields = [".".join(str(part) for part in e["loc"]) for e in exc.errors()][:20]
+            return error_response(422, "invalid_request", fields=fields)
         return JSONResponse({"detail": [{"loc": list(e["loc"]), "msg": e["msg"]} for e in exc.errors()]}, status_code=422)
 
     @app.exception_handler(ValueError)
     async def invalid_value(request, exc):
+        if is_canonical_path(request.url.path):
+            return error_response(422, "invalid_request")
         return JSONResponse({"detail": "Invalid input: check identifiers, dimensions, text and metadata limits."}, status_code=422)
 
     @app.exception_handler(VectorStoreUnavailable)
     async def unavailable(request, exc):
+        if is_canonical_path(request.url.path):
+            return error_response(503, "upstream_unavailable")
         detail = ("Cannot reach external Qdrant. Start your Qdrant server, or restart with STORAGE_MODE=local for persistent local storage."
                   if settings.storage_mode == "external" else
                   "Local Qdrant storage is unavailable. Restart the app with one worker and check write access to QDRANT_LOCAL_PATH.")
@@ -139,6 +207,8 @@ def create_app(settings: Settings | None = None, vector_client=None, redis_clien
 
     @app.exception_handler(LLMUnavailable)
     async def llm_unavailable(request, exc):
+        if is_canonical_path(request.url.path):
+            return error_response(503, "llm_unavailable")
         return JSONResponse({"detail": str(exc)}, status_code=503)
 
     @app.get("/api/v1/chat/status")
@@ -233,8 +303,17 @@ def create_app(settings: Settings | None = None, vector_client=None, redis_clien
         return request.app.state.conversations.create_session()
 
     @app.get("/api/v1/sessions/{session_id}/history")
-    def history(session_id: UUID4, request: Request):
-        return request.app.state.conversations.get_history(session_id)
+    def history(session_id: str, request: Request):
+        # Shared path with Team 4C. With an Authorization header the request is a Team 4C call:
+        # verified, workspace-scoped, and never falls back to legacy handling on failure.
+        if "authorization" in request.headers:
+            return tenant_history(request, session_id)
+        # Without a header: unchanged legacy behaviour, legacy session keys only.
+        try:
+            legacy_id = _UUID4_ADAPTER.validate_python(session_id)
+        except ValidationError as exc:
+            raise RequestValidationError([{**e, "loc": ("path", "session_id", *e["loc"])} for e in exc.errors()]) from None
+        return request.app.state.conversations.get_history(legacy_id)
 
     @app.post("/api/v1/sessions/{session_id}/turns")
     def append(session_id: UUID4, body: TurnInput, request: Request):

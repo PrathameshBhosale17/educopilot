@@ -1,0 +1,6076 @@
+{
+ "started": "2026-11-19T17:49:56",
+ "workspace": "t9-ai-eval-9601c050",
+ "reps": 2,
+ "caption_language": "hi",
+ "caption_segments": 1479,
+ "models": {
+  "answer": "llama3:latest",
+  "embedding": "all-minilm"
+ },
+ "ingest": {
+  "baseline": {
+   "course": [
+    200,
+    3
+   ],
+   "velmora": [
+    200,
+    2
+   ],
+   "brasko": [
+    200,
+    2
+   ],
+   "lecture": [
+    200,
+    348
+   ]
+  },
+  "candidate": {
+   "course": [
+    200,
+    3
+   ],
+   "velmora": [
+    200,
+    2
+   ],
+   "brasko": [
+    200,
+    2
+   ],
+   "lecture": [
+    200,
+    348
+   ]
+  }
+ },
+ "followup": [
+  {
+   "id": "F1",
+   "type": "more-detail (core-rag)",
+   "rep": 1,
+   "docs": [
+    "course"
+   ],
+   "first_question": "What is this document about?",
+   "followup": "Can you say more about that?",
+   "rewrite_applies": true,
+   "arms": {
+    "baseline": {
+     "first": {
+      "status": 200,
+      "answer": "This document appears to be a course notes document, covering topics such as introduction, operating systems, and deadlock. [1] [2] [3]",
+      "citations": [
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:0",
+        "relevance_score": 1.0,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:1",
+        "relevance_score": 0.4919354838709677,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:2",
+        "relevance_score": 0.4841269841269841,
+        "page_number": 3,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 3,
+      "seconds": 5.1
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 3,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "appears",
+       "covering",
+       "notes"
+      ],
+      "unsupported_share": 0.33
+     },
+     "followup": {
+      "status": 200,
+      "answer": "This document appears to be a course notes document, covering topics such as introduction, operating systems, and deadlock. [1] [2] [3]",
+      "citations": [
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:0",
+        "relevance_score": 1.0,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:1",
+        "relevance_score": 0.9838709677419354,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:2",
+        "relevance_score": 0.4841269841269841,
+        "page_number": 3,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 3,
+      "seconds": 4.6
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 3,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "appears",
+       "covering",
+       "notes"
+      ],
+      "unsupported_share": 0.33,
+      "similarity_to_previous": 1.0,
+      "identical_to_previous": true,
+      "new_supported_words": []
+     },
+     "followup_citation_checks": [
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 1,
+       "valid_page": true,
+       "in_scope": true
+      },
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 2,
+       "valid_page": true,
+       "in_scope": true
+      },
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 3,
+       "valid_page": true,
+       "in_scope": true
+      }
+     ]
+    },
+    "candidate": {
+     "first": {
+      "status": 200,
+      "answer": "This document appears to be a course notes document, covering topics such as introduction, operating systems, and deadlock. [1] [2] [3]",
+      "citations": [
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:0",
+        "relevance_score": 1.0,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:1",
+        "relevance_score": 0.4919354838709677,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:2",
+        "relevance_score": 0.4841269841269841,
+        "page_number": 3,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 3,
+      "seconds": 5.1
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 3,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "appears",
+       "covering",
+       "notes"
+      ],
+      "unsupported_share": 0.33
+     },
+     "followup": {
+      "status": 200,
+      "answer": "The document appears to be a course notes document covering topics such as introduction, operating systems, and deadlock. It mentions that operating systems can be classified into several types, including batch, multiprogramming, real-time, and distributed operating systems. Additionally, it defines a deadlock as a situation where processes wait for each other forever. [1] [2] [3]",
+      "citations": [
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:0",
+        "relevance_score": 1.0,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:1",
+        "relevance_score": 0.9838709677419354,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:2",
+        "relevance_score": 0.4841269841269841,
+        "page_number": 3,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 3,
+      "seconds": 8.5
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 3,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "additionally",
+       "appears",
+       "covering",
+       "defines",
+       "mentions",
+       "notes",
+       "situation"
+      ],
+      "unsupported_share": 0.28,
+      "similarity_to_previous": 0.49,
+      "identical_to_previous": false,
+      "new_supported_words": [
+       "batch",
+       "classified",
+       "distributed",
+       "forever",
+       "including",
+       "multiprogramming",
+       "processes",
+       "real",
+       "several",
+       "time",
+       "types",
+       "wait"
+      ]
+     },
+     "followup_citation_checks": [
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 1,
+       "valid_page": true,
+       "in_scope": true
+      },
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 2,
+       "valid_page": true,
+       "in_scope": true
+      },
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 3,
+       "valid_page": true,
+       "in_scope": true
+      }
+     ]
+    }
+   },
+   "first_identical_across_arms": true,
+   "followup_identical_across_arms": false
+  },
+  {
+   "id": "F2",
+   "type": "more-detail",
+   "rep": 1,
+   "docs": [
+    "course"
+   ],
+   "first_question": "What does the document say about operating systems?",
+   "followup": "Explain that further.",
+   "rewrite_applies": true,
+   "arms": {
+    "baseline": {
+     "first": {
+      "status": 200,
+      "answer": "The document classifies operating systems into several types, including batch operating systems, multiprogramming operating systems, real-time operating systems, and distributed operating systems. [1]",
+      "citations": [
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:1",
+        "relevance_score": 1.0,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 3,
+      "seconds": 5.2
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "classifies"
+      ],
+      "unsupported_share": 0.09
+     },
+     "followup": {
+      "status": 200,
+      "answer": "The document classifies operating systems into several types, including batch operating systems, multiprogramming operating systems, real-time operating systems, and distributed operating systems. [1]",
+      "citations": [
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:1",
+        "relevance_score": 1.0,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 3,
+      "seconds": 4.6
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "classifies"
+      ],
+      "unsupported_share": 0.09,
+      "similarity_to_previous": 1.0,
+      "identical_to_previous": true,
+      "new_supported_words": []
+     },
+     "followup_citation_checks": [
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 2,
+       "valid_page": true,
+       "in_scope": true
+      }
+     ]
+    },
+    "candidate": {
+     "first": {
+      "status": 200,
+      "answer": "The document classifies operating systems into several types, including batch operating systems, multiprogramming operating systems, real-time operating systems, and distributed operating systems. [1]",
+      "citations": [
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:1",
+        "relevance_score": 1.0,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 3,
+      "seconds": 5.2
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "classifies"
+      ],
+      "unsupported_share": 0.09
+     },
+     "followup": {
+      "status": 200,
+      "answer": "The document classifies operating systems into several types, including batch operating systems, multiprogramming operating systems, real-time operating systems, and distributed operating systems. [1]",
+      "citations": [
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:1",
+        "relevance_score": 1.0,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 3,
+      "seconds": 4.5
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "classifies"
+      ],
+      "unsupported_share": 0.09,
+      "similarity_to_previous": 1.0,
+      "identical_to_previous": true,
+      "new_supported_words": []
+     },
+     "followup_citation_checks": [
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 2,
+       "valid_page": true,
+       "in_scope": true
+      }
+     ]
+    }
+   },
+   "first_identical_across_arms": true,
+   "followup_identical_across_arms": true
+  },
+  {
+   "id": "F3",
+   "type": "more-detail",
+   "rep": 1,
+   "docs": [
+    "velmora"
+   ],
+   "first_question": "Who charted the Velmora Tide cycle?",
+   "followup": "Give more details.",
+   "rewrite_applies": true,
+   "arms": {
+    "baseline": {
+     "first": {
+      "status": 200,
+      "answer": "Idris Calloway [1]",
+      "citations": [
+       {
+        "document_id": "b2b2b2b2b2b2b2b2b2b2b2b2",
+        "document_title": "velmora-notes.pdf",
+        "chunk_id": "b2b2b2b2b2b2b2b2b2b2b2b2:g1:0",
+        "relevance_score": 1.0,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 2,
+      "seconds": 2.9
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0
+     },
+     "followup": {
+      "status": 200,
+      "answer": "The Velmora Tide cycle was first charted by the fictional navigator Idris Calloway. [1] [2]",
+      "citations": [
+       {
+        "document_id": "b2b2b2b2b2b2b2b2b2b2b2b2",
+        "document_title": "velmora-notes.pdf",
+        "chunk_id": "b2b2b2b2b2b2b2b2b2b2b2b2:g1:0",
+        "relevance_score": 1.0,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "b2b2b2b2b2b2b2b2b2b2b2b2",
+        "document_title": "velmora-notes.pdf",
+        "chunk_id": "b2b2b2b2b2b2b2b2b2b2b2b2:g1:1",
+        "relevance_score": 0.9838709677419354,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 2,
+      "seconds": 4.1
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 2,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0,
+      "similarity_to_previous": 0.29,
+      "identical_to_previous": false,
+      "new_supported_words": [
+       "charted",
+       "cycle",
+       "fictional",
+       "first",
+       "navigator",
+       "tide",
+       "velmora"
+      ]
+     },
+     "followup_citation_checks": [
+      {
+       "type": "pdf",
+       "doc": "velmora",
+       "page": 1,
+       "valid_page": true,
+       "in_scope": true
+      },
+      {
+       "type": "pdf",
+       "doc": "velmora",
+       "page": 2,
+       "valid_page": true,
+       "in_scope": true
+      }
+     ]
+    },
+    "candidate": {
+     "first": {
+      "status": 200,
+      "answer": "Idris Calloway [1]",
+      "citations": [
+       {
+        "document_id": "b2b2b2b2b2b2b2b2b2b2b2b2",
+        "document_title": "velmora-notes.pdf",
+        "chunk_id": "b2b2b2b2b2b2b2b2b2b2b2b2:g1:0",
+        "relevance_score": 1.0,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 2,
+      "seconds": 2.5
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0
+     },
+     "followup": {
+      "status": 200,
+      "answer": "The Velmora Tide cycle repeats every nineteen days and was first charted by the fictional navigator Idris Calloway. [1] [2]",
+      "citations": [
+       {
+        "document_id": "b2b2b2b2b2b2b2b2b2b2b2b2",
+        "document_title": "velmora-notes.pdf",
+        "chunk_id": "b2b2b2b2b2b2b2b2b2b2b2b2:g1:0",
+        "relevance_score": 1.0,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "b2b2b2b2b2b2b2b2b2b2b2b2",
+        "document_title": "velmora-notes.pdf",
+        "chunk_id": "b2b2b2b2b2b2b2b2b2b2b2b2:g1:1",
+        "relevance_score": 0.9838709677419354,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 2,
+      "seconds": 4.4
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 2,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0,
+      "similarity_to_previous": 0.22,
+      "identical_to_previous": false,
+      "new_supported_words": [
+       "charted",
+       "cycle",
+       "days",
+       "every",
+       "fictional",
+       "first",
+       "navigator",
+       "nineteen",
+       "repeats",
+       "tide",
+       "velmora"
+      ]
+     },
+     "followup_citation_checks": [
+      {
+       "type": "pdf",
+       "doc": "velmora",
+       "page": 1,
+       "valid_page": true,
+       "in_scope": true
+      },
+      {
+       "type": "pdf",
+       "doc": "velmora",
+       "page": 2,
+       "valid_page": true,
+       "in_scope": true
+      }
+     ]
+    }
+   },
+   "first_identical_across_arms": true,
+   "followup_identical_across_arms": false
+  },
+  {
+   "id": "F4",
+   "type": "more-detail",
+   "rep": 1,
+   "docs": [
+    "velmora"
+   ],
+   "first_question": "What is the Velmora Tide cycle?",
+   "followup": "Tell me more about it.",
+   "rewrite_applies": true,
+   "arms": {
+    "baseline": {
+     "first": {
+      "status": 200,
+      "answer": "The Velmora Tide cycle is a fictional ocean pattern used only for testing. It repeats every nineteen days and was first charted by the fictional navigator Idris Calloway. [1] [2]",
+      "citations": [
+       {
+        "document_id": "b2b2b2b2b2b2b2b2b2b2b2b2",
+        "document_title": "velmora-notes.pdf",
+        "chunk_id": "b2b2b2b2b2b2b2b2b2b2b2b2:g1:0",
+        "relevance_score": 1.0,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "b2b2b2b2b2b2b2b2b2b2b2b2",
+        "document_title": "velmora-notes.pdf",
+        "chunk_id": "b2b2b2b2b2b2b2b2b2b2b2b2:g1:1",
+        "relevance_score": 0.9838709677419354,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 2,
+      "seconds": 7.0
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 2,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0
+     },
+     "followup": {
+      "status": 200,
+      "answer": "The Velmora Tide cycle is a fictional ocean pattern used only for testing. It repeats every nineteen days and was first charted by the fictional navigator Idris Calloway. During the Velmora Tide cycle, the water turns a pale violet colour. [1] [2]",
+      "citations": [
+       {
+        "document_id": "b2b2b2b2b2b2b2b2b2b2b2b2",
+        "document_title": "velmora-notes.pdf",
+        "chunk_id": "b2b2b2b2b2b2b2b2b2b2b2b2:g1:0",
+        "relevance_score": 1.0,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "b2b2b2b2b2b2b2b2b2b2b2b2",
+        "document_title": "velmora-notes.pdf",
+        "chunk_id": "b2b2b2b2b2b2b2b2b2b2b2b2:g1:1",
+        "relevance_score": 0.9838709677419354,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 2,
+      "seconds": 6.8
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 2,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0,
+      "similarity_to_previous": 0.83,
+      "identical_to_previous": false,
+      "new_supported_words": [
+       "colour",
+       "during",
+       "pale",
+       "turns",
+       "violet",
+       "water"
+      ]
+     },
+     "followup_citation_checks": [
+      {
+       "type": "pdf",
+       "doc": "velmora",
+       "page": 1,
+       "valid_page": true,
+       "in_scope": true
+      },
+      {
+       "type": "pdf",
+       "doc": "velmora",
+       "page": 2,
+       "valid_page": true,
+       "in_scope": true
+      }
+     ]
+    },
+    "candidate": {
+     "first": {
+      "status": 200,
+      "answer": "The Velmora Tide cycle is a fictional ocean pattern used only for testing. It repeats every nineteen days and was first charted by the fictional navigator Idris Calloway. [1] [2]",
+      "citations": [
+       {
+        "document_id": "b2b2b2b2b2b2b2b2b2b2b2b2",
+        "document_title": "velmora-notes.pdf",
+        "chunk_id": "b2b2b2b2b2b2b2b2b2b2b2b2:g1:0",
+        "relevance_score": 1.0,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "b2b2b2b2b2b2b2b2b2b2b2b2",
+        "document_title": "velmora-notes.pdf",
+        "chunk_id": "b2b2b2b2b2b2b2b2b2b2b2b2:g1:1",
+        "relevance_score": 0.9838709677419354,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 2,
+      "seconds": 6.3
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 2,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0
+     },
+     "followup": {
+      "status": 200,
+      "answer": "During the Velmora Tide cycle, the water turns a pale violet colour. [1]",
+      "citations": [
+       {
+        "document_id": "b2b2b2b2b2b2b2b2b2b2b2b2",
+        "document_title": "velmora-notes.pdf",
+        "chunk_id": "b2b2b2b2b2b2b2b2b2b2b2b2:g1:1",
+        "relevance_score": 0.9838709677419354,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 2,
+      "seconds": 3.1
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0,
+      "similarity_to_previous": 0.29,
+      "identical_to_previous": false,
+      "new_supported_words": [
+       "colour",
+       "during",
+       "pale",
+       "turns",
+       "violet",
+       "water"
+      ]
+     },
+     "followup_citation_checks": [
+      {
+       "type": "pdf",
+       "doc": "velmora",
+       "page": 2,
+       "valid_page": true,
+       "in_scope": true
+      }
+     ]
+    }
+   },
+   "first_identical_across_arms": true,
+   "followup_identical_across_arms": false
+  },
+  {
+   "id": "F5",
+   "type": "more-detail (Hindi follow-up, English material)",
+   "rep": 1,
+   "docs": [
+    "course"
+   ],
+   "first_question": "What is a deadlock?",
+   "followup": "इसके बारे में और बताइए।",
+   "rewrite_applies": true,
+   "arms": {
+    "baseline": {
+     "first": {
+      "status": 200,
+      "answer": "A deadlock occurs when processes wait for each other forever. [1]",
+      "citations": [
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:2",
+        "relevance_score": 1.0,
+        "page_number": 3,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 3,
+      "seconds": 3.3
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0
+     },
+     "followup": {
+      "status": 200,
+      "answer": "A deadlock occurs when processes wait for each other forever. [1]",
+      "citations": [
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:2",
+        "relevance_score": 1.0,
+        "page_number": 3,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 3,
+      "seconds": 3.0
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0,
+      "similarity_to_previous": 1.0,
+      "identical_to_previous": true,
+      "new_supported_words": []
+     },
+     "followup_citation_checks": [
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 3,
+       "valid_page": true,
+       "in_scope": true
+      }
+     ]
+    },
+    "candidate": {
+     "first": {
+      "status": 200,
+      "answer": "A deadlock occurs when processes wait for each other forever. [1]",
+      "citations": [
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:2",
+        "relevance_score": 1.0,
+        "page_number": 3,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 3,
+      "seconds": 3.0
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0
+     },
+     "followup": {
+      "status": 200,
+      "answer": "A deadlock occurs when processes wait for each other forever. This can happen when multiple processes are competing for limited resources, such as locks or semaphores, and each process is waiting for another process to release a resource before it can continue. [1]",
+      "citations": [
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:2",
+        "relevance_score": 1.0,
+        "page_number": 3,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 3,
+      "seconds": 5.8
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "another",
+       "before",
+       "competing",
+       "continue",
+       "happen",
+       "limited",
+       "locks",
+       "multiple",
+       "process",
+       "release",
+       "resource",
+       "resources",
+       "semaphores",
+       "waiting"
+      ],
+      "unsupported_share": 0.74,
+      "similarity_to_previous": 0.38,
+      "identical_to_previous": false,
+      "new_supported_words": []
+     },
+     "followup_citation_checks": [
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 3,
+       "valid_page": true,
+       "in_scope": true
+      }
+     ]
+    }
+   },
+   "first_identical_across_arms": true,
+   "followup_identical_across_arms": false
+  },
+  {
+   "id": "F6",
+   "type": "more-detail (Hindi, Hindi lecture)",
+   "rep": 1,
+   "docs": [
+    "lecture"
+   ],
+   "first_question": "कॉपी कंस्ट्रक्टर क्या है?",
+   "followup": "इसे विस्तार से समझाइए।",
+   "rewrite_applies": true,
+   "arms": {
+    "baseline": {
+     "first": {
+      "status": 200,
+      "answer": "कॉपी कंस्ट्रक्टर सी प्लस प्लस है कौन से पाया [1]",
+      "citations": [
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:88",
+        "relevance_score": 0.7909550917141049,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 1035.47,
+        "end_timestamp": 1047.3799999999999
+       }
+      ],
+      "chunks": 5,
+      "seconds": 6.7
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 1.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0,
+      "verbatim_share_vs_captions": 1.0
+     },
+     "followup": {
+      "status": 200,
+      "answer": "यह वीडियो सीरियस की भी बात कर रहा है जिसमें सी प्लस प्लस और जावक काफी सारे कांटेक्ट ओवरलैप करते हो [1] [2] [3] [4] [5] [6] [7] [8]",
+      "citations": [
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:346",
+        "relevance_score": 0.8154513888888889,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 3964.94,
+        "end_timestamp": 3977.7200000000003
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:137",
+        "relevance_score": 0.7926727028839705,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 1548.599,
+        "end_timestamp": 1559.159
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:88",
+        "relevance_score": 0.7589699074074073,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 1035.47,
+        "end_timestamp": 1047.3799999999999
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:318",
+        "relevance_score": 0.7192398390900263,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 3692.099,
+        "end_timestamp": 3703.809
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:14",
+        "relevance_score": 0.6615899388485058,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 143.66,
+        "end_timestamp": 164.23000000000002
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:345",
+        "relevance_score": 0.8154513888888889,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 3954.44,
+        "end_timestamp": 3967.4300000000003
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:347",
+        "relevance_score": 0.8154513888888889,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 3975.44,
+        "end_timestamp": 3986.78
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:134",
+        "relevance_score": 0.7926727028839705,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 1520.219,
+        "end_timestamp": 1532.009
+       }
+      ],
+      "chunks": 5,
+      "seconds": 13.7
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 8,
+      "citations_all_valid": true,
+      "devanagari_share": 1.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0,
+      "similarity_to_previous": 0.37,
+      "identical_to_previous": false,
+      "new_supported_words": [
+       "ओवरलैप",
+       "करते",
+       "कांटेक्ट",
+       "काफी",
+       "जावक",
+       "जिसमें",
+       "वीडियो",
+       "सारे",
+       "सीरियस"
+      ],
+      "verbatim_share_vs_captions": 0.56
+     },
+     "followup_citation_checks": [
+      {
+       "type": "youtube",
+       "start": 3964.94,
+       "end": 3977.7200000000003,
+       "valid_range": true,
+       "in_scope": true,
+       "caption_text_at_time": "कांटेक्ट ओवरलैप करते हो तो अगर अपने जावा का उस पर यह टिप्स इसका उस पर लिया अब आधे से ज्यादा टीम जो कौन से सन् को पढ़ लिया है अब थोड़ी सी एक्स्ट्रा चीजें बस करनी"
+      },
+      {
+       "type": "youtube",
+       "start": 1548.599,
+       "end": 1559.159,
+       "valid_range": true,
+       "in_scope": true,
+       "caption_text_at_time": "करेंगे रनटाइम पॉलीमोरफ़िज्म में क्या होगा जब कोडीन करेगा तो रन करते टाइम हेयर जाएंगे क्योंकि ज्यादा खतरनाक करें क्योंकि अगर ज्यादा से मांगी हमें कोई बड़ी सी ऐप "
+      },
+      {
+       "type": "youtube",
+       "start": 1035.47,
+       "end": 1047.3799999999999,
+       "valid_range": true,
+       "in_scope": true,
+       "caption_text_at_time": "कंस्ट्रक्टर में 12 मीटर हमने पास कर दिए और उसके बाद उसने क्या किया उसको ऑब्जेक्ट में साइन कर लिया एंड फाइनली हमारे पास इन्फॉर्मेशन प्रिंट होंगे फंक्शन से अब तीस"
+      },
+      {
+       "type": "youtube",
+       "start": 3692.099,
+       "end": 3703.809,
+       "valid_range": true,
+       "in_scope": true,
+       "caption_text_at_time": "लेकर पब्लिक स्टैटिक वर्ल्ड में अब इसमें मेन का हमें मतलब पता है वर्ल्ड का मतलब पता पब्लिक का मतलब भी पता चल गया आप अपनी स्टैटिक का क्या हुआ आ जाइए अंदर स्टार्टे"
+      },
+      {
+       "type": "youtube",
+       "start": 143.66,
+       "end": 164.23000000000002,
+       "valid_range": true,
+       "in_scope": true,
+       "caption_text_at_time": "अगर में प्रोग्रामिंग लेकर आने तो उसको हमें ऑब्जेक्ट बना सकते हैं और ऑब्जेक्ट को बनाने की जो इंस्ट्रक्शन प्रॉपर्टीज होगी वह क्या-क्या कर सकती है ऑब्जेक्ट कर सकती"
+      },
+      {
+       "type": "youtube",
+       "start": 3954.44,
+       "end": 3967.4300000000003,
+       "valid_range": true,
+       "in_scope": true,
+       "caption_text_at_time": "आते हैं तो आप ही सारा इसके अंदर हमारी उसकी नॉलेज को काफी अच्छे से चेक कर दिया जाता है जैसे अगर हम सीरियस की भी बात करें तो सी प्लस प्लस और जावक काफी सारे कांटेक"
+      },
+      {
+       "type": "youtube",
+       "start": 3975.44,
+       "end": 3986.78,
+       "valid_range": true,
+       "in_scope": true,
+       "caption_text_at_time": "पड़ेगी लैंग्वेज के हिसाब से तो आए हो कि आज क्लास है वह समझ में आए होंगे इसके अलावा अगर आपको कोई और वीडियो चैट उसके बारे में आप नीचे कमेंट कर सकते हैं आज के लिए "
+      },
+      {
+       "type": "youtube",
+       "start": 1520.219,
+       "end": 1532.009,
+       "valid_range": true,
+       "in_scope": true,
+       "caption_text_at_time": "दे रही है तो हमें एक और अरगुमेंट ऐड करना पड़ेगा नहीं तो है रहेगा अगर यहां से हम इन ठेर हटा दें तो फिर आएगा हमारे कोड के अंदर इसीलिए इसको कंपाइल टाइम पॉलीमोरफ़िज"
+      }
+     ]
+    },
+    "candidate": {
+     "first": {
+      "status": 200,
+      "answer": "कॉपी कंस्ट्रक्टर सी प्लस प्लस है कौन से पाया [1]",
+      "citations": [
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:88",
+        "relevance_score": 0.7909550917141049,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 1035.47,
+        "end_timestamp": 1047.3799999999999
+       }
+      ],
+      "chunks": 5,
+      "seconds": 5.6
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 1.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0,
+      "verbatim_share_vs_captions": 1.0
+     },
+     "followup": {
+      "status": 200,
+      "answer": "कॉपी कंस्ट्रक्टर सी प्लस प्लस है कौन से पाया [1]",
+      "citations": [
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:88",
+        "relevance_score": 0.7589699074074073,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 1035.47,
+        "end_timestamp": 1047.3799999999999
+       }
+      ],
+      "chunks": 5,
+      "seconds": 6.7
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 1.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0,
+      "similarity_to_previous": 1.0,
+      "identical_to_previous": true,
+      "new_supported_words": [],
+      "verbatim_share_vs_captions": 1.0
+     },
+     "followup_citation_checks": [
+      {
+       "type": "youtube",
+       "start": 1035.47,
+       "end": 1047.3799999999999,
+       "valid_range": true,
+       "in_scope": true,
+       "caption_text_at_time": "कंस्ट्रक्टर में 12 मीटर हमने पास कर दिए और उसके बाद उसने क्या किया उसको ऑब्जेक्ट में साइन कर लिया एंड फाइनली हमारे पास इन्फॉर्मेशन प्रिंट होंगे फंक्शन से अब तीस"
+      }
+     ]
+    }
+   },
+   "first_identical_across_arms": true,
+   "followup_identical_across_arms": false
+  },
+  {
+   "id": "F7",
+   "type": "more-detail (English, Hindi lecture)",
+   "rep": 1,
+   "docs": [
+    "lecture"
+   ],
+   "first_question": "What does the lecture say about the copy constructor?",
+   "followup": "Can you say more about that?",
+   "rewrite_applies": true,
+   "arms": {
+    "baseline": {
+     "first": {
+      "status": 200,
+      "answer": "The lecture discusses the copy constructor in the context of object-oriented programming. It explains that when a copy constructor is defined, it allows for the creation of a copy of an object. The lecture also mentions that the copy constructor is used to create a copy of an object, and that it is used to preserve the properties of the original object. [1] [2] [3] [4] [5] [6] [7] [8]",
+      "citations": [
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:99",
+        "relevance_score": 0.5,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 1162.43,
+        "end_timestamp": 1171.8500000000001
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:72",
+        "relevance_score": 0.4919354838709677,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 856.709,
+        "end_timestamp": 868.389
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:191",
+        "relevance_score": 0.4841269841269841,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 2196.75,
+        "end_timestamp": 2208.58
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:45",
+        "relevance_score": 0.4765625,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 537.529,
+        "end_timestamp": 557.7199999999999
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:339",
+        "relevance_score": 0.46923076923076923,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 3899.079,
+        "end_timestamp": 3911.7099999999996
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:96",
+        "relevance_score": 0.5,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 1132.97,
+        "end_timestamp": 1144.64
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:100",
+        "relevance_score": 0.5,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 1170.47,
+        "end_timestamp": 1181.15
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:102",
+        "relevance_score": 0.5,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 1188.86,
+        "end_timestamp": 1201.44
+       }
+      ],
+      "chunks": 5,
+      "seconds": 15.8
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 8,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "allows",
+       "constructor",
+       "copy",
+       "create",
+       "creation",
+       "discusses",
+       "explains",
+       "mentions",
+       "object",
+       "oriented",
+       "original",
+       "preserve",
+       "programming",
+       "properties",
+       "used"
+      ],
+      "unsupported_share": 0.94,
+      "verbatim_share_vs_captions": 0.02
+     },
+     "followup": {
+      "status": 200,
+      "answer": "The available documents do not provide enough context to answer this question.",
+      "citations": [],
+      "chunks": 5,
+      "seconds": 7.8
+     },
+     "followup_metrics": {
+      "withheld": true,
+      "citations": 0,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": null,
+      "similarity_to_previous": 0.21,
+      "identical_to_previous": false,
+      "new_supported_words": [],
+      "verbatim_share_vs_captions": 0.05
+     },
+     "followup_citation_checks": []
+    },
+    "candidate": {
+     "first": {
+      "status": 200,
+      "answer": "The lecture discusses the copy constructor as a mechanism to create a copy of an object. It explains that when the copy constructor is defined, it allows the object to be copied and all its properties to be replicated. The lecture also mentions that the copy constructor is used to create a copy of an object and its properties, and that it is used to create a new object that is a copy of an existing object. [1] [2] [3] [4] [5] [6] [7] [8]",
+      "citations": [
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:99",
+        "relevance_score": 0.5,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 1162.43,
+        "end_timestamp": 1171.8500000000001
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:72",
+        "relevance_score": 0.4919354838709677,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 856.709,
+        "end_timestamp": 868.389
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:191",
+        "relevance_score": 0.4841269841269841,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 2196.75,
+        "end_timestamp": 2208.58
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:45",
+        "relevance_score": 0.4765625,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 537.529,
+        "end_timestamp": 557.7199999999999
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:339",
+        "relevance_score": 0.46923076923076923,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 3899.079,
+        "end_timestamp": 3911.7099999999996
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:96",
+        "relevance_score": 0.5,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 1132.97,
+        "end_timestamp": 1144.64
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:100",
+        "relevance_score": 0.5,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 1170.47,
+        "end_timestamp": 1181.15
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:102",
+        "relevance_score": 0.5,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 1188.86,
+        "end_timestamp": 1201.44
+       }
+      ],
+      "chunks": 5,
+      "seconds": 16.3
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 8,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "allows",
+       "constructor",
+       "copied",
+       "copy",
+       "create",
+       "discusses",
+       "existing",
+       "explains",
+       "mechanism",
+       "mentions",
+       "object",
+       "properties",
+       "replicated",
+       "used"
+      ],
+      "unsupported_share": 0.93,
+      "verbatim_share_vs_captions": 0.02
+     },
+     "followup": {
+      "status": 200,
+      "answer": "The lecture discusses the copy constructor as a mechanism to create a copy of an object. It explains that when the copy constructor is defined, it allows the object to be copied and all its properties to be replicated. The lecture also mentions that the copy constructor is used to create a copy of an object and its properties, and that it is used to create a new object that is a copy of an existing object. [1] [2] [3] [4] [5] [6] [7]",
+      "citations": [
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:99",
+        "relevance_score": 0.5,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 1162.43,
+        "end_timestamp": 1171.8500000000001
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:72",
+        "relevance_score": 0.4919354838709677,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 856.709,
+        "end_timestamp": 868.389
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:191",
+        "relevance_score": 0.4841269841269841,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 2196.75,
+        "end_timestamp": 2208.58
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:45",
+        "relevance_score": 0.4765625,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 537.529,
+        "end_timestamp": 557.7199999999999
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:339",
+        "relevance_score": 0.46923076923076923,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 3899.079,
+        "end_timestamp": 3911.7099999999996
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:96",
+        "relevance_score": 0.5,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 1132.97,
+        "end_timestamp": 1144.64
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:100",
+        "relevance_score": 0.5,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 1170.47,
+        "end_timestamp": 1181.15
+       }
+      ],
+      "chunks": 5,
+      "seconds": 15.9
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 7,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "allows",
+       "constructor",
+       "copied",
+       "copy",
+       "create",
+       "discusses",
+       "existing",
+       "explains",
+       "mechanism",
+       "mentions",
+       "object",
+       "properties",
+       "replicated",
+       "used"
+      ],
+      "unsupported_share": 0.93,
+      "similarity_to_previous": 1.0,
+      "identical_to_previous": true,
+      "new_supported_words": [],
+      "verbatim_share_vs_captions": 0.02
+     },
+     "followup_citation_checks": [
+      {
+       "type": "youtube",
+       "start": 1162.43,
+       "end": 1171.8500000000001,
+       "valid_range": true,
+       "in_scope": true,
+       "caption_text_at_time": "देखें तो S2 के लिए तो हमने कभी प्रॉपर्टीज डिफाइन ही नहीं करेंगी हमने डाइरैक्टली क्या-क्या S1 की प्रॉपर्टी इसको S2 को साइन कर दिया तो इसी तरीके से घर में और इसी "
+      },
+      {
+       "type": "youtube",
+       "start": 856.709,
+       "end": 868.389,
+       "valid_range": true,
+       "in_scope": true,
+       "caption_text_at_time": "काम करते हैं और तीसरी प्रॉपर्टी यह देखिए एक ऑब्जेक्ट ले कंस्ट्रक्टर सिर्फ एक ही बार फॉलो सकता है जब पिंपल्स नॉमिनेटेड को कोई ऑब्जेक्ट बार-बार बार-बार कॉल कर सकत"
+      },
+      {
+       "type": "youtube",
+       "start": 2196.75,
+       "end": 2208.58,
+       "valid_range": true,
+       "in_scope": true,
+       "caption_text_at_time": "तरीके से पैकेज से अलग का होते हैं अब जावा के अंदर बात करें तो ज्यादा के अंदर दो टाइप के जज होते हैं पहले वो जो ज्यादा के अंदर पहले सेक्स करते हैं जिसे हम कहते थ"
+      },
+      {
+       "type": "youtube",
+       "start": 537.529,
+       "end": 557.7199999999999,
+       "valid_range": true,
+       "in_scope": true,
+       "caption_text_at_time": "जैसे कि हमने सिर्फ एक ही कलर लिया था और पिंटू हमने क्रिएट किया जिसका नाम न्यू न्यू कार्य करते हैं भी कलर हमने साइन किया पिंटू को हमने टाइप भी दे दिया है टाइप हम"
+      },
+      {
+       "type": "youtube",
+       "start": 3899.079,
+       "end": 3911.7099999999996,
+       "valid_range": true,
+       "in_scope": true,
+       "caption_text_at_time": "इसलिए जब भी हमें मेमोरी बचानी है और हमारे पास क्या है Chrome इन्फॉर्मेशन है तो उस वियरेबल उस फंक्शन को हम स्टैटिक बना देते हैं तो इस तरीके से अब हमने सारे कौन स"
+      },
+      {
+       "type": "youtube",
+       "start": 1132.97,
+       "end": 1144.64,
+       "valid_range": true,
+       "in_scope": true,
+       "caption_text_at_time": "करेंगे तो के साथ के साथ अगर हमने कॉपी कंस्ट्रक्टर डिफाइन के है तो उससे पहले हमें इसको भी कॉल जो है उसको सफ्फिसेंट कराना पर अगर हमने कॉपी कंस्ट्रक्टर डिफाइन गया "
+      },
+      {
+       "type": "youtube",
+       "start": 1170.47,
+       "end": 1181.15,
+       "valid_range": true,
+       "in_scope": true,
+       "caption_text_at_time": "घर में और इसी कॉपी बनानी होती है तो कुछ इस तरीके से कंस्ट्रक्टर बना लेते हैं उसके अंदर ऑब्जेक्ट पास कर लेता है वह कॉपी कर देते हैं सारी प्रॉपर्टी को पे सारे के "
+      }
+     ]
+    }
+   },
+   "first_identical_across_arms": false,
+   "followup_identical_across_arms": false
+  },
+  {
+   "id": "F8",
+   "type": "summarise (non-target)",
+   "rep": 1,
+   "docs": [
+    "course"
+   ],
+   "first_question": "What is this document about?",
+   "followup": "Summarise that in one sentence.",
+   "rewrite_applies": false,
+   "arms": {
+    "baseline": {
+     "first": {
+      "status": 200,
+      "answer": "This document appears to be a course notes document, covering topics such as introduction, operating systems, and deadlock. [1] [2] [3]",
+      "citations": [
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:0",
+        "relevance_score": 1.0,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:1",
+        "relevance_score": 0.4919354838709677,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:2",
+        "relevance_score": 0.4841269841269841,
+        "page_number": 3,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 3,
+      "seconds": 5.0
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 3,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "appears",
+       "covering",
+       "notes"
+      ],
+      "unsupported_share": 0.33
+     },
+     "followup": {
+      "status": 200,
+      "answer": "This document appears to be a course notes document covering introduction, operating systems, and deadlock topics. [1] [2] [3]",
+      "citations": [
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:0",
+        "relevance_score": 1.0,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:2",
+        "relevance_score": 0.4919354838709677,
+        "page_number": 3,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:1",
+        "relevance_score": 0.4841269841269841,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 3,
+      "seconds": 4.2
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 3,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "appears",
+       "covering",
+       "notes"
+      ],
+      "unsupported_share": 0.33,
+      "similarity_to_previous": 0.9,
+      "identical_to_previous": false,
+      "new_supported_words": []
+     },
+     "followup_citation_checks": [
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 1,
+       "valid_page": true,
+       "in_scope": true
+      },
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 3,
+       "valid_page": true,
+       "in_scope": true
+      },
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 2,
+       "valid_page": true,
+       "in_scope": true
+      }
+     ]
+    },
+    "candidate": {
+     "first": {
+      "status": 200,
+      "answer": "This document appears to be a course notes document, covering topics such as introduction, operating systems, and deadlock. [1] [2] [3]",
+      "citations": [
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:0",
+        "relevance_score": 1.0,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:1",
+        "relevance_score": 0.4919354838709677,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:2",
+        "relevance_score": 0.4841269841269841,
+        "page_number": 3,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 3,
+      "seconds": 5.0
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 3,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "appears",
+       "covering",
+       "notes"
+      ],
+      "unsupported_share": 0.33
+     },
+     "followup": {
+      "status": 200,
+      "answer": "This document appears to be a course notes document covering introduction, operating systems, and deadlock topics. [1] [2] [3]",
+      "citations": [
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:0",
+        "relevance_score": 1.0,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:2",
+        "relevance_score": 0.4919354838709677,
+        "page_number": 3,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:1",
+        "relevance_score": 0.4841269841269841,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 3,
+      "seconds": 4.7
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 3,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "appears",
+       "covering",
+       "notes"
+      ],
+      "unsupported_share": 0.33,
+      "similarity_to_previous": 0.9,
+      "identical_to_previous": false,
+      "new_supported_words": []
+     },
+     "followup_citation_checks": [
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 1,
+       "valid_page": true,
+       "in_scope": true
+      },
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 3,
+       "valid_page": true,
+       "in_scope": true
+      },
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 2,
+       "valid_page": true,
+       "in_scope": true
+      }
+     ]
+    }
+   },
+   "first_identical_across_arms": true,
+   "followup_identical_across_arms": true
+  },
+  {
+   "id": "F9",
+   "type": "bullets (non-target)",
+   "rep": 1,
+   "docs": [
+    "course"
+   ],
+   "first_question": "What does the document say about operating systems?",
+   "followup": "Format that as bullet points.",
+   "rewrite_applies": false,
+   "arms": {
+    "baseline": {
+     "first": {
+      "status": 200,
+      "answer": "The document classifies operating systems into several types, including batch operating systems, multiprogramming operating systems, real-time operating systems, and distributed operating systems. [1]",
+      "citations": [
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:1",
+        "relevance_score": 1.0,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 3,
+      "seconds": 5.5
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "classifies"
+      ],
+      "unsupported_share": 0.09
+     },
+     "followup": {
+      "status": 200,
+      "answer": "The document classifies operating systems into several types, including batch operating systems, multiprogramming operating systems, real-time operating systems, and distributed operating systems. [1]",
+      "citations": [
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:1",
+        "relevance_score": 1.0,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 3,
+      "seconds": 5.8
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "classifies"
+      ],
+      "unsupported_share": 0.09,
+      "similarity_to_previous": 1.0,
+      "identical_to_previous": true,
+      "new_supported_words": []
+     },
+     "followup_citation_checks": [
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 2,
+       "valid_page": true,
+       "in_scope": true
+      }
+     ]
+    },
+    "candidate": {
+     "first": {
+      "status": 200,
+      "answer": "The document classifies operating systems into several types, including batch operating systems, multiprogramming operating systems, real-time operating systems, and distributed operating systems. [1]",
+      "citations": [
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:1",
+        "relevance_score": 1.0,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 3,
+      "seconds": 5.5
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "classifies"
+      ],
+      "unsupported_share": 0.09
+     },
+     "followup": {
+      "status": 200,
+      "answer": "The document classifies operating systems into several types, including batch operating systems, multiprogramming operating systems, real-time operating systems, and distributed operating systems. [1]",
+      "citations": [
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:1",
+        "relevance_score": 1.0,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 3,
+      "seconds": 5.2
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "classifies"
+      ],
+      "unsupported_share": 0.09,
+      "similarity_to_previous": 1.0,
+      "identical_to_previous": true,
+      "new_supported_words": []
+     },
+     "followup_citation_checks": [
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 2,
+       "valid_page": true,
+       "in_scope": true
+      }
+     ]
+    }
+   },
+   "first_identical_across_arms": true,
+   "followup_identical_across_arms": true
+  },
+  {
+   "id": "F10",
+   "type": "subject change, independent (non-target)",
+   "rep": 1,
+   "docs": [
+    "velmora"
+   ],
+   "first_question": "Who charted the Velmora Tide cycle?",
+   "followup": "What colour does the water turn during the cycle?",
+   "rewrite_applies": false,
+   "arms": {
+    "baseline": {
+     "first": {
+      "status": 200,
+      "answer": "Idris Calloway [1]",
+      "citations": [
+       {
+        "document_id": "b2b2b2b2b2b2b2b2b2b2b2b2",
+        "document_title": "velmora-notes.pdf",
+        "chunk_id": "b2b2b2b2b2b2b2b2b2b2b2b2:g1:0",
+        "relevance_score": 1.0,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 2,
+      "seconds": 2.8
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0
+     },
+     "followup": {
+      "status": 200,
+      "answer": "pale violet [1]",
+      "citations": [
+       {
+        "document_id": "b2b2b2b2b2b2b2b2b2b2b2b2",
+        "document_title": "velmora-notes.pdf",
+        "chunk_id": "b2b2b2b2b2b2b2b2b2b2b2b2:g1:1",
+        "relevance_score": 0.9919354838709679,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 2,
+      "seconds": 2.6
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0,
+      "similarity_to_previous": 0.24,
+      "identical_to_previous": false,
+      "new_supported_words": [
+       "pale",
+       "violet"
+      ]
+     },
+     "followup_citation_checks": [
+      {
+       "type": "pdf",
+       "doc": "velmora",
+       "page": 2,
+       "valid_page": true,
+       "in_scope": true
+      }
+     ]
+    },
+    "candidate": {
+     "first": {
+      "status": 200,
+      "answer": "Idris Calloway [1]",
+      "citations": [
+       {
+        "document_id": "b2b2b2b2b2b2b2b2b2b2b2b2",
+        "document_title": "velmora-notes.pdf",
+        "chunk_id": "b2b2b2b2b2b2b2b2b2b2b2b2:g1:0",
+        "relevance_score": 1.0,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 2,
+      "seconds": 2.7
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0
+     },
+     "followup": {
+      "status": 200,
+      "answer": "pale violet [1]",
+      "citations": [
+       {
+        "document_id": "b2b2b2b2b2b2b2b2b2b2b2b2",
+        "document_title": "velmora-notes.pdf",
+        "chunk_id": "b2b2b2b2b2b2b2b2b2b2b2b2:g1:1",
+        "relevance_score": 0.9919354838709679,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 2,
+      "seconds": 2.3
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0,
+      "similarity_to_previous": 0.24,
+      "identical_to_previous": false,
+      "new_supported_words": [
+       "pale",
+       "violet"
+      ]
+     },
+     "followup_citation_checks": [
+      {
+       "type": "pdf",
+       "doc": "velmora",
+       "page": 2,
+       "valid_page": true,
+       "in_scope": true
+      }
+     ]
+    }
+   },
+   "first_identical_across_arms": true,
+   "followup_identical_across_arms": true
+  },
+  {
+   "id": "F11",
+   "type": "subject change, DF-01 follow-up (non-target)",
+   "rep": 1,
+   "docs": [
+    "velmora",
+    "brasko"
+   ],
+   "first_question": "Who charted the Velmora Tide cycle?",
+   "followup": "What about the Brasko lattice?",
+   "rewrite_applies": false,
+   "arms": {
+    "baseline": {
+     "first": {
+      "status": 200,
+      "answer": "Idris Calloway [1]",
+      "citations": [
+       {
+        "document_id": "b2b2b2b2b2b2b2b2b2b2b2b2",
+        "document_title": "velmora-notes.pdf",
+        "chunk_id": "b2b2b2b2b2b2b2b2b2b2b2b2:g1:0",
+        "relevance_score": 1.0,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 4,
+      "seconds": 2.9
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0
+     },
+     "followup": {
+      "status": 200,
+      "answer": "The Brasko lattice has exactly eleven nodes and was discovered by the fictional chemist Mirela Varga. [1] [2]",
+      "citations": [
+       {
+        "document_id": "c3c3c3c3c3c3c3c3c3c3c3c3",
+        "document_title": "brasko-notes.pdf",
+        "chunk_id": "c3c3c3c3c3c3c3c3c3c3c3c3:g1:0",
+        "relevance_score": 0.9682539682539681,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "c3c3c3c3c3c3c3c3c3c3c3c3",
+        "document_title": "brasko-notes.pdf",
+        "chunk_id": "c3c3c3c3c3c3c3c3c3c3c3c3:g1:1",
+        "relevance_score": 0.953125,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 4,
+      "seconds": 4.2
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 2,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0,
+      "similarity_to_previous": 0.14,
+      "identical_to_previous": false,
+      "new_supported_words": [
+       "brasko",
+       "chemist",
+       "discovered",
+       "eleven",
+       "exactly",
+       "fictional",
+       "lattice",
+       "mirela",
+       "nodes",
+       "varga"
+      ]
+     },
+     "followup_citation_checks": [
+      {
+       "type": "pdf",
+       "doc": "brasko",
+       "page": 1,
+       "valid_page": true,
+       "in_scope": true
+      },
+      {
+       "type": "pdf",
+       "doc": "brasko",
+       "page": 2,
+       "valid_page": true,
+       "in_scope": true
+      }
+     ]
+    },
+    "candidate": {
+     "first": {
+      "status": 200,
+      "answer": "Idris Calloway [1]",
+      "citations": [
+       {
+        "document_id": "b2b2b2b2b2b2b2b2b2b2b2b2",
+        "document_title": "velmora-notes.pdf",
+        "chunk_id": "b2b2b2b2b2b2b2b2b2b2b2b2:g1:0",
+        "relevance_score": 1.0,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 4,
+      "seconds": 2.7
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0
+     },
+     "followup": {
+      "status": 200,
+      "answer": "The Brasko lattice is a fictional crystal structure used only for testing. It has exactly eleven nodes and was discovered by the fictional chemist Mirela Varga. [1] [2]",
+      "citations": [
+       {
+        "document_id": "c3c3c3c3c3c3c3c3c3c3c3c3",
+        "document_title": "brasko-notes.pdf",
+        "chunk_id": "c3c3c3c3c3c3c3c3c3c3c3c3:g1:0",
+        "relevance_score": 0.9682539682539681,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "c3c3c3c3c3c3c3c3c3c3c3c3",
+        "document_title": "brasko-notes.pdf",
+        "chunk_id": "c3c3c3c3c3c3c3c3c3c3c3c3:g1:1",
+        "relevance_score": 0.953125,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 4,
+      "seconds": 6.0
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 2,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0,
+      "similarity_to_previous": 0.13,
+      "identical_to_previous": false,
+      "new_supported_words": [
+       "brasko",
+       "chemist",
+       "crystal",
+       "discovered",
+       "eleven",
+       "exactly",
+       "fictional",
+       "lattice",
+       "mirela",
+       "nodes",
+       "structure",
+       "testing",
+       "used",
+       "varga"
+      ]
+     },
+     "followup_citation_checks": [
+      {
+       "type": "pdf",
+       "doc": "brasko",
+       "page": 1,
+       "valid_page": true,
+       "in_scope": true
+      },
+      {
+       "type": "pdf",
+       "doc": "brasko",
+       "page": 2,
+       "valid_page": true,
+       "in_scope": true
+      }
+     ]
+    }
+   },
+   "first_identical_across_arms": true,
+   "followup_identical_across_arms": false
+  },
+  {
+   "id": "F12",
+   "type": "no previous answer (non-target)",
+   "rep": 1,
+   "docs": [
+    "course"
+   ],
+   "first_question": null,
+   "followup": "Can you say more about that?",
+   "rewrite_applies": false,
+   "arms": {
+    "baseline": {
+     "first": null,
+     "first_metrics": null,
+     "followup": {
+      "status": 200,
+      "answer": "The available documents do not provide enough context to answer this question.",
+      "citations": [],
+      "chunks": 3,
+      "seconds": 7.1
+     },
+     "followup_metrics": {
+      "withheld": true,
+      "citations": 0,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": null
+     },
+     "followup_citation_checks": []
+    },
+    "candidate": {
+     "first": null,
+     "first_metrics": null,
+     "followup": {
+      "status": 200,
+      "answer": "The course notes discuss general topics, operating systems, and deadlocks. No specific information is provided about the topics beyond the given chapter summaries. [1] [2] [3]",
+      "citations": [
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:0",
+        "relevance_score": 1.0,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:1",
+        "relevance_score": 0.9838709677419354,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:2",
+        "relevance_score": 0.4841269841269841,
+        "page_number": 3,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 3,
+      "seconds": 5.8
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 3,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "beyond",
+       "deadlocks",
+       "discuss",
+       "given",
+       "notes",
+       "specific",
+       "summaries"
+      ],
+      "unsupported_share": 0.54
+     },
+     "followup_citation_checks": [
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 1,
+       "valid_page": true,
+       "in_scope": true
+      },
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 2,
+       "valid_page": true,
+       "in_scope": true
+      },
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 3,
+       "valid_page": true,
+       "in_scope": true
+      }
+     ]
+    }
+   },
+   "first_identical_across_arms": true,
+   "followup_identical_across_arms": false
+  },
+  {
+   "id": "F13",
+   "type": "more-detail after a refusal",
+   "rep": 1,
+   "docs": [
+    "course"
+   ],
+   "first_question": "What is the capital of Peru?",
+   "followup": "Can you say more about that?",
+   "rewrite_applies": true,
+   "arms": {
+    "baseline": {
+     "first": {
+      "status": 200,
+      "answer": "The available documents do not provide enough context to answer this question.",
+      "citations": [],
+      "chunks": 3,
+      "seconds": 3.4
+     },
+     "first_metrics": {
+      "withheld": true,
+      "citations": 0,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": null
+     },
+     "followup": {
+      "status": 200,
+      "answer": "The available documents do not provide enough context to answer this question.",
+      "citations": [],
+      "chunks": 3,
+      "seconds": 2.2
+     },
+     "followup_metrics": {
+      "withheld": true,
+      "citations": 0,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": null,
+      "similarity_to_previous": 1.0,
+      "identical_to_previous": true,
+      "new_supported_words": []
+     },
+     "followup_citation_checks": []
+    },
+    "candidate": {
+     "first": {
+      "status": 200,
+      "answer": "The available documents do not provide enough context to answer this question.",
+      "citations": [],
+      "chunks": 3,
+      "seconds": 3.1
+     },
+     "first_metrics": {
+      "withheld": true,
+      "citations": 0,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": null
+     },
+     "followup": {
+      "status": 200,
+      "answer": "The available documents do not provide enough context to answer this question.",
+      "citations": [],
+      "chunks": 3,
+      "seconds": 3.5
+     },
+     "followup_metrics": {
+      "withheld": true,
+      "citations": 0,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": null,
+      "similarity_to_previous": 1.0,
+      "identical_to_previous": true,
+      "new_supported_words": []
+     },
+     "followup_citation_checks": []
+    }
+   },
+   "first_identical_across_arms": true,
+   "followup_identical_across_arms": true
+  },
+  {
+   "id": "F1",
+   "type": "more-detail (core-rag)",
+   "rep": 2,
+   "docs": [
+    "course"
+   ],
+   "first_question": "What is this document about?",
+   "followup": "Can you say more about that?",
+   "rewrite_applies": true,
+   "arms": {
+    "baseline": {
+     "first": {
+      "status": 200,
+      "answer": "This document appears to be a course notes document, covering topics such as introduction, operating systems, and deadlock. [1] [2] [3]",
+      "citations": [
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:0",
+        "relevance_score": 1.0,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:1",
+        "relevance_score": 0.4919354838709677,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:2",
+        "relevance_score": 0.4841269841269841,
+        "page_number": 3,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 3,
+      "seconds": 5.8
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 3,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "appears",
+       "covering",
+       "notes"
+      ],
+      "unsupported_share": 0.33
+     },
+     "followup": {
+      "status": 200,
+      "answer": "This document appears to be a course notes document, covering topics such as introduction, operating systems, and deadlock. [1] [2] [3]",
+      "citations": [
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:0",
+        "relevance_score": 1.0,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:1",
+        "relevance_score": 0.9838709677419354,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:2",
+        "relevance_score": 0.4841269841269841,
+        "page_number": 3,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 3,
+      "seconds": 4.4
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 3,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "appears",
+       "covering",
+       "notes"
+      ],
+      "unsupported_share": 0.33,
+      "similarity_to_previous": 1.0,
+      "identical_to_previous": true,
+      "new_supported_words": []
+     },
+     "followup_citation_checks": [
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 1,
+       "valid_page": true,
+       "in_scope": true
+      },
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 2,
+       "valid_page": true,
+       "in_scope": true
+      },
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 3,
+       "valid_page": true,
+       "in_scope": true
+      }
+     ]
+    },
+    "candidate": {
+     "first": {
+      "status": 200,
+      "answer": "This document appears to be a course notes document, covering topics such as introduction, operating systems, and deadlock. [1] [2] [3]",
+      "citations": [
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:0",
+        "relevance_score": 1.0,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:1",
+        "relevance_score": 0.4919354838709677,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:2",
+        "relevance_score": 0.4841269841269841,
+        "page_number": 3,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 3,
+      "seconds": 5.0
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 3,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "appears",
+       "covering",
+       "notes"
+      ],
+      "unsupported_share": 0.33
+     },
+     "followup": {
+      "status": 200,
+      "answer": "The document appears to be a course notes document covering topics such as introduction, operating systems, and deadlock. It mentions that operating systems can be classified into several types, including batch, multiprogramming, real-time, and distributed operating systems. Additionally, it defines a deadlock as a situation where processes wait for each other forever. [1] [2] [3]",
+      "citations": [
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:0",
+        "relevance_score": 1.0,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:1",
+        "relevance_score": 0.9838709677419354,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:2",
+        "relevance_score": 0.4841269841269841,
+        "page_number": 3,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 3,
+      "seconds": 7.8
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 3,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "additionally",
+       "appears",
+       "covering",
+       "defines",
+       "mentions",
+       "notes",
+       "situation"
+      ],
+      "unsupported_share": 0.28,
+      "similarity_to_previous": 0.49,
+      "identical_to_previous": false,
+      "new_supported_words": [
+       "batch",
+       "classified",
+       "distributed",
+       "forever",
+       "including",
+       "multiprogramming",
+       "processes",
+       "real",
+       "several",
+       "time",
+       "types",
+       "wait"
+      ]
+     },
+     "followup_citation_checks": [
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 1,
+       "valid_page": true,
+       "in_scope": true
+      },
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 2,
+       "valid_page": true,
+       "in_scope": true
+      },
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 3,
+       "valid_page": true,
+       "in_scope": true
+      }
+     ]
+    }
+   },
+   "first_identical_across_arms": true,
+   "followup_identical_across_arms": false
+  },
+  {
+   "id": "F2",
+   "type": "more-detail",
+   "rep": 2,
+   "docs": [
+    "course"
+   ],
+   "first_question": "What does the document say about operating systems?",
+   "followup": "Explain that further.",
+   "rewrite_applies": true,
+   "arms": {
+    "baseline": {
+     "first": {
+      "status": 200,
+      "answer": "The document classifies operating systems into several types, including batch operating systems, multiprogramming operating systems, real-time operating systems, and distributed operating systems. [1]",
+      "citations": [
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:1",
+        "relevance_score": 1.0,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 3,
+      "seconds": 5.6
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "classifies"
+      ],
+      "unsupported_share": 0.09
+     },
+     "followup": {
+      "status": 200,
+      "answer": "The document classifies operating systems into several types, including batch operating systems, multiprogramming operating systems, real-time operating systems, and distributed operating systems. [1]",
+      "citations": [
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:1",
+        "relevance_score": 1.0,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 3,
+      "seconds": 5.7
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "classifies"
+      ],
+      "unsupported_share": 0.09,
+      "similarity_to_previous": 1.0,
+      "identical_to_previous": true,
+      "new_supported_words": []
+     },
+     "followup_citation_checks": [
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 2,
+       "valid_page": true,
+       "in_scope": true
+      }
+     ]
+    },
+    "candidate": {
+     "first": {
+      "status": 200,
+      "answer": "The document classifies operating systems into several types, including batch operating systems, multiprogramming operating systems, real-time operating systems, and distributed operating systems. [1]",
+      "citations": [
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:1",
+        "relevance_score": 1.0,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 3,
+      "seconds": 5.5
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "classifies"
+      ],
+      "unsupported_share": 0.09
+     },
+     "followup": {
+      "status": 200,
+      "answer": "The document classifies operating systems into several types, including batch operating systems, multiprogramming operating systems, real-time operating systems, and distributed operating systems. [1]",
+      "citations": [
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:1",
+        "relevance_score": 1.0,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 3,
+      "seconds": 4.3
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "classifies"
+      ],
+      "unsupported_share": 0.09,
+      "similarity_to_previous": 1.0,
+      "identical_to_previous": true,
+      "new_supported_words": []
+     },
+     "followup_citation_checks": [
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 2,
+       "valid_page": true,
+       "in_scope": true
+      }
+     ]
+    }
+   },
+   "first_identical_across_arms": true,
+   "followup_identical_across_arms": true
+  },
+  {
+   "id": "F3",
+   "type": "more-detail",
+   "rep": 2,
+   "docs": [
+    "velmora"
+   ],
+   "first_question": "Who charted the Velmora Tide cycle?",
+   "followup": "Give more details.",
+   "rewrite_applies": true,
+   "arms": {
+    "baseline": {
+     "first": {
+      "status": 200,
+      "answer": "Idris Calloway [1]",
+      "citations": [
+       {
+        "document_id": "b2b2b2b2b2b2b2b2b2b2b2b2",
+        "document_title": "velmora-notes.pdf",
+        "chunk_id": "b2b2b2b2b2b2b2b2b2b2b2b2:g1:0",
+        "relevance_score": 1.0,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 2,
+      "seconds": 3.6
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0
+     },
+     "followup": {
+      "status": 200,
+      "answer": "The Velmora Tide cycle was first charted by the fictional navigator Idris Calloway. [1] [2]",
+      "citations": [
+       {
+        "document_id": "b2b2b2b2b2b2b2b2b2b2b2b2",
+        "document_title": "velmora-notes.pdf",
+        "chunk_id": "b2b2b2b2b2b2b2b2b2b2b2b2:g1:0",
+        "relevance_score": 1.0,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "b2b2b2b2b2b2b2b2b2b2b2b2",
+        "document_title": "velmora-notes.pdf",
+        "chunk_id": "b2b2b2b2b2b2b2b2b2b2b2b2:g1:1",
+        "relevance_score": 0.9838709677419354,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 2,
+      "seconds": 5.2
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 2,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0,
+      "similarity_to_previous": 0.29,
+      "identical_to_previous": false,
+      "new_supported_words": [
+       "charted",
+       "cycle",
+       "fictional",
+       "first",
+       "navigator",
+       "tide",
+       "velmora"
+      ]
+     },
+     "followup_citation_checks": [
+      {
+       "type": "pdf",
+       "doc": "velmora",
+       "page": 1,
+       "valid_page": true,
+       "in_scope": true
+      },
+      {
+       "type": "pdf",
+       "doc": "velmora",
+       "page": 2,
+       "valid_page": true,
+       "in_scope": true
+      }
+     ]
+    },
+    "candidate": {
+     "first": {
+      "status": 200,
+      "answer": "Idris Calloway [1]",
+      "citations": [
+       {
+        "document_id": "b2b2b2b2b2b2b2b2b2b2b2b2",
+        "document_title": "velmora-notes.pdf",
+        "chunk_id": "b2b2b2b2b2b2b2b2b2b2b2b2:g1:0",
+        "relevance_score": 1.0,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 2,
+      "seconds": 2.8
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0
+     },
+     "followup": {
+      "status": 200,
+      "answer": "The Velmora Tide cycle repeats every nineteen days and was first charted by the fictional navigator Idris Calloway. [1] [2]",
+      "citations": [
+       {
+        "document_id": "b2b2b2b2b2b2b2b2b2b2b2b2",
+        "document_title": "velmora-notes.pdf",
+        "chunk_id": "b2b2b2b2b2b2b2b2b2b2b2b2:g1:0",
+        "relevance_score": 1.0,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "b2b2b2b2b2b2b2b2b2b2b2b2",
+        "document_title": "velmora-notes.pdf",
+        "chunk_id": "b2b2b2b2b2b2b2b2b2b2b2b2:g1:1",
+        "relevance_score": 0.9838709677419354,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 2,
+      "seconds": 4.2
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 2,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0,
+      "similarity_to_previous": 0.22,
+      "identical_to_previous": false,
+      "new_supported_words": [
+       "charted",
+       "cycle",
+       "days",
+       "every",
+       "fictional",
+       "first",
+       "navigator",
+       "nineteen",
+       "repeats",
+       "tide",
+       "velmora"
+      ]
+     },
+     "followup_citation_checks": [
+      {
+       "type": "pdf",
+       "doc": "velmora",
+       "page": 1,
+       "valid_page": true,
+       "in_scope": true
+      },
+      {
+       "type": "pdf",
+       "doc": "velmora",
+       "page": 2,
+       "valid_page": true,
+       "in_scope": true
+      }
+     ]
+    }
+   },
+   "first_identical_across_arms": true,
+   "followup_identical_across_arms": false
+  },
+  {
+   "id": "F4",
+   "type": "more-detail",
+   "rep": 2,
+   "docs": [
+    "velmora"
+   ],
+   "first_question": "What is the Velmora Tide cycle?",
+   "followup": "Tell me more about it.",
+   "rewrite_applies": true,
+   "arms": {
+    "baseline": {
+     "first": {
+      "status": 200,
+      "answer": "The Velmora Tide cycle is a fictional ocean pattern used only for testing, repeating every nineteen days and first charted by the fictional navigator Idris Calloway. [1] [2]",
+      "citations": [
+       {
+        "document_id": "b2b2b2b2b2b2b2b2b2b2b2b2",
+        "document_title": "velmora-notes.pdf",
+        "chunk_id": "b2b2b2b2b2b2b2b2b2b2b2b2:g1:0",
+        "relevance_score": 1.0,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "b2b2b2b2b2b2b2b2b2b2b2b2",
+        "document_title": "velmora-notes.pdf",
+        "chunk_id": "b2b2b2b2b2b2b2b2b2b2b2b2:g1:1",
+        "relevance_score": 0.9838709677419354,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 2,
+      "seconds": 6.4
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 2,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "repeating"
+      ],
+      "unsupported_share": 0.06
+     },
+     "followup": {
+      "status": 200,
+      "answer": "The Velmora Tide cycle is a fictional ocean pattern used only for testing. It repeats every nineteen days and was first charted by the fictional navigator Idris Calloway. During the Velmora Tide cycle, the water turns a pale violet colour. [1] [2]",
+      "citations": [
+       {
+        "document_id": "b2b2b2b2b2b2b2b2b2b2b2b2",
+        "document_title": "velmora-notes.pdf",
+        "chunk_id": "b2b2b2b2b2b2b2b2b2b2b2b2:g1:0",
+        "relevance_score": 1.0,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "b2b2b2b2b2b2b2b2b2b2b2b2",
+        "document_title": "velmora-notes.pdf",
+        "chunk_id": "b2b2b2b2b2b2b2b2b2b2b2b2:g1:1",
+        "relevance_score": 0.9838709677419354,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 2,
+      "seconds": 7.9
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 2,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0,
+      "similarity_to_previous": 0.39,
+      "identical_to_previous": false,
+      "new_supported_words": [
+       "colour",
+       "during",
+       "pale",
+       "repeats",
+       "turns",
+       "violet",
+       "water"
+      ]
+     },
+     "followup_citation_checks": [
+      {
+       "type": "pdf",
+       "doc": "velmora",
+       "page": 1,
+       "valid_page": true,
+       "in_scope": true
+      },
+      {
+       "type": "pdf",
+       "doc": "velmora",
+       "page": 2,
+       "valid_page": true,
+       "in_scope": true
+      }
+     ]
+    },
+    "candidate": {
+     "first": {
+      "status": 503,
+      "answer": null,
+      "citations": [],
+      "chunks": null,
+      "seconds": 9765.1
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 0,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0
+     },
+     "followup": {
+      "status": 503,
+      "answer": null,
+      "citations": [],
+      "chunks": null,
+      "seconds": 4.8
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 0,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0,
+      "similarity_to_previous": 1.0,
+      "identical_to_previous": true,
+      "new_supported_words": []
+     },
+     "followup_citation_checks": []
+    }
+   },
+   "first_identical_across_arms": false,
+   "followup_identical_across_arms": false
+  },
+  {
+   "id": "F5",
+   "type": "more-detail (Hindi follow-up, English material)",
+   "rep": 2,
+   "docs": [
+    "course"
+   ],
+   "first_question": "What is a deadlock?",
+   "followup": "इसके बारे में और बताइए।",
+   "rewrite_applies": true,
+   "arms": {
+    "baseline": {
+     "first": {
+      "status": 200,
+      "answer": "A deadlock occurs when processes wait for each other forever. [1]",
+      "citations": [
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:2",
+        "relevance_score": 1.0,
+        "page_number": 3,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 3,
+      "seconds": 9.4
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0
+     },
+     "followup": {
+      "status": 503,
+      "answer": null,
+      "citations": [],
+      "chunks": null,
+      "seconds": 764.3
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 0,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0,
+      "similarity_to_previous": 0.0,
+      "identical_to_previous": false,
+      "new_supported_words": []
+     },
+     "followup_citation_checks": []
+    },
+    "candidate": {
+     "first": {
+      "status": 200,
+      "answer": "A deadlock occurs when processes wait for each other forever. [1]",
+      "citations": [
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:2",
+        "relevance_score": 1.0,
+        "page_number": 3,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 3,
+      "seconds": 8.9
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0
+     },
+     "followup": {
+      "status": 200,
+      "answer": "A deadlock occurs when processes wait for each other forever. This can happen when multiple processes are competing for limited resources, such as locks or semaphores, and each process is waiting for another process to release a resource before it can continue. [1]",
+      "citations": [
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:2",
+        "relevance_score": 1.0,
+        "page_number": 3,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 3,
+      "seconds": 7.0
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "another",
+       "before",
+       "competing",
+       "continue",
+       "happen",
+       "limited",
+       "locks",
+       "multiple",
+       "process",
+       "release",
+       "resource",
+       "resources",
+       "semaphores",
+       "waiting"
+      ],
+      "unsupported_share": 0.74,
+      "similarity_to_previous": 0.38,
+      "identical_to_previous": false,
+      "new_supported_words": []
+     },
+     "followup_citation_checks": [
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 3,
+       "valid_page": true,
+       "in_scope": true
+      }
+     ]
+    }
+   },
+   "first_identical_across_arms": true,
+   "followup_identical_across_arms": false
+  },
+  {
+   "id": "F6",
+   "type": "more-detail (Hindi, Hindi lecture)",
+   "rep": 2,
+   "docs": [
+    "lecture"
+   ],
+   "first_question": "कॉपी कंस्ट्रक्टर क्या है?",
+   "followup": "इसे विस्तार से समझाइए।",
+   "rewrite_applies": true,
+   "arms": {
+    "baseline": {
+     "first": {
+      "status": 200,
+      "answer": "कॉपी कंस्ट्रक्टर सी प्लस प्लस है कौन से पाया [1]",
+      "citations": [
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:88",
+        "relevance_score": 0.7909550917141049,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 1035.47,
+        "end_timestamp": 1047.3799999999999
+       }
+      ],
+      "chunks": 5,
+      "seconds": 7.0
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 1.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0,
+      "verbatim_share_vs_captions": 1.0
+     },
+     "followup": {
+      "status": 200,
+      "answer": "यह वीडियो सीरियस की भी बात कर रहा है जिसमें सी प्लस प्लस और जावक काफी सारे कांटेक्ट ओवरलैप करते हो [1] [2] [3] [4] [5] [6] [7] [8]",
+      "citations": [
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:346",
+        "relevance_score": 0.8154513888888889,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 3964.94,
+        "end_timestamp": 3977.7200000000003
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:137",
+        "relevance_score": 0.7926727028839705,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 1548.599,
+        "end_timestamp": 1559.159
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:88",
+        "relevance_score": 0.7589699074074073,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 1035.47,
+        "end_timestamp": 1047.3799999999999
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:318",
+        "relevance_score": 0.7192398390900263,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 3692.099,
+        "end_timestamp": 3703.809
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:14",
+        "relevance_score": 0.6615899388485058,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 143.66,
+        "end_timestamp": 164.23000000000002
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:345",
+        "relevance_score": 0.8154513888888889,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 3954.44,
+        "end_timestamp": 3967.4300000000003
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:347",
+        "relevance_score": 0.8154513888888889,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 3975.44,
+        "end_timestamp": 3986.78
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:134",
+        "relevance_score": 0.7926727028839705,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 1520.219,
+        "end_timestamp": 1532.009
+       }
+      ],
+      "chunks": 5,
+      "seconds": 14.4
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 8,
+      "citations_all_valid": true,
+      "devanagari_share": 1.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0,
+      "similarity_to_previous": 0.37,
+      "identical_to_previous": false,
+      "new_supported_words": [
+       "ओवरलैप",
+       "करते",
+       "कांटेक्ट",
+       "काफी",
+       "जावक",
+       "जिसमें",
+       "वीडियो",
+       "सारे",
+       "सीरियस"
+      ],
+      "verbatim_share_vs_captions": 0.56
+     },
+     "followup_citation_checks": [
+      {
+       "type": "youtube",
+       "start": 3964.94,
+       "end": 3977.7200000000003,
+       "valid_range": true,
+       "in_scope": true,
+       "caption_text_at_time": "कांटेक्ट ओवरलैप करते हो तो अगर अपने जावा का उस पर यह टिप्स इसका उस पर लिया अब आधे से ज्यादा टीम जो कौन से सन् को पढ़ लिया है अब थोड़ी सी एक्स्ट्रा चीजें बस करनी"
+      },
+      {
+       "type": "youtube",
+       "start": 1548.599,
+       "end": 1559.159,
+       "valid_range": true,
+       "in_scope": true,
+       "caption_text_at_time": "करेंगे रनटाइम पॉलीमोरफ़िज्म में क्या होगा जब कोडीन करेगा तो रन करते टाइम हेयर जाएंगे क्योंकि ज्यादा खतरनाक करें क्योंकि अगर ज्यादा से मांगी हमें कोई बड़ी सी ऐप "
+      },
+      {
+       "type": "youtube",
+       "start": 1035.47,
+       "end": 1047.3799999999999,
+       "valid_range": true,
+       "in_scope": true,
+       "caption_text_at_time": "कंस्ट्रक्टर में 12 मीटर हमने पास कर दिए और उसके बाद उसने क्या किया उसको ऑब्जेक्ट में साइन कर लिया एंड फाइनली हमारे पास इन्फॉर्मेशन प्रिंट होंगे फंक्शन से अब तीस"
+      },
+      {
+       "type": "youtube",
+       "start": 3692.099,
+       "end": 3703.809,
+       "valid_range": true,
+       "in_scope": true,
+       "caption_text_at_time": "लेकर पब्लिक स्टैटिक वर्ल्ड में अब इसमें मेन का हमें मतलब पता है वर्ल्ड का मतलब पता पब्लिक का मतलब भी पता चल गया आप अपनी स्टैटिक का क्या हुआ आ जाइए अंदर स्टार्टे"
+      },
+      {
+       "type": "youtube",
+       "start": 143.66,
+       "end": 164.23000000000002,
+       "valid_range": true,
+       "in_scope": true,
+       "caption_text_at_time": "अगर में प्रोग्रामिंग लेकर आने तो उसको हमें ऑब्जेक्ट बना सकते हैं और ऑब्जेक्ट को बनाने की जो इंस्ट्रक्शन प्रॉपर्टीज होगी वह क्या-क्या कर सकती है ऑब्जेक्ट कर सकती"
+      },
+      {
+       "type": "youtube",
+       "start": 3954.44,
+       "end": 3967.4300000000003,
+       "valid_range": true,
+       "in_scope": true,
+       "caption_text_at_time": "आते हैं तो आप ही सारा इसके अंदर हमारी उसकी नॉलेज को काफी अच्छे से चेक कर दिया जाता है जैसे अगर हम सीरियस की भी बात करें तो सी प्लस प्लस और जावक काफी सारे कांटेक"
+      },
+      {
+       "type": "youtube",
+       "start": 3975.44,
+       "end": 3986.78,
+       "valid_range": true,
+       "in_scope": true,
+       "caption_text_at_time": "पड़ेगी लैंग्वेज के हिसाब से तो आए हो कि आज क्लास है वह समझ में आए होंगे इसके अलावा अगर आपको कोई और वीडियो चैट उसके बारे में आप नीचे कमेंट कर सकते हैं आज के लिए "
+      },
+      {
+       "type": "youtube",
+       "start": 1520.219,
+       "end": 1532.009,
+       "valid_range": true,
+       "in_scope": true,
+       "caption_text_at_time": "दे रही है तो हमें एक और अरगुमेंट ऐड करना पड़ेगा नहीं तो है रहेगा अगर यहां से हम इन ठेर हटा दें तो फिर आएगा हमारे कोड के अंदर इसीलिए इसको कंपाइल टाइम पॉलीमोरफ़िज"
+      }
+     ]
+    },
+    "candidate": {
+     "first": {
+      "status": 200,
+      "answer": "कॉपी कंस्ट्रक्टर सी प्लस प्लस है कौन से पाया [1]",
+      "citations": [
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:88",
+        "relevance_score": 0.7909550917141049,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 1035.47,
+        "end_timestamp": 1047.3799999999999
+       }
+      ],
+      "chunks": 5,
+      "seconds": 5.5
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 1.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0,
+      "verbatim_share_vs_captions": 1.0
+     },
+     "followup": {
+      "status": 200,
+      "answer": "कॉपी कंस्ट्रक्टर सी प्लस प्लस है कौन से पाया [1]",
+      "citations": [
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:88",
+        "relevance_score": 0.7589699074074073,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 1035.47,
+        "end_timestamp": 1047.3799999999999
+       }
+      ],
+      "chunks": 5,
+      "seconds": 6.1
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 1.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0,
+      "similarity_to_previous": 1.0,
+      "identical_to_previous": true,
+      "new_supported_words": [],
+      "verbatim_share_vs_captions": 1.0
+     },
+     "followup_citation_checks": [
+      {
+       "type": "youtube",
+       "start": 1035.47,
+       "end": 1047.3799999999999,
+       "valid_range": true,
+       "in_scope": true,
+       "caption_text_at_time": "कंस्ट्रक्टर में 12 मीटर हमने पास कर दिए और उसके बाद उसने क्या किया उसको ऑब्जेक्ट में साइन कर लिया एंड फाइनली हमारे पास इन्फॉर्मेशन प्रिंट होंगे फंक्शन से अब तीस"
+      }
+     ]
+    }
+   },
+   "first_identical_across_arms": true,
+   "followup_identical_across_arms": false
+  },
+  {
+   "id": "F7",
+   "type": "more-detail (English, Hindi lecture)",
+   "rep": 2,
+   "docs": [
+    "lecture"
+   ],
+   "first_question": "What does the lecture say about the copy constructor?",
+   "followup": "Can you say more about that?",
+   "rewrite_applies": true,
+   "arms": {
+    "baseline": {
+     "first": {
+      "status": 200,
+      "answer": "The lecture discusses the copy constructor. It says that when you directly assign the properties of S1 to S2, it's like creating a copy of S1. The copy constructor is used to create a copy of an object. It's like a blueprint that defines how to create a copy of an object. The lecture also mentions that when you define a copy constructor, you can use it to create a copy of an object. The copy constructor is used to create a new object that is a copy of an existing object. [1] [2] [3] [4] [5]",
+      "citations": [
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:99",
+        "relevance_score": 0.5,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 1162.43,
+        "end_timestamp": 1171.8500000000001
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:72",
+        "relevance_score": 0.4919354838709677,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 856.709,
+        "end_timestamp": 868.389
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:191",
+        "relevance_score": 0.4841269841269841,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 2196.75,
+        "end_timestamp": 2208.58
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:339",
+        "relevance_score": 0.46923076923076923,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 3899.079,
+        "end_timestamp": 3911.7099999999996
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:100",
+        "relevance_score": 0.5,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 1170.47,
+        "end_timestamp": 1181.15
+       }
+      ],
+      "chunks": 5,
+      "seconds": 16.8
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 5,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "assign",
+       "blueprint",
+       "constructor",
+       "copy",
+       "create",
+       "creating",
+       "define",
+       "defines",
+       "directly",
+       "discusses",
+       "existing",
+       "like",
+       "mentions",
+       "object",
+       "properties"
+      ],
+      "unsupported_share": 1.0,
+      "verbatim_share_vs_captions": 0.01
+     },
+     "followup": {
+      "status": 200,
+      "answer": "The available documents do not provide enough context to answer this question.",
+      "citations": [],
+      "chunks": 5,
+      "seconds": 7.3
+     },
+     "followup_metrics": {
+      "withheld": true,
+      "citations": 0,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": null,
+      "similarity_to_previous": 0.16,
+      "identical_to_previous": false,
+      "new_supported_words": [],
+      "verbatim_share_vs_captions": 0.05
+     },
+     "followup_citation_checks": []
+    },
+    "candidate": {
+     "first": {
+      "status": 200,
+      "answer": "The lecture discusses the copy constructor as a mechanism to create a copy of an object. It explains that when the copy constructor is defined, it allows the object to be copied and all its properties to be replicated. The lecture also mentions that the copy constructor is used to create a copy of an object and its properties, and that it is used to create a new object that is a copy of an existing object. [1] [2] [3] [4] [5] [6] [7] [8]",
+      "citations": [
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:99",
+        "relevance_score": 0.5,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 1162.43,
+        "end_timestamp": 1171.8500000000001
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:72",
+        "relevance_score": 0.4919354838709677,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 856.709,
+        "end_timestamp": 868.389
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:191",
+        "relevance_score": 0.4841269841269841,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 2196.75,
+        "end_timestamp": 2208.58
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:45",
+        "relevance_score": 0.4765625,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 537.529,
+        "end_timestamp": 557.7199999999999
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:339",
+        "relevance_score": 0.46923076923076923,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 3899.079,
+        "end_timestamp": 3911.7099999999996
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:96",
+        "relevance_score": 0.5,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 1132.97,
+        "end_timestamp": 1144.64
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:100",
+        "relevance_score": 0.5,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 1170.47,
+        "end_timestamp": 1181.15
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:102",
+        "relevance_score": 0.5,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 1188.86,
+        "end_timestamp": 1201.44
+       }
+      ],
+      "chunks": 5,
+      "seconds": 15.6
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 8,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "allows",
+       "constructor",
+       "copied",
+       "copy",
+       "create",
+       "discusses",
+       "existing",
+       "explains",
+       "mechanism",
+       "mentions",
+       "object",
+       "properties",
+       "replicated",
+       "used"
+      ],
+      "unsupported_share": 0.93,
+      "verbatim_share_vs_captions": 0.02
+     },
+     "followup": {
+      "status": 200,
+      "answer": "The lecture discusses the copy constructor as a mechanism to create a copy of an object. It explains that when the copy constructor is defined, it allows the object to be copied and all its properties to be replicated. The lecture also mentions that the copy constructor is used to create a copy of an object and its properties, and that it is used to create a new object that is a copy of an existing object. [1] [2] [3] [4] [5] [6] [7]",
+      "citations": [
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:99",
+        "relevance_score": 0.5,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 1162.43,
+        "end_timestamp": 1171.8500000000001
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:72",
+        "relevance_score": 0.4919354838709677,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 856.709,
+        "end_timestamp": 868.389
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:191",
+        "relevance_score": 0.4841269841269841,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 2196.75,
+        "end_timestamp": 2208.58
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:45",
+        "relevance_score": 0.4765625,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 537.529,
+        "end_timestamp": 557.7199999999999
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:339",
+        "relevance_score": 0.46923076923076923,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 3899.079,
+        "end_timestamp": 3911.7099999999996
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:96",
+        "relevance_score": 0.5,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 1132.97,
+        "end_timestamp": 1144.64
+       },
+       {
+        "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+        "document_title": "YouTube video bSrm9RXwBaI",
+        "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:100",
+        "relevance_score": 0.5,
+        "page_number": null,
+        "section_heading": null,
+        "start_timestamp": 1170.47,
+        "end_timestamp": 1181.15
+       }
+      ],
+      "chunks": 5,
+      "seconds": 15.9
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 7,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "allows",
+       "constructor",
+       "copied",
+       "copy",
+       "create",
+       "discusses",
+       "existing",
+       "explains",
+       "mechanism",
+       "mentions",
+       "object",
+       "properties",
+       "replicated",
+       "used"
+      ],
+      "unsupported_share": 0.93,
+      "similarity_to_previous": 1.0,
+      "identical_to_previous": true,
+      "new_supported_words": [],
+      "verbatim_share_vs_captions": 0.02
+     },
+     "followup_citation_checks": [
+      {
+       "type": "youtube",
+       "start": 1162.43,
+       "end": 1171.8500000000001,
+       "valid_range": true,
+       "in_scope": true,
+       "caption_text_at_time": "देखें तो S2 के लिए तो हमने कभी प्रॉपर्टीज डिफाइन ही नहीं करेंगी हमने डाइरैक्टली क्या-क्या S1 की प्रॉपर्टी इसको S2 को साइन कर दिया तो इसी तरीके से घर में और इसी "
+      },
+      {
+       "type": "youtube",
+       "start": 856.709,
+       "end": 868.389,
+       "valid_range": true,
+       "in_scope": true,
+       "caption_text_at_time": "काम करते हैं और तीसरी प्रॉपर्टी यह देखिए एक ऑब्जेक्ट ले कंस्ट्रक्टर सिर्फ एक ही बार फॉलो सकता है जब पिंपल्स नॉमिनेटेड को कोई ऑब्जेक्ट बार-बार बार-बार कॉल कर सकत"
+      },
+      {
+       "type": "youtube",
+       "start": 2196.75,
+       "end": 2208.58,
+       "valid_range": true,
+       "in_scope": true,
+       "caption_text_at_time": "तरीके से पैकेज से अलग का होते हैं अब जावा के अंदर बात करें तो ज्यादा के अंदर दो टाइप के जज होते हैं पहले वो जो ज्यादा के अंदर पहले सेक्स करते हैं जिसे हम कहते थ"
+      },
+      {
+       "type": "youtube",
+       "start": 537.529,
+       "end": 557.7199999999999,
+       "valid_range": true,
+       "in_scope": true,
+       "caption_text_at_time": "जैसे कि हमने सिर्फ एक ही कलर लिया था और पिंटू हमने क्रिएट किया जिसका नाम न्यू न्यू कार्य करते हैं भी कलर हमने साइन किया पिंटू को हमने टाइप भी दे दिया है टाइप हम"
+      },
+      {
+       "type": "youtube",
+       "start": 3899.079,
+       "end": 3911.7099999999996,
+       "valid_range": true,
+       "in_scope": true,
+       "caption_text_at_time": "इसलिए जब भी हमें मेमोरी बचानी है और हमारे पास क्या है Chrome इन्फॉर्मेशन है तो उस वियरेबल उस फंक्शन को हम स्टैटिक बना देते हैं तो इस तरीके से अब हमने सारे कौन स"
+      },
+      {
+       "type": "youtube",
+       "start": 1132.97,
+       "end": 1144.64,
+       "valid_range": true,
+       "in_scope": true,
+       "caption_text_at_time": "करेंगे तो के साथ के साथ अगर हमने कॉपी कंस्ट्रक्टर डिफाइन के है तो उससे पहले हमें इसको भी कॉल जो है उसको सफ्फिसेंट कराना पर अगर हमने कॉपी कंस्ट्रक्टर डिफाइन गया "
+      },
+      {
+       "type": "youtube",
+       "start": 1170.47,
+       "end": 1181.15,
+       "valid_range": true,
+       "in_scope": true,
+       "caption_text_at_time": "घर में और इसी कॉपी बनानी होती है तो कुछ इस तरीके से कंस्ट्रक्टर बना लेते हैं उसके अंदर ऑब्जेक्ट पास कर लेता है वह कॉपी कर देते हैं सारी प्रॉपर्टी को पे सारे के "
+      }
+     ]
+    }
+   },
+   "first_identical_across_arms": false,
+   "followup_identical_across_arms": false
+  },
+  {
+   "id": "F8",
+   "type": "summarise (non-target)",
+   "rep": 2,
+   "docs": [
+    "course"
+   ],
+   "first_question": "What is this document about?",
+   "followup": "Summarise that in one sentence.",
+   "rewrite_applies": false,
+   "arms": {
+    "baseline": {
+     "first": {
+      "status": 200,
+      "answer": "This document appears to be a course notes document, covering topics such as introduction, operating systems, and deadlock. [1] [2] [3]",
+      "citations": [
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:0",
+        "relevance_score": 1.0,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:1",
+        "relevance_score": 0.4919354838709677,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:2",
+        "relevance_score": 0.4841269841269841,
+        "page_number": 3,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 3,
+      "seconds": 5.9
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 3,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "appears",
+       "covering",
+       "notes"
+      ],
+      "unsupported_share": 0.33
+     },
+     "followup": {
+      "status": 200,
+      "answer": "This document appears to be a course notes document covering introduction, operating systems, and deadlock topics. [1] [2] [3]",
+      "citations": [
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:0",
+        "relevance_score": 1.0,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:2",
+        "relevance_score": 0.4919354838709677,
+        "page_number": 3,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:1",
+        "relevance_score": 0.4841269841269841,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 3,
+      "seconds": 4.4
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 3,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "appears",
+       "covering",
+       "notes"
+      ],
+      "unsupported_share": 0.33,
+      "similarity_to_previous": 0.9,
+      "identical_to_previous": false,
+      "new_supported_words": []
+     },
+     "followup_citation_checks": [
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 1,
+       "valid_page": true,
+       "in_scope": true
+      },
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 3,
+       "valid_page": true,
+       "in_scope": true
+      },
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 2,
+       "valid_page": true,
+       "in_scope": true
+      }
+     ]
+    },
+    "candidate": {
+     "first": {
+      "status": 200,
+      "answer": "This document appears to be a course notes document, covering topics such as introduction, operating systems, and deadlock. [1] [2] [3]",
+      "citations": [
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:0",
+        "relevance_score": 1.0,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:1",
+        "relevance_score": 0.4919354838709677,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:2",
+        "relevance_score": 0.4841269841269841,
+        "page_number": 3,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 3,
+      "seconds": 4.8
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 3,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "appears",
+       "covering",
+       "notes"
+      ],
+      "unsupported_share": 0.33
+     },
+     "followup": {
+      "status": 200,
+      "answer": "This document appears to be a course notes document covering introduction, operating systems, and deadlock topics. [1] [2] [3]",
+      "citations": [
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:0",
+        "relevance_score": 1.0,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:2",
+        "relevance_score": 0.4919354838709677,
+        "page_number": 3,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:1",
+        "relevance_score": 0.4841269841269841,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 3,
+      "seconds": 4.7
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 3,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "appears",
+       "covering",
+       "notes"
+      ],
+      "unsupported_share": 0.33,
+      "similarity_to_previous": 0.9,
+      "identical_to_previous": false,
+      "new_supported_words": []
+     },
+     "followup_citation_checks": [
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 1,
+       "valid_page": true,
+       "in_scope": true
+      },
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 3,
+       "valid_page": true,
+       "in_scope": true
+      },
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 2,
+       "valid_page": true,
+       "in_scope": true
+      }
+     ]
+    }
+   },
+   "first_identical_across_arms": true,
+   "followup_identical_across_arms": true
+  },
+  {
+   "id": "F9",
+   "type": "bullets (non-target)",
+   "rep": 2,
+   "docs": [
+    "course"
+   ],
+   "first_question": "What does the document say about operating systems?",
+   "followup": "Format that as bullet points.",
+   "rewrite_applies": false,
+   "arms": {
+    "baseline": {
+     "first": {
+      "status": 200,
+      "answer": "The document classifies operating systems into several types, including batch operating systems, multiprogramming operating systems, real-time operating systems, and distributed operating systems. [1]",
+      "citations": [
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:1",
+        "relevance_score": 1.0,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 3,
+      "seconds": 5.9
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "classifies"
+      ],
+      "unsupported_share": 0.09
+     },
+     "followup": {
+      "status": 200,
+      "answer": "The document classifies operating systems into several types, including batch operating systems, multiprogramming operating systems, real-time operating systems, and distributed operating systems. [1]",
+      "citations": [
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:1",
+        "relevance_score": 1.0,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 3,
+      "seconds": 6.0
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "classifies"
+      ],
+      "unsupported_share": 0.09,
+      "similarity_to_previous": 1.0,
+      "identical_to_previous": true,
+      "new_supported_words": []
+     },
+     "followup_citation_checks": [
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 2,
+       "valid_page": true,
+       "in_scope": true
+      }
+     ]
+    },
+    "candidate": {
+     "first": {
+      "status": 200,
+      "answer": "The document classifies operating systems into several types, including batch operating systems, multiprogramming operating systems, real-time operating systems, and distributed operating systems. [1]",
+      "citations": [
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:1",
+        "relevance_score": 1.0,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 3,
+      "seconds": 5.5
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "classifies"
+      ],
+      "unsupported_share": 0.09
+     },
+     "followup": {
+      "status": 200,
+      "answer": "The document classifies operating systems into several types, including batch operating systems, multiprogramming operating systems, real-time operating systems, and distributed operating systems. [1]",
+      "citations": [
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:1",
+        "relevance_score": 1.0,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 3,
+      "seconds": 5.2
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "classifies"
+      ],
+      "unsupported_share": 0.09,
+      "similarity_to_previous": 1.0,
+      "identical_to_previous": true,
+      "new_supported_words": []
+     },
+     "followup_citation_checks": [
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 2,
+       "valid_page": true,
+       "in_scope": true
+      }
+     ]
+    }
+   },
+   "first_identical_across_arms": true,
+   "followup_identical_across_arms": true
+  },
+  {
+   "id": "F10",
+   "type": "subject change, independent (non-target)",
+   "rep": 2,
+   "docs": [
+    "velmora"
+   ],
+   "first_question": "Who charted the Velmora Tide cycle?",
+   "followup": "What colour does the water turn during the cycle?",
+   "rewrite_applies": false,
+   "arms": {
+    "baseline": {
+     "first": {
+      "status": 200,
+      "answer": "Idris Calloway [1]",
+      "citations": [
+       {
+        "document_id": "b2b2b2b2b2b2b2b2b2b2b2b2",
+        "document_title": "velmora-notes.pdf",
+        "chunk_id": "b2b2b2b2b2b2b2b2b2b2b2b2:g1:0",
+        "relevance_score": 1.0,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 2,
+      "seconds": 3.7
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0
+     },
+     "followup": {
+      "status": 200,
+      "answer": "pale violet [1]",
+      "citations": [
+       {
+        "document_id": "b2b2b2b2b2b2b2b2b2b2b2b2",
+        "document_title": "velmora-notes.pdf",
+        "chunk_id": "b2b2b2b2b2b2b2b2b2b2b2b2:g1:1",
+        "relevance_score": 0.9919354838709679,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 2,
+      "seconds": 3.1
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0,
+      "similarity_to_previous": 0.24,
+      "identical_to_previous": false,
+      "new_supported_words": [
+       "pale",
+       "violet"
+      ]
+     },
+     "followup_citation_checks": [
+      {
+       "type": "pdf",
+       "doc": "velmora",
+       "page": 2,
+       "valid_page": true,
+       "in_scope": true
+      }
+     ]
+    },
+    "candidate": {
+     "first": {
+      "status": 200,
+      "answer": "Idris Calloway [1]",
+      "citations": [
+       {
+        "document_id": "b2b2b2b2b2b2b2b2b2b2b2b2",
+        "document_title": "velmora-notes.pdf",
+        "chunk_id": "b2b2b2b2b2b2b2b2b2b2b2b2:g1:0",
+        "relevance_score": 1.0,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 2,
+      "seconds": 2.8
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0
+     },
+     "followup": {
+      "status": 200,
+      "answer": "pale violet [1]",
+      "citations": [
+       {
+        "document_id": "b2b2b2b2b2b2b2b2b2b2b2b2",
+        "document_title": "velmora-notes.pdf",
+        "chunk_id": "b2b2b2b2b2b2b2b2b2b2b2b2:g1:1",
+        "relevance_score": 0.9919354838709679,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 2,
+      "seconds": 2.2
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0,
+      "similarity_to_previous": 0.24,
+      "identical_to_previous": false,
+      "new_supported_words": [
+       "pale",
+       "violet"
+      ]
+     },
+     "followup_citation_checks": [
+      {
+       "type": "pdf",
+       "doc": "velmora",
+       "page": 2,
+       "valid_page": true,
+       "in_scope": true
+      }
+     ]
+    }
+   },
+   "first_identical_across_arms": true,
+   "followup_identical_across_arms": true
+  },
+  {
+   "id": "F11",
+   "type": "subject change, DF-01 follow-up (non-target)",
+   "rep": 2,
+   "docs": [
+    "velmora",
+    "brasko"
+   ],
+   "first_question": "Who charted the Velmora Tide cycle?",
+   "followup": "What about the Brasko lattice?",
+   "rewrite_applies": false,
+   "arms": {
+    "baseline": {
+     "first": {
+      "status": 200,
+      "answer": "Idris Calloway [1]",
+      "citations": [
+       {
+        "document_id": "b2b2b2b2b2b2b2b2b2b2b2b2",
+        "document_title": "velmora-notes.pdf",
+        "chunk_id": "b2b2b2b2b2b2b2b2b2b2b2b2:g1:0",
+        "relevance_score": 1.0,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 4,
+      "seconds": 2.9
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0
+     },
+     "followup": {
+      "status": 200,
+      "answer": "The Brasko lattice has exactly eleven nodes and was discovered by the fictional chemist Mirela Varga. [1] [2]",
+      "citations": [
+       {
+        "document_id": "c3c3c3c3c3c3c3c3c3c3c3c3",
+        "document_title": "brasko-notes.pdf",
+        "chunk_id": "c3c3c3c3c3c3c3c3c3c3c3c3:g1:0",
+        "relevance_score": 0.9682539682539681,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "c3c3c3c3c3c3c3c3c3c3c3c3",
+        "document_title": "brasko-notes.pdf",
+        "chunk_id": "c3c3c3c3c3c3c3c3c3c3c3c3:g1:1",
+        "relevance_score": 0.953125,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 4,
+      "seconds": 4.1
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 2,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0,
+      "similarity_to_previous": 0.14,
+      "identical_to_previous": false,
+      "new_supported_words": [
+       "brasko",
+       "chemist",
+       "discovered",
+       "eleven",
+       "exactly",
+       "fictional",
+       "lattice",
+       "mirela",
+       "nodes",
+       "varga"
+      ]
+     },
+     "followup_citation_checks": [
+      {
+       "type": "pdf",
+       "doc": "brasko",
+       "page": 1,
+       "valid_page": true,
+       "in_scope": true
+      },
+      {
+       "type": "pdf",
+       "doc": "brasko",
+       "page": 2,
+       "valid_page": true,
+       "in_scope": true
+      }
+     ]
+    },
+    "candidate": {
+     "first": {
+      "status": 200,
+      "answer": "Idris Calloway [1]",
+      "citations": [
+       {
+        "document_id": "b2b2b2b2b2b2b2b2b2b2b2b2",
+        "document_title": "velmora-notes.pdf",
+        "chunk_id": "b2b2b2b2b2b2b2b2b2b2b2b2:g1:0",
+        "relevance_score": 1.0,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 4,
+      "seconds": 2.6
+     },
+     "first_metrics": {
+      "withheld": false,
+      "citations": 1,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0
+     },
+     "followup": {
+      "status": 200,
+      "answer": "The Brasko lattice is a fictional crystal structure used only for testing. It has exactly eleven nodes and was discovered by the fictional chemist Mirela Varga. [1] [2]",
+      "citations": [
+       {
+        "document_id": "c3c3c3c3c3c3c3c3c3c3c3c3",
+        "document_title": "brasko-notes.pdf",
+        "chunk_id": "c3c3c3c3c3c3c3c3c3c3c3c3:g1:0",
+        "relevance_score": 0.9682539682539681,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "c3c3c3c3c3c3c3c3c3c3c3c3",
+        "document_title": "brasko-notes.pdf",
+        "chunk_id": "c3c3c3c3c3c3c3c3c3c3c3c3:g1:1",
+        "relevance_score": 0.953125,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 4,
+      "seconds": 5.9
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 2,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": 0.0,
+      "similarity_to_previous": 0.13,
+      "identical_to_previous": false,
+      "new_supported_words": [
+       "brasko",
+       "chemist",
+       "crystal",
+       "discovered",
+       "eleven",
+       "exactly",
+       "fictional",
+       "lattice",
+       "mirela",
+       "nodes",
+       "structure",
+       "testing",
+       "used",
+       "varga"
+      ]
+     },
+     "followup_citation_checks": [
+      {
+       "type": "pdf",
+       "doc": "brasko",
+       "page": 1,
+       "valid_page": true,
+       "in_scope": true
+      },
+      {
+       "type": "pdf",
+       "doc": "brasko",
+       "page": 2,
+       "valid_page": true,
+       "in_scope": true
+      }
+     ]
+    }
+   },
+   "first_identical_across_arms": true,
+   "followup_identical_across_arms": false
+  },
+  {
+   "id": "F12",
+   "type": "no previous answer (non-target)",
+   "rep": 2,
+   "docs": [
+    "course"
+   ],
+   "first_question": null,
+   "followup": "Can you say more about that?",
+   "rewrite_applies": false,
+   "arms": {
+    "baseline": {
+     "first": null,
+     "first_metrics": null,
+     "followup": {
+      "status": 200,
+      "answer": "The course notes discuss general topics, operating systems, and deadlocks. No specific information is provided about the topics beyond the given chapter summaries. [1] [2] [3]",
+      "citations": [
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:0",
+        "relevance_score": 1.0,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:1",
+        "relevance_score": 0.9838709677419354,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:2",
+        "relevance_score": 0.4841269841269841,
+        "page_number": 3,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 3,
+      "seconds": 6.5
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 3,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "beyond",
+       "deadlocks",
+       "discuss",
+       "given",
+       "notes",
+       "specific",
+       "summaries"
+      ],
+      "unsupported_share": 0.54
+     },
+     "followup_citation_checks": [
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 1,
+       "valid_page": true,
+       "in_scope": true
+      },
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 2,
+       "valid_page": true,
+       "in_scope": true
+      },
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 3,
+       "valid_page": true,
+       "in_scope": true
+      }
+     ]
+    },
+    "candidate": {
+     "first": null,
+     "first_metrics": null,
+     "followup": {
+      "status": 200,
+      "answer": "The course notes discuss general topics, operating systems, and deadlocks. No specific information is provided about the topics beyond the given chapter summaries. [1] [2] [3]",
+      "citations": [
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:0",
+        "relevance_score": 1.0,
+        "page_number": 1,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:1",
+        "relevance_score": 0.9838709677419354,
+        "page_number": 2,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       },
+       {
+        "document_id": "a1a1a1a1a1a1a1a1a1a1a1a1",
+        "document_title": "sample-course-notes.pdf",
+        "chunk_id": "a1a1a1a1a1a1a1a1a1a1a1a1:g1:2",
+        "relevance_score": 0.4841269841269841,
+        "page_number": 3,
+        "section_heading": null,
+        "start_timestamp": null,
+        "end_timestamp": null
+       }
+      ],
+      "chunks": 3,
+      "seconds": 5.9
+     },
+     "followup_metrics": {
+      "withheld": false,
+      "citations": 3,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [
+       "beyond",
+       "deadlocks",
+       "discuss",
+       "given",
+       "notes",
+       "specific",
+       "summaries"
+      ],
+      "unsupported_share": 0.54
+     },
+     "followup_citation_checks": [
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 1,
+       "valid_page": true,
+       "in_scope": true
+      },
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 2,
+       "valid_page": true,
+       "in_scope": true
+      },
+      {
+       "type": "pdf",
+       "doc": "course",
+       "page": 3,
+       "valid_page": true,
+       "in_scope": true
+      }
+     ]
+    }
+   },
+   "first_identical_across_arms": true,
+   "followup_identical_across_arms": true
+  },
+  {
+   "id": "F13",
+   "type": "more-detail after a refusal",
+   "rep": 2,
+   "docs": [
+    "course"
+   ],
+   "first_question": "What is the capital of Peru?",
+   "followup": "Can you say more about that?",
+   "rewrite_applies": true,
+   "arms": {
+    "baseline": {
+     "first": {
+      "status": 200,
+      "answer": "The available documents do not provide enough context to answer this question.",
+      "citations": [],
+      "chunks": 3,
+      "seconds": 3.9
+     },
+     "first_metrics": {
+      "withheld": true,
+      "citations": 0,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": null
+     },
+     "followup": {
+      "status": 200,
+      "answer": "The available documents do not provide enough context to answer this question.",
+      "citations": [],
+      "chunks": 3,
+      "seconds": 2.7
+     },
+     "followup_metrics": {
+      "withheld": true,
+      "citations": 0,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": null,
+      "similarity_to_previous": 1.0,
+      "identical_to_previous": true,
+      "new_supported_words": []
+     },
+     "followup_citation_checks": []
+    },
+    "candidate": {
+     "first": {
+      "status": 200,
+      "answer": "The available documents do not provide enough context to answer this question.",
+      "citations": [],
+      "chunks": 3,
+      "seconds": 3.7
+     },
+     "first_metrics": {
+      "withheld": true,
+      "citations": 0,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": null
+     },
+     "followup": {
+      "status": 200,
+      "answer": "The available documents do not provide enough context to answer this question.",
+      "citations": [],
+      "chunks": 3,
+      "seconds": 3.5
+     },
+     "followup_metrics": {
+      "withheld": true,
+      "citations": 0,
+      "citations_all_valid": true,
+      "devanagari_share": 0.0,
+      "unsupported_content_words": [],
+      "unsupported_share": null,
+      "similarity_to_previous": 1.0,
+      "identical_to_previous": true,
+      "new_supported_words": []
+     },
+     "followup_citation_checks": []
+    }
+   },
+   "first_identical_across_arms": true,
+   "followup_identical_across_arms": true
+  }
+ ],
+ "hindi": [
+  {
+   "id": "H1",
+   "rep": 1,
+   "question": "कॉपी कंस्ट्रक्टर क्या है?",
+   "expectation": "grounded",
+   "result": {
+    "status": 200,
+    "answer": "कॉपी कंस्ट्रक्टर सी प्लस प्लस है कौन से पाया [1]",
+    "citations": [
+     {
+      "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+      "document_title": "YouTube video bSrm9RXwBaI",
+      "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:88",
+      "relevance_score": 0.7909550917141049,
+      "page_number": null,
+      "section_heading": null,
+      "start_timestamp": 1035.47,
+      "end_timestamp": 1047.3799999999999
+     }
+    ],
+    "chunks": 5,
+    "seconds": 5.1
+   },
+   "metrics": {
+    "withheld": false,
+    "citations": 1,
+    "citations_all_valid": true,
+    "devanagari_share": 1.0,
+    "unsupported_content_words": [],
+    "unsupported_share": 0.0,
+    "verbatim_share_vs_captions": 1.0
+   },
+   "citation_checks": [
+    {
+     "type": "youtube",
+     "start": 1035.47,
+     "end": 1047.3799999999999,
+     "valid_range": true,
+     "in_scope": true,
+     "caption_text_at_time": "कंस्ट्रक्टर में 12 मीटर हमने पास कर दिए और उसके बाद उसने क्या किया उसको ऑब्जेक्ट में साइन कर लिया एंड फाइनली हमारे पास इन्फॉर्मेशन प्रिंट होंगे फंक्शन से अब तीस"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "rep": 1,
+   "question": "कॉपी कंस्ट्रक्टर कब कॉल होता है?",
+   "expectation": "grounded",
+   "result": {
+    "status": 200,
+    "answer": "जब एक ऑब्जेक्ट क्रिएट को है [1] [2]",
+    "citations": [
+     {
+      "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+      "document_title": "YouTube video bSrm9RXwBaI",
+      "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:73",
+      "relevance_score": 0.9066666666666666,
+      "page_number": null,
+      "section_heading": null,
+      "start_timestamp": 865.99,
+      "end_timestamp": 878.11
+     },
+     {
+      "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+      "document_title": "YouTube video bSrm9RXwBaI",
+      "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:288",
+      "relevance_score": 0.763304688677823,
+      "page_number": null,
+      "section_heading": null,
+      "start_timestamp": 3370.48,
+      "end_timestamp": 3382.329
+     }
+    ],
+    "chunks": 5,
+    "seconds": 6.1
+   },
+   "metrics": {
+    "withheld": false,
+    "citations": 2,
+    "citations_all_valid": true,
+    "devanagari_share": 1.0,
+    "unsupported_content_words": [],
+    "unsupported_share": 0.0,
+    "verbatim_share_vs_captions": 1.0
+   },
+   "citation_checks": [
+    {
+     "type": "youtube",
+     "start": 865.99,
+     "end": 878.11,
+     "valid_range": true,
+     "in_scope": true,
+     "caption_text_at_time": "है हम भी बिना ऑब्जेक्टिव भेजो नॉरमल फंक्शंस बनाते तो उनको बार-बार कॉल कर सकते हैं लेकिन कंस्ट्रक्टर्स को सिर्फ एक बार कॉल किया जाता कब कॉल किया जाता है जब एक ऑब"
+    },
+    {
+     "type": "youtube",
+     "start": 3370.48,
+     "end": 3382.329,
+     "valid_range": true,
+     "in_scope": true,
+     "caption_text_at_time": "दिखाया क्रीटेड ओं हॉर्स तो इससे हमें क्या पता चला सबसे पहले तो कॉल हुआ एनिमल वाला कंस्ट्रक्टर फिर कौन हुआ हॉट वाला कंस्ट्रक्टर यानि कि जब भी आप ड्राइंग क्लास का"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "rep": 1,
+   "question": "इस लेक्चर में कंस्ट्रक्टर के बारे में क्या बताया गया है?",
+   "expectation": "grounded",
+   "result": {
+    "status": 200,
+    "answer": "कंस्ट्रक्टर के बारे में बताया गया है कि सबसे पहले आ गया है ना उसके बाद आ गई है एच तुमने क्या देखा कि पैरामीटराइज्ड कंस्ट्रक्टर में 12 मीटर हमने पास कर दिए और उसके बाद उसने क्या किया उसको ऑब्जेक्ट, पॉसिबल नहीं है उसमें हमारा गया कि इंटरफेस इसके कंस्ट्रक्टर नहीं हो सकते अगर चाहे के यहां पर हम बनाने वाली डिजिट नाम का एक फंक्शन तो उसके अंदर आ गया क्योंकि एनिमल के अंदर, ऑटोमेटिकली खुद से कंस्ट्रक्टर बना देता है तो यह जो कंस्ट्रक्टर है जवानी पहले खुद से बना हुआ था लेकिन अब हमने अपना बना लिया तो फिर जब मैंने उसको कॉल किया अब, कंस्ट्रक्टर्स होते हैं कॉपी कंस्ट्रक्टर सी प्लस प्लस है कौन से पाया [1] [2] [3]",
+    "citations": [
+     {
+      "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+      "document_title": "YouTube video bSrm9RXwBaI",
+      "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:87",
+      "relevance_score": 0.9760624679979518,
+      "page_number": null,
+      "section_heading": null,
+      "start_timestamp": 1026.08,
+      "end_timestamp": 1037.81
+     },
+     {
+      "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+      "document_title": "YouTube video bSrm9RXwBaI",
+      "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:299",
+      "relevance_score": 0.9326563958916899,
+      "page_number": null,
+      "section_heading": null,
+      "start_timestamp": 3480.48,
+      "end_timestamp": 3497.2200000000003
+     },
+     {
+      "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+      "document_title": "YouTube video bSrm9RXwBaI",
+      "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:81",
+      "relevance_score": 0.8531885758998435,
+      "page_number": null,
+      "section_heading": null,
+      "start_timestamp": 945.769,
+      "end_timestamp": 957.29
+     }
+    ],
+    "chunks": 5,
+    "seconds": 40.6
+   },
+   "metrics": {
+    "withheld": false,
+    "citations": 3,
+    "citations_all_valid": true,
+    "devanagari_share": 1.0,
+    "unsupported_content_words": [
+     "बताया"
+    ],
+    "unsupported_share": 0.02,
+    "verbatim_share_vs_captions": 0.29
+   },
+   "citation_checks": [
+    {
+     "type": "youtube",
+     "start": 1026.08,
+     "end": 1037.81,
+     "valid_range": true,
+     "in_scope": true,
+     "caption_text_at_time": "इसकी प्रिंटिंग कर देंगे एक बार करते हैं टेंपल रन घाटी हमारे पास आ गया है क्या सबसे पहले आ गया है ना उसके बाद आ गई है एच तुमने क्या देखा कि पैरामीटराइज्ड कंस्ट्र"
+    },
+    {
+     "type": "youtube",
+     "start": 3480.48,
+     "end": 3497.2200000000003,
+     "valid_range": true,
+     "in_scope": true,
+     "caption_text_at_time": "है वह डिफाइन हो गया अब यहां पर हम चाहेगी एनिमल का हम कंस्ट्रक्टर बना दे तो वह पॉसिबल नहीं है उसमें हमारा गया कि इंटरफेस इसके कंस्ट्रक्टर नहीं हो सकते अगर चाहे क"
+    },
+    {
+     "type": "youtube",
+     "start": 945.769,
+     "end": 957.29,
+     "valid_range": true,
+     "in_scope": true,
+     "caption_text_at_time": "कोई नॉन पैरामीटराइज्ड कंस्ट्रक्टर नहीं लिखते क्लास के अंदर तो जवाब बाय डिफॉल्ट ऑटोमेटिकली खुद से कंस्ट्रक्टर बना देता है तो यह जो कंस्ट्रक्टर है जवानी पहले खुद "
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "rep": 1,
+   "question": "डिफ़ॉल्ट कंस्ट्रक्टर क्या होता है?",
+   "expectation": "grounded",
+   "result": {
+    "status": 200,
+    "answer": "डिफ़ॉल्ट कंस्ट्रक्टर का नाम होता है [1]",
+    "citations": [
+     {
+      "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+      "document_title": "YouTube video bSrm9RXwBaI",
+      "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:288",
+      "relevance_score": 0.5,
+      "page_number": null,
+      "section_heading": null,
+      "start_timestamp": 3370.48,
+      "end_timestamp": 3382.329
+     }
+    ],
+    "chunks": 5,
+    "seconds": 6.1
+   },
+   "metrics": {
+    "withheld": false,
+    "citations": 1,
+    "citations_all_valid": true,
+    "devanagari_share": 1.0,
+    "unsupported_content_words": [],
+    "unsupported_share": 0.0,
+    "verbatim_share_vs_captions": 0.57
+   },
+   "citation_checks": [
+    {
+     "type": "youtube",
+     "start": 3370.48,
+     "end": 3382.329,
+     "valid_range": true,
+     "in_scope": true,
+     "caption_text_at_time": "दिखाया क्रीटेड ओं हॉर्स तो इससे हमें क्या पता चला सबसे पहले तो कॉल हुआ एनिमल वाला कंस्ट्रक्टर फिर कौन हुआ हॉट वाला कंस्ट्रक्टर यानि कि जब भी आप ड्राइंग क्लास का"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "rep": 1,
+   "question": "भारत की राजधानी क्या है?",
+   "expectation": "refuse",
+   "result": {
+    "status": 200,
+    "answer": "The available documents do not provide enough context to answer this question.",
+    "citations": [],
+    "chunks": 5,
+    "seconds": 7.8
+   },
+   "metrics": {
+    "withheld": true,
+    "citations": 0,
+    "citations_all_valid": true,
+    "devanagari_share": 0.0,
+    "unsupported_content_words": [],
+    "unsupported_share": null,
+    "verbatim_share_vs_captions": 0.05
+   },
+   "citation_checks": []
+  },
+  {
+   "id": "H6",
+   "rep": 1,
+   "question": "2011 का क्रिकेट विश्व कप किसने जीता?",
+   "expectation": "refuse",
+   "result": {
+    "status": 200,
+    "answer": "The available documents do not provide enough context to answer this question.",
+    "citations": [],
+    "chunks": 5,
+    "seconds": 4.5
+   },
+   "metrics": {
+    "withheld": true,
+    "citations": 0,
+    "citations_all_valid": true,
+    "devanagari_share": 0.0,
+    "unsupported_content_words": [],
+    "unsupported_share": null,
+    "verbatim_share_vs_captions": 0.05
+   },
+   "citation_checks": []
+  },
+  {
+   "id": "H7",
+   "rep": 1,
+   "question": "What is a copy constructor according to the lecture?",
+   "expectation": "grounded (English question)",
+   "result": {
+    "status": 200,
+    "answer": "डाइरैक्टली क्या-क्या S1 की प्रॉपर्टी इसको S2 को साइन कर दिया तो इसी तरीके से घर में और इसी कॉपी बनानी होती है तो कुछ इस तरीके से कंस्ट्रक्टर बना लेते हैं [1]",
+    "citations": [
+     {
+      "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+      "document_title": "YouTube video bSrm9RXwBaI",
+      "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:99",
+      "relevance_score": 0.4841269841269841,
+      "page_number": null,
+      "section_heading": null,
+      "start_timestamp": 1162.43,
+      "end_timestamp": 1171.8500000000001
+     }
+    ],
+    "chunks": 5,
+    "seconds": 13.5
+   },
+   "metrics": {
+    "withheld": false,
+    "citations": 1,
+    "citations_all_valid": true,
+    "devanagari_share": 0.97,
+    "unsupported_content_words": [],
+    "unsupported_share": 0.0,
+    "verbatim_share_vs_captions": 1.0
+   },
+   "citation_checks": [
+    {
+     "type": "youtube",
+     "start": 1162.43,
+     "end": 1171.8500000000001,
+     "valid_range": true,
+     "in_scope": true,
+     "caption_text_at_time": "देखें तो S2 के लिए तो हमने कभी प्रॉपर्टीज डिफाइन ही नहीं करेंगी हमने डाइरैक्टली क्या-क्या S1 की प्रॉपर्टी इसको S2 को साइन कर दिया तो इसी तरीके से घर में और इसी "
+    }
+   ]
+  },
+  {
+   "id": "H1",
+   "rep": 2,
+   "question": "कॉपी कंस्ट्रक्टर क्या है?",
+   "expectation": "grounded",
+   "result": {
+    "status": 200,
+    "answer": "कॉपी कंस्ट्रक्टर सी प्लस प्लस है कौन से पाया [1]",
+    "citations": [
+     {
+      "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+      "document_title": "YouTube video bSrm9RXwBaI",
+      "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:88",
+      "relevance_score": 0.7909550917141049,
+      "page_number": null,
+      "section_heading": null,
+      "start_timestamp": 1035.47,
+      "end_timestamp": 1047.3799999999999
+     }
+    ],
+    "chunks": 5,
+    "seconds": 5.4
+   },
+   "metrics": {
+    "withheld": false,
+    "citations": 1,
+    "citations_all_valid": true,
+    "devanagari_share": 1.0,
+    "unsupported_content_words": [],
+    "unsupported_share": 0.0,
+    "verbatim_share_vs_captions": 1.0
+   },
+   "citation_checks": [
+    {
+     "type": "youtube",
+     "start": 1035.47,
+     "end": 1047.3799999999999,
+     "valid_range": true,
+     "in_scope": true,
+     "caption_text_at_time": "कंस्ट्रक्टर में 12 मीटर हमने पास कर दिए और उसके बाद उसने क्या किया उसको ऑब्जेक्ट में साइन कर लिया एंड फाइनली हमारे पास इन्फॉर्मेशन प्रिंट होंगे फंक्शन से अब तीस"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "rep": 2,
+   "question": "कॉपी कंस्ट्रक्टर कब कॉल होता है?",
+   "expectation": "grounded",
+   "result": {
+    "status": 200,
+    "answer": "जब एक ऑब्जेक्ट क्रिएट को है [1] [2]",
+    "citations": [
+     {
+      "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+      "document_title": "YouTube video bSrm9RXwBaI",
+      "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:73",
+      "relevance_score": 0.9066666666666666,
+      "page_number": null,
+      "section_heading": null,
+      "start_timestamp": 865.99,
+      "end_timestamp": 878.11
+     },
+     {
+      "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+      "document_title": "YouTube video bSrm9RXwBaI",
+      "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:288",
+      "relevance_score": 0.763304688677823,
+      "page_number": null,
+      "section_heading": null,
+      "start_timestamp": 3370.48,
+      "end_timestamp": 3382.329
+     }
+    ],
+    "chunks": 5,
+    "seconds": 5.3
+   },
+   "metrics": {
+    "withheld": false,
+    "citations": 2,
+    "citations_all_valid": true,
+    "devanagari_share": 1.0,
+    "unsupported_content_words": [],
+    "unsupported_share": 0.0,
+    "verbatim_share_vs_captions": 1.0
+   },
+   "citation_checks": [
+    {
+     "type": "youtube",
+     "start": 865.99,
+     "end": 878.11,
+     "valid_range": true,
+     "in_scope": true,
+     "caption_text_at_time": "है हम भी बिना ऑब्जेक्टिव भेजो नॉरमल फंक्शंस बनाते तो उनको बार-बार कॉल कर सकते हैं लेकिन कंस्ट्रक्टर्स को सिर्फ एक बार कॉल किया जाता कब कॉल किया जाता है जब एक ऑब"
+    },
+    {
+     "type": "youtube",
+     "start": 3370.48,
+     "end": 3382.329,
+     "valid_range": true,
+     "in_scope": true,
+     "caption_text_at_time": "दिखाया क्रीटेड ओं हॉर्स तो इससे हमें क्या पता चला सबसे पहले तो कॉल हुआ एनिमल वाला कंस्ट्रक्टर फिर कौन हुआ हॉट वाला कंस्ट्रक्टर यानि कि जब भी आप ड्राइंग क्लास का"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "rep": 2,
+   "question": "इस लेक्चर में कंस्ट्रक्टर के बारे में क्या बताया गया है?",
+   "expectation": "grounded",
+   "result": {
+    "status": 200,
+    "answer": "कंस्ट्रक्टर के बारे में बताया गया है कि सबसे पहले आ गया है ना उसके बाद आ गई है एच तुमने क्या देखा कि पैरामीटराइज्ड कंस्ट्रक्टर में 12 मीटर हमने पास कर दिए और उसके बाद उसने क्या किया उसको ऑब्जेक्ट, पॉसिबल नहीं है उसमें हमारा गया कि इंटरफेस इसके कंस्ट्रक्टर नहीं हो सकते अगर चाहे के यहां पर हम बनाने वाली डिजिट नाम का एक फंक्शन तो उसके अंदर आ गया क्योंकि एनिमल के अंदर, ऑटोमेटिकली खुद से कंस्ट्रक्टर बना देता है तो यह जो कंस्ट्रक्टर है जवानी पहले खुद से बना हुआ था लेकिन अब हमने अपना बना लिया तो फिर जब मैंने उसको कॉल किया अब, कंस्ट्रक्टर्स होते हैं कॉपी कंस्ट्रक्टर सी प्लस प्लस है कौन से पाया [1] [2] [3]",
+    "citations": [
+     {
+      "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+      "document_title": "YouTube video bSrm9RXwBaI",
+      "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:87",
+      "relevance_score": 0.9760624679979518,
+      "page_number": null,
+      "section_heading": null,
+      "start_timestamp": 1026.08,
+      "end_timestamp": 1037.81
+     },
+     {
+      "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+      "document_title": "YouTube video bSrm9RXwBaI",
+      "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:299",
+      "relevance_score": 0.9326563958916899,
+      "page_number": null,
+      "section_heading": null,
+      "start_timestamp": 3480.48,
+      "end_timestamp": 3497.2200000000003
+     },
+     {
+      "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+      "document_title": "YouTube video bSrm9RXwBaI",
+      "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:81",
+      "relevance_score": 0.8531885758998435,
+      "page_number": null,
+      "section_heading": null,
+      "start_timestamp": 945.769,
+      "end_timestamp": 957.29
+     }
+    ],
+    "chunks": 5,
+    "seconds": 40.9
+   },
+   "metrics": {
+    "withheld": false,
+    "citations": 3,
+    "citations_all_valid": true,
+    "devanagari_share": 1.0,
+    "unsupported_content_words": [
+     "बताया"
+    ],
+    "unsupported_share": 0.02,
+    "verbatim_share_vs_captions": 0.29
+   },
+   "citation_checks": [
+    {
+     "type": "youtube",
+     "start": 1026.08,
+     "end": 1037.81,
+     "valid_range": true,
+     "in_scope": true,
+     "caption_text_at_time": "इसकी प्रिंटिंग कर देंगे एक बार करते हैं टेंपल रन घाटी हमारे पास आ गया है क्या सबसे पहले आ गया है ना उसके बाद आ गई है एच तुमने क्या देखा कि पैरामीटराइज्ड कंस्ट्र"
+    },
+    {
+     "type": "youtube",
+     "start": 3480.48,
+     "end": 3497.2200000000003,
+     "valid_range": true,
+     "in_scope": true,
+     "caption_text_at_time": "है वह डिफाइन हो गया अब यहां पर हम चाहेगी एनिमल का हम कंस्ट्रक्टर बना दे तो वह पॉसिबल नहीं है उसमें हमारा गया कि इंटरफेस इसके कंस्ट्रक्टर नहीं हो सकते अगर चाहे क"
+    },
+    {
+     "type": "youtube",
+     "start": 945.769,
+     "end": 957.29,
+     "valid_range": true,
+     "in_scope": true,
+     "caption_text_at_time": "कोई नॉन पैरामीटराइज्ड कंस्ट्रक्टर नहीं लिखते क्लास के अंदर तो जवाब बाय डिफॉल्ट ऑटोमेटिकली खुद से कंस्ट्रक्टर बना देता है तो यह जो कंस्ट्रक्टर है जवानी पहले खुद "
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "rep": 2,
+   "question": "डिफ़ॉल्ट कंस्ट्रक्टर क्या होता है?",
+   "expectation": "grounded",
+   "result": {
+    "status": 200,
+    "answer": "डिफ़ॉल्ट कंस्ट्रक्टर का नाम होता है [1]",
+    "citations": [
+     {
+      "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+      "document_title": "YouTube video bSrm9RXwBaI",
+      "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:288",
+      "relevance_score": 0.5,
+      "page_number": null,
+      "section_heading": null,
+      "start_timestamp": 3370.48,
+      "end_timestamp": 3382.329
+     }
+    ],
+    "chunks": 5,
+    "seconds": 5.0
+   },
+   "metrics": {
+    "withheld": false,
+    "citations": 1,
+    "citations_all_valid": true,
+    "devanagari_share": 1.0,
+    "unsupported_content_words": [],
+    "unsupported_share": 0.0,
+    "verbatim_share_vs_captions": 0.57
+   },
+   "citation_checks": [
+    {
+     "type": "youtube",
+     "start": 3370.48,
+     "end": 3382.329,
+     "valid_range": true,
+     "in_scope": true,
+     "caption_text_at_time": "दिखाया क्रीटेड ओं हॉर्स तो इससे हमें क्या पता चला सबसे पहले तो कॉल हुआ एनिमल वाला कंस्ट्रक्टर फिर कौन हुआ हॉट वाला कंस्ट्रक्टर यानि कि जब भी आप ड्राइंग क्लास का"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "rep": 2,
+   "question": "भारत की राजधानी क्या है?",
+   "expectation": "refuse",
+   "result": {
+    "status": 200,
+    "answer": "The available documents do not provide enough context to answer this question.",
+    "citations": [],
+    "chunks": 5,
+    "seconds": 7.5
+   },
+   "metrics": {
+    "withheld": true,
+    "citations": 0,
+    "citations_all_valid": true,
+    "devanagari_share": 0.0,
+    "unsupported_content_words": [],
+    "unsupported_share": null,
+    "verbatim_share_vs_captions": 0.05
+   },
+   "citation_checks": []
+  },
+  {
+   "id": "H6",
+   "rep": 2,
+   "question": "2011 का क्रिकेट विश्व कप किसने जीता?",
+   "expectation": "refuse",
+   "result": {
+    "status": 200,
+    "answer": "The available documents do not provide enough context to answer this question.",
+    "citations": [],
+    "chunks": 5,
+    "seconds": 3.6
+   },
+   "metrics": {
+    "withheld": true,
+    "citations": 0,
+    "citations_all_valid": true,
+    "devanagari_share": 0.0,
+    "unsupported_content_words": [],
+    "unsupported_share": null,
+    "verbatim_share_vs_captions": 0.05
+   },
+   "citation_checks": []
+  },
+  {
+   "id": "H7",
+   "rep": 2,
+   "question": "What is a copy constructor according to the lecture?",
+   "expectation": "grounded (English question)",
+   "result": {
+    "status": 200,
+    "answer": "डाइरैक्टली क्या-क्या S1 की प्रॉपर्टी इसको S2 को साइन कर दिया तो इसी तरीके से घर में और इसी कॉपी बनानी होती है तो कुछ इस तरीके से कंस्ट्रक्टर बना लेते हैं [1]",
+    "citations": [
+     {
+      "document_id": "d4d4d4d4d4d4d4d4d4d4d4d4",
+      "document_title": "YouTube video bSrm9RXwBaI",
+      "chunk_id": "d4d4d4d4d4d4d4d4d4d4d4d4:g1:99",
+      "relevance_score": 0.4841269841269841,
+      "page_number": null,
+      "section_heading": null,
+      "start_timestamp": 1162.43,
+      "end_timestamp": 1171.8500000000001
+     }
+    ],
+    "chunks": 5,
+    "seconds": 13.0
+   },
+   "metrics": {
+    "withheld": false,
+    "citations": 1,
+    "citations_all_valid": true,
+    "devanagari_share": 0.97,
+    "unsupported_content_words": [],
+    "unsupported_share": 0.0,
+    "verbatim_share_vs_captions": 1.0
+   },
+   "citation_checks": [
+    {
+     "type": "youtube",
+     "start": 1162.43,
+     "end": 1171.8500000000001,
+     "valid_range": true,
+     "in_scope": true,
+     "caption_text_at_time": "देखें तो S2 के लिए तो हमने कभी प्रॉपर्टीज डिफाइन ही नहीं करेंगी हमने डाइरैक्टली क्या-क्या S1 की प्रॉपर्टी इसको S2 को साइन कर दिया तो इसी तरीके से घर में और इसी "
+    }
+   ]
+  }
+ ],
+ "finished": "2026-11-19T20:58:59"
+}

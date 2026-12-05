@@ -1,0 +1,155 @@
+{
+  "email": "e2e-t7-1795073715294-1am0@example.test",
+  "workspaces": [
+    "T7 Velmora 1795073715294-1am0",
+    "T7 Brasko 1795073715294-1am0"
+  ],
+  "state": {},
+  "checks": [
+    {
+      "id": "A1",
+      "workflow": "Authentication",
+      "check": "Protected page redirects to /login when logged out",
+      "result": "Passed",
+      "detail": {
+        "url": "/login"
+      }
+    },
+    {
+      "id": "A2",
+      "workflow": "Authentication",
+      "check": "Required-field validation shown without submitting",
+      "result": "Failed",
+      "detail": {
+        "messages": [
+          "Name is required.",
+          "Email is required.",
+          "Password is required.",
+          "Please confirm your password."
+        ],
+        "signupPosts": 1
+      }
+    },
+    {
+      "id": "A3",
+      "workflow": "Authentication",
+      "check": "Email format, password length and confirmation mismatch validated",
+      "result": "Failed",
+      "detail": {
+        "messages": [],
+        "signupPosts": 1
+      }
+    },
+    {
+      "id": "A4",
+      "workflow": "Authentication",
+      "check": "Valid sign-up creates the account and reaches the dashboard",
+      "result": "Passed",
+      "detail": {
+        "autoLoginFellBackToLoginForm": false
+      }
+    },
+    {
+      "id": "B1",
+      "workflow": "Workspace",
+      "check": "New user sees an empty-dashboard state",
+      "result": "Passed",
+      "detail": {
+        "text": "Welcome, E2E t7 student\n\nYou don't have any workspaces yet.\n\nCreate Workspace\nYour Workspaces\n\nNo workspaces yet\n\nCreate one for a course or subject to start uploading material."
+      }
+    },
+    {
+      "id": "A5",
+      "workflow": "Authentication",
+      "check": "Session persists across reload",
+      "result": "Passed"
+    },
+    {
+      "id": "A6",
+      "workflow": "Authentication",
+      "check": "Logout ends the session (dashboard redirects to login)",
+      "result": "Passed"
+    },
+    {
+      "id": "A7",
+      "workflow": "Authentication",
+      "check": "Invalid credentials show a friendly error and stay logged out",
+      "result": "Passed",
+      "detail": {
+        "text": "Invalid email or password.\n\nEmail\nPassword\nLog in\n\nDon't have an account? Sign up"
+      }
+    },
+    {
+      "id": "A8",
+      "workflow": "Authentication",
+      "check": "Duplicate email is rejected with a clear message",
+      "result": "Passed"
+    },
+    {
+      "id": "A9",
+      "workflow": "Authentication",
+      "check": "Login rate limit shows a friendly message",
+      "result": "Passed",
+      "detail": {
+        "attempt": 11,
+        "text": "Too many sign-in attempts. Please wait a few minutes and try again.\n\nEmail\nPassword\nLog in\n\nDon't have an account? Sign up"
+      }
+    },
+    {
+      "id": "A10",
+      "workflow": "Authentication",
+      "check": "Valid login after failed attempts on a different email still works",
+      "result": "Passed"
+    }
+  ],
+  "consoleErrors": [
+    {
+      "at": "2026-11-19T07:35:17.093Z",
+      "page": "desktop",
+      "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "at": "2026-11-19T07:35:22.957Z",
+      "page": "desktop",
+      "text": "Failed to load resource: the server responded with a status of 409 (Conflict)"
+    }
+  ],
+  "failedRequests": [
+    {
+      "at": "2026-11-19T07:35:17.093Z",
+      "method": "POST",
+      "path": "/api/auth/signup",
+      "status": 400
+    },
+    {
+      "at": "2026-11-19T07:35:19.850Z",
+      "method": "GET",
+      "path": "/api/network-check",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:35:20.227Z",
+      "method": "GET",
+      "path": "/api/network-check",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:35:22.957Z",
+      "method": "POST",
+      "path": "/api/auth/signup",
+      "status": 409
+    },
+    {
+      "at": "2026-11-19T07:35:34.774Z",
+      "method": "GET",
+      "path": "/api/network-check",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:35:34.972Z",
+      "method": "GET",
+      "path": "/api/network-check",
+      "status": "net::ERR_ABORTED"
+    }
+  ]
+}

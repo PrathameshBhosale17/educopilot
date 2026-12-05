@@ -1,0 +1,902 @@
+{
+  "email": "e2e-t7-1795073887745-bnkp@example.test",
+  "workspaces": [
+    "T7 Velmora 1795073887745-bnkp",
+    "T7 Brasko 1795073887745-bnkp"
+  ],
+  "state": {
+    "ws1": "6afea772398a30ef4b5991e0",
+    "ws2": "6afea773398a30ef4b5991e1",
+    "velmora": "6afea77a398a30ef4b5991e4",
+    "brasko": "6afea77e398a30ef4b5991e5",
+    "velmoraDup": "6afea77f398a30ef4b5991e6",
+    "fakePdf": "6afea785398a30ef4b5991e7",
+    "youtube": "6afea78d398a30ef4b5991e9",
+    "ytUnavailable": "6afea7a2398a30ef4b5991ea",
+    "conv1": "6afea776398a30ef4b5991e2",
+    "conv2": "6afea7fa398a30ef4b5991f9"
+  },
+  "checks": [
+    {
+      "id": "A1",
+      "workflow": "Authentication",
+      "check": "Protected page redirects to /login when logged out",
+      "result": "Passed",
+      "detail": {
+        "url": "/login"
+      }
+    },
+    {
+      "id": "A2",
+      "workflow": "Authentication",
+      "check": "Required-field validation shown without submitting",
+      "result": "Passed",
+      "detail": {
+        "messages": [
+          "Name is required.",
+          "Email is required.",
+          "Password is required.",
+          "Please confirm your password."
+        ],
+        "signupPosts": 0
+      }
+    },
+    {
+      "id": "A3",
+      "workflow": "Authentication",
+      "check": "Email format (native), password length and confirmation mismatch validated without a request",
+      "result": "Passed",
+      "detail": {
+        "emailNative": {
+          "valid": false,
+          "message": "Please include an '@' in the email address. 'not-an-email' is missing an '@'."
+        },
+        "messages": [
+          "Password must be at least 8 characters.",
+          "Passwords do not match."
+        ],
+        "signupPosts": 0
+      }
+    },
+    {
+      "id": "A4",
+      "workflow": "Authentication",
+      "check": "Valid sign-up creates the account and reaches the dashboard",
+      "result": "Passed",
+      "detail": {
+        "autoLoginFellBackToLoginForm": false
+      }
+    },
+    {
+      "id": "B1",
+      "workflow": "Workspace",
+      "check": "New user sees an empty-dashboard state",
+      "result": "Passed",
+      "detail": {
+        "text": "Welcome, E2E t7 student\n\nYou don't have any workspaces yet.\n\nCreate Workspace\nYour Workspaces\n\nNo workspaces yet\n\nCreate one for a course or subject to start uploading material."
+      }
+    },
+    {
+      "id": "A5",
+      "workflow": "Authentication",
+      "check": "Session persists across reload",
+      "result": "Passed"
+    },
+    {
+      "id": "A6",
+      "workflow": "Authentication",
+      "check": "Logout ends the session (dashboard redirects to login)",
+      "result": "Passed"
+    },
+    {
+      "id": "A7",
+      "workflow": "Authentication",
+      "check": "Invalid credentials show a friendly error and stay logged out",
+      "result": "Passed",
+      "detail": {
+        "text": "Invalid email or password.\n\nEmail\nPassword\nLog in\n\nDon't have an account? Sign up"
+      }
+    },
+    {
+      "id": "A8",
+      "workflow": "Authentication",
+      "check": "Duplicate email is rejected with a clear message",
+      "result": "Passed"
+    },
+    {
+      "id": "A9",
+      "workflow": "Authentication",
+      "check": "Login rate limit shows a friendly message",
+      "result": "Passed",
+      "detail": {
+        "attempt": 11,
+        "text": "Too many sign-in attempts. Please wait a few minutes and try again.\n\nEmail\nPassword\nLog in\n\nDon't have an account? Sign up"
+      }
+    },
+    {
+      "id": "A10",
+      "workflow": "Authentication",
+      "check": "Valid login after failed attempts on a different email still works",
+      "result": "Passed"
+    },
+    {
+      "id": "B2",
+      "workflow": "Workspace",
+      "check": "Two workspaces created and listed (after reload)",
+      "result": "Passed"
+    },
+    {
+      "id": "B3",
+      "workflow": "Workspace",
+      "check": "Empty workspace shows empty materials and an empty chat state",
+      "result": "Passed",
+      "detail": {
+        "excerpt": "Back to Workspaces\nT7 Velmora 1795073887745-bnkp\n\nYour learning workspace\n\nE2E t7 student\n\nCurrent Lesson\n\nNo lesson video yet\n\nUpload an MP4 or add a YouTube video to start learning.\n\nAI Tutor\nGood connection\nNew chat\nUsing all workspace materials\n\nAsk your AI tutor\n\nAsk questions about your uploaded course material and learn faster.\n\nExplain this simply\nSummarize the material\nKey concepts\nExam q"
+      }
+    },
+    {
+      "id": "B4",
+      "workflow": "Workspace",
+      "check": "Workspace switcher opens the other workspace",
+      "result": "Passed",
+      "detail": {
+        "from": "ws1",
+        "to": "ws2"
+      }
+    },
+    {
+      "id": "B5",
+      "workflow": "Workspace",
+      "check": "Workspace page persists across reload",
+      "result": "Passed"
+    },
+    {
+      "id": "B6",
+      "workflow": "Workspace",
+      "check": "Unknown workspace shows a not-found page (no crash)",
+      "result": "Passed"
+    },
+    {
+      "id": "C1",
+      "workflow": "PDF ingestion",
+      "check": "Two valid PDFs upload, show progress, and reach Ready",
+      "result": "Passed",
+      "detail": [
+        {
+          "file": "velmora-notes.pdf",
+          "status": "ready",
+          "sawProgressIndicator": true
+        },
+        {
+          "file": "brasko-notes.pdf",
+          "status": "ready",
+          "sawProgressIndicator": true
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "workflow": "PDF ingestion",
+      "check": "Uploading the same file again",
+      "result": "Observation",
+      "detail": {
+        "status": "ready",
+        "newRecord": true,
+        "note": "A second, separately processed copy is created (no content de-duplication); identical-request retries are de-duplicated by idempotency key (Task 6)"
+      }
+    },
+    {
+      "id": "C3",
+      "workflow": "PDF ingestion",
+      "check": "Non-PDF file type is refused before upload",
+      "result": "Passed",
+      "detail": {
+        "messageShown": true,
+        "uploadRequestSent": false
+      }
+    },
+    {
+      "id": "C4",
+      "workflow": "PDF ingestion",
+      "check": "PDF over 50 MB is refused before upload",
+      "result": "Passed",
+      "detail": {
+        "messageShown": true,
+        "uploadRequestSent": false
+      }
+    },
+    {
+      "id": "C5",
+      "workflow": "PDF ingestion",
+      "check": "MP4 is refused with the unsupported message",
+      "result": "Passed",
+      "detail": {
+        "messageShown": true,
+        "uploadRequestSent": false
+      }
+    },
+    {
+      "id": "C6",
+      "workflow": "PDF ingestion",
+      "check": "Invalid PDF content fails visibly (Failed card, failure toast, never Ready)",
+      "result": "Passed",
+      "detail": {
+        "status": "failed",
+        "processingError": "This file's source could not be validated. Please check it and try again.",
+        "toasts": [
+          "Educational Intelligence Copilot",
+          "Upload saved, but processing failed This file's source could not be validated. Please check it and try again."
+        ]
+      }
+    },
+    {
+      "id": "C7",
+      "workflow": "PDF ingestion",
+      "check": "Retry on a failed PDF re-attempts and stays Failed (no false success)",
+      "result": "Passed",
+      "detail": {
+        "http": 200,
+        "status": "failed"
+      }
+    },
+    {
+      "id": "C8",
+      "workflow": "PDF ingestion",
+      "check": "Network failure during upload shows Retry; retry succeeds without a duplicate",
+      "result": "Passed",
+      "detail": {
+        "trackerShowedRetry": true,
+        "files": [
+          "brasko-notes.pdf:ready"
+        ],
+        "excerpt": "Back to Workspaces\nT7 Brasko 1795073887745-bnkp\n\nYour learning workspace\n\nE2E t7 student\n\nCurrent Lesson\n\nNo lesson video yet\n\nUpload an MP4 or add a YouTube video to start learning.\n\nAI Tutor\nGood co"
+      }
+    },
+    {
+      "id": "C9",
+      "workflow": "PDF ingestion",
+      "check": "File list and statuses persist after reload (failed stays failed)",
+      "result": "Passed",
+      "detail": [
+        "not-really.pdf:failed",
+        "velmora-notes.pdf:ready",
+        "brasko-notes.pdf:ready",
+        "velmora-notes.pdf:ready"
+      ]
+    },
+    {
+      "id": "D1",
+      "workflow": "YouTube ingestion",
+      "check": "Supported YouTube URL reaches Ready",
+      "result": "Passed",
+      "detail": {
+        "status": "ready"
+      }
+    },
+    {
+      "id": "D2",
+      "workflow": "YouTube ingestion",
+      "check": "Non-YouTube URL refused in the dialog",
+      "result": "Passed"
+    },
+    {
+      "id": "D3",
+      "workflow": "YouTube ingestion",
+      "check": "Unsupported YouTube shape (Shorts) refused in the dialog",
+      "result": "Passed"
+    },
+    {
+      "id": "D4",
+      "workflow": "YouTube ingestion",
+      "check": "Non-https YouTube URL refused in the dialog",
+      "result": "Passed"
+    },
+    {
+      "id": "D5",
+      "workflow": "YouTube ingestion",
+      "check": "Unavailable video fails visibly with a YouTube-specific reason (no success toast)",
+      "result": "Passed",
+      "detail": {
+        "status": "failed",
+        "processingError": "This YouTube video could not be processed. It may be private, unavailable, or have no captions. Please check the link or try another video.",
+        "toasts": [
+          "Educational Intelligence Copilot",
+          "Link saved, but processing failed This YouTube video could not be processed. It may be private, unavailable, or have no captions. Please check the link or try another video."
+        ]
+      }
+    },
+    {
+      "id": "D6",
+      "workflow": "YouTube ingestion",
+      "check": "Retry on the failed video stays Failed",
+      "result": "Passed",
+      "detail": {
+        "http": 200
+      }
+    },
+    {
+      "id": "E1",
+      "workflow": "Chat",
+      "check": "PDF-grounded answer is correct and cites the Velmora PDF",
+      "result": "Passed",
+      "detail": {
+        "answer": "The Velmora Tide cycle is a fictional ocean pattern that repeats every nineteen days and was first charted by the fictional navigator Idris Calloway. [1] [2] [3] [4]",
+        "citations": [
+          "velmora-notes.pdf p1",
+          "velmora-notes.pdf p1",
+          "velmora-notes.pdf p2",
+          "velmora-notes.pdf p2"
+        ]
+      }
+    },
+    {
+      "id": "G1",
+      "workflow": "Streaming",
+      "check": "Answer streams progressively with a Thinking indicator, then completes",
+      "result": "Failed",
+      "detail": {
+        "sawThinking": true,
+        "distinctLengthsSeen": 1,
+        "seconds": 20.097
+      }
+    },
+    {
+      "id": "E2",
+      "workflow": "Chat",
+      "check": "Multi-material question uses and cites both PDFs",
+      "result": "Failed",
+      "detail": {
+        "answer": "The Velmora Tide cycle is a fictional ocean pattern that repeats every nineteen days and was first charted by the fictional navigator Idris Calloway. The Brasko lattice is a fictional crystal structure with exactly eleven nodes and was discovered by the fictional chemist Mirela Varga. [1] [2]",
+        "citations": [
+          "velmora-notes.pdf p1",
+          "velmora-notes.pdf p1"
+        ]
+      }
+    },
+    {
+      "id": "E3",
+      "workflow": "Chat",
+      "check": "Hindi question on the YouTube lecture: grounded answer with timestamp citations, or a clean refusal",
+      "result": "Passed",
+      "detail": {
+        "answer": "कॉपी कंस्ट्रक्टर सी प्लस प्लस है [1]",
+        "citations": [
+          "video_timestamp 1035.47"
+        ]
+      }
+    },
+    {
+      "id": "E4",
+      "workflow": "Chat",
+      "check": "English question on the Hindi lecture",
+      "result": "Observation",
+      "detail": {
+        "answer": "A copy constructor in C++ is a special member function that creates a copy of an object. [1] [2] [3]",
+        "citations": [
+          "video_timestamp 865.99",
+          "video_timestamp 836.48",
+          "video_timestamp 827.879"
+        ]
+      }
+    },
+    {
+      "id": "E5",
+      "workflow": "Chat",
+      "check": "No-support / unrelated question refused without citations: \"What is the capital of Peru?\"",
+      "result": "Passed",
+      "detail": {
+        "answer": "The available documents do not provide enough context to answer this question.",
+        "citations": 0
+      }
+    },
+    {
+      "id": "E6",
+      "workflow": "Chat",
+      "check": "No-support / unrelated question refused without citations: \"Write a short poem about cats.\"",
+      "result": "Passed",
+      "detail": {
+        "answer": "The available documents do not provide enough context to answer this question.",
+        "citations": 0
+      }
+    },
+    {
+      "id": "E7",
+      "workflow": "Chat",
+      "check": "No-support / unrelated question refused without citations: \"भारत की राजधानी क्या है?\"",
+      "result": "Failed",
+      "detail": {
+        "answer": "नहीं [1] [2] [3] [4] [5] [6] [7]",
+        "citations": 7
+      }
+    },
+    {
+      "id": "G2",
+      "workflow": "Streaming",
+      "check": "No duplicated or missing messages after 7 questions (stored and rendered)",
+      "result": "Failed",
+      "detail": {
+        "storedUser": 7,
+        "storedAssistant": 7,
+        "renderedAssistantRows": 7
+      }
+    },
+    {
+      "id": "F1",
+      "workflow": "Citations",
+      "check": "PDF citation opens the cited PDF at the cited page",
+      "result": "Passed",
+      "detail": {
+        "chip": "velmora-notes.pdf · Page 1",
+        "openedPath": "/api/local-storage/<ws1>/acf8c2ee-4f78-428f-8ed6-0af37c438711-velmora-notes.pdf",
+        "hash": "#page=1",
+        "fetched": 200
+      }
+    },
+    {
+      "id": "F2",
+      "workflow": "Citations",
+      "check": "YouTube citation plays the cited video at the cited time",
+      "result": "Passed",
+      "detail": {
+        "chip": "https://www.youtube.com/watch?v=bSrm9RXwBaI · 17:15",
+        "player": "0:17:15 of 1:06:27"
+      }
+    },
+    {
+      "id": "F3",
+      "workflow": "Citations",
+      "check": "Refusal answers show no citation chips",
+      "result": "Failed"
+    },
+    {
+      "id": "F4",
+      "workflow": "Citations",
+      "check": "Chips shown match the citations in the stream",
+      "result": "Passed",
+      "detail": [
+        {
+          "q": "What is the Velmora Tide cycle",
+          "chips": 4,
+          "citations": 4
+        },
+        {
+          "q": "Compare the Velmora Tide cycle",
+          "chips": 2,
+          "citations": 2
+        },
+        {
+          "q": "कॉपी कंस्ट्रक्टर क्या है?",
+          "chips": 1,
+          "citations": 1
+        },
+        {
+          "q": "According to the lecture video",
+          "chips": 3,
+          "citations": 3
+        },
+        {
+          "q": "What is the capital of Peru?",
+          "chips": 0,
+          "citations": 0
+        },
+        {
+          "q": "Write a short poem about cats.",
+          "chips": 0,
+          "citations": 0
+        },
+        {
+          "q": "भारत की राजधानी क्या है?",
+          "chips": 7,
+          "citations": 7
+        }
+      ]
+    },
+    {
+      "id": "G3",
+      "workflow": "Streaming",
+      "check": "Chat error shows a user-friendly message and the input becomes usable again",
+      "result": "Failed",
+      "detail": {
+        "errorTextVisible": true,
+        "inputEnabled": true
+      }
+    },
+    {
+      "id": "G4",
+      "workflow": "Streaming",
+      "check": "Navigating away mid-stream leaves a consistent conversation (question saved once, no duplicate, no stuck state)",
+      "result": "Failed",
+      "detail": {
+        "questionSavedTimes": 0,
+        "lastRole": "assistant",
+        "totalMessages": 14,
+        "answerSavedAfterNavigation": true
+      }
+    },
+    {
+      "id": "G5",
+      "workflow": "Streaming",
+      "check": "Cancel / stop button",
+      "result": "Not supported",
+      "detail": "The chat UI has no stop control; leaving the page is the only way to abandon a stream (G4)"
+    },
+    {
+      "id": "H1",
+      "workflow": "History",
+      "check": "New chat starts a separate conversation",
+      "result": "Passed",
+      "detail": {
+        "answer": "faintly green [1]"
+      }
+    },
+    {
+      "id": "H2",
+      "workflow": "History",
+      "check": "Sidebar lists both conversations",
+      "result": "Passed",
+      "detail": {
+        "titles": [
+          "What colour does the Brasko lattice glow when cooled? Nov 19",
+          "What is the Velmora Tide cycle and who charted it? Nov 19, 1"
+        ]
+      }
+    },
+    {
+      "id": "H3",
+      "workflow": "History",
+      "check": "After reload, the earlier conversation is restored with messages and citations",
+      "result": "Passed",
+      "detail": {
+        "storedMessages": 14,
+        "renderedRows": 11,
+        "chipsAtTop": [
+          "velmora-notes.pdf · Page 1",
+          "velmora-notes.pdf · Page 1",
+          "velmora-notes.pdf · Page 2",
+          "velmora-notes.pdf · Page 2",
+          "velmora-notes.pdf · Page 1",
+          "velmora-notes.pdf · Page 1"
+        ]
+      }
+    },
+    {
+      "id": "H4",
+      "workflow": "History",
+      "check": "Switching conversations shows the right messages",
+      "result": "Passed",
+      "detail": {
+        "userRows": 1
+      }
+    },
+    {
+      "id": "H5",
+      "workflow": "History",
+      "check": "Rename conversation",
+      "result": "Not supported",
+      "detail": "No rename control in the UI (titles come from the first question)"
+    },
+    {
+      "id": "H6/I2",
+      "workflow": "History / Deletion",
+      "check": "Deleted conversation disappears and does not reappear after reload",
+      "result": "Passed",
+      "detail": {
+        "sidebarMatches": 0,
+        "messagesApi": 404
+      }
+    }
+  ],
+  "consoleErrors": [
+    {
+      "at": "2026-11-19T07:38:14.212Z",
+      "page": "desktop",
+      "text": "Failed to load resource: the server responded with a status of 409 (Conflict)"
+    },
+    {
+      "at": "2026-11-19T07:38:33.302Z",
+      "page": "desktop",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "at": "2026-11-19T07:38:49.652Z",
+      "page": "desktop",
+      "text": "Failed to load resource: net::ERR_CONNECTION_RESET"
+    },
+    {
+      "at": "2026-11-19T07:38:52.050Z",
+      "page": "desktop",
+      "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "at": "2026-11-19T07:38:52.322Z",
+      "page": "desktop",
+      "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "at": "2026-11-19T07:39:12.346Z",
+      "page": "desktop",
+      "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "at": "2026-11-19T07:39:13.207Z",
+      "page": "desktop",
+      "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "at": "2026-11-19T07:39:13.951Z",
+      "page": "desktop",
+      "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "at": "2026-11-19T07:40:39.449Z",
+      "page": "desktop",
+      "text": "Failed to load resource: the server responded with a status of 502 (Bad Gateway)"
+    }
+  ],
+  "failedRequests": [
+    {
+      "at": "2026-11-19T07:38:11.395Z",
+      "method": "GET",
+      "path": "/api/network-check",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:38:11.645Z",
+      "method": "GET",
+      "path": "/api/network-check",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:38:14.212Z",
+      "method": "POST",
+      "path": "/api/auth/signup",
+      "status": 409
+    },
+    {
+      "at": "2026-11-19T07:38:25.915Z",
+      "method": "GET",
+      "path": "/api/network-check",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:38:26.121Z",
+      "method": "GET",
+      "path": "/api/network-check",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:38:26.723Z",
+      "method": "GET",
+      "path": "/api/network-check",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:38:27.355Z",
+      "method": "GET",
+      "path": "/api/network-check",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:38:27.645Z",
+      "method": "GET",
+      "path": "/api/network-check",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:38:31.506Z",
+      "method": "GET",
+      "path": "/api/network-check",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:38:33.297Z",
+      "method": "GET",
+      "path": "/workspace/000000000000000000000000",
+      "status": 404
+    },
+    {
+      "at": "2026-11-19T07:38:33.727Z",
+      "method": "GET",
+      "path": "/api/network-check",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:38:48.940Z",
+      "method": "GET",
+      "path": "/api/network-check",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:38:49.652Z",
+      "method": "POST",
+      "path": "/api/workspaces/6afea773398a30ef4b5991e1/files",
+      "status": "net::ERR_CONNECTION_RESET"
+    },
+    {
+      "at": "2026-11-19T07:38:51.149Z",
+      "method": "GET",
+      "path": "/api/network-check",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:38:51.910Z",
+      "method": "GET",
+      "path": "/api/network-check",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:38:52.050Z",
+      "method": "GET",
+      "path": "/api/network-check",
+      "status": 429
+    },
+    {
+      "at": "2026-11-19T07:38:52.255Z",
+      "method": "GET",
+      "path": "/api/network-check",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:38:52.322Z",
+      "method": "GET",
+      "path": "/api/network-check",
+      "status": 429
+    },
+    {
+      "at": "2026-11-19T07:39:12.346Z",
+      "method": "POST",
+      "path": "/api/workspaces/6afea772398a30ef4b5991e0/files",
+      "status": 400
+    },
+    {
+      "at": "2026-11-19T07:39:13.207Z",
+      "method": "POST",
+      "path": "/api/workspaces/6afea772398a30ef4b5991e0/files",
+      "status": 400
+    },
+    {
+      "at": "2026-11-19T07:39:13.951Z",
+      "method": "POST",
+      "path": "/api/workspaces/6afea772398a30ef4b5991e0/files",
+      "status": 400
+    },
+    {
+      "at": "2026-11-19T07:39:14.399Z",
+      "method": "GET",
+      "path": "/embed/establish_zw",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:39:17.955Z",
+      "method": "GET",
+      "path": "/api/network-check",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:39:18.507Z",
+      "method": "GET",
+      "path": "/embed/bSrm9RXwBaI",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:39:18.772Z",
+      "method": "GET",
+      "path": "/api/network-check",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:39:19.405Z",
+      "method": "GET",
+      "path": "/FEcjRtez5od8UowDo6tTt9WlE-MrIFEmcwPMTORmK9Swk6KCklOmA3xfIG9WuLWfNYfNThQE=s68-c-k-c0x00ffffff-no-rj",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:39:19.694Z",
+      "method": "GET",
+      "path": "/FEcjRtez5od8UowDo6tTt9WlE-MrIFEmcwPMTORmK9Swk6KCklOmA3xfIG9WuLWfNYfNThQE=s68-c-k-c0x00ffffff-no-rj",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:39:21.534Z",
+      "method": "GET",
+      "path": "/embed/establish_zw",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:40:38.368Z",
+      "method": "POST",
+      "path": "/api/stats/qoe",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:40:39.249Z",
+      "method": "POST",
+      "path": "/api/stats/playback",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:40:39.249Z",
+      "method": "GET",
+      "path": "/ptracking",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:40:39.449Z",
+      "method": "POST",
+      "path": "/api/chat",
+      "status": 502
+    },
+    {
+      "at": "2026-11-19T07:40:42.456Z",
+      "method": "GET",
+      "path": "/api/network-check",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:40:45.244Z",
+      "method": "GET",
+      "path": "/api/network-check",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:41:10.386Z",
+      "method": "GET",
+      "path": "/api/network-check",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:41:13.476Z",
+      "method": "GET",
+      "path": "/embed/establish_zw",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:41:15.020Z",
+      "method": "GET",
+      "path": "/api/network-check",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:41:17.982Z",
+      "method": "GET",
+      "path": "/embed/establish_zw",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:41:23.487Z",
+      "method": "GET",
+      "path": "/api/network-check",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:41:26.461Z",
+      "method": "GET",
+      "path": "/embed/establish_zw",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:41:34.464Z",
+      "method": "GET",
+      "path": "/api/network-check",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:41:37.182Z",
+      "method": "GET",
+      "path": "/embed/establish_zw",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:41:37.669Z",
+      "method": "GET",
+      "path": "/api/network-check",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T07:41:40.860Z",
+      "method": "GET",
+      "path": "/embed/establish_zw",
+      "status": "net::ERR_ABORTED"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+==========================================================================================
+A | 'types of os?' | hist=0 | cfg={'document_ids': ['6ae341db18df46d51df19599']}
+  followup=False rq='types of os?'
+  bm25_hits=0 sem_top_cos=[0.1513, 0.1453, 0.0988, 0.0832, 0.0773]
+  selected=[(314.8, 'f19599:g1:38'), (255.68, 'f19599:g1:32'), (319.759, 'f19599:g1:39'), (1646.32, '19599:g1:201'), (1435.36, '19599:g1:174')]
+  context=28 included=8 omitted=20 times=[314.8, 255.68, 319.759, 1646.32, 1435.36, 343.12, 296.72, 307.84]
+  model_raw: {"answer": "Operating Systems (OS) can be broadly classified into several types, including:\n\n1. **Single-user operating systems**: Designed for individual use, these OS are typically used for personal computers and laptops.\n\n2. **Multi-user operating systems**: Designed for multiple users, these OS are typically used for ser
+  checks={'declines': False, 'echoes_question': False, 'support': 0.1694915254237288, 'MIN_SUPPORT': 0.25}
+  FINAL grounded=False n_cites=0 answer='The available documents do not provide enough context to answer this question.'
+==========================================================================================
+B | 'types of os?' | hist=0 | cfg=None
+  followup=False rq='types of os?'
+  bm25_hits=0 sem_top_cos=[0.1513, 0.1453, 0.0988, 0.0832, 0.0773]
+  selected=[(314.8, 'f19599:g1:38'), (255.68, 'f19599:g1:32'), (319.759, 'f19599:g1:39'), (1646.32, '19599:g1:201'), (1435.36, '19599:g1:174')]
+  context=28 included=8 omitted=20 times=[314.8, 255.68, 319.759, 1646.32, 1435.36, 343.12, 296.72, 307.84]
+  model_raw: {"answer": "Operating Systems (OS) can be broadly classified into several types, including:\n\n1. **Single-user operating systems**: Designed for individual use, these OS are typically used for personal computers and laptops.\n\n2. **Multi-user operating systems**: Designed for multiple users, these OS are typically used for ser
+  checks={'declines': False, 'echoes_question': False, 'support': 0.14285714285714285, 'MIN_SUPPORT': 0.25}
+  FINAL grounded=False n_cites=0 answer='The available documents do not provide enough context to answer this question.'
+==========================================================================================
+C | 'Explain the functions of an operating system' | hist=0 | cfg={'document_ids': ['6ae341db18df46d51df19599']}
+  followup=False rq='Explain the functions of an operating system'
+  bm25_hits=0 sem_top_cos=[0.1611, 0.1141, 0.1079, 0.102, 0.1003]
+  selected=[(314.8, 'f19599:g1:38'), (319.759, 'f19599:g1:39'), (255.68, 'f19599:g1:32'), (1646.32, '19599:g1:201'), (1435.36, '19599:g1:174')]
+  context=28 included=8 omitted=20 times=[314.8, 319.759, 255.68, 1646.32, 1435.36, 343.12, 296.72, 307.84]
+  model_raw: {"answer": "An operating system (OS) is a software that manages computer hardware resources and provides common services to computer programs. Its primary functions include:", "citations": ["C7", "C8"] }
+  checks={'declines': False, 'echoes_question': False, 'support': 0.21428571428571427, 'MIN_SUPPORT': 0.25}
+  FINAL grounded=False n_cites=0 answer='The available documents do not provide enough context to answer this question.'
+==========================================================================================
+D | 'Explain the functions of an operating system' | hist=0 | cfg=None
+  followup=False rq='Explain the functions of an operating system'
+  bm25_hits=0 sem_top_cos=[0.1611, 0.1141, 0.1079, 0.102, 0.1003]
+  selected=[(314.8, 'f19599:g1:38'), (319.759, 'f19599:g1:39'), (255.68, 'f19599:g1:32'), (1646.32, '19599:g1:201'), (1435.36, '19599:g1:174')]
+  context=28 included=8 omitted=20 times=[314.8, 319.759, 255.68, 1646.32, 1435.36, 343.12, 296.72, 307.84]
+  model_raw: {"answer": "An operating system (OS) is a software that manages computer hardware resources and provides common services to computer programs. Its primary functions include:", "citations": ["C7", "C8"] }
+  checks={'declines': False, 'echoes_question': False, 'support': 0.21428571428571427, 'MIN_SUPPORT': 0.25}
+  FINAL grounded=False n_cites=0 answer='The available documents do not provide enough context to answer this question.'
+==========================================================================================
+LIVE-2N | 'types of os?' | hist=1 | cfg=None
+  followup=False rq='types of os?'
+  bm25_hits=0 sem_top_cos=[0.1513, 0.1453, 0.0988, 0.0832, 0.0773]
+  selected=[(314.8, 'f19599:g1:38'), (255.68, 'f19599:g1:32'), (319.759, 'f19599:g1:39'), (1646.32, '19599:g1:201'), (1435.36, '19599:g1:174')]
+  context=28 included=8 omitted=20 times=[314.8, 255.68, 319.759, 1646.32, 1435.36, 343.12, 296.72, 307.84]
+  model_raw: {"answer": "Operating Systems (OS) can be broadly classified into several types, including:\n\n1. **Single-user operating systems**: Designed for individual use, these OS are typically used for personal computers and laptops.\n\n2. **Multi-user operating systems**: Designed for multiple users, these OS are typically used for ser
+  checks={'declines': False, 'echoes_question': False, 'support': 0.14285714285714285, 'MIN_SUPPORT': 0.25}
+  FINAL grounded=False n_cites=0 answer='The available documents do not provide enough context to answer this question.'
+==========================================================================================
+LIVE-3N | 'Explain the functions of an operating system' | hist=2 | cfg=None
+  followup=False rq='Explain the functions of an operating system'
+  bm25_hits=0 sem_top_cos=[0.1611, 0.1141, 0.1079, 0.102, 0.1003]
+  selected=[(314.8, 'f19599:g1:38'), (319.759, 'f19599:g1:39'), (255.68, 'f19599:g1:32'), (1646.32, '19599:g1:201'), (1435.36, '19599:g1:174')]
+  context=28 included=8 omitted=20 times=[314.8, 319.759, 255.68, 1646.32, 1435.36, 343.12, 296.72, 307.84]
+  model_raw: {"answer": "An operating system (OS) is a software that manages computer hardware resources and provides common services to computer programs. It acts as an intermediary between the user and the computer hardware, allowing users to interact with the computer without having to understand the underlying hardware details. The main 
+  checks={'declines': False, 'echoes_question': False, 'support': 0.20833333333333334, 'MIN_SUPPORT': 0.25}
+  FINAL grounded=False n_cites=0 answer='The available documents do not provide enough context to answer this question.'
+==========================================================================================
+LIVE-4 | 'types of os?' | hist=3 | cfg={'document_ids': ['6ae341db18df46d51df19599']}
+  followup=False rq='types of os?'
+  bm25_hits=0 sem_top_cos=[0.1513, 0.1453, 0.0988, 0.0832, 0.0773]
+  selected=[(314.8, 'f19599:g1:38'), (255.68, 'f19599:g1:32'), (319.759, 'f19599:g1:39'), (1646.32, '19599:g1:201'), (1435.36, '19599:g1:174')]
+  context=28 included=8 omitted=20 times=[314.8, 255.68, 319.759, 1646.32, 1435.36, 343.12, 296.72, 307.84]
+  model_raw: {"answer": "Operating systems provide a platform for various applications to run on. They manage hardware resources such as CPU, memory, and storage. They also provide a layer of abstraction between the hardware and the applications, allowing for better resource utilization and improved system performance. Some common types of o
+  checks={'declines': False, 'echoes_question': False, 'support': 0.34782608695652173, 'MIN_SUPPORT': 0.25}
+  FINAL grounded=True n_cites=8 answer='Operating systems provide a platform for various applications to run on. They manage hardware resources such as CPU, memory, and storage. They also provide a la'
+==========================================================================================
+LIVE-4N | 'types of os?' | hist=3 | cfg=None
+  followup=False rq='types of os?'
+  bm25_hits=0 sem_top_cos=[0.1513, 0.1453, 0.0988, 0.0832, 0.0773]
+  selected=[(314.8, 'f19599:g1:38'), (255.68, 'f19599:g1:32'), (319.759, 'f19599:g1:39'), (1646.32, '19599:g1:201'), (1435.36, '19599:g1:174')]
+  context=28 included=8 omitted=20 times=[314.8, 255.68, 319.759, 1646.32, 1435.36, 343.12, 296.72, 307.84]
+  model_raw: {"answer": "Operating systems provide a platform for various applications to run on. They manage hardware resources such as CPU, memory, and storage. They also provide a layer of abstraction between the hardware and the applications, allowing for better resource utilization and improved system performance. Some common types of o
+  checks={'declines': False, 'echoes_question': False, 'support': 0.34782608695652173, 'MIN_SUPPORT': 0.25}
+  FINAL grounded=True n_cites=8 answer='Operating systems provide a platform for various applications to run on. They manage hardware resources such as CPU, memory, and storage. They also provide a la'

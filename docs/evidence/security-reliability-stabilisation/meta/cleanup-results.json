@@ -1,0 +1,106 @@
+[
+  {
+    "email": "e2e-t8-1795085199136-f93f@example.test",
+    "workspacesBefore": 5,
+    "deleted": [
+      {
+        "name": "<img src=x onerror=alert(1)> T8 1795085199136-f93f",
+        "status": 200
+      },
+      {
+        "name": "T8 reliability 1795085199136-f93f",
+        "status": 200
+      },
+      {
+        "name": "T8 concurrent 1795085199136-f93f",
+        "status": 200
+      },
+      {
+        "name": "T8 dedupe B 1795085199136-f93f",
+        "status": 200
+      },
+      {
+        "name": "T8 dedupe A 1795085199136-f93f",
+        "status": 200
+      }
+    ],
+    "workspacesAfter": 0
+  },
+  {
+    "email": "e2e-isoa-1795085870526-7lh388@example.test",
+    "workspacesBefore": 1,
+    "deleted": [
+      {
+        "name": "ISO-A-1795085870526-7lh388",
+        "status": 200
+      }
+    ],
+    "workspacesAfter": 0
+  },
+  {
+    "email": "e2e-isob-1795085870526-7lh388@example.test",
+    "workspacesBefore": 1,
+    "deleted": [
+      {
+        "name": "ISO-B-1795085870526-7lh388",
+        "status": 200
+      }
+    ],
+    "workspacesAfter": 0
+  },
+  {
+    "email": "e2e-isoa-1795085955759-lr207k@example.test",
+    "workspacesBefore": 1,
+    "deleted": [
+      {
+        "name": "ISO-A-1795085955759-lr207k",
+        "status": 200
+      }
+    ],
+    "workspacesAfter": 0
+  },
+  {
+    "email": "e2e-isob-1795085955759-lr207k@example.test",
+    "workspacesBefore": 1,
+    "deleted": [
+      {
+        "name": "ISO-B-1795085955759-lr207k",
+        "status": 200
+      }
+    ],
+    "workspacesAfter": 0
+  },
+  {
+    "email": "e2e-isoa-1795086019478-69zw2u@example.test",
+    "workspacesBefore": 1,
+    "deleted": [
+      {
+        "name": "ISO-A-1795086019478-69zw2u",
+        "status": 200
+      }
+    ],
+    "workspacesAfter": 0
+  },
+  {
+    "email": "e2e-isob-1795086019478-69zw2u@example.test",
+    "workspacesBefore": 1,
+    "deleted": [
+      {
+        "name": "ISO-B-1795086019478-69zw2u",
+        "status": 200
+      }
+    ],
+    "workspacesAfter": 0
+  },
+  {
+    "email": "e2e-t7-1795086106215-ob75@example.test",
+    "workspacesBefore": 1,
+    "deleted": [
+      {
+        "name": "T7 Velmora 1795086106215-ob75",
+        "status": 200
+      }
+    ],
+    "workspacesAfter": 0
+  }
+]

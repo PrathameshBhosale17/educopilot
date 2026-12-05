@@ -1,0 +1,107 @@
+[
+  {
+    "status": 200,
+    "request": {
+      "workspaceId": "6afe95df334875f9128d8140",
+      "conversationId": "6afe95e3334875f9128d8142",
+      "videoTimestamp": 0,
+      "id": "6afe95e3334875f9128d8142#0",
+      "messages": [
+        {
+          "parts": [
+            {
+              "type": "text",
+              "text": "कॉपी कंस्ट्रक्टर क्या है?"
+            }
+          ],
+          "id": "6afe95e3334875f9128d8142#0::510e6594-61f4-4d70-bebb-c962476a271b",
+          "role": "user"
+        }
+      ],
+      "trigger": "submit-message"
+    },
+    "responseStream": "data: {\"type\":\"text-start\",\"id\":\"1e6582f7-7fa7-4d7c-b526-cdb04173ca60\"}\n\ndata: {\"type\":\"text-delta\",\"id\":\"1e6582f7-7fa7-4d7c-b526-cdb04173ca60\",\"delta\":\"à¤•à¥‰à¤ªà¥€ à¤•à¤‚à¤¸à¥à¤Ÿà¥à¤°à¤•à¥à¤Ÿà¤° à¤à¤• à¤ªà¥à¤°à¤•à¤¾à¤° à¤•à¤¾ à¤•à¤‚à¤¸à¥à¤Ÿà¥à¤°à¤•à¥à¤Ÿà¤° \"}\n\ndata: {\"type\":\"text-delta\",\"id\":\"1e6582f7-7fa7-4d7c-b526-cdb04173ca60\",\"delta\":\"à¤¹à¥ˆ à¤œà¤¿à¤¸à¤•à¤¾ à¤‰à¤ªà¤¯à¥‹à¤— à¤à¤• à¤‘à¤¬à¥à¤œà¥‡à¤•à¥à¤Ÿ à¤•à¥‹ à¤•à¥‰à¤ªà¥€ \"}\n\ndata: {\"type\":\"text-delta\",\"id\":\"1e6582f7-7fa7-4d7c-b526-cdb04173ca60\",\"delta\":\"à¤•à¤°à¤•à¥‡ à¤¦à¥‚à¤¸à¤°à¥‡ à¤‘à¤¬à¥à¤œà¥‡à¤•à¥à¤Ÿ à¤®à¥‡à¤‚ à¤¡à¤¾à¤²à¤¨à¥‡ à¤•à¥‡ \"}\n\ndata: {\"type\":\"text-delta\",\"id\":\"1e6582f7-7fa7-4d7c-b526-cdb04173ca60\",\"delta\":\"à¤²à¤¿à¤ à¤•à¤¿à¤¯à¤¾ à¤œà¤¾à¤¤à¤¾ à¤¹à¥ˆà¥¤ [1] [2] [3]\"}\n\ndata: {\"type\":\"text-end\",\"id\":\"1e6582f7-7fa7-4d7c-b526-cdb04173ca60\"}\n\ndata: {\"type\":\"data-citations\",\"data\":[{\"type\":\"video_timestamp\",\"sourceFile\":\"https://www.youtube.com/watch?v=bSrm9RXwBaI\",\"fileId\":\"6afe95e3334875f9128d8141\",\"location\":1035.47,\"label\":\"https://www.youtube.com/watch?v=bSrm9RXwBaI at 1035.47s\",\"fileUrl\":\"https://www.youtube.com/watch?v=bSrm9RXwBaI\",\"chunkId\":\"6afe95e3334875f9128d8141:g1:88\",\"relevanceScore\":0.7909550917141049,\"disabled\":false},{\"type\":\"video_timestamp\",\"sourceFile\":\"https://www.youtube.com/watch?v=bSrm9RXwBaI\",\"fileId\":\"6afe95e3334875f9128d8141\",\"location\":1026.08,\"label\":\"https://www.youtube.com/watch?v=bSrm9RXwBaI at 1026.08s\",\"fileUrl\":\"https://www.youtube.com/watch?v=bSrm9RXwBaI\",\"chunkId\":\"6afe95e3334875f9128d8141:g1:87\",\"relevanceScore\":0.7202429702429703,\"disabled\":false},{\"type\":\"video_timestamp\",\"sourceFile\":\"https://www.youtube.com/watch?v=bSrm9RXwBaI\",\"fileId\":\"6afe95e3334875f9128d8141\",\"location\":1054.31,\"label\":\"https://www.youtube.com/watch?v=bSrm9RXwBaI at 1054.31s\",\"fileUrl\":\"https://www.youtube.com/watch?v=bSrm9RXwBaI\",\"chunkId\":\"6afe95e3334875f9128d8141:g1:90\",\"relevanceScore\":0.7909550917141049,\"disabled\":false}]}\n\ndata: [DONE]\n\n"
+  },
+  {
+    "status": 200,
+    "request": {
+      "workspaceId": "6afe95df334875f9128d8140",
+      "conversationId": "6afe95e3334875f9128d8142",
+      "videoTimestamp": 0,
+      "id": "6afe95e3334875f9128d8142#0",
+      "messages": [
+        {
+          "parts": [
+            {
+              "type": "text",
+              "text": "कॉपी कंस्ट्रक्टर क्या है?"
+            }
+          ],
+          "id": "6afe95e3334875f9128d8142#0::510e6594-61f4-4d70-bebb-c962476a271b",
+          "role": "user"
+        },
+        {
+          "id": "6afe95e3334875f9128d8142#0::11c64de9-9ea8-4cb7-add4-5e5d883ed2ce",
+          "role": "assistant",
+          "parts": [
+            {
+              "type": "text",
+              "text": "कॉपी कंस्ट्रक्टर एक प्रकार का कंस्ट्रक्टर है जिसका उपयोग एक ऑब्जेक्ट को कॉपी करके दूसरे ऑब्जेक्ट में डालने के लिए किया जाता है। [1] [2] [3]",
+              "state": "done"
+            },
+            {
+              "type": "data-citations",
+              "data": [
+                {
+                  "type": "video_timestamp",
+                  "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+                  "fileId": "6afe95e3334875f9128d8141",
+                  "location": 1035.47,
+                  "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 1035.47s",
+                  "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+                  "chunkId": "6afe95e3334875f9128d8141:g1:88",
+                  "relevanceScore": 0.7909550917141049,
+                  "disabled": false
+                },
+                {
+                  "type": "video_timestamp",
+                  "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+                  "fileId": "6afe95e3334875f9128d8141",
+                  "location": 1026.08,
+                  "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 1026.08s",
+                  "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+                  "chunkId": "6afe95e3334875f9128d8141:g1:87",
+                  "relevanceScore": 0.7202429702429703,
+                  "disabled": false
+                },
+                {
+                  "type": "video_timestamp",
+                  "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+                  "fileId": "6afe95e3334875f9128d8141",
+                  "location": 1054.31,
+                  "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 1054.31s",
+                  "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+                  "chunkId": "6afe95e3334875f9128d8141:g1:90",
+                  "relevanceScore": 0.7909550917141049,
+                  "disabled": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "type": "text",
+              "text": "What is a copy constructor according to this lecture?"
+            }
+          ],
+          "id": "6afe95e3334875f9128d8142#0::0955ff2d-77c2-4370-8f06-d09272e4a29d",
+          "role": "user"
+        }
+      ],
+      "trigger": "submit-message"
+    },
+    "responseStream": "data: {\"type\":\"text-start\",\"id\":\"d20de53b-ae92-4932-a883-ba548e1b2964\"}\n\ndata: {\"type\":\"text-delta\",\"id\":\"d20de53b-ae92-4932-a883-ba548e1b2964\",\"delta\":\"à¤¡à¤¾à¤‡à¤°à¥ˆà¤•à¥à¤Ÿà¤²à¥€ à¤•à¥à¤¯à¤¾-à¤•à¥à¤¯à¤¾ S1 à¤•à¥€ à¤ªà¥à¤°à¥‰à¤ªà¤°à¥à¤Ÿà¥€ \"}\n\ndata: {\"type\":\"text-delta\",\"id\":\"d20de53b-ae92-4932-a883-ba548e1b2964\",\"delta\":\"à¤‡à¤¸à¤•à¥‹ S2 à¤•à¥‹ à¤¸à¤¾à¤‡à¤¨ à¤•à¤° à¤¦à¤¿à¤¯à¤¾ à¤¤à¥‹ à¤‡à¤¸à¥€ à¤¤à¤°à¥€à¤•à¥‡ \"}\n\ndata: {\"type\":\"text-delta\",\"id\":\"d20de53b-ae92-4932-a883-ba548e1b2964\",\"delta\":\"à¤¸à¥‡ à¤˜à¤° à¤®à¥‡à¤‚ à¤”à¤° à¤‡à¤¸à¥€ à¤•à¥‰à¤ªà¥€ à¤¬à¤¨à¤¾à¤¨à¥€ à¤¹à¥‹à¤¤à¥€ \"}\n\ndata: {\"type\":\"text-delta\",\"id\":\"d20de53b-ae92-4932-a883-ba548e1b2964\",\"delta\":\"à¤¹à¥ˆ à¤¤à¥‹ à¤•à¥à¤› à¤‡à¤¸ à¤¤à¤°à¥€à¤•à¥‡ à¤¸à¥‡ à¤•à¤‚à¤¸à¥à¤Ÿà¥à¤°à¤•à¥à¤Ÿà¤° \"}\n\ndata: {\"type\":\"text-delta\",\"id\":\"d20de53b-ae92-4932-a883-ba548e1b2964\",\"delta\":\"à¤¬à¤¨à¤¾ à¤²à¥‡à¤¤à¥‡ à¤¹à¥ˆà¤‚ [1]\"}\n\ndata: {\"type\":\"text-end\",\"id\":\"d20de53b-ae92-4932-a883-ba548e1b2964\"}\n\ndata: {\"type\":\"data-citations\",\"data\":[{\"type\":\"video_timestamp\",\"sourceFile\":\"https://www.youtube.com/watch?v=bSrm9RXwBaI\",\"fileId\":\"6afe95e3334875f9128d8141\",\"location\":1162.43,\"label\":\"https://www.youtube.com/watch?v=bSrm9RXwBaI at 1162.43s\",\"fileUrl\":\"https://www.youtube.com/watch?v=bSrm9RXwBaI\",\"chunkId\":\"6afe95e3334875f9128d8141:g1:99\",\"relevanceScore\":0.4919354838709677,\"disabled\":false}]}\n\ndata: [DONE]\n\n"
+  }
+]

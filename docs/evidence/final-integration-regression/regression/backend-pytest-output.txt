@@ -1,0 +1,23 @@
+........................................................................ [ 10%]
+........................................................................ [ 20%]
+........................................................................ [ 31%]
+........................................................................ [ 41%]
+........................................................................ [ 51%]
+........................................................................ [ 62%]
+........................................................................ [ 72%]
+..........................ssss.......................................... [ 82%]
+........................................................................ [ 93%]
+..............................................                           [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\testclient.py:40
+  D:\Accion-Project\integration\.venv\Lib\site-packages\starlette\testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: D:\Accion-Project\integration\docs\evidence\final-integration-regression\regression\backend-junit.xml -
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_service_auth_interop.py:46: INTEROP_TOKENS_FILE not set (provided by the P6 script)
+SKIPPED [1] tests\test_service_auth_interop.py:54: INTEROP_TOKENS_FILE not set (provided by the P6 script)
+SKIPPED [1] tests\test_service_auth_interop.py:61: INTEROP_TOKENS_FILE not set (provided by the P6 script)
+SKIPPED [1] tests\test_service_auth_interop.py:70: TEAM4C_JWKS_FILE not set (provided by the P6 script)
+690 passed, 4 skipped, 1 warning in 48.88s

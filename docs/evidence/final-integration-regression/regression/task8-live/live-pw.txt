@@ -1,0 +1,22 @@
+
+Running 3 tests using 1 worker
+
+Passed      A0 Sign-up lands on the dashboard (CSRF retry; no bounce to /login)
+Passed      D1 Identical content in the same workspace reuses the existing record (even under another name)
+Passed      D2 Same file name with different content stays a separate file
+Passed      D3 Identical content in a different workspace stays independent
+Passed      D4 Three simultaneous identical uploads create exactly one record (others reuse it or get 'in progress')
+Passed      D5 UI: re-uploading identical content shows 'Already in this workspace' and no extra card
+Passed      D6 Answer citations contain no duplicated file/page pairs
+  ✓  1 [chromium] › <SCRATCH>\t9\e2e\live.spec.ts:60:5 › dedupe (12.9s)
+Passed      R1 Three different PDFs ingested concurrently all reach Ready
+Passed      R2 Reload during YouTube processing: the request still completes server-side and the material ends Ready (one record)
+  ✓  2 [chromium] › <SCRATCH>\t9\e2e\live.spec.ts:108:5 › reliability (24.2s)
+Passed      S1 Session cookie is HttpOnly + SameSite=Lax (Secure/__Secure- prefix is applied by Auth.js on https only)
+Passed      S2 Security headers present; framework banner
+Passed      S3 Operator-injection payloads on login and sign-up do not authenticate or create accounts
+Passed      S4 A workspace name containing HTML is shown as text (no script execution)
+Passed      S5 Error responses are short fixed messages without stack traces or internal paths
+  ✓  3 [chromium] › <SCRATCH>\t9\e2e\live.spec.ts:138:5 › security (3.4s)
+
+  3 passed (43.0s)

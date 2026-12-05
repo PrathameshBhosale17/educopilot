@@ -1,0 +1,54 @@
+==========================================================================================
+ISO-3 (no history) | 'Explain the functions of an operating system' | hist=0 | cfg=DOC
+  followup=False rq='Explain the functions of an operating system'
+  bm25_hits=0 sem_top_cos=[0.1611, 0.1141, 0.1079, 0.102, 0.1003]
+  selected=[(314.8, 'f19599:g1:38'), (319.759, 'f19599:g1:39'), (255.68, 'f19599:g1:32'), (1646.32, '19599:g1:201'), (1435.36, '19599:g1:174')]
+  context=28 included=8 omitted=20 times=[314.8, 319.759, 255.68, 1646.32, 1435.36, 343.12, 296.72, 307.84]
+  model_raw: {"answer": "An operating system (OS) is a software that manages computer hardware resources and provides common services to computer programs. Its primary functions include:", "citations": ["C7", "C8"] }
+  checks={'declines': False, 'echoes_question': False, 'support': 0.21428571428571427, 'MIN_SUPPORT': 0.25}
+  FINAL grounded=False n_cites=0 answer='The available documents do not provide enough context to answer this question.'
+==========================================================================================
+Q-a | 'What is an operating system?' | hist=0 | cfg=DOC
+  followup=False rq='What is an operating system?'
+  bm25_hits=0 sem_top_cos=[0.1805, 0.1671, 0.132, 0.0876, 0.0844]
+  selected=[(314.8, 'f19599:g1:38'), (255.68, 'f19599:g1:32'), (319.759, 'f19599:g1:39'), (1646.32, '19599:g1:201'), (1102.559, '19599:g1:132')]
+  context=28 included=8 omitted=20 times=[314.8, 255.68, 319.759, 1646.32, 1102.559, 343.12, 296.72, 307.84]
+  model_raw: {"answer": "एक प्लेटफार्म है जिसके ऊपर हर एप्लीकेशन प्रोग्राम है", "citations": ["C2"]}
+  checks={'declines': False, 'echoes_question': False, 'support': 1.0, 'MIN_SUPPORT': 0.25}
+  FINAL grounded=True n_cites=1 answer='एक प्लेटफार्म है जिसके ऊपर हर एप्लीकेशन प्रोग्राम है [1]'
+==========================================================================================
+Q-b | 'Explain the functions of an operating system.' | hist=0 | cfg=DOC
+  followup=False rq='Explain the functions of an operating system.'
+  bm25_hits=0 sem_top_cos=[0.1738, 0.1282, 0.1252, 0.1158, 0.1135]
+  selected=[(314.8, 'f19599:g1:38'), (319.759, 'f19599:g1:39'), (255.68, 'f19599:g1:32'), (1646.32, '19599:g1:201'), (1435.36, '19599:g1:174')]
+  context=28 included=8 omitted=20 times=[314.8, 319.759, 255.68, 1646.32, 1435.36, 343.12, 296.72, 307.84]
+  model_raw: {"answer": "An operating system (OS) is a software that manages computer hardware resources and provides common services to computer programs. Its primary functions include:", "citations": ["C7", "C8"] }
+  checks={'declines': False, 'echoes_question': False, 'support': 0.21428571428571427, 'MIN_SUPPORT': 0.25}
+  FINAL grounded=False n_cites=0 answer='The available documents do not provide enough context to answer this question.'
+==========================================================================================
+Q-c | 'What are the main functions of OS?' | hist=0 | cfg=DOC
+  followup=False rq='What are the main functions of OS?'
+  bm25_hits=0 sem_top_cos=[0.1579, 0.1108, 0.0978, 0.0926, 0.0822]
+  selected=[(314.8, 'f19599:g1:38'), (255.68, 'f19599:g1:32'), (319.759, 'f19599:g1:39'), (1646.32, '19599:g1:201'), (1435.36, '19599:g1:174')]
+  context=28 included=8 omitted=20 times=[314.8, 255.68, 319.759, 1646.32, 1435.36, 343.12, 296.72, 307.84]
+  model_raw: {"answer": "The main functions of an Operating System (OS) are to manage hardware resources, provide a platform for running applications, and facilitate user interaction. The OS acts as an intermediary between the user and the computer hardware, managing the allocation of system resources such as memory, CPU time, and storage. I
+  checks={'declines': False, 'echoes_question': False, 'support': 0.2571428571428571, 'MIN_SUPPORT': 0.25}
+  FINAL grounded=True n_cites=8 answer='The main functions of an Operating System (OS) are to manage hardware resources, provide a platform for running applications, and facilitate user interaction. T'
+==========================================================================================
+Q-d | 'Explain process management and memory management.' | hist=0 | cfg=DOC
+  followup=False rq='Explain process management and memory management.'
+  bm25_hits=0 sem_top_cos=[0.1291, 0.1209, 0.1207, 0.1182, 0.1165]
+  selected=[(1102.559, '19599:g1:132'), (1435.36, '19599:g1:174'), (1646.32, '19599:g1:201'), (314.8, 'f19599:g1:38'), (966.8, '19599:g1:115')]
+  context=35 included=9 omitted=26 times=[1102.559, 1435.36, 1646.32, 314.8, 966.8, 1083.76, 1124.72, 1073.679, 989.92]
+  model_raw: { "answer": "Process management and memory management are two fundamental concepts in operating systems. Process management refers to the way an operating system manages the creation, execution, and termination of processes. A process is a program in execution, and process management involves managing the resources allocated to 
+  checks=None
+  FINAL grounded=False n_cites=0 answer='The available documents do not provide enough context to answer this question.'
+==========================================================================================
+Q-e | 'What does an operating system do?' | hist=0 | cfg=DOC
+  followup=False rq='What does an operating system do?'
+  bm25_hits=0 sem_top_cos=[0.1758, 0.1573, 0.1362, 0.0985, 0.0935]
+  selected=[(314.8, 'f19599:g1:38'), (255.68, 'f19599:g1:32'), (319.759, 'f19599:g1:39'), (1102.559, '19599:g1:132'), (1646.32, '19599:g1:201')]
+  context=28 included=8 omitted=20 times=[314.8, 255.68, 319.759, 1102.559, 1646.32, 343.12, 296.72, 307.84]
+  model_raw: {"answer": "An operating system acts as an intermediary between the user and the hardware, providing a platform for various applications to run on.", "citations": ["C7", "C8"]}
+  checks={'declines': False, 'echoes_question': False, 'support': 0.6, 'MIN_SUPPORT': 0.25}
+  FINAL grounded=True n_cites=2 answer='An operating system acts as an intermediary between the user and the hardware, providing a platform for various applications to run on. [1] [2]'

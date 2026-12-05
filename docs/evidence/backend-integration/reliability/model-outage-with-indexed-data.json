@@ -1,0 +1,64 @@
+[
+  {
+    "scenario": "gen-down",
+    "check": "ingest succeeds while only generation is down (embeddings work)",
+    "result": "Passed",
+    "detail": {
+      "status": 200,
+      "state": "ready",
+      "chunks_indexed": 2
+    }
+  },
+  {
+    "scenario": "gen-down",
+    "check": "query with generation down -> 503-class error envelope, no fabricated answer, no internals",
+    "result": "Passed",
+    "detail": {
+      "status": 503,
+      "body": {
+        "error": {
+          "code": "llm_unavailable",
+          "message": "The answer model is unavailable. Try again later."
+        }
+      },
+      "seconds": 0.1
+    }
+  },
+  {
+    "scenario": "gen-down",
+    "check": "stream with generation down -> terminal {type:error, detail} event (or HTTP error), no done",
+    "result": "Passed",
+    "detail": {
+      "status": 200,
+      "lines": 1,
+      "last": {
+        "type": "error",
+        "detail": "The answer model is unavailable. Try again later."
+      },
+      "seconds": 0.1
+    }
+  },
+  {
+    "scenario": "embed-down",
+    "check": "ingest with embeddings down -> 502 envelope (Team 4C maps 502 to 'try again later')",
+    "result": "Passed",
+    "detail": {
+      "status": 502,
+      "body": {
+        "error": {
+          "code": "upstream_unavailable",
+          "message": "A required backend service is unavailable. Try again later."
+        }
+      }
+    }
+  },
+  {
+    "scenario": "embed-down",
+    "check": "failed ingestion leaves nothing retrievable (no partial chunks)",
+    "result": "Passed",
+    "detail": {
+      "status": 200,
+      "chunks_retrieved": 0
+    }
+  }
+]

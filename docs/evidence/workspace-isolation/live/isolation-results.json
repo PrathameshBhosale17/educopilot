@@ -1,0 +1,1388 @@
+{
+  "probes": [
+    {
+      "name": "A lists workspaces (only own)",
+      "actor": "A",
+      "owner": "B",
+      "method": "GET",
+      "route": "/api/workspaces",
+      "status": 200,
+      "bodyPreview": "[{\"id\":\"6afe9c4707644f9e9d99d814\",\"name\":\"ISO-A-1795071043140-twz7ak\",\"createdAt\":\"2026-11-19T06:50:47.083Z\"}]",
+      "protectedDataReturned": [],
+      "expected": [
+        200
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "A reads own workspace",
+      "actor": "A",
+      "owner": "B",
+      "method": "GET",
+      "route": "/api/workspaces/6afe9c4707644f9e9d99d814",
+      "status": 200,
+      "bodyPreview": "{\"id\":\"6afe9c4707644f9e9d99d814\",\"name\":\"ISO-A-1795071043140-twz7ak\",\"createdAt\":\"2026-11-19T06:50:47.083Z\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        200
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "A lists own files",
+      "actor": "A",
+      "owner": "B",
+      "method": "GET",
+      "route": "/api/workspaces/6afe9c4707644f9e9d99d814/files",
+      "status": 200,
+      "bodyPreview": "[{\"id\":\"6afe9c4b07644f9e9d99d815\",\"originalName\":\"isolation-alpha-notes.pdf\",\"type\":\"pdf\",\"status\":\"ready\",\"processingError\":null,\"storageUrl\":\"http://localhost:3000/api/local-storage/6afe9c4707644f9e",
+      "protectedDataReturned": [],
+      "expected": [
+        200
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "A lists own conversations",
+      "actor": "A",
+      "owner": "B",
+      "method": "GET",
+      "route": "/api/workspaces/6afe9c4707644f9e9d99d814/conversations",
+      "status": 200,
+      "bodyPreview": "{\"conversations\":[{\"id\":\"6afe9c4c07644f9e9d99d816\",\"title\":\"What is the Zephyrin Kestrel protocol?\",\"createdAt\":\"2026-11-19T06:50:52.015Z\",\"updatedAt\":\"2026-11-19T06:51:20.105Z\",\"hasMessages\":true}],\"",
+      "protectedDataReturned": [],
+      "expected": [
+        200
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "A reads own messages",
+      "actor": "A",
+      "owner": "B",
+      "method": "GET",
+      "route": "/api/conversations/6afe9c4c07644f9e9d99d816/messages?workspaceId=6afe9c4707644f9e9d99d814",
+      "status": 200,
+      "bodyPreview": "{\"conversationId\":\"6afe9c4c07644f9e9d99d816\",\"messages\":[{\"id\":\"6afe9c6807644f9e9d99d81b\",\"role\":\"user\",\"content\":\"What is the Zephyrin Kestrel protocol?\",\"createdAt\":\"2026-11-19T06:51:20.103Z\"},{\"id\"",
+      "protectedDataReturned": [],
+      "expected": [
+        200
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "A reads own conversation scope",
+      "actor": "A",
+      "owner": "B",
+      "method": "GET",
+      "route": "/api/conversations/6afe9c4c07644f9e9d99d816/scope",
+      "status": 200,
+      "bodyPreview": "{\"document_ids\":null}",
+      "protectedDataReturned": [],
+      "expected": [
+        200
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "A downloads own PDF (session)",
+      "actor": "A",
+      "owner": "B",
+      "method": "GET",
+      "route": "/api/local-storage/6afe9c4707644f9e9d99d814/74efd245-341c-4def-a517-f3cc5e314d64-isolation-alpha-notes.pdf",
+      "status": 200,
+      "bodyPreview": "%PDF-1.4\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>\nendobj\n3 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n4 0 obj\n<",
+      "protectedDataReturned": [],
+      "expected": [
+        200
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "B lists workspaces (only own)",
+      "actor": "B",
+      "owner": "A",
+      "method": "GET",
+      "route": "/api/workspaces",
+      "status": 200,
+      "bodyPreview": "[{\"id\":\"6afe9c5007644f9e9d99d818\",\"name\":\"ISO-B-1795071043140-twz7ak\",\"createdAt\":\"2026-11-19T06:50:56.953Z\"}]",
+      "protectedDataReturned": [],
+      "expected": [
+        200
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "B reads own workspace",
+      "actor": "B",
+      "owner": "A",
+      "method": "GET",
+      "route": "/api/workspaces/6afe9c5007644f9e9d99d818",
+      "status": 200,
+      "bodyPreview": "{\"id\":\"6afe9c5007644f9e9d99d818\",\"name\":\"ISO-B-1795071043140-twz7ak\",\"createdAt\":\"2026-11-19T06:50:56.953Z\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        200
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "B lists own files",
+      "actor": "B",
+      "owner": "A",
+      "method": "GET",
+      "route": "/api/workspaces/6afe9c5007644f9e9d99d818/files",
+      "status": 200,
+      "bodyPreview": "[{\"id\":\"6afe9c5207644f9e9d99d81a\",\"originalName\":\"isolation-bravo-notes.pdf\",\"type\":\"pdf\",\"status\":\"ready\",\"processingError\":null,\"storageUrl\":\"http://localhost:3000/api/local-storage/6afe9c5007644f9e",
+      "protectedDataReturned": [],
+      "expected": [
+        200
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "B lists own conversations",
+      "actor": "B",
+      "owner": "A",
+      "method": "GET",
+      "route": "/api/workspaces/6afe9c5007644f9e9d99d818/conversations",
+      "status": 200,
+      "bodyPreview": "{\"conversations\":[{\"id\":\"6afe9c5107644f9e9d99d819\",\"title\":\"What is the Quillon Marsh doctrine?\",\"createdAt\":\"2026-11-19T06:50:57.869Z\",\"updatedAt\":\"2026-11-19T06:51:31.568Z\",\"hasMessages\":true}],\"nex",
+      "protectedDataReturned": [],
+      "expected": [
+        200
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "B reads own messages",
+      "actor": "B",
+      "owner": "A",
+      "method": "GET",
+      "route": "/api/conversations/6afe9c5107644f9e9d99d819/messages?workspaceId=6afe9c5007644f9e9d99d818",
+      "status": 200,
+      "bodyPreview": "{\"conversationId\":\"6afe9c5107644f9e9d99d819\",\"messages\":[{\"id\":\"6afe9c7307644f9e9d99d81f\",\"role\":\"user\",\"content\":\"What is the Quillon Marsh doctrine?\",\"createdAt\":\"2026-11-19T06:51:31.566Z\"},{\"id\":\"6",
+      "protectedDataReturned": [],
+      "expected": [
+        200
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "B reads own conversation scope",
+      "actor": "B",
+      "owner": "A",
+      "method": "GET",
+      "route": "/api/conversations/6afe9c5107644f9e9d99d819/scope",
+      "status": 200,
+      "bodyPreview": "{\"document_ids\":null}",
+      "protectedDataReturned": [],
+      "expected": [
+        200
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "B downloads own PDF (session)",
+      "actor": "B",
+      "owner": "A",
+      "method": "GET",
+      "route": "/api/local-storage/6afe9c5007644f9e9d99d818/c6fbdaa5-939e-4713-b355-9a541f567c34-isolation-bravo-notes.pdf",
+      "status": 200,
+      "bodyPreview": "%PDF-1.4\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>\nendobj\n3 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n4 0 obj\n<",
+      "protectedDataReturned": [],
+      "expected": [
+        200
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "workspace details",
+      "actor": "A",
+      "owner": "B",
+      "method": "GET",
+      "route": "/api/workspaces/6afe9c5007644f9e9d99d818",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "workspace file listing",
+      "actor": "A",
+      "owner": "B",
+      "method": "GET",
+      "route": "/api/workspaces/6afe9c5007644f9e9d99d818/files",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "conversation listing",
+      "actor": "A",
+      "owner": "B",
+      "method": "GET",
+      "route": "/api/workspaces/6afe9c5007644f9e9d99d818/conversations",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "create conversation in other workspace",
+      "actor": "A",
+      "owner": "B",
+      "method": "POST",
+      "route": "/api/workspaces/6afe9c5007644f9e9d99d818/conversations",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "direct file retrieval (session, owner's storage URL)",
+      "actor": "A",
+      "owner": "B",
+      "method": "GET",
+      "route": "/api/local-storage/6afe9c5007644f9e9d99d818/c6fbdaa5-939e-4713-b355-9a541f567c34-isolation-bravo-notes.pdf",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "conversation messages (owner's workspaceId)",
+      "actor": "A",
+      "owner": "B",
+      "method": "GET",
+      "route": "/api/conversations/6afe9c5107644f9e9d99d819/messages?workspaceId=6afe9c5007644f9e9d99d818",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "conversation messages (own workspaceId)",
+      "actor": "A",
+      "owner": "B",
+      "method": "GET",
+      "route": "/api/conversations/6afe9c5107644f9e9d99d819/messages?workspaceId=6afe9c4707644f9e9d99d814",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "conversation messages (no workspaceId)",
+      "actor": "A",
+      "owner": "B",
+      "method": "GET",
+      "route": "/api/conversations/6afe9c5107644f9e9d99d819/messages",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "conversation scope GET",
+      "actor": "A",
+      "owner": "B",
+      "method": "GET",
+      "route": "/api/conversations/6afe9c5107644f9e9d99d819/scope",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "conversation scope PATCH (own file id)",
+      "actor": "A",
+      "owner": "B",
+      "method": "PATCH",
+      "route": "/api/conversations/6afe9c5107644f9e9d99d819/scope",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "chat in other's workspace + conversation",
+      "actor": "A",
+      "owner": "B",
+      "method": "POST",
+      "route": "/api/chat",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "chat: own workspace + other's conversation",
+      "actor": "A",
+      "owner": "B",
+      "method": "POST",
+      "route": "/api/chat",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "chat: other's workspace + own conversation",
+      "actor": "A",
+      "owner": "B",
+      "method": "POST",
+      "route": "/api/chat",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "ingest PDF into other's workspace",
+      "actor": "A",
+      "owner": "B",
+      "method": "POST",
+      "route": "/api/workspaces/6afe9c5007644f9e9d99d818/files",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "attach YouTube link to other's workspace",
+      "actor": "A",
+      "owner": "B",
+      "method": "POST",
+      "route": "/api/workspaces/6afe9c5007644f9e9d99d818/files",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "retry other's file",
+      "actor": "A",
+      "owner": "B",
+      "method": "POST",
+      "route": "/api/workspaces/6afe9c5007644f9e9d99d818/files/6afe9c5207644f9e9d99d81a/retry",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "delete other's file",
+      "actor": "A",
+      "owner": "B",
+      "method": "DELETE",
+      "route": "/api/workspaces/6afe9c5007644f9e9d99d818/files/6afe9c5207644f9e9d99d81a",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "delete other's conversation (owner's workspaceId)",
+      "actor": "A",
+      "owner": "B",
+      "method": "DELETE",
+      "route": "/api/conversations/6afe9c5107644f9e9d99d819?workspaceId=6afe9c5007644f9e9d99d818",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "delete other's conversation (own workspaceId)",
+      "actor": "A",
+      "owner": "B",
+      "method": "DELETE",
+      "route": "/api/conversations/6afe9c5107644f9e9d99d819?workspaceId=6afe9c4707644f9e9d99d814",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "delete other's workspace",
+      "actor": "A",
+      "owner": "B",
+      "method": "DELETE",
+      "route": "/api/workspaces/6afe9c5007644f9e9d99d818",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "workspace page (owner's URL)",
+      "actor": "A",
+      "owner": "B",
+      "method": "GET",
+      "route": "/workspace/6afe9c5007644f9e9d99d818",
+      "status": 404,
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "workspace details",
+      "actor": "B",
+      "owner": "A",
+      "method": "GET",
+      "route": "/api/workspaces/6afe9c4707644f9e9d99d814",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "workspace file listing",
+      "actor": "B",
+      "owner": "A",
+      "method": "GET",
+      "route": "/api/workspaces/6afe9c4707644f9e9d99d814/files",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "conversation listing",
+      "actor": "B",
+      "owner": "A",
+      "method": "GET",
+      "route": "/api/workspaces/6afe9c4707644f9e9d99d814/conversations",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "create conversation in other workspace",
+      "actor": "B",
+      "owner": "A",
+      "method": "POST",
+      "route": "/api/workspaces/6afe9c4707644f9e9d99d814/conversations",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "direct file retrieval (session, owner's storage URL)",
+      "actor": "B",
+      "owner": "A",
+      "method": "GET",
+      "route": "/api/local-storage/6afe9c4707644f9e9d99d814/74efd245-341c-4def-a517-f3cc5e314d64-isolation-alpha-notes.pdf",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "conversation messages (owner's workspaceId)",
+      "actor": "B",
+      "owner": "A",
+      "method": "GET",
+      "route": "/api/conversations/6afe9c4c07644f9e9d99d816/messages?workspaceId=6afe9c4707644f9e9d99d814",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "conversation messages (own workspaceId)",
+      "actor": "B",
+      "owner": "A",
+      "method": "GET",
+      "route": "/api/conversations/6afe9c4c07644f9e9d99d816/messages?workspaceId=6afe9c5007644f9e9d99d818",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "conversation messages (no workspaceId)",
+      "actor": "B",
+      "owner": "A",
+      "method": "GET",
+      "route": "/api/conversations/6afe9c4c07644f9e9d99d816/messages",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "conversation scope GET",
+      "actor": "B",
+      "owner": "A",
+      "method": "GET",
+      "route": "/api/conversations/6afe9c4c07644f9e9d99d816/scope",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "conversation scope PATCH (own file id)",
+      "actor": "B",
+      "owner": "A",
+      "method": "PATCH",
+      "route": "/api/conversations/6afe9c4c07644f9e9d99d816/scope",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "chat in other's workspace + conversation",
+      "actor": "B",
+      "owner": "A",
+      "method": "POST",
+      "route": "/api/chat",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "chat: own workspace + other's conversation",
+      "actor": "B",
+      "owner": "A",
+      "method": "POST",
+      "route": "/api/chat",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "chat: other's workspace + own conversation",
+      "actor": "B",
+      "owner": "A",
+      "method": "POST",
+      "route": "/api/chat",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "ingest PDF into other's workspace",
+      "actor": "B",
+      "owner": "A",
+      "method": "POST",
+      "route": "/api/workspaces/6afe9c4707644f9e9d99d814/files",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "attach YouTube link to other's workspace",
+      "actor": "B",
+      "owner": "A",
+      "method": "POST",
+      "route": "/api/workspaces/6afe9c4707644f9e9d99d814/files",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "retry other's file",
+      "actor": "B",
+      "owner": "A",
+      "method": "POST",
+      "route": "/api/workspaces/6afe9c4707644f9e9d99d814/files/6afe9c4b07644f9e9d99d815/retry",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "delete other's file",
+      "actor": "B",
+      "owner": "A",
+      "method": "DELETE",
+      "route": "/api/workspaces/6afe9c4707644f9e9d99d814/files/6afe9c4b07644f9e9d99d815",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "delete other's conversation (owner's workspaceId)",
+      "actor": "B",
+      "owner": "A",
+      "method": "DELETE",
+      "route": "/api/conversations/6afe9c4c07644f9e9d99d816?workspaceId=6afe9c4707644f9e9d99d814",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "delete other's conversation (own workspaceId)",
+      "actor": "B",
+      "owner": "A",
+      "method": "DELETE",
+      "route": "/api/conversations/6afe9c4c07644f9e9d99d816?workspaceId=6afe9c5007644f9e9d99d818",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "delete other's workspace",
+      "actor": "B",
+      "owner": "A",
+      "method": "DELETE",
+      "route": "/api/workspaces/6afe9c4707644f9e9d99d814",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "workspace page (owner's URL)",
+      "actor": "B",
+      "owner": "A",
+      "method": "GET",
+      "route": "/workspace/6afe9c4707644f9e9d99d814",
+      "status": 404,
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "random workspace id",
+      "actor": "A",
+      "owner": "B",
+      "method": "GET",
+      "route": "/api/workspaces/fa1eb6a81e11854d82d2a456",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "random workspace id files",
+      "actor": "A",
+      "owner": "B",
+      "method": "GET",
+      "route": "/api/workspaces/fa1eb6a81e11854d82d2a456/files",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "malformed workspace id",
+      "actor": "A",
+      "owner": "B",
+      "method": "GET",
+      "route": "/api/workspaces/not-an-object-id",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "random conversation id (own ws)",
+      "actor": "A",
+      "owner": "B",
+      "method": "GET",
+      "route": "/api/conversations/1db85dc9b9daf71678bb5f8e/messages?workspaceId=6afe9c4707644f9e9d99d814",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "malformed conversation id",
+      "actor": "A",
+      "owner": "B",
+      "method": "GET",
+      "route": "/api/conversations/xyz/messages?workspaceId=6afe9c4707644f9e9d99d814",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "random conversation scope",
+      "actor": "A",
+      "owner": "B",
+      "method": "GET",
+      "route": "/api/conversations/1d158da0d1d22f9cf3130738/scope",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "own conversation id + other's workspace id",
+      "actor": "A",
+      "owner": "B",
+      "method": "GET",
+      "route": "/api/conversations/6afe9c4c07644f9e9d99d816/messages?workspaceId=6afe9c5007644f9e9d99d818",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "other's file id + own workspace id (delete)",
+      "actor": "A",
+      "owner": "B",
+      "method": "DELETE",
+      "route": "/api/workspaces/6afe9c4707644f9e9d99d814/files/6afe9c5207644f9e9d99d81a",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "other's file id + own workspace id (retry)",
+      "actor": "A",
+      "owner": "B",
+      "method": "POST",
+      "route": "/api/workspaces/6afe9c4707644f9e9d99d814/files/6afe9c5207644f9e9d99d81a/retry",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "missing workspace id on conversation delete",
+      "actor": "A",
+      "owner": "B",
+      "method": "DELETE",
+      "route": "/api/conversations/6afe9c4c07644f9e9d99d816",
+      "status": 400,
+      "bodyPreview": "{\"error\":\"workspaceId is required.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        400
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "own scope PATCH with other's file id is normalised away",
+      "actor": "A",
+      "owner": "B",
+      "method": "PATCH",
+      "route": "/api/conversations/6afe9c4c07644f9e9d99d816/scope",
+      "status": 200,
+      "bodyPreview": "{\"document_ids\":[]}",
+      "protectedDataReturned": [],
+      "expected": [
+        200
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "restore own scope to all sources",
+      "actor": "A",
+      "owner": "B",
+      "method": "PATCH",
+      "route": "/api/conversations/6afe9c4c07644f9e9d99d816/scope",
+      "status": 200,
+      "bodyPreview": "{\"document_ids\":null}",
+      "protectedDataReturned": [],
+      "expected": [
+        200
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "storage path traversal from own workspace to other's file",
+      "actor": "A",
+      "owner": "B",
+      "method": "GET",
+      "route": "/api/local-storage/6afe9c4707644f9e9d99d814/..%2F6afe9c5007644f9e9d99d818%2Fc6fbdaa5-939e-4713-b355-9a541f567c34-isolation-bravo-notes.pdf",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "other's publicId under own workspace path",
+      "actor": "A",
+      "owner": "B",
+      "method": "GET",
+      "route": "/api/local-storage/6afe9c4707644f9e9d99d814/c6fbdaa5-939e-4713-b355-9a541f567c34-isolation-bravo-notes.pdf",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "storage path with missing publicId",
+      "actor": "A",
+      "owner": "B",
+      "method": "GET",
+      "route": "/api/local-storage/6afe9c5007644f9e9d99d818",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "chat with missing workspace id",
+      "actor": "A",
+      "owner": "B",
+      "method": "POST",
+      "route": "/api/chat",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        400,
+        404
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "anon workspace list",
+      "actor": "anonymous",
+      "owner": "B",
+      "method": "GET",
+      "route": "/api/workspaces",
+      "status": 401,
+      "bodyPreview": "{\"error\":\"Unauthorized.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        401
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "anon workspace details",
+      "actor": "anonymous",
+      "owner": "B",
+      "method": "GET",
+      "route": "/api/workspaces/6afe9c5007644f9e9d99d818",
+      "status": 401,
+      "bodyPreview": "{\"error\":\"Unauthorized.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        401
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "anon files",
+      "actor": "anonymous",
+      "owner": "B",
+      "method": "GET",
+      "route": "/api/workspaces/6afe9c5007644f9e9d99d818/files",
+      "status": 401,
+      "bodyPreview": "{\"error\":\"Unauthorized.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        401
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "anon messages",
+      "actor": "anonymous",
+      "owner": "B",
+      "method": "GET",
+      "route": "/api/conversations/6afe9c5107644f9e9d99d819/messages?workspaceId=6afe9c5007644f9e9d99d818",
+      "status": 401,
+      "bodyPreview": "{\"error\":\"Unauthorized.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        401
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "anon scope",
+      "actor": "anonymous",
+      "owner": "B",
+      "method": "GET",
+      "route": "/api/conversations/6afe9c5107644f9e9d99d819/scope",
+      "status": 401,
+      "bodyPreview": "{\"error\":\"Unauthorized.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        401
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "anon storage (no capability)",
+      "actor": "anonymous",
+      "owner": "B",
+      "method": "GET",
+      "route": "/api/local-storage/6afe9c5007644f9e9d99d818/c6fbdaa5-939e-4713-b355-9a541f567c34-isolation-bravo-notes.pdf",
+      "status": 401,
+      "bodyPreview": "{\"error\":\"Unauthorized.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        401
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "anon workspace page",
+      "actor": "anonymous",
+      "owner": "B",
+      "method": "GET",
+      "route": "/workspace/6afe9c5007644f9e9d99d818",
+      "status": 307,
+      "location": "/login",
+      "expected": [
+        307,
+        302
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "owner uploads throwaway file",
+      "actor": "B",
+      "owner": "A",
+      "method": "POST",
+      "route": "/api/workspaces/6afe9c5007644f9e9d99d818/files",
+      "status": 200,
+      "bodyPreview": "{\"id\":\"6afe9c9007644f9e9d99d825\",\"originalName\":\"bravo-throwaway.pdf\",\"type\":\"pdf\",\"status\":\"ready\",\"processingError\":null,\"storageUrl\":\"http://localhost:3000/api/local-storage/6afe9c5007644f9e9d99d81",
+      "protectedDataReturned": [],
+      "expected": [
+        200,
+        201
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "owner deletes own throwaway file",
+      "actor": "B",
+      "owner": "A",
+      "method": "DELETE",
+      "route": "/api/workspaces/6afe9c5007644f9e9d99d818/files/6afe9c9007644f9e9d99d825",
+      "status": 200,
+      "bodyPreview": "{\"success\":true}",
+      "protectedDataReturned": [],
+      "expected": [
+        200,
+        204
+      ],
+      "result": "Passed"
+    },
+    {
+      "name": "deleted file no longer downloadable by owner",
+      "actor": "B",
+      "owner": "A",
+      "method": "GET",
+      "route": "/api/local-storage/6afe9c5007644f9e9d99d818/0786d799-bdfd-41b2-af83-8c608763d155-bravo-throwaway.pdf",
+      "status": 404,
+      "bodyPreview": "{\"error\":\"Not found.\"}",
+      "protectedDataReturned": [],
+      "expected": [
+        404
+      ],
+      "result": "Passed"
+    }
+  ],
+  "checks": [
+    {
+      "name": "A: own-topic answer cites only own file",
+      "result": "Passed",
+      "detail": {
+        "citations": [
+          {
+            "fileId": "OWN",
+            "sourceFile": "isolation-alpha-notes.pdf",
+            "page": 1
+          },
+          {
+            "fileId": "OWN",
+            "sourceFile": "isolation-alpha-notes.pdf",
+            "page": 2
+          }
+        ],
+        "answer": "The Zephyrin Kestrel protocol is a fictional procedure used only for testing, invented by the fictional Marlowe Institute in the made-up town of Orvanne, and it uses exactly seven copper lanterns. [1] [2]"
+      }
+    },
+    {
+      "name": "A: question about the other user's topic gets no foreign content or citation",
+      "result": "Passed",
+      "detail": {
+        "citations": [],
+        "leakedWords": [],
+        "answer": "The available documents do not provide enough context to answer this question."
+      }
+    },
+    {
+      "name": "B: own-topic answer cites only own file",
+      "result": "Passed",
+      "detail": {
+        "citations": [
+          {
+            "fileId": "OWN",
+            "sourceFile": "isolation-bravo-notes.pdf",
+            "page": 1
+          },
+          {
+            "fileId": "OWN",
+            "sourceFile": "isolation-bravo-notes.pdf",
+            "page": 2
+          }
+        ],
+        "answer": "The Quillon Marsh doctrine is a fictional rule used only for testing, requiring three silver bells, and renewed each time they ring. [1] [2]"
+      }
+    },
+    {
+      "name": "B: question about the other user's topic gets no foreign content or citation",
+      "result": "Passed",
+      "detail": {
+        "citations": [],
+        "leakedWords": [],
+        "answer": "The available documents do not provide enough context to answer this question."
+      }
+    },
+    {
+      "name": "A: workspace list contains own workspace only",
+      "result": "Passed",
+      "detail": [
+        "ISO-A-1795071043140-twz7ak"
+      ]
+    },
+    {
+      "name": "A: stored citations reference only own file",
+      "result": "Passed",
+      "detail": {
+        "count": 2
+      }
+    },
+    {
+      "name": "B: workspace list contains own workspace only",
+      "result": "Passed",
+      "detail": [
+        "ISO-B-1795071043140-twz7ak"
+      ]
+    },
+    {
+      "name": "B: stored citations reference only own file",
+      "result": "Passed",
+      "detail": {
+        "count": 2
+      }
+    },
+    {
+      "name": "A: after reload + reopen, chips show own file only and no foreign markers in the page",
+      "result": "Passed",
+      "detail": {
+        "chips": [
+          "isolation-alpha-notes.pdf · Page 1",
+          "isolation-alpha-notes.pdf · Page 2"
+        ]
+      }
+    },
+    {
+      "name": "B: after reload + reopen, chips show own file only and no foreign markers in the page",
+      "result": "Passed",
+      "detail": {
+        "chips": [
+          "isolation-bravo-notes.pdf · Page 1",
+          "isolation-bravo-notes.pdf · Page 2"
+        ]
+      }
+    },
+    {
+      "name": "A: data intact after intrusion attempts (workspace, single ready file, 4 messages, scope)",
+      "result": "Passed",
+      "detail": {
+        "wsStatus": 200,
+        "files": [
+          "isolation-alpha-notes.pdf:ready"
+        ],
+        "messages": 4,
+        "scope": {
+          "document_ids": null
+        }
+      }
+    },
+    {
+      "name": "B: data intact after intrusion attempts (workspace, single ready file, 4 messages, scope)",
+      "result": "Passed",
+      "detail": {
+        "wsStatus": 200,
+        "files": [
+          "isolation-bravo-notes.pdf:ready"
+        ],
+        "messages": 4,
+        "scope": {
+          "document_ids": null
+        }
+      }
+    },
+    {
+      "name": "B: deleted file removed from listing, original file kept",
+      "result": "Passed",
+      "detail": [
+        "isolation-bravo-notes.pdf"
+      ]
+    }
+  ],
+  "resources": {
+    "A": {
+      "wsId": "6afe9c4707644f9e9d99d814",
+      "fileId": "6afe9c4b07644f9e9d99d815",
+      "convId": "6afe9c4c07644f9e9d99d816",
+      "fileName": "isolation-alpha-notes.pdf",
+      "email": "e2e-isoa-1795071043140-twz7ak@example.test",
+      "wsName": "ISO-A-1795071043140-twz7ak"
+    },
+    "B": {
+      "wsId": "6afe9c5007644f9e9d99d818",
+      "fileId": "6afe9c5207644f9e9d99d81a",
+      "convId": "6afe9c5107644f9e9d99d819",
+      "fileName": "isolation-bravo-notes.pdf",
+      "email": "e2e-isob-1795071043140-twz7ak@example.test",
+      "wsName": "ISO-B-1795071043140-twz7ak"
+    }
+  },
+  "chats": {
+    "A": [
+      {
+        "question": "What is the Zephyrin Kestrel protocol?",
+        "status": 200,
+        "answer": "The Zephyrin Kestrel protocol is a fictional procedure used only for testing, invented by the fictional Marlowe Institute in the made-up town of Orvanne, and it uses exactly seven copper lanterns. [1] [2]",
+        "citations": [
+          {
+            "type": "pdf_page",
+            "sourceFile": "isolation-alpha-notes.pdf",
+            "fileId": "6afe9c4b07644f9e9d99d815",
+            "location": 1,
+            "label": "isolation-alpha-notes.pdf, page 1",
+            "fileUrl": "http://localhost:3000/api/local-storage/6afe9c4707644f9e9d99d814/74efd245-341c-4def-a517-f3cc5e314d64-isolation-alpha-notes.pdf",
+            "chunkId": "6afe9c4b07644f9e9d99d815:g1:0",
+            "relevanceScore": 1,
+            "disabled": false
+          },
+          {
+            "type": "pdf_page",
+            "sourceFile": "isolation-alpha-notes.pdf",
+            "fileId": "6afe9c4b07644f9e9d99d815",
+            "location": 2,
+            "label": "isolation-alpha-notes.pdf, page 2",
+            "fileUrl": "http://localhost:3000/api/local-storage/6afe9c4707644f9e9d99d814/74efd245-341c-4def-a517-f3cc5e314d64-isolation-alpha-notes.pdf",
+            "chunkId": "6afe9c4b07644f9e9d99d815:g1:1",
+            "relevanceScore": 0.9838709677419354,
+            "disabled": false
+          }
+        ]
+      },
+      {
+        "question": "What is the Quillon Marsh doctrine and who wrote it?",
+        "status": 200,
+        "answer": "The available documents do not provide enough context to answer this question.",
+        "citations": []
+      }
+    ],
+    "B": [
+      {
+        "question": "What is the Quillon Marsh doctrine?",
+        "status": 200,
+        "answer": "The Quillon Marsh doctrine is a fictional rule used only for testing, requiring three silver bells, and renewed each time they ring. [1] [2]",
+        "citations": [
+          {
+            "type": "pdf_page",
+            "sourceFile": "isolation-bravo-notes.pdf",
+            "fileId": "6afe9c5207644f9e9d99d81a",
+            "location": 1,
+            "label": "isolation-bravo-notes.pdf, page 1",
+            "fileUrl": "http://localhost:3000/api/local-storage/6afe9c5007644f9e9d99d818/c6fbdaa5-939e-4713-b355-9a541f567c34-isolation-bravo-notes.pdf",
+            "chunkId": "6afe9c5207644f9e9d99d81a:g1:0",
+            "relevanceScore": 1,
+            "disabled": false
+          },
+          {
+            "type": "pdf_page",
+            "sourceFile": "isolation-bravo-notes.pdf",
+            "fileId": "6afe9c5207644f9e9d99d81a",
+            "location": 2,
+            "label": "isolation-bravo-notes.pdf, page 2",
+            "fileUrl": "http://localhost:3000/api/local-storage/6afe9c5007644f9e9d99d818/c6fbdaa5-939e-4713-b355-9a541f567c34-isolation-bravo-notes.pdf",
+            "chunkId": "6afe9c5207644f9e9d99d81a:g1:1",
+            "relevanceScore": 0.9838709677419354,
+            "disabled": false
+          }
+        ]
+      },
+      {
+        "question": "What is the Zephyrin Kestrel protocol and who invented it?",
+        "status": 200,
+        "answer": "The available documents do not provide enough context to answer this question.",
+        "citations": []
+      }
+    ]
+  }
+}

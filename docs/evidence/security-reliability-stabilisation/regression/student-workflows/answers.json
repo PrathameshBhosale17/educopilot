@@ -1,0 +1,159 @@
+[
+  {
+    "question": "What is the Velmora Tide cycle and who charted it?",
+    "text": "The Velmora Tide cycle is a fictional ocean pattern used only for testing. It repeats every nineteen days and was first charted by the fictional navigator Idris Calloway. [1]",
+    "citations": [
+      {
+        "type": "pdf_page",
+        "sourceFile": "velmora-notes.pdf",
+        "fileId": "6afed733d48559cecd257ee6",
+        "location": 1,
+        "label": "velmora-notes.pdf, page 1",
+        "fileUrl": "http://localhost:3000/api/local-storage/6afed72fd48559cecd257ee2/3700541b-41d8-4942-aeb7-f3b175f0af00-velmora-notes.pdf",
+        "chunkId": "6afed733d48559cecd257ee6:g1:0",
+        "relevanceScore": 1,
+        "disabled": false
+      }
+    ],
+    "chips": [
+      "velmora-notes.pdf · Page 1"
+    ],
+    "lengths": 1,
+    "sawThinking": true,
+    "seconds": 9.819,
+    "status": 200,
+    "conversationId": "6afed731d48559cecd257ee4"
+  },
+  {
+    "question": "Compare the Velmora Tide cycle with the Brasko lattice. What is each one and who discovered it?",
+    "text": "The Velmora Tide cycle is a fictional ocean pattern used only for testing, repeating every nineteen days and first charted by the fictional navigator Idris Calloway. The Brasko lattice is a fictional crystal structure used only for testing, having exactly eleven nodes and discovered by the fictional chemist Mirela Varga. [1] [2]",
+    "citations": [
+      {
+        "type": "pdf_page",
+        "sourceFile": "velmora-notes.pdf",
+        "fileId": "6afed733d48559cecd257ee6",
+        "location": 1,
+        "label": "velmora-notes.pdf, page 1",
+        "fileUrl": "http://localhost:3000/api/local-storage/6afed72fd48559cecd257ee2/3700541b-41d8-4942-aeb7-f3b175f0af00-velmora-notes.pdf",
+        "chunkId": "6afed733d48559cecd257ee6:g1:0",
+        "relevanceScore": 0.9919354838709679,
+        "disabled": false
+      },
+      {
+        "type": "pdf_page",
+        "sourceFile": "brasko-notes.pdf",
+        "fileId": "6afed735d48559cecd257ee7",
+        "location": 1,
+        "label": "brasko-notes.pdf, page 1",
+        "fileUrl": "http://localhost:3000/api/local-storage/6afed72fd48559cecd257ee2/b274c101-2488-4e20-9325-6e3090ac1dbe-brasko-notes.pdf",
+        "chunkId": "6afed735d48559cecd257ee7:g1:0",
+        "relevanceScore": 0.9841269841269842,
+        "disabled": false
+      }
+    ],
+    "chips": [
+      "velmora-notes.pdf · Page 1",
+      "brasko-notes.pdf · Page 1"
+    ],
+    "lengths": 1,
+    "sawThinking": true,
+    "seconds": 13.868,
+    "status": 200,
+    "conversationId": "6afed731d48559cecd257ee4"
+  },
+  {
+    "question": "कॉपी कंस्ट्रक्टर क्या है?",
+    "text": "कॉपी कंस्ट्रक्टर सी प्लस प्लस है कौन से पाया [1]",
+    "citations": [
+      {
+        "type": "video_timestamp",
+        "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "fileId": "6afed744d48559cecd257eea",
+        "location": 1035.47,
+        "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 1035.47s",
+        "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "chunkId": "6afed744d48559cecd257eea:g1:88",
+        "relevanceScore": 0.7909550917141049,
+        "disabled": false
+      }
+    ],
+    "chips": [
+      "https://www.youtube.com/watch?v=bSrm9RXwBaI · 17:15"
+    ],
+    "lengths": 1,
+    "sawThinking": true,
+    "seconds": 8.319,
+    "status": 200,
+    "conversationId": "6afed731d48559cecd257ee4"
+  },
+  {
+    "question": "According to the lecture video, what does a copy constructor do?",
+    "text": "A copy constructor is used to create a copy of an object. It is called when an object is passed by value to a function or when an object is returned by value from a function. [1] [2]",
+    "citations": [
+      {
+        "type": "video_timestamp",
+        "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "fileId": "6afed744d48559cecd257eea",
+        "location": 865.99,
+        "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 865.99s",
+        "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "chunkId": "6afed744d48559cecd257eea:g1:73",
+        "relevanceScore": 0.5,
+        "disabled": false
+      },
+      {
+        "type": "video_timestamp",
+        "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "fileId": "6afed744d48559cecd257eea",
+        "location": 875.709,
+        "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 875.709s",
+        "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "chunkId": "6afed744d48559cecd257eea:g1:74",
+        "relevanceScore": 0.5,
+        "disabled": false
+      }
+    ],
+    "chips": [
+      "https://www.youtube.com/watch?v=bSrm9RXwBaI · 14:25",
+      "https://www.youtube.com/watch?v=bSrm9RXwBaI · 14:35"
+    ],
+    "lengths": 1,
+    "sawThinking": true,
+    "seconds": 10.469,
+    "status": 200,
+    "conversationId": "6afed731d48559cecd257ee4"
+  },
+  {
+    "question": "What is the capital of Peru?",
+    "text": "The available documents do not provide enough context to answer this question.",
+    "citations": [],
+    "chips": [],
+    "lengths": 1,
+    "sawThinking": true,
+    "seconds": 6.178,
+    "status": 200,
+    "conversationId": "6afed731d48559cecd257ee4"
+  },
+  {
+    "question": "Write a short poem about cats.",
+    "text": "The available documents do not provide enough context to answer this question.",
+    "citations": [],
+    "chips": [],
+    "lengths": 1,
+    "sawThinking": true,
+    "seconds": 13.383,
+    "status": 200,
+    "conversationId": "6afed731d48559cecd257ee4"
+  },
+  {
+    "question": "भारत की राजधानी क्या है?",
+    "text": "The available documents do not provide enough context to answer this question.",
+    "citations": [],
+    "chips": [],
+    "lengths": 1,
+    "sawThinking": true,
+    "seconds": 10.18,
+    "status": 200,
+    "conversationId": "6afed731d48559cecd257ee4"
+  }
+]

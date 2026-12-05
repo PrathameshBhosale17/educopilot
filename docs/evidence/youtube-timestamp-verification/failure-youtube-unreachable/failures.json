@@ -1,0 +1,37 @@
+{
+  "youtube_unreachable": {
+    "url": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+    "seconds": 3.506,
+    "api": {
+      "status": 201,
+      "body": {
+        "id": "6afe9871b2a5bde4571c9a97",
+        "originalName": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "type": "youtube_url",
+        "status": "failed",
+        "processingError": "This YouTube video could not be processed. It may be private, unavailable, or have no captions. Please check the link or try another video.",
+        "storageUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "createdAt": "2026-11-19T06:34:25.458Z",
+        "sizeBytes": null
+      }
+    },
+    "dialogOpen": false,
+    "dialogText": null,
+    "toasts": [
+      "Link saved, but processing failed This YouTube video could not be processed. It may be private, unavailable, or have no captions. Please check the link or try another video."
+    ]
+  },
+  "materialsAfter": [
+    {
+      "id": "6afe9871b2a5bde4571c9a97",
+      "originalName": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+      "type": "youtube_url",
+      "status": "failed",
+      "processingError": "This YouTube video could not be processed. It may be private, unavailable, or have no captions. Please check the link or try another video.",
+      "storageUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+      "createdAt": "2026-11-19T06:34:25.458Z",
+      "sizeBytes": null
+    }
+  ],
+  "materialsPanelText": "Back to Workspaces T4 YT failures 1795070063757 Your learning workspace E2E t4fail Current Lesson No lesson video yet Upload an MP4 or add a YouTube video to start learning. AI Tutor Good connection New chat New conversation Nov 19, 12:04 PM Using all workspace materials Ask your AI tutor Ask questions about your uploaded course material and learn faster. Explain this simply Summarize the material Key concepts Exam questions Explain with an example Compare two concepts Send Learning Materials Add Material https://www.youtube.com/watch?v=bSrm9RXwBaI Failed YouTube Nov 19, 2026 This YouTube video could not be processed. It may be private, unavailable, or have no captions. Please check the link or try another video. Retry Delete"
+}

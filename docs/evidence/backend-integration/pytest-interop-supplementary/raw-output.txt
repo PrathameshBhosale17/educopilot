@@ -1,0 +1,15 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.0, pytest-8.3.4, pluggy-1.7.0 -- D:\Accion-Project\integration\.venv\Scripts\python.exe
+hypothesis profile 'default' -> database=DirectoryBasedExampleDatabase(WindowsPath('D:/Accion-Project/integration/.hypothesis/examples'))
+rootdir: D:\Accion-Project\integration
+configfile: pyproject.toml
+plugins: anyio-4.15.1, hypothesis-6.123.2, asyncio-0.25.0, mock-3.14.0
+asyncio: mode=Mode.AUTO, asyncio_default_fixture_loop_scope=function
+collecting ... collected 4 items
+
+tests/test_service_auth_interop.py::test_tokens_minted_by_4c_verify PASSED [ 25%]
+tests/test_service_auth_interop.py::test_bad_4c_tokens_are_rejected PASSED [ 50%]
+tests/test_service_auth_interop.py::test_4c_token_wrong_audience_and_replay PASSED [ 75%]
+tests/test_service_auth_interop.py::test_team4c_real_public_key_loads PASSED [100%]
+
+============================== 4 passed in 0.49s ==============================

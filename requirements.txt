@@ -19,5 +19,10 @@ hypothesis==6.123.2
 playwright==1.51.0
 faster-whisper==1.2.1
 # YouTube transcript ingestion (optional — comment out if not needed)
-youtube-transcript-api==0.6.3
-yt-dlp==2024.11.4
+# 0.6.x can no longer fetch captions (ParseError); app/api/ingest_v1.py uses the >=1.0 API.
+youtube-transcript-api==1.2.5
+# Old yt-dlp releases fail on current YouTube pages (video title lookup); keep it recent.
+yt-dlp==2026.11.23
+# Team 4C service-token verification (ES256 JWT, public keys only)
+PyJWT[crypto]==2.15.0
+cryptography==50.0.1

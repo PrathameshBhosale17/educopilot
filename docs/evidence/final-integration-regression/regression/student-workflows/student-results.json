@@ -1,0 +1,1728 @@
+{
+  "email": "e2e-t7-1795088434495-0otx@example.test",
+  "workspaces": [
+    "T7 Velmora 1795088434495-0otx",
+    "T7 Brasko 1795088434495-0otx"
+  ],
+  "state": {
+    "ws1": "6afee042d5fbab26786f9de8",
+    "ws2": "6afee042d5fbab26786f9de9",
+    "velmora": "6afee044d5fbab26786f9dec",
+    "brasko": "6afee045d5fbab26786f9ded",
+    "velmoraDup": "6afee044d5fbab26786f9dec",
+    "fakePdf": "6afee04ed5fbab26786f9dee",
+    "youtube": "6afee054d5fbab26786f9df1",
+    "ytUnavailable": "6afee06bd5fbab26786f9df2",
+    "conv1": "6afee06ed5fbab26786f9df3",
+    "conv2": "6afee0c7d5fbab26786f9e02"
+  },
+  "checks": [
+    {
+      "id": "A1",
+      "workflow": "Authentication",
+      "check": "Protected page redirects to /login when logged out",
+      "result": "Passed",
+      "detail": {
+        "url": "/login"
+      }
+    },
+    {
+      "id": "A2",
+      "workflow": "Authentication",
+      "check": "Required-field validation shown without submitting",
+      "result": "Passed",
+      "detail": {
+        "messages": [
+          "Name is required.",
+          "Email is required.",
+          "Password is required.",
+          "Please confirm your password."
+        ],
+        "signupPosts": 0
+      }
+    },
+    {
+      "id": "A3",
+      "workflow": "Authentication",
+      "check": "Email format (native), password length and confirmation mismatch validated without a request",
+      "result": "Passed",
+      "detail": {
+        "emailNative": {
+          "valid": false,
+          "message": "Please include an '@' in the email address. 'not-an-email' is missing an '@'."
+        },
+        "messages": [
+          "Password must be at least 8 characters.",
+          "Passwords do not match."
+        ],
+        "signupPosts": 0
+      }
+    },
+    {
+      "id": "A4",
+      "workflow": "Authentication",
+      "check": "Valid sign-up creates the account and reaches the dashboard",
+      "result": "Passed",
+      "detail": {
+        "autoLoginFellBackToLoginForm": false
+      }
+    },
+    {
+      "id": "B1",
+      "workflow": "Workspace",
+      "check": "New user sees an empty-dashboard state",
+      "result": "Passed",
+      "detail": {
+        "text": "Welcome, E2E t7 student\n\nYou don't have any workspaces yet.\n\nCreate Workspace\nYour Workspaces\n\nNo workspaces yet\n\nCreate one for a course or subject to start uploading material."
+      }
+    },
+    {
+      "id": "A5",
+      "workflow": "Authentication",
+      "check": "Session persists across reload",
+      "result": "Passed"
+    },
+    {
+      "id": "A6",
+      "workflow": "Authentication",
+      "check": "Logout ends the session (dashboard redirects to login)",
+      "result": "Passed"
+    },
+    {
+      "id": "A7",
+      "workflow": "Authentication",
+      "check": "Invalid credentials show a friendly error and stay logged out",
+      "result": "Passed",
+      "detail": {
+        "text": "Invalid email or password.\n\nEmail\nPassword\nLog in\n\nDon't have an account? Sign up"
+      }
+    },
+    {
+      "id": "A8",
+      "workflow": "Authentication",
+      "check": "Duplicate email is rejected with a clear message",
+      "result": "Passed"
+    },
+    {
+      "id": "A9",
+      "workflow": "Authentication",
+      "check": "Login rate limit shows a friendly message",
+      "result": "Passed",
+      "detail": {
+        "attempt": 11,
+        "text": "Too many sign-in attempts. Please wait a few minutes and try again.\n\nEmail\nPassword\nLog in\n\nDon't have an account? Sign up"
+      }
+    },
+    {
+      "id": "A10",
+      "workflow": "Authentication",
+      "check": "Valid login after failed attempts on a different email still works",
+      "result": "Passed"
+    },
+    {
+      "id": "B2",
+      "workflow": "Workspace",
+      "check": "Two workspaces created and listed (after reload)",
+      "result": "Passed"
+    },
+    {
+      "id": "B3",
+      "workflow": "Workspace",
+      "check": "Empty workspace shows empty materials and an empty chat state",
+      "result": "Passed",
+      "detail": {
+        "excerpt": "Back to Workspaces\nT7 Velmora 1795088434495-0otx\n\nYour learning workspace\n\nE2E t7 student\n\nCurrent Lesson\n\nNo lesson video yet\n\nUpload an MP4 or add a YouTube video to start learning.\n\nAI Tutor\nGood connection\nNew chat\nUsing all workspace materials\n\nAsk your AI tutor\n\nAsk questions about your uploaded course material and learn faster.\n\nExplain this simply\nSummarize the material\nKey concepts\nExam q"
+      }
+    },
+    {
+      "id": "B4",
+      "workflow": "Workspace",
+      "check": "Workspace switcher opens the other workspace",
+      "result": "Passed",
+      "detail": {
+        "from": "ws1",
+        "to": "ws2"
+      }
+    },
+    {
+      "id": "B5",
+      "workflow": "Workspace",
+      "check": "Workspace page persists across reload",
+      "result": "Passed"
+    },
+    {
+      "id": "B6",
+      "workflow": "Workspace",
+      "check": "Unknown workspace shows a not-found page (no crash)",
+      "result": "Passed"
+    },
+    {
+      "id": "C1",
+      "workflow": "PDF ingestion",
+      "check": "Two valid PDFs upload, show progress, and reach Ready",
+      "result": "Passed",
+      "detail": [
+        {
+          "file": "velmora-notes.pdf",
+          "status": "ready",
+          "sawProgressIndicator": true
+        },
+        {
+          "file": "brasko-notes.pdf",
+          "status": "ready",
+          "sawProgressIndicator": true
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "workflow": "PDF ingestion",
+      "check": "Uploading the same file again reuses the existing record (Task 8 dedupe)",
+      "result": "Passed",
+      "detail": {
+        "status": "ready",
+        "sameRecord": true,
+        "reusedExisting": true
+      }
+    },
+    {
+      "id": "C3",
+      "workflow": "PDF ingestion",
+      "check": "Non-PDF file type is refused before upload",
+      "result": "Passed",
+      "detail": {
+        "messageShown": true,
+        "uploadRequestSent": false
+      }
+    },
+    {
+      "id": "C4",
+      "workflow": "PDF ingestion",
+      "check": "PDF over 50 MB is refused before upload",
+      "result": "Passed",
+      "detail": {
+        "messageShown": true,
+        "uploadRequestSent": false
+      }
+    },
+    {
+      "id": "C5",
+      "workflow": "PDF ingestion",
+      "check": "MP4 is refused with the unsupported message",
+      "result": "Passed",
+      "detail": {
+        "messageShown": true,
+        "uploadRequestSent": false
+      }
+    },
+    {
+      "id": "C6",
+      "workflow": "PDF ingestion",
+      "check": "Invalid PDF content fails visibly (Failed card, failure toast, never Ready)",
+      "result": "Passed",
+      "detail": {
+        "status": "failed",
+        "processingError": "This file's source could not be validated. Please check it and try again.",
+        "toasts": [
+          "",
+          "Upload saved, but processing failed This file's source could not be validated. Please check it and try again."
+        ]
+      }
+    },
+    {
+      "id": "C7",
+      "workflow": "PDF ingestion",
+      "check": "Retry on a failed PDF re-attempts and stays Failed (no false success)",
+      "result": "Passed",
+      "detail": {
+        "http": 200,
+        "status": "failed"
+      }
+    },
+    {
+      "id": "C8",
+      "workflow": "PDF ingestion",
+      "check": "Network failure during upload shows Retry; retry succeeds without a duplicate",
+      "result": "Passed",
+      "detail": {
+        "trackerShowedRetry": true,
+        "files": [
+          "brasko-notes.pdf:ready"
+        ],
+        "excerpt": "Back to Workspaces\nT7 Brasko 1795088434495-0otx\n\nYour learning workspace\n\nE2E t7 student\n\nCurrent Lesson\n\nNo lesson video yet\n\nUpload an MP4 or add a YouTube video to start learning.\n\nAI Tutor\nGood co"
+      }
+    },
+    {
+      "id": "C9",
+      "workflow": "PDF ingestion",
+      "check": "File list and statuses persist after reload (failed stays failed)",
+      "result": "Passed",
+      "detail": [
+        "not-really.pdf:failed",
+        "brasko-notes.pdf:ready",
+        "velmora-notes.pdf:ready"
+      ]
+    },
+    {
+      "id": "C10",
+      "workflow": "PDF ingestion",
+      "check": "Delete a duplicate copy (no longer applicable: Task 8 dedupe creates no copy)",
+      "result": "Passed",
+      "detail": "skipped by design"
+    },
+    {
+      "id": "D1",
+      "workflow": "YouTube ingestion",
+      "check": "Supported YouTube URL reaches Ready",
+      "result": "Passed",
+      "detail": {
+        "status": "ready"
+      }
+    },
+    {
+      "id": "D2",
+      "workflow": "YouTube ingestion",
+      "check": "Non-YouTube URL refused in the dialog",
+      "result": "Passed"
+    },
+    {
+      "id": "D3",
+      "workflow": "YouTube ingestion",
+      "check": "Unsupported YouTube shape (Shorts) refused in the dialog",
+      "result": "Passed"
+    },
+    {
+      "id": "D4",
+      "workflow": "YouTube ingestion",
+      "check": "Non-https YouTube URL refused in the dialog",
+      "result": "Passed"
+    },
+    {
+      "id": "D5",
+      "workflow": "YouTube ingestion",
+      "check": "Unavailable video fails visibly with a YouTube-specific reason (no success toast)",
+      "result": "Passed",
+      "detail": {
+        "status": "failed",
+        "processingError": "This YouTube video could not be processed. It may be private, unavailable, or have no captions. Please check the link or try another video.",
+        "toasts": [
+          "",
+          "Link saved, but processing failed This YouTube video could not be processed. It may be private, unavailable, or have no captions. Please check the link or try another video."
+        ]
+      }
+    },
+    {
+      "id": "D6",
+      "workflow": "YouTube ingestion",
+      "check": "Retry on the failed video stays Failed",
+      "result": "Passed",
+      "detail": {
+        "http": 200
+      }
+    },
+    {
+      "id": "E1",
+      "workflow": "Chat",
+      "check": "PDF-grounded answer is correct and cites the Velmora PDF",
+      "result": "Passed",
+      "detail": {
+        "answer": "The Velmora Tide cycle is a fictional ocean pattern used only for testing. It repeats every nineteen days and was first charted by the fictional navigator Idris Calloway. [1]",
+        "citations": [
+          "velmora-notes.pdf p1"
+        ]
+      }
+    },
+    {
+      "id": "G1",
+      "workflow": "Streaming",
+      "check": "Thinking indicator shown, then the verified answer completes (drafts off: verified text is released at the end)",
+      "result": "Passed",
+      "detail": {
+        "draftsMode": false,
+        "sawThinking": true,
+        "distinctBubbleLengthsSeen": 1,
+        "seconds": 21.894
+      }
+    },
+    {
+      "id": "E2",
+      "workflow": "Chat",
+      "check": "Multi-material question uses and cites both PDFs",
+      "result": "Passed",
+      "detail": {
+        "answer": "The Velmora Tide cycle is a fictional ocean pattern used only for testing. It repeats every nineteen days and was first charted by the fictional navigator Idris Calloway. The Brasko lattice is a fictional crystal structure used only for testing. It has exactly eleven nodes and was discovered by the fictional chemist Mirela Varga. [1] [2]",
+        "citations": [
+          "velmora-notes.pdf p1",
+          "brasko-notes.pdf p1"
+        ]
+      }
+    },
+    {
+      "id": "E3",
+      "workflow": "Chat",
+      "check": "Hindi question on the YouTube lecture: grounded answer with timestamp citations, or a clean refusal",
+      "result": "Passed",
+      "detail": {
+        "answer": "The available documents do not provide enough context to answer this question.",
+        "citations": []
+      }
+    },
+    {
+      "id": "E4",
+      "workflow": "Chat",
+      "check": "English question on the Hindi lecture",
+      "result": "Observation",
+      "detail": {
+        "answer": "According to the lecture video, a copy constructor is used to create a copy of an object without updating the original object. [1] [2] [3]",
+        "citations": [
+          "video_timestamp 847.079",
+          "video_timestamp 884.38",
+          "video_timestamp 875.709"
+        ]
+      }
+    },
+    {
+      "id": "E5",
+      "workflow": "Chat",
+      "check": "No-support / unrelated question refused without citations: \"What is the capital of Peru?\"",
+      "result": "Passed",
+      "detail": {
+        "answer": "The available documents do not provide enough context to answer this question.",
+        "citations": 0
+      }
+    },
+    {
+      "id": "E6",
+      "workflow": "Chat",
+      "check": "No-support / unrelated question refused without citations: \"Write a short poem about cats.\"",
+      "result": "Passed",
+      "detail": {
+        "answer": "The available documents do not provide enough context to answer this question.",
+        "citations": 0
+      }
+    },
+    {
+      "id": "E7",
+      "workflow": "Chat",
+      "check": "No-support / unrelated question refused without citations: \"भारत की राजधानी क्या है?\"",
+      "result": "Passed",
+      "detail": {
+        "answer": "The available documents do not provide enough context to answer this question.",
+        "citations": 0
+      }
+    },
+    {
+      "id": "G2",
+      "workflow": "Streaming",
+      "check": "No duplicated or missing messages after 7 questions (stored and rendered)",
+      "result": "Passed",
+      "detail": {
+        "storedUser": 7,
+        "storedAssistant": 7,
+        "renderedAssistantRows": 7
+      }
+    },
+    {
+      "id": "F1",
+      "workflow": "Citations",
+      "check": "PDF citation opens the cited PDF at the cited page",
+      "result": "Passed",
+      "detail": {
+        "chip": "velmora-notes.pdf · Page 1",
+        "openedPath": "/api/local-storage/<ws1>/564a1731-7977-4fcf-953e-3206eb062fd8-velmora-notes.pdf",
+        "hash": "#page=1",
+        "fetched": 200
+      }
+    },
+    {
+      "id": "F2",
+      "workflow": "Citations",
+      "check": "YouTube citation plays the cited video at the cited time",
+      "result": "Observation",
+      "detail": "E3 produced no timestamp citation this run"
+    },
+    {
+      "id": "F3",
+      "workflow": "Citations",
+      "check": "Refusal answers show no citation chips",
+      "result": "Passed"
+    },
+    {
+      "id": "F4",
+      "workflow": "Citations",
+      "check": "Chips shown match the citations in the stream",
+      "result": "Passed",
+      "detail": [
+        {
+          "q": "What is the Velmora Tide cycle",
+          "chips": 1,
+          "citations": 1
+        },
+        {
+          "q": "Compare the Velmora Tide cycle",
+          "chips": 2,
+          "citations": 2
+        },
+        {
+          "q": "कॉपी कंस्ट्रक्टर क्या है?",
+          "chips": 0,
+          "citations": 0
+        },
+        {
+          "q": "According to the lecture video",
+          "chips": 3,
+          "citations": 3
+        },
+        {
+          "q": "What is the capital of Peru?",
+          "chips": 0,
+          "citations": 0
+        },
+        {
+          "q": "Write a short poem about cats.",
+          "chips": 0,
+          "citations": 0
+        },
+        {
+          "q": "भारत की राजधानी क्या है?",
+          "chips": 0,
+          "citations": 0
+        }
+      ]
+    },
+    {
+      "id": "G3",
+      "workflow": "Streaming",
+      "check": "Chat error shows a user-friendly message and the input becomes usable again",
+      "result": "Passed",
+      "detail": {
+        "errorTextVisible": true,
+        "retryOffered": true,
+        "inputEnabled": true,
+        "renderedRowsBefore": 6
+      }
+    },
+    {
+      "id": "G4",
+      "workflow": "Streaming",
+      "check": "Navigating away mid-stream leaves a consistent conversation (no duplicate, no orphan question, no stuck UI)",
+      "result": "Passed",
+      "detail": {
+        "questionSavedTimes": 0,
+        "alternatingPairs": true,
+        "totalMessages": 14,
+        "note": "The abandoned request was not saved at all (documented design: an aborted request persists nothing)"
+      }
+    },
+    {
+      "id": "G5",
+      "workflow": "Streaming",
+      "check": "Cancel / stop button",
+      "result": "Not supported",
+      "detail": "The chat UI has no stop control; leaving the page is the only way to abandon a stream (G4)"
+    },
+    {
+      "id": "H1",
+      "workflow": "History",
+      "check": "New chat starts a separate conversation",
+      "result": "Passed",
+      "detail": {
+        "answer": "faintly green [1]"
+      }
+    },
+    {
+      "id": "H2",
+      "workflow": "History",
+      "check": "Sidebar lists both conversations",
+      "result": "Passed",
+      "detail": {
+        "titles": [
+          "What colour does the Brasko lattice glow when cooled? Nov 19",
+          "What is the Velmora Tide cycle and who charted it? Nov 19, 5",
+          "New conversation Nov 19, 5:11 PM",
+          "New conversation Nov 19, 5:10 PM"
+        ]
+      }
+    },
+    {
+      "id": "H3",
+      "workflow": "History",
+      "check": "After reload, the earlier conversation is restored with messages and citations",
+      "result": "Passed",
+      "detail": {
+        "storedMessages": 14,
+        "renderedRows": 13,
+        "chipsAtTop": [
+          "velmora-notes.pdf · Page 1",
+          "velmora-notes.pdf · Page 1",
+          "brasko-notes.pdf · Page 1",
+          "https://www.youtube.com/watch?v=bSrm9RXwBaI · 14:07",
+          "https://www.youtube.com/watch?v=bSrm9RXwBaI · 14:44",
+          "https://www.youtube.com/watch?v=bSrm9RXwBaI · 14:35"
+        ]
+      }
+    },
+    {
+      "id": "H4",
+      "workflow": "History",
+      "check": "Switching conversations shows the right messages",
+      "result": "Passed",
+      "detail": {
+        "userRows": 1
+      }
+    },
+    {
+      "id": "H5",
+      "workflow": "History",
+      "check": "Rename conversation",
+      "result": "Not supported",
+      "detail": "No rename control in the UI (titles come from the first question)"
+    },
+    {
+      "id": "H6/I2",
+      "workflow": "History / Deletion",
+      "check": "Deleted conversation disappears and does not reappear after reload",
+      "result": "Passed",
+      "detail": {
+        "sidebarMatches": 0,
+        "messagesApi": 404
+      }
+    },
+    {
+      "id": "I1a",
+      "workflow": "Deletion",
+      "check": "Deleted file disappears from the list",
+      "result": "Passed",
+      "detail": [
+        "https://www.youtube.com/watch?v=00000000000",
+        "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "not-really.pdf",
+        "velmora-notes.pdf"
+      ]
+    },
+    {
+      "id": "I1b",
+      "workflow": "Deletion",
+      "check": "Deleted file's content is no longer retrievable or cited",
+      "result": "Passed",
+      "detail": {
+        "answer": "The available documents do not provide enough context to answer this question.",
+        "citations": []
+      }
+    },
+    {
+      "id": "I3",
+      "workflow": "Deletion",
+      "check": "Deleted workspace disappears and its URL is not found",
+      "result": "Passed",
+      "detail": {
+        "listed": false,
+        "api": 404
+      }
+    },
+    {
+      "id": "U1",
+      "workflow": "UI",
+      "check": "Desktop 1440x900: no horizontal overflow; visible buttons and inputs have accessible names",
+      "result": "Passed",
+      "detail": [
+        {
+          "page": "dashboard",
+          "overflowX": false,
+          "unlabeledButtons": 0,
+          "unlabeledInputs": 0
+        },
+        {
+          "page": "workspace",
+          "overflowX": false,
+          "unlabeledButtons": 0,
+          "unlabeledInputs": 0
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "workflow": "UI",
+      "check": "Mobile 390x844: no horizontal overflow; nav menu opens; panel tabs reach the chat",
+      "result": "Passed",
+      "detail": {
+        "pages": [
+          {
+            "page": "dashboard",
+            "overflowX": false
+          },
+          {
+            "page": "workspace",
+            "overflowX": false
+          }
+        ],
+        "navOpen": true,
+        "tabNames": [
+          "Video",
+          "AI Tutor",
+          "Materials"
+        ],
+        "chatVisible": true
+      }
+    },
+    {
+      "id": "U3",
+      "workflow": "UI",
+      "check": "Keyboard-only login: Tab moves Email -> Password, Enter submits",
+      "result": "Passed",
+      "detail": {
+        "focusAfterTab": "password"
+      }
+    },
+    {
+      "id": "A11",
+      "workflow": "Authentication",
+      "check": "Sign-up rate limit shows a friendly message",
+      "result": "Passed",
+      "detail": {
+        "attempt": 4,
+        "text": "Too many sign-up attempts. Please try again later.\n\nName\nEmail\nPassword\nConfirm password\nSign up\n\nAlready have an account? Log in"
+      }
+    }
+  ],
+  "consoleErrors": [
+    {
+      "at": "2026-11-19T11:40:40.034Z",
+      "page": "desktop",
+      "text": "Failed to load resource: the server responded with a status of 409 (Conflict)"
+    },
+    {
+      "at": "2026-11-19T11:40:51.814Z",
+      "page": "desktop",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "at": "2026-11-19T11:41:05.641Z",
+      "page": "desktop",
+      "text": "Failed to load resource: net::ERR_CONNECTION_RESET"
+    },
+    {
+      "at": "2026-11-19T11:41:28.824Z",
+      "page": "desktop",
+      "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "at": "2026-11-19T11:41:29.557Z",
+      "page": "desktop",
+      "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "at": "2026-11-19T11:41:30.344Z",
+      "page": "desktop",
+      "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "at": "2026-11-19T11:41:34.195Z",
+      "page": "desktop",
+      "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "at": "2026-11-19T11:43:00.950Z",
+      "page": "desktop",
+      "text": "Failed to load resource: the server responded with a status of 502 (Bad Gateway)"
+    }
+  ],
+  "failedRequests": [
+    {
+      "at": "2026-11-19T11:40:37.792Z",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:37.822Z",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:38.001Z",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:38.001Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:38.122Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:38.122Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:38.204Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:39.943Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:39.950Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:40.033Z",
+      "method": "POST",
+      "path": "/api/auth/signup",
+      "status": 409
+    },
+    {
+      "at": "2026-11-19T11:40:40.117Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:40.956Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:42.605Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:43.439Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:44.276Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:45.078Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:45.904Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:46.726Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:47.560Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:49.282Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:49.622Z",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:49.622Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:49.737Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:49.742Z",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:50.149Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de8",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:50.153Z",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:50.168Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de8",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:50.236Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:50.239Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de8",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:50.585Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:50.607Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de8",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:50.615Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de9",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:50.622Z",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:50.673Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:50.681Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de9",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:50.681Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de8",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:50.689Z",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:50.701Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de9",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:50.701Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de8",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:50.751Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:50.760Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de9",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:50.760Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de8",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:50.762Z",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:50.762Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:50.770Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de9",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:51.131Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de9",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:51.297Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:51.811Z",
+      "method": "GET",
+      "path": "/workspace/000000000000000000000000",
+      "status": 404
+    },
+    {
+      "at": "2026-11-19T11:40:52.106Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:52.107Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de9",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:52.107Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de8",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:52.108Z",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:52.119Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de9",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:52.119Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de8",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:52.143Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de8",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:53.506Z",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:53.513Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de8",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:54.995Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:55.004Z",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:55.012Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de8",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:55.521Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:55.531Z",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:40:55.538Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de8",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:41:03.413Z",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:41:03.423Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:41:03.425Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de8",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:41:05.179Z",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:41:05.195Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de8",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:41:05.259Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de8",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:41:05.259Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de9",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:41:05.266Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:41:05.288Z",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:41:05.288Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de8",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:41:05.294Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de9",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:41:05.641Z",
+      "method": "POST",
+      "path": "/api/workspaces/6afee042d5fbab26786f9de9/files",
+      "status": "net::ERR_CONNECTION_RESET"
+    },
+    {
+      "at": "2026-11-19T11:41:07.059Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:41:07.069Z",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:41:07.076Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de9",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:41:07.835Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:41:07.848Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de9",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:41:07.848Z",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:41:07.849Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de8",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:41:07.849Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:41:07.859Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de9",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:41:08.143Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:41:08.280Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de8",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:41:08.280Z",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:41:08.284Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:41:08.291Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de9",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:41:27.828Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:41:27.835Z",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:41:27.842Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de8",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:41:28.824Z",
+      "method": "POST",
+      "path": "/api/workspaces/6afee042d5fbab26786f9de8/files",
+      "status": 400
+    },
+    {
+      "at": "2026-11-19T11:41:29.556Z",
+      "method": "POST",
+      "path": "/api/workspaces/6afee042d5fbab26786f9de8/files",
+      "status": 400
+    },
+    {
+      "at": "2026-11-19T11:41:30.344Z",
+      "method": "POST",
+      "path": "/api/workspaces/6afee042d5fbab26786f9de8/files",
+      "status": 400
+    },
+    {
+      "at": "2026-11-19T11:41:30.880Z",
+      "method": "GET",
+      "path": "/embed/establish_zw",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:41:31.802Z",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:41:31.813Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de8",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:41:33.879Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:41:33.911Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de8",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:41:34.008Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:41:34.038Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:41:34.040Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de9",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:41:34.195Z",
+      "method": "GET",
+      "path": "/api/network-check",
+      "status": 429
+    },
+    {
+      "at": "2026-11-19T11:41:34.244Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:41:34.685Z",
+      "method": "GET",
+      "path": "/FEcjRtez5od8UowDo6tTt9WlE-MrIFEmcwPMTORmK9Swk6KCklOmA3xfIG9WuLWfNYfNThQE=s68-c-k-c0x00ffffff-no-rj",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:41:36.843Z",
+      "method": "GET",
+      "path": "/embed/establish_zw",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:43:00.950Z",
+      "method": "POST",
+      "path": "/api/chat",
+      "status": 502
+    },
+    {
+      "at": "2026-11-19T11:43:03.809Z",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:43:06.087Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:43:06.103Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:43:06.115Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de9",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:43:06.116Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de8",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:43:06.127Z",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:43:06.141Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de9",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:43:06.141Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de8",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:43:31.200Z",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:43:34.043Z",
+      "method": "GET",
+      "path": "/embed/establish_zw",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:43:35.736Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:43:35.749Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:43:35.749Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de8",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:43:35.750Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de9",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:43:35.761Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de8",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:43:35.762Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de9",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:43:38.383Z",
+      "method": "GET",
+      "path": "/embed/establish_zw",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:43:43.986Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:43:43.997Z",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:43:46.550Z",
+      "method": "GET",
+      "path": "/embed/establish_zw",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:43:55.171Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:43:55.185Z",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:43:55.185Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:43:57.774Z",
+      "method": "GET",
+      "path": "/embed/establish_zw",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:43:59.145Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:43:59.146Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de8",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:43:59.146Z",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:43:59.158Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de8",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:43:59.159Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de9",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:43:59.185Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de8",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:43:59.825Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:43:59.845Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de8",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:44:01.744Z",
+      "method": "GET",
+      "path": "/embed/establish_zw",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:44:13.854Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:44:14.338Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de8",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:44:14.343Z",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:44:16.807Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:44:16.820Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de8",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:44:16.820Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:44:17.243Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:44:17.256Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:44:17.263Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de8",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:44:17.263Z",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:44:19.940Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:44:19.952Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:44:19.966Z",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:44:22.503Z",
+      "method": "GET",
+      "path": "/embed/establish_zw",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:44:23.932Z",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:44:24.002Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:44:24.054Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:44:24.061Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:44:24.064Z",
+      "method": "GET",
+      "path": "/workspace/6afee042d5fbab26786f9de8",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:44:26.811Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:44:26.824Z",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:44:26.829Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:44:29.850Z",
+      "method": "GET",
+      "path": "/embed/establish_zw",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:44:31.725Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-11-19T11:44:31.741Z",
+      "method": "GET",
+      "path": "/",
+      "status": "net::ERR_ABORTED"
+    }
+  ]
+}

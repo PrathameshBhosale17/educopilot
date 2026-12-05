@@ -1,0 +1,4 @@
+TRACE {"raw": "{\n\"answer\": \"This video appears to be about trigonometric identities and their application in mathematics, specifically in the context of the NCERT (National Council of Educational Research and Training) curriculum.\",\n\"citations\": [\"C1\", \"C2\", \"C3\", \"C4\", \"C5\", \"C6\", \"C7\", \"C8\"]\n}", "evidence_items": 8, "finalize_withheld": false, "cited": 8}
+app.canonical_query INFO answer not supported by its cited chunks (0.14); answer withheld
+TRACE {"raw": "{\n\"answer\": \"This video appears to be about trigonometric identities and their application in mathematics, specifically in the context of the NCERT (National Council of Educational Research and Training) curriculum.\",\n\"citations\": [\"C1\", \"C2\", \"C3\", \"C4\", \"C5\", \"C6\", \"C7\", \"C8\"]\n}", "evidence_items": 8, "finalize_withheld": false, "cited": 8}
+app.canonical_query INFO answer not supported by its cited chunks (0.14); answer withheld

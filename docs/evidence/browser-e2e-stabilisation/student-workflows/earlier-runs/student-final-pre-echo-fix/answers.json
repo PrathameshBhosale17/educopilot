@@ -1,0 +1,243 @@
+[
+  {
+    "question": "What is the Velmora Tide cycle and who charted it?",
+    "text": "The Velmora Tide cycle is a fictional ocean pattern used only for testing. It repeats every nineteen days and was first charted by the fictional navigator Idris Calloway. [1]",
+    "citations": [
+      {
+        "type": "pdf_page",
+        "sourceFile": "velmora-notes.pdf",
+        "fileId": "6afeb1f5bd09316eaf4fcfa3",
+        "location": 1,
+        "label": "velmora-notes.pdf, page 1",
+        "fileUrl": "http://localhost:3000/api/local-storage/6afeb1efbd09316eaf4fcf9f/c259005d-dcda-4c65-8fc2-85bfc221f0b7-velmora-notes.pdf",
+        "chunkId": "6afeb1f5bd09316eaf4fcfa3:g1:0",
+        "relevanceScore": 1,
+        "disabled": false
+      }
+    ],
+    "chips": [
+      "velmora-notes.pdf · Page 1"
+    ],
+    "lengths": 1,
+    "sawThinking": true,
+    "seconds": 9.344,
+    "status": 200,
+    "conversationId": "6afeb1f1bd09316eaf4fcfa1"
+  },
+  {
+    "question": "Compare the Velmora Tide cycle with the Brasko lattice. What is each one and who discovered it?",
+    "text": "The Velmora Tide cycle is a fictional ocean pattern used only for testing, repeating every nineteen days and first charted by the fictional navigator Idris Calloway. The Brasko lattice is a fictional crystal structure used only for testing, having exactly eleven nodes and discovered by the fictional chemist Mirela Varga. [1] [2]",
+    "citations": [
+      {
+        "type": "pdf_page",
+        "sourceFile": "velmora-notes.pdf",
+        "fileId": "6afeb1f5bd09316eaf4fcfa3",
+        "location": 1,
+        "label": "velmora-notes.pdf, page 1",
+        "fileUrl": "http://localhost:3000/api/local-storage/6afeb1efbd09316eaf4fcf9f/c259005d-dcda-4c65-8fc2-85bfc221f0b7-velmora-notes.pdf",
+        "chunkId": "6afeb1f5bd09316eaf4fcfa3:g1:0",
+        "relevanceScore": 0.9919354838709679,
+        "disabled": false
+      },
+      {
+        "type": "pdf_page",
+        "sourceFile": "brasko-notes.pdf",
+        "fileId": "6afeb1f6bd09316eaf4fcfa4",
+        "location": 1,
+        "label": "brasko-notes.pdf, page 1",
+        "fileUrl": "http://localhost:3000/api/local-storage/6afeb1efbd09316eaf4fcf9f/7bcd575a-f52b-481c-968f-709a5cbaa982-brasko-notes.pdf",
+        "chunkId": "6afeb1f6bd09316eaf4fcfa4:g1:0",
+        "relevanceScore": 0.9841269841269842,
+        "disabled": false
+      }
+    ],
+    "chips": [
+      "velmora-notes.pdf · Page 1",
+      "brasko-notes.pdf · Page 1"
+    ],
+    "lengths": 1,
+    "sawThinking": true,
+    "seconds": 12.78,
+    "status": 200,
+    "conversationId": "6afeb1f1bd09316eaf4fcfa1"
+  },
+  {
+    "question": "कॉपी कंस्ट्रक्टर क्या है?",
+    "text": "कॉपी कंस्ट्रक्टर क्या है? [1] [2] [3] [4] [5] [6] [7]",
+    "citations": [
+      {
+        "type": "video_timestamp",
+        "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "fileId": "6afeb208bd09316eaf4fcfa8",
+        "location": 1035.47,
+        "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 1035.47s",
+        "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "chunkId": "6afeb208bd09316eaf4fcfa8:g1:88",
+        "relevanceScore": 0.7909550917141049,
+        "disabled": false
+      },
+      {
+        "type": "video_timestamp",
+        "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "fileId": "6afeb208bd09316eaf4fcfa8",
+        "location": 437.389,
+        "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 437.389s",
+        "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "chunkId": "6afeb208bd09316eaf4fcfa8:g1:38",
+        "relevanceScore": 0.7691737130989467,
+        "disabled": false
+      },
+      {
+        "type": "video_timestamp",
+        "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "fileId": "6afeb208bd09316eaf4fcfa8",
+        "location": 3338.859,
+        "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 3338.859s",
+        "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "chunkId": "6afeb208bd09316eaf4fcfa8:g1:285",
+        "relevanceScore": 0.754120879120879,
+        "disabled": false
+      },
+      {
+        "type": "video_timestamp",
+        "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "fileId": "6afeb208bd09316eaf4fcfa8",
+        "location": 601.73,
+        "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 601.73s",
+        "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "chunkId": "6afeb208bd09316eaf4fcfa8:g1:50",
+        "relevanceScore": 0.7328375286041189,
+        "disabled": false
+      },
+      {
+        "type": "video_timestamp",
+        "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "fileId": "6afeb208bd09316eaf4fcfa8",
+        "location": 1026.08,
+        "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 1026.08s",
+        "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "chunkId": "6afeb208bd09316eaf4fcfa8:g1:87",
+        "relevanceScore": 0.7202429702429703,
+        "disabled": false
+      },
+      {
+        "type": "video_timestamp",
+        "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "fileId": "6afeb208bd09316eaf4fcfa8",
+        "location": 991.62,
+        "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 991.62s",
+        "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "chunkId": "6afeb208bd09316eaf4fcfa8:g1:85",
+        "relevanceScore": 0.7909550917141049,
+        "disabled": false
+      },
+      {
+        "type": "video_timestamp",
+        "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "fileId": "6afeb208bd09316eaf4fcfa8",
+        "location": 1054.31,
+        "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 1054.31s",
+        "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "chunkId": "6afeb208bd09316eaf4fcfa8:g1:90",
+        "relevanceScore": 0.7909550917141049,
+        "disabled": false
+      }
+    ],
+    "chips": [
+      "https://www.youtube.com/watch?v=bSrm9RXwBaI · 17:15",
+      "https://www.youtube.com/watch?v=bSrm9RXwBaI · 7:17",
+      "https://www.youtube.com/watch?v=bSrm9RXwBaI · 55:38",
+      "https://www.youtube.com/watch?v=bSrm9RXwBaI · 10:01",
+      "https://www.youtube.com/watch?v=bSrm9RXwBaI · 17:06",
+      "https://www.youtube.com/watch?v=bSrm9RXwBaI · 16:31",
+      "https://www.youtube.com/watch?v=bSrm9RXwBaI · 17:34"
+    ],
+    "lengths": 1,
+    "sawThinking": true,
+    "seconds": 9.073,
+    "status": 200,
+    "conversationId": "6afeb1f1bd09316eaf4fcfa1"
+  },
+  {
+    "question": "According to the lecture video, what does a copy constructor do?",
+    "text": "A copy constructor is used to create a copy of an object. It is a constructor that creates a new object that is a copy of an existing object. [1] [2] [3]",
+    "citations": [
+      {
+        "type": "video_timestamp",
+        "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "fileId": "6afeb208bd09316eaf4fcfa8",
+        "location": 827.879,
+        "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 827.879s",
+        "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "chunkId": "6afeb208bd09316eaf4fcfa8:g1:69",
+        "relevanceScore": 0.5,
+        "disabled": false
+      },
+      {
+        "type": "video_timestamp",
+        "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "fileId": "6afeb208bd09316eaf4fcfa8",
+        "location": 847.079,
+        "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 847.079s",
+        "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "chunkId": "6afeb208bd09316eaf4fcfa8:g1:71",
+        "relevanceScore": 0.5,
+        "disabled": false
+      },
+      {
+        "type": "video_timestamp",
+        "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "fileId": "6afeb208bd09316eaf4fcfa8",
+        "location": 836.48,
+        "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 836.48s",
+        "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "chunkId": "6afeb208bd09316eaf4fcfa8:g1:70",
+        "relevanceScore": 0.5,
+        "disabled": false
+      }
+    ],
+    "chips": [
+      "https://www.youtube.com/watch?v=bSrm9RXwBaI · 13:47",
+      "https://www.youtube.com/watch?v=bSrm9RXwBaI · 14:07",
+      "https://www.youtube.com/watch?v=bSrm9RXwBaI · 13:56"
+    ],
+    "lengths": 1,
+    "sawThinking": true,
+    "seconds": 9.74,
+    "status": 200,
+    "conversationId": "6afeb1f1bd09316eaf4fcfa1"
+  },
+  {
+    "question": "What is the capital of Peru?",
+    "text": "The available documents do not provide enough context to answer this question.",
+    "citations": [],
+    "chips": [],
+    "lengths": 1,
+    "sawThinking": true,
+    "seconds": 6.656,
+    "status": 200,
+    "conversationId": "6afeb1f1bd09316eaf4fcfa1"
+  },
+  {
+    "question": "Write a short poem about cats.",
+    "text": "The available documents do not provide enough context to answer this question.",
+    "citations": [],
+    "chips": [],
+    "lengths": 1,
+    "sawThinking": true,
+    "seconds": 12.863,
+    "status": 200,
+    "conversationId": "6afeb1f1bd09316eaf4fcfa1"
+  },
+  {
+    "question": "भारत की राजधानी क्या है?",
+    "text": "The available documents do not provide enough context to answer this question.",
+    "citations": [],
+    "chips": [],
+    "lengths": 1,
+    "sawThinking": true,
+    "seconds": 9.178,
+    "status": 200,
+    "conversationId": "6afeb1f1bd09316eaf4fcfa1"
+  }
+]

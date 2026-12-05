@@ -1,0 +1,75 @@
+
+Running 9 tests using 1 worker
+
+Passed        A1 Protected page redirects to /login when logged out
+Passed        A2 Required-field validation shown without submitting
+Passed        A3 Email format (native), password length and confirmation mismatch validated without a request
+Passed        A4 Valid sign-up creates the account and reaches the dashboard
+Passed        B1 New user sees an empty-dashboard state
+Passed        A5 Session persists across reload
+Passed        A6 Logout ends the session (dashboard redirects to login)
+Passed        A7 Invalid credentials show a friendly error and stay logged out
+Passed        A8 Duplicate email is rejected with a clear message
+Passed        A9 Login rate limit shows a friendly message
+Passed        A10 Valid login after failed attempts on a different email still works
+  ✓  1 [chromium] › <SCRATCH>\task8\e2e\student.spec.ts:122:5 › A. Authentication (20.0s)
+Passed        B2 Two workspaces created and listed (after reload)
+Passed        B3 Empty workspace shows empty materials and an empty chat state
+Passed        B4 Workspace switcher opens the other workspace
+Passed        B5 Workspace page persists across reload
+Failed        B6 Unknown workspace shows a not-found page (no crash)
+  ✓  2 [chromium] › <SCRATCH>\task8\e2e\student.spec.ts:196:5 › B. Workspaces (4.3s)
+Passed        C1 Two valid PDFs upload, show progress, and reach Ready
+Passed        C2 Uploading the same file again reuses the existing record (Task 8 dedupe)
+Passed        C3 Non-PDF file type is refused before upload
+Passed        C4 PDF over 50 MB is refused before upload
+Passed        C5 MP4 is refused with the unsupported message
+Passed        C6 Invalid PDF content fails visibly (Failed card, failure toast, never Ready)
+Passed        C7 Retry on a failed PDF re-attempts and stays Failed (no false success)
+Passed        C8 Network failure during upload shows Retry; retry succeeds without a duplicate
+Passed        C9 File list and statuses persist after reload (failed stays failed)
+Passed        C10 Delete a duplicate copy (no longer applicable: Task 8 dedupe creates no copy)
+  ✓  3 [chromium] › <SCRATCH>\task8\e2e\student.spec.ts:225:5 › C. PDF ingestion (16.5s)
+Passed        D1 Supported YouTube URL reaches Ready
+Passed        D2 Non-YouTube URL refused in the dialog
+Passed        D3 Unsupported YouTube shape (Shorts) refused in the dialog
+Passed        D4 Non-https YouTube URL refused in the dialog
+Passed        D5 Unavailable video fails visibly with a YouTube-specific reason (no success toast)
+Passed        D6 Retry on the failed video stays Failed
+  ✓  4 [chromium] › <SCRATCH>\task8\e2e\student.spec.ts:325:5 › D. YouTube ingestion (22.0s)
+Passed        E1 PDF-grounded answer is correct and cites the Velmora PDF
+Passed        G1 Thinking indicator shown, then the verified answer completes (drafts off: verified text is released at the end)
+Passed        E2 Multi-material question uses and cites both PDFs
+Passed        E3 Hindi question on the YouTube lecture: grounded answer with timestamp citations, or a clean refusal
+Observation   E4 English question on the Hindi lecture
+Passed        E5 No-support / unrelated question refused without citations: "What is the capital of Peru?"
+Passed        E6 No-support / unrelated question refused without citations: "Write a short poem about cats."
+Passed        E7 No-support / unrelated question refused without citations: "भारत की राजधानी क्या है?"
+Passed        G2 No duplicated or missing messages after 7 questions (stored and rendered)
+Passed        F1 PDF citation opens the cited PDF at the cited page
+Passed        F2 YouTube citation plays the cited video at the cited time
+Passed        F3 Refusal answers show no citation chips
+Passed        F4 Chips shown match the citations in the stream
+Passed        G3 Chat error shows a user-friendly message and the input becomes usable again
+Passed        G4 Navigating away mid-stream leaves a consistent conversation (no duplicate, no orphan question, no stuck UI)
+Not supported G5 Cancel / stop button
+  ✓  5 [chromium] › <SCRATCH>\task8\e2e\student.spec.ts:368:5 › E/F/G. Chat, citations and streaming (1.9m)
+Passed        H1 New chat starts a separate conversation
+Passed        H2 Sidebar lists both conversations
+Passed        H3 After reload, the earlier conversation is restored with messages and citations
+Passed        H4 Switching conversations shows the right messages
+Not supported H5 Rename conversation
+Passed        H6/I2 Deleted conversation disappears and does not reappear after reload
+  ✓  6 [chromium] › <SCRATCH>\task8\e2e\student.spec.ts:487:5 › H. Conversation history (23.4s)
+Passed        I1a Deleted file disappears from the list
+Passed        I1b Deleted file's content is no longer retrievable or cited
+Passed        I3 Deleted workspace disappears and its URL is not found
+  ✓  7 [chromium] › <SCRATCH>\task8\e2e\student.spec.ts:524:5 › I. Deletion (19.0s)
+Passed        U1 Desktop 1440x900: no horizontal overflow; visible buttons and inputs have accessible names
+Passed        U2 Mobile 390x844: no horizontal overflow; nav menu opens; panel tabs reach the chat
+Passed        U3 Keyboard-only login: Tab moves Email -> Password, Enter submits
+  ✓  8 [chromium] › <SCRATCH>\task8\e2e\student.spec.ts:550:5 › U. UI, responsive and accessibility basics (19.0s)
+Passed        A11 Sign-up rate limit shows a friendly message
+  ✓  9 [chromium] › <SCRATCH>\task8\e2e\student.spec.ts:610:5 › A11. Sign-up rate limit (last: blocks further sign-ups for this email) (7.2s)
+
+  9 passed (4.1m)

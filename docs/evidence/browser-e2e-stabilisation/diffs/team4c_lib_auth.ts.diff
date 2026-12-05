@@ -1,0 +1,34 @@
+--- a/team4c/lib/auth.ts (before Task 7)
++++ b/team4c/lib/auth.ts
+@@ -2,6 +2,13 @@
+ import Credentials from "next-auth/providers/credentials";
+ 
+ import { authorizeCredentials } from "@/lib/credentialsAuthorize";
++import { createJwtCallback, createSignOutEvent } from "@/lib/authCallbacks";
++import { mongoSessionRevocationStore } from "@/lib/sessionRevocation";
++
++// Task 7: logout must end the session even if a stale copy of the cookie is re-set by a response that
++// was already in flight (see lib/authCallbacks.ts for the verified defect and the mechanism).
++const jwtCallback = createJwtCallback(mongoSessionRevocationStore);
++const signOutEvent = createSignOutEvent(mongoSessionRevocationStore);
+ 
+ /**
+  * Auth.js (v5) configuration.
+@@ -42,12 +49,12 @@
+       },
+     }),
+   ],
++  events: {
++    signOut: (message) => signOutEvent(message),
++  },
+   callbacks: {
+-    async jwt({ token, user }) {
+-      if (user) {
+-        token.id = user.id;
+-      }
+-      return token;
++    jwt({ token, user }) {
++      return jwtCallback({ token, user });
+     },
+     async session({ session, token }) {
+       if (session.user && typeof token.id === "string") {

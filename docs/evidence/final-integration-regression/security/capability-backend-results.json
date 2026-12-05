@@ -1,0 +1,169 @@
+[
+  {
+    "group": "capability",
+    "name": "valid capability, correct workspace and file",
+    "expected": "200 + PDF bytes",
+    "observed": "200 pdf=true",
+    "result": "Passed"
+  },
+  {
+    "group": "capability",
+    "name": "A's capability used with B's workspace",
+    "expected": "404",
+    "observed": "404 pdf=false",
+    "result": "Passed"
+  },
+  {
+    "group": "capability",
+    "name": "A's capability used for B's file (B's URL)",
+    "expected": "404",
+    "observed": "404 pdf=false",
+    "result": "Passed"
+  },
+  {
+    "group": "capability",
+    "name": "A's capability with a different file id in A's workspace",
+    "expected": "404",
+    "observed": "404",
+    "result": "Passed"
+  },
+  {
+    "group": "capability",
+    "name": "B's capability used for A's file",
+    "expected": "404",
+    "observed": "404",
+    "result": "Passed"
+  },
+  {
+    "group": "capability",
+    "name": "expired capability (correct claims, exp 60 s ago)",
+    "expected": "404",
+    "observed": "404",
+    "result": "Passed"
+  },
+  {
+    "group": "capability",
+    "name": "malformed capability (not a JWT)",
+    "expected": "404",
+    "observed": "404",
+    "result": "Passed"
+  },
+  {
+    "group": "capability",
+    "name": "tampered signature",
+    "expected": "404",
+    "observed": "404",
+    "result": "Passed"
+  },
+  {
+    "group": "capability",
+    "name": "signed with a different secret",
+    "expected": "404",
+    "observed": "404",
+    "result": "Passed"
+  },
+  {
+    "group": "capability",
+    "name": "unsigned alg=none token",
+    "expected": "404",
+    "observed": "404",
+    "result": "Passed"
+  },
+  {
+    "group": "capability",
+    "name": "wrong audience",
+    "expected": "404",
+    "observed": "404",
+    "result": "Passed"
+  },
+  {
+    "group": "capability",
+    "name": "wrong issuer",
+    "expected": "404",
+    "observed": "404",
+    "result": "Passed"
+  },
+  {
+    "group": "capability",
+    "name": "empty capability parameter, no session",
+    "expected": "401",
+    "observed": "401",
+    "result": "Passed"
+  },
+  {
+    "group": "capability",
+    "name": "missing capability, no session",
+    "expected": "401",
+    "observed": "401",
+    "result": "Passed"
+  },
+  {
+    "group": "capability",
+    "name": "validly signed capability whose publicId traverses into B's directory (defence in depth)",
+    "expected": "404",
+    "observed": "404",
+    "result": "Passed"
+  },
+  {
+    "group": "capability",
+    "name": "valid capability for a file its owner deleted",
+    "expected": "404",
+    "observed": "404",
+    "result": "Passed"
+  },
+  {
+    "group": "backend-scope",
+    "name": "control: workspace-A token, A's topic",
+    "expected": "cites fileA only",
+    "observed": "200 docs=fileA,fileA",
+    "result": "Passed"
+  },
+  {
+    "group": "backend-scope",
+    "name": "workspace-A token asks for B's marker content",
+    "expected": "no fileB citation, no B content",
+    "observed": "200 docs=",
+    "result": "Passed",
+    "detail": {
+      "answer": "The available documents do not provide enough context to answer this question."
+    }
+  },
+  {
+    "group": "backend-scope",
+    "name": "workspace-A token with document_ids=[fileB] (foreign id injected)",
+    "expected": "no citations",
+    "observed": "200 docs=",
+    "result": "Passed",
+    "detail": {
+      "answer": "The available documents do not provide enough context to answer this question."
+    }
+  },
+  {
+    "group": "backend-scope",
+    "name": "workspace-A token, A's topic, document_ids=[fileB]",
+    "expected": "no citations (subset excludes fileA, workspace excludes fileB)",
+    "observed": "200 docs=",
+    "result": "Passed"
+  },
+  {
+    "group": "backend-scope",
+    "name": "deleted document not retrievable by its owner",
+    "expected": "no citations",
+    "observed": "200 docs=",
+    "result": "Passed"
+  },
+  {
+    "group": "backend-scope",
+    "name": "DELETE /v1/documents/{fileB} with a workspace-A token leaves B's document retrievable",
+    "expected": "B still cites fileB",
+    "observed": "delete=200; B query 200 docs=fileB,fileB",
+    "result": "Passed"
+  },
+  {
+    "group": "backend-scope",
+    "name": "backend query without a service token",
+    "expected": "401",
+    "observed": "401",
+    "result": "Passed"
+  }
+]

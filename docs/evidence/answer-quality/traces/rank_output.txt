@@ -1,0 +1,38 @@
+
+Q: 'Explain the functions of an operating system'  (chunks=688; query tokens for BM25: ['explain', 'the', 'functions', 'of', 'an', 'operating', 'system'])
+  top-5: [(0.1611, 38, 314.8), (0.1141, 39, 319.759), (0.1079, 32, 255.68), (0.102, 201, 1646.32), (0.1003, 174, 1435.36)]
+  supporting idx= 52 t=  435.84 rank=101/688 cos=0.0374  [modules: file/process/IO/network/storage/security]
+  supporting idx= 50 t=  418.24 rank=161/688 cos=0.0309  [functions? (analogy)]
+  supporting idx= 53 t= 447.919 rank=257/688 cos=0.0228  [two main modules]
+  supporting idx= 42 t=  346.08 rank=451/688 cos=0.0091  [goals & functions?]
+  supporting idx= 22 t=  166.72 rank=549/688 cos=0.0013  [intermediary user-hardware]
+  supporting idx= 25 t=  193.04 rank=650/688 cos=-0.0096  [what is OS: intermediary]
+
+Q: 'types of os?'  (chunks=688; query tokens for BM25: ['types', 'of', 'os'])
+  top-5: [(0.1513, 38, 314.8), (0.1453, 32, 255.68), (0.0988, 39, 319.759), (0.0832, 201, 1646.32), (0.0773, 174, 1435.36)]
+  supporting idx= 50 t=  418.24 rank= 93/688 cos=0.0059  [functions? (analogy)]
+  supporting idx= 52 t=  435.84 rank=277/688 cos=-0.0118  [modules: file/process/IO/network/storage/security]
+  supporting idx= 22 t=  166.72 rank=347/688 cos=-0.0164  [intermediary user-hardware]
+  supporting idx= 42 t=  346.08 rank=415/688 cos=-0.0204  [goals & functions?]
+  supporting idx= 53 t= 447.919 rank=472/688 cos=-0.0246  [two main modules]
+  supporting idx= 25 t=  193.04 rank=600/688 cos=-0.0364  [what is OS: intermediary]
+
+Q: 'What are the main functions of OS?'  (chunks=688; query tokens for BM25: ['what', 'are', 'the', 'main', 'functions', 'of', 'os'])
+  top-5: [(0.1579, 38, 314.8), (0.1108, 32, 255.68), (0.0978, 39, 319.759), (0.0926, 201, 1646.32), (0.0822, 174, 1435.36)]
+  supporting idx= 52 t=  435.84 rank=112/688 cos=0.0192  [modules: file/process/IO/network/storage/security]
+  supporting idx= 50 t=  418.24 rank=139/688 cos=0.0156  [functions? (analogy)]
+  supporting idx= 22 t=  166.72 rank=378/688 cos=-0.0023  [intermediary user-hardware]
+  supporting idx= 42 t=  346.08 rank=452/688 cos=-0.0069  [goals & functions?]
+  supporting idx= 53 t= 447.919 rank=470/688 cos=-0.0079  [two main modules]
+  supporting idx= 25 t=  193.04 rank=653/688 cos=-0.0254  [what is OS: intermediary]
+
+Q: 'ऑपरेटिंग सिस्टम के फंक्शनंस क्या हैं?'  (chunks=688; query tokens for BM25: ['ऑपर', 'ट', 'ग', 'स', 'स', 'टम', 'क', 'फ', 'क', 'शन', 'स', 'क', 'य', 'ह'])
+  top-5: [(0.6885, 91, 775.2), (0.6814, 49, 405.44), (0.6631, 93, 789.92), (0.6611, 313, 2614.0), (0.6599, 99, 843.44)]
+  supporting idx= 50 t=  418.24 rank=181/688 cos=0.5843  [functions? (analogy)]
+  supporting idx= 42 t=  346.08 rank=235/688 cos=0.5742  [goals & functions?]
+  supporting idx= 25 t=  193.04 rank=332/688 cos=0.5594  [what is OS: intermediary]
+  supporting idx= 53 t= 447.919 rank=338/688 cos=0.5588  [two main modules]
+  supporting idx= 52 t=  435.84 rank=369/688 cos=0.5540  [modules: file/process/IO/network/storage/security]
+  supporting idx= 22 t=  166.72 rank=666/688 cos=0.4832  [intermediary user-hardware]
+
+BM25 tokens of chunk 52 (first 15): ['ठ', 'क', 'उस', 'तरह', 'यह', 'पर', 'भ', 'ऑपर', 'ट', 'ग', 'स', 'स', 'टम', 'म', 'फ']

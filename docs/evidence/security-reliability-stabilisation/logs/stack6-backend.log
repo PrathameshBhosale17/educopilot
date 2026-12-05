@@ -1,0 +1,8 @@
+INFO:     Started server process [30384]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+INFO:     127.0.0.1:50429 - "GET /api/v1/foundation HTTP/1.1" 200 OK
+ingest job failed: fetch_failed
+INFO:     127.0.0.1:64924 - "POST /v1/ingest HTTP/1.1" 502 Bad Gateway
+INFO:     127.0.0.1:57846 - "DELETE /v1/documents/6afedac15ac56803e71a6370 HTTP/1.1" 200 OK

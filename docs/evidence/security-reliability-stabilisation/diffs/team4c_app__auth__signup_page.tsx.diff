@@ -1,0 +1,26 @@
+--- a/team4c/app/(auth)/signup/page.tsx (before Task 8)
++++ b/team4c/app/(auth)/signup/page.tsx
+@@ -3,7 +3,7 @@
+ import { useState } from "react";
+ import { useRouter } from "next/navigation";
+ import Link from "next/link";
+-import { signIn } from "next-auth/react";
++import { signInWithCredentials } from "@/lib/credentialsSignIn";
+ import { GraduationCap } from "lucide-react";
+ 
+ import { Button } from "@/components/ui/button";
+@@ -68,11 +68,9 @@
+ 
+       // Signed up successfully — sign in immediately using the same
+       // credentials rather than sending the student back to a second form.
+-      const result = await signIn("credentials", {
+-        email,
+-        password,
+-        redirect: false,
+-      });
++      // Task 8: retries once on the CSRF race (lib/credentialsSignIn.ts) — this race is what sent
++      // newly signed-up students to /login after every dev-server restart.
++      const result = await signInWithCredentials(email, password);
+ 
+       if (result?.error) {
+         // Account was created but auto-login failed for some reason —

@@ -1,0 +1,68 @@
+[
+ {
+  "question": "कॉपी कंस्ट्रक्टर क्या है?",
+  "answer": "à¤•à¥‰à¤ªà¥€ à¤•à¤‚à¤¸à¥à¤Ÿà¥à¤°à¤•à¥à¤Ÿà¤° à¤à¤• à¤ªà¥à¤°à¤•à¤¾à¤° à¤•à¤¾ à¤•à¤‚à¤¸à¥à¤Ÿà¥à¤°à¤•à¥à¤Ÿà¤° à¤¹à¥ˆ à¤œà¤¿à¤¸à¤•à¤¾ à¤‰à¤ªà¤¯à¥‹à¤— à¤à¤• à¤‘à¤¬à¥à¤œà¥‡à¤•à¥à¤Ÿ à¤•à¥‹ à¤•à¥‰à¤ªà¥€ à¤•à¤°à¤•à¥‡ à¤¦à¥‚à¤¸à¤°à¥‡ à¤‘à¤¬à¥à¤œà¥‡à¤•à¥à¤Ÿ à¤®à¥‡à¤‚ à¤¡à¤¾à¤²à¤¨à¥‡ à¤•à¥‡ à¤²à¤¿à¤ à¤•à¤¿à¤¯à¤¾ à¤œà¤¾à¤¤à¤¾ à¤¹à¥ˆà¥¤ [1] [2] [3]",
+  "parts": [
+   {
+    "type": "data-citations",
+    "data": [
+     {
+      "type": "video_timestamp",
+      "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+      "fileId": "6afe95e3334875f9128d8141",
+      "location": 1035.47,
+      "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 1035.47s",
+      "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+      "chunkId": "6afe95e3334875f9128d8141:g1:88",
+      "relevanceScore": 0.7909550917141049,
+      "disabled": false
+     },
+     {
+      "type": "video_timestamp",
+      "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+      "fileId": "6afe95e3334875f9128d8141",
+      "location": 1026.08,
+      "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 1026.08s",
+      "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+      "chunkId": "6afe95e3334875f9128d8141:g1:87",
+      "relevanceScore": 0.7202429702429703,
+      "disabled": false
+     },
+     {
+      "type": "video_timestamp",
+      "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+      "fileId": "6afe95e3334875f9128d8141",
+      "location": 1054.31,
+      "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 1054.31s",
+      "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+      "chunkId": "6afe95e3334875f9128d8141:g1:90",
+      "relevanceScore": 0.7909550917141049,
+      "disabled": false
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "question": "What is a copy constructor according to this lecture?",
+  "answer": "à¤¡à¤¾à¤‡à¤°à¥ˆà¤•à¥à¤Ÿà¤²à¥€ à¤•à¥à¤¯à¤¾-à¤•à¥à¤¯à¤¾ S1 à¤•à¥€ à¤ªà¥à¤°à¥‰à¤ªà¤°à¥à¤Ÿà¥€ à¤‡à¤¸à¤•à¥‹ S2 à¤•à¥‹ à¤¸à¤¾à¤‡à¤¨ à¤•à¤° à¤¦à¤¿à¤¯à¤¾ à¤¤à¥‹ à¤‡à¤¸à¥€ à¤¤à¤°à¥€à¤•à¥‡ à¤¸à¥‡ à¤˜à¤° à¤®à¥‡à¤‚ à¤”à¤° à¤‡à¤¸à¥€ à¤•à¥‰à¤ªà¥€ à¤¬à¤¨à¤¾à¤¨à¥€ à¤¹à¥‹à¤¤à¥€ à¤¹à¥ˆ à¤¤à¥‹ à¤•à¥à¤› à¤‡à¤¸ à¤¤à¤°à¥€à¤•à¥‡ à¤¸à¥‡ à¤•à¤‚à¤¸à¥à¤Ÿà¥à¤°à¤•à¥à¤Ÿà¤° à¤¬à¤¨à¤¾ à¤²à¥‡à¤¤à¥‡ à¤¹à¥ˆà¤‚ [1]",
+  "parts": [
+   {
+    "type": "data-citations",
+    "data": [
+     {
+      "type": "video_timestamp",
+      "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+      "fileId": "6afe95e3334875f9128d8141",
+      "location": 1162.43,
+      "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 1162.43s",
+      "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+      "chunkId": "6afe95e3334875f9128d8141:g1:99",
+      "relevanceScore": 0.4919354838709677,
+      "disabled": false
+     }
+    ]
+   }
+  ]
+ }
+]

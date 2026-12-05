@@ -1,0 +1,14 @@
+Verification re-run (current trace.py, isolated copy) vs preserved originals
+LIVE-3   selected ids=MATCH  selected scores=MATCH  semantic top-8 cos=MATCH  bm25 hits=MATCH  evidence ids=MATCH  model raw json=MATCH  support=MATCH  final answer=MATCH  grounded=MATCH
+C        selected ids=MATCH  selected scores=MATCH  semantic top-8 cos=MATCH  bm25 hits=MATCH  evidence ids=MATCH  model raw json=MATCH  support=MATCH  final answer=MATCH  grounded=MATCH
+D        selected ids=MATCH  selected scores=MATCH  semantic top-8 cos=MATCH  bm25 hits=MATCH  evidence ids=MATCH  model raw json=MATCH  support=MATCH  final answer=MATCH  grounded=MATCH
+LIVE-4   selected ids=MATCH  selected scores=MATCH  semantic top-8 cos=MATCH  bm25 hits=MATCH  evidence ids=MATCH  model raw json=DIFF  support=MATCH  final answer=DIFF  grounded=MATCH
+
+LIVE-4 wording difference (re-run vs original): similarity 0.933; citations re-run [314.8, 255.68, 319.759, 1646.32, 1435.36, 343.12, 296.72, 307.84] vs original [314.8, 255.68, 319.759, 1646.32, 1435.36, 343.12, 296.72, 307.84]; support 0.348 vs 0.348
+    --- original
+    +++ rerun
+    @@ -5,2 +5,2 @@
+    -* Server operating systems: These are designed for servers and provide a command-line interface (CLI) for managing the system. Examples include Windows Server and Linux.
+    -* Embedded operating systems: These are designed for embedded systems such as appliances and automotive systems. Examples include VxWorks and QNX.
+    +* Server operating systems: These are designed for servers and provide a platform for running multiple applications and services. Examples include Windows Server and Linux.
+    +* Embedded operating systems: These are designed for embedded systems such as appliances and devices. Examples include VxWorks and QNX.

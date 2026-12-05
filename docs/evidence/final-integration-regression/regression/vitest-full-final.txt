@@ -1,0 +1,27 @@
+
+ RUN  v4.1.11 D:/Accion-Project/integration/team4c
+
+ ❯ tests/unit/mongodb.test.ts (1 test | 1 failed) 2227ms
+     × throws a clear error immediately when MONGODB_URI is not set, without attempting a connection 2223ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/mongodb.test.ts > connectToDatabase > throws a clear error immediately when MONGODB_URI is not set, without attempting a connection
+Error: Test timed out in 2000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/unit/mongodb.test.ts:47:3
+     45|   });
+     46|
+     47|   it("throws a clear error immediately when MONGODB_URI is not set, wi…
+       |   ^
+     48|     const { connectToDatabase } = await import("@/lib/mongodb");
+     49|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 87 passed (88)
+      Tests  1 failed | 1103 passed (1104)
+   Start at  17:50:09
+   Duration  36.10s (transform 6.66s, setup 82.08s, import 54.46s, tests 67.21s, environment 282.51s)
+

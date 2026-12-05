@@ -1,0 +1,19 @@
+
+Running 1 test using 1 worker
+
+Passed      M1a Logout on instance A: stale copy rejected on A
+Passed      M1b Logout on instance A: stale copy rejected on instance B (revocation shared via MongoDB)
+Passed      M2a Logging out one session does not end the same user's other session (other device)
+Passed      M2b A new login after logout gets a fresh, working session (on either instance)
+Passed      M2c The logged-out (old) session stays rejected on both instances
+Failed      M3a Logout on A during the outage: stale copy rejected on A (in-memory revocation)
+Observation M3b Same stale copy on instance B during the outage (B cannot see A's memory; MongoDB unreachable)
+Passed      M3c A valid session during the outage is not signed out (no mass sign-out), and gets no data
+Failed      M4a After recovery: stale copy still rejected on A (memory)
+Failed      M4b After recovery: stale copy rejected on instance B (requires the revocation to reach MongoDB)
+Passed      M4c Valid session recovers automatically after MongoDB returns (no restart)
+Failed      M5 After instance A restarts: the outage-time logged-out copy is rejected on A
+Passed      M5b Control: a logout persisted while MongoDB was up stays rejected after the restart
+  ✓  1 [chromium] › <SCRATCH>\t9\e2e\t9revoke.spec.ts:73:5 › revocation: single process and two instances (3.0m)
+
+  1 passed (3.1m)

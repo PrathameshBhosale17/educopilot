@@ -1,0 +1,133 @@
+{
+ "exported_at": "2026-11-20T05:33:44.161Z",
+ "note": "Read-only export. ragSessionId redacted; no user identifiers included. sourceScopeDocumentIds is the CURRENT persisted value (history of scope changes is not stored).",
+ "workspace_id": "6ae341d218df46d51df19597",
+ "workspace_files": [
+  {
+   "file_id": "6ae341db18df46d51df19599",
+   "type": "youtube_url",
+   "status": "ready",
+   "source": "https://youtu.be/KlwNyagHWuk"
+  }
+ ],
+ "conversation": {
+  "id": "6affd4a74dc8f8d860b8bd01",
+  "title": "what is os?",
+  "sourceScopeDocumentIds": [
+   "6ae341db18df46d51df19599"
+  ],
+  "ragSessionId": "<redacted>"
+ },
+ "messages": [
+  {
+   "created_at": "2026-11-20T05:05:11.112Z",
+   "role": "user",
+   "content": "what is os?",
+   "citations": []
+  },
+  {
+   "created_at": "2026-11-20T05:05:11.122Z",
+   "role": "assistant",
+   "content": "ऑपरेटिंग सिस्टम (Operating System) एक प्लेटफार्म प्रोवाइड करता है जिसके ऊपर हर एप्लीकेशन प्रोग्राम्स के लिए एक्सेस होता है। [1] [2]",
+   "citations": [
+    {
+     "fileId": "6ae341db18df46d51df19599",
+     "type": "video",
+     "timestampSeconds": 255.68,
+     "pageNumber": null
+    },
+    {
+     "fileId": "6ae341db18df46d51df19599",
+     "type": "video",
+     "timestampSeconds": 276.639,
+     "pageNumber": null
+    }
+   ]
+  },
+  {
+   "created_at": "2026-11-20T05:07:09.130Z",
+   "role": "user",
+   "content": "types of os?",
+   "citations": []
+  },
+  {
+   "created_at": "2026-11-20T05:07:09.132Z",
+   "role": "assistant",
+   "content": "The available documents do not provide enough context to answer this question.",
+   "citations": []
+  },
+  {
+   "created_at": "2026-11-20T05:08:16.916Z",
+   "role": "user",
+   "content": "Explain the functions of an operating system",
+   "citations": []
+  },
+  {
+   "created_at": "2026-11-20T05:08:16.919Z",
+   "role": "assistant",
+   "content": "The available documents do not provide enough context to answer this question.",
+   "citations": []
+  },
+  {
+   "created_at": "2026-11-20T05:10:38.326Z",
+   "role": "user",
+   "content": "types of os?",
+   "citations": []
+  },
+  {
+   "created_at": "2026-11-20T05:10:38.332Z",
+   "role": "assistant",
+   "content": "Operating systems provide a platform for various applications to run on. They manage hardware resources such as CPU, memory, and storage. They also provide a layer of abstraction between the hardware and the applications, allowing for better resource utilization and improved system performance. Some common types of operating systems include:\n\n* Desktop operating systems: These are designed for personal computers and provide a graphical user interface (GUI) for interacting with the system. Examples include Windows and macOS.\n* Mobile operating systems: These are designed for mobile devices such as smartphones and tablets. Examples include Android and iOS.\n* Server operating systems: These are designed for servers and provide a platform for running multiple applications and services. Examples include Windows Server and Linux.\n* Embedded operating systems: These are designed for embedded systems such as appliances and devices. Examples include VxWorks and QNX.\n\n [1] [2] [3] [4] [5] [6] [7] [8]",
+   "citations": [
+    {
+     "fileId": "6ae341db18df46d51df19599",
+     "type": "video",
+     "timestampSeconds": 314.8,
+     "pageNumber": null
+    },
+    {
+     "fileId": "6ae341db18df46d51df19599",
+     "type": "video",
+     "timestampSeconds": 255.68,
+     "pageNumber": null
+    },
+    {
+     "fileId": "6ae341db18df46d51df19599",
+     "type": "video",
+     "timestampSeconds": 319.759,
+     "pageNumber": null
+    },
+    {
+     "fileId": "6ae341db18df46d51df19599",
+     "type": "video",
+     "timestampSeconds": 1646.32,
+     "pageNumber": null
+    },
+    {
+     "fileId": "6ae341db18df46d51df19599",
+     "type": "video",
+     "timestampSeconds": 1435.36,
+     "pageNumber": null
+    },
+    {
+     "fileId": "6ae341db18df46d51df19599",
+     "type": "video",
+     "timestampSeconds": 343.12,
+     "pageNumber": null
+    },
+    {
+     "fileId": "6ae341db18df46d51df19599",
+     "type": "video",
+     "timestampSeconds": 296.72,
+     "pageNumber": null
+    },
+    {
+     "fileId": "6ae341db18df46d51df19599",
+     "type": "video",
+     "timestampSeconds": 307.84,
+     "pageNumber": null
+    }
+   ]
+  }
+ ]
+}

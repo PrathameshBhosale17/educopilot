@@ -1,0 +1,16 @@
+{
+  "check": "10d no orphaned vectors after workspace deletion (backend retrieval for the deleted workspace)",
+  "result": "Passed",
+  "detail": [
+    {
+      "query": "unscoped",
+      "chunks_retrieved": 0,
+      "citations": 0
+    },
+    {
+      "query": "document_ids=[yt]",
+      "chunks_retrieved": 0,
+      "citations": 0
+    }
+  ]
+}

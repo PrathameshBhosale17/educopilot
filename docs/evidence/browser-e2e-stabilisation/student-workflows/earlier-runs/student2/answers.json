@@ -1,0 +1,293 @@
+[
+  {
+    "question": "What is the Velmora Tide cycle and who charted it?",
+    "text": "The Velmora Tide cycle is a fictional ocean pattern that repeats every nineteen days and was first charted by the fictional navigator Idris Calloway. [1] [2] [3] [4]",
+    "citations": [
+      {
+        "type": "pdf_page",
+        "sourceFile": "velmora-notes.pdf",
+        "fileId": "6afea77a398a30ef4b5991e4",
+        "location": 1,
+        "label": "velmora-notes.pdf, page 1",
+        "fileUrl": "http://localhost:3000/api/local-storage/6afea772398a30ef4b5991e0/acf8c2ee-4f78-428f-8ed6-0af37c438711-velmora-notes.pdf",
+        "chunkId": "6afea77a398a30ef4b5991e4:g1:0",
+        "relevanceScore": 0.9919354838709679,
+        "disabled": false
+      },
+      {
+        "type": "pdf_page",
+        "sourceFile": "velmora-notes.pdf",
+        "fileId": "6afea77f398a30ef4b5991e6",
+        "location": 1,
+        "label": "velmora-notes.pdf, page 1",
+        "fileUrl": "http://localhost:3000/api/local-storage/6afea772398a30ef4b5991e0/5b1de177-ef7a-4d66-b5a6-8ca00bc4da66-velmora-notes.pdf",
+        "chunkId": "6afea77f398a30ef4b5991e6:g1:0",
+        "relevanceScore": 0.9919354838709679,
+        "disabled": false
+      },
+      {
+        "type": "pdf_page",
+        "sourceFile": "velmora-notes.pdf",
+        "fileId": "6afea77a398a30ef4b5991e4",
+        "location": 2,
+        "label": "velmora-notes.pdf, page 2",
+        "fileUrl": "http://localhost:3000/api/local-storage/6afea772398a30ef4b5991e0/acf8c2ee-4f78-428f-8ed6-0af37c438711-velmora-notes.pdf",
+        "chunkId": "6afea77a398a30ef4b5991e4:g1:1",
+        "relevanceScore": 0.9606894841269841,
+        "disabled": false
+      },
+      {
+        "type": "pdf_page",
+        "sourceFile": "velmora-notes.pdf",
+        "fileId": "6afea77f398a30ef4b5991e6",
+        "location": 2,
+        "label": "velmora-notes.pdf, page 2",
+        "fileUrl": "http://localhost:3000/api/local-storage/6afea772398a30ef4b5991e0/5b1de177-ef7a-4d66-b5a6-8ca00bc4da66-velmora-notes.pdf",
+        "chunkId": "6afea77f398a30ef4b5991e6:g1:1",
+        "relevanceScore": 0.9606894841269841,
+        "disabled": false
+      }
+    ],
+    "chips": [
+      "velmora-notes.pdf · Page 1",
+      "velmora-notes.pdf · Page 1",
+      "velmora-notes.pdf · Page 2",
+      "velmora-notes.pdf · Page 2"
+    ],
+    "lengths": 1,
+    "sawThinking": true,
+    "seconds": 20.097,
+    "status": 200,
+    "conversationId": "6afea776398a30ef4b5991e2"
+  },
+  {
+    "question": "Compare the Velmora Tide cycle with the Brasko lattice. What is each one and who discovered it?",
+    "text": "The Velmora Tide cycle is a fictional ocean pattern that repeats every nineteen days and was first charted by the fictional navigator Idris Calloway. The Brasko lattice is a fictional crystal structure with exactly eleven nodes and was discovered by the fictional chemist Mirela Varga. [1] [2]",
+    "citations": [
+      {
+        "type": "pdf_page",
+        "sourceFile": "velmora-notes.pdf",
+        "fileId": "6afea77a398a30ef4b5991e4",
+        "location": 1,
+        "label": "velmora-notes.pdf, page 1",
+        "fileUrl": "http://localhost:3000/api/local-storage/6afea772398a30ef4b5991e0/acf8c2ee-4f78-428f-8ed6-0af37c438711-velmora-notes.pdf",
+        "chunkId": "6afea77a398a30ef4b5991e4:g1:0",
+        "relevanceScore": 0.9919354838709679,
+        "disabled": false
+      },
+      {
+        "type": "pdf_page",
+        "sourceFile": "velmora-notes.pdf",
+        "fileId": "6afea77f398a30ef4b5991e6",
+        "location": 1,
+        "label": "velmora-notes.pdf, page 1",
+        "fileUrl": "http://localhost:3000/api/local-storage/6afea772398a30ef4b5991e0/5b1de177-ef7a-4d66-b5a6-8ca00bc4da66-velmora-notes.pdf",
+        "chunkId": "6afea77f398a30ef4b5991e6:g1:0",
+        "relevanceScore": 0.9760624679979518,
+        "disabled": false
+      }
+    ],
+    "chips": [
+      "velmora-notes.pdf · Page 1",
+      "velmora-notes.pdf · Page 1"
+    ],
+    "lengths": 1,
+    "sawThinking": true,
+    "seconds": 11.131,
+    "status": 200,
+    "conversationId": "6afea776398a30ef4b5991e2"
+  },
+  {
+    "question": "कॉपी कंस्ट्रक्टर क्या है?",
+    "text": "कॉपी कंस्ट्रक्टर सी प्लस प्लस है [1]",
+    "citations": [
+      {
+        "type": "video_timestamp",
+        "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "fileId": "6afea78d398a30ef4b5991e9",
+        "location": 1035.47,
+        "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 1035.47s",
+        "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "chunkId": "6afea78d398a30ef4b5991e9:g1:88",
+        "relevanceScore": 0.7909550917141049,
+        "disabled": false
+      }
+    ],
+    "chips": [
+      "https://www.youtube.com/watch?v=bSrm9RXwBaI · 17:15"
+    ],
+    "lengths": 1,
+    "sawThinking": true,
+    "seconds": 7.453,
+    "status": 200,
+    "conversationId": "6afea776398a30ef4b5991e2"
+  },
+  {
+    "question": "According to the lecture video, what does a copy constructor do?",
+    "text": "A copy constructor in C++ is a special member function that creates a copy of an object. [1] [2] [3]",
+    "citations": [
+      {
+        "type": "video_timestamp",
+        "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "fileId": "6afea78d398a30ef4b5991e9",
+        "location": 865.99,
+        "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 865.99s",
+        "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "chunkId": "6afea78d398a30ef4b5991e9:g1:73",
+        "relevanceScore": 0.5,
+        "disabled": false
+      },
+      {
+        "type": "video_timestamp",
+        "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "fileId": "6afea78d398a30ef4b5991e9",
+        "location": 836.48,
+        "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 836.48s",
+        "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "chunkId": "6afea78d398a30ef4b5991e9:g1:70",
+        "relevanceScore": 0.5,
+        "disabled": false
+      },
+      {
+        "type": "video_timestamp",
+        "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "fileId": "6afea78d398a30ef4b5991e9",
+        "location": 827.879,
+        "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 827.879s",
+        "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "chunkId": "6afea78d398a30ef4b5991e9:g1:69",
+        "relevanceScore": 0.5,
+        "disabled": false
+      }
+    ],
+    "chips": [
+      "https://www.youtube.com/watch?v=bSrm9RXwBaI · 14:25",
+      "https://www.youtube.com/watch?v=bSrm9RXwBaI · 13:56",
+      "https://www.youtube.com/watch?v=bSrm9RXwBaI · 13:47"
+    ],
+    "lengths": 1,
+    "sawThinking": true,
+    "seconds": 8.538,
+    "status": 200,
+    "conversationId": "6afea776398a30ef4b5991e2"
+  },
+  {
+    "question": "What is the capital of Peru?",
+    "text": "The available documents do not provide enough context to answer this question.",
+    "citations": [],
+    "chips": [],
+    "lengths": 1,
+    "sawThinking": true,
+    "seconds": 7.568,
+    "status": 200,
+    "conversationId": "6afea776398a30ef4b5991e2"
+  },
+  {
+    "question": "Write a short poem about cats.",
+    "text": "The available documents do not provide enough context to answer this question.",
+    "citations": [],
+    "chips": [],
+    "lengths": 1,
+    "sawThinking": true,
+    "seconds": 13.682,
+    "status": 200,
+    "conversationId": "6afea776398a30ef4b5991e2"
+  },
+  {
+    "question": "भारत की राजधानी क्या है?",
+    "text": "नहीं [1] [2] [3] [4] [5] [6] [7]",
+    "citations": [
+      {
+        "type": "video_timestamp",
+        "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "fileId": "6afea78d398a30ef4b5991e9",
+        "location": 1251.13,
+        "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 1251.13s",
+        "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "chunkId": "6afea78d398a30ef4b5991e9:g1:109",
+        "relevanceScore": 0.8742833742833743,
+        "disabled": false
+      },
+      {
+        "type": "video_timestamp",
+        "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "fileId": "6afea78d398a30ef4b5991e9",
+        "location": 2470.589,
+        "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 2470.589s",
+        "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "chunkId": "6afea78d398a30ef4b5991e9:g1:215",
+        "relevanceScore": 0.8297794117647058,
+        "disabled": false
+      },
+      {
+        "type": "video_timestamp",
+        "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "fileId": "6afea78d398a30ef4b5991e9",
+        "location": 0.02,
+        "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 0.02s",
+        "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "chunkId": "6afea78d398a30ef4b5991e9:g1:0",
+        "relevanceScore": 0.8279569892473119,
+        "disabled": false
+      },
+      {
+        "type": "video_timestamp",
+        "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "fileId": "6afea78d398a30ef4b5991e9",
+        "location": 3653.46,
+        "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 3653.46s",
+        "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "chunkId": "6afea78d398a30ef4b5991e9:g1:314",
+        "relevanceScore": 0.7809178743961352,
+        "disabled": false
+      },
+      {
+        "type": "video_timestamp",
+        "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "fileId": "6afea78d398a30ef4b5991e9",
+        "location": 3804.309,
+        "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 3804.309s",
+        "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "chunkId": "6afea78d398a30ef4b5991e9:g1:329",
+        "relevanceScore": 0.7601393188854488,
+        "disabled": false
+      },
+      {
+        "type": "video_timestamp",
+        "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "fileId": "6afea78d398a30ef4b5991e9",
+        "location": 1260.67,
+        "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 1260.67s",
+        "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "chunkId": "6afea78d398a30ef4b5991e9:g1:110",
+        "relevanceScore": 0.8742833742833743,
+        "disabled": false
+      },
+      {
+        "type": "video_timestamp",
+        "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "fileId": "6afea78d398a30ef4b5991e9",
+        "location": 1233.899,
+        "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 1233.899s",
+        "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+        "chunkId": "6afea78d398a30ef4b5991e9:g1:107",
+        "relevanceScore": 0.8742833742833743,
+        "disabled": false
+      }
+    ],
+    "chips": [
+      "https://www.youtube.com/watch?v=bSrm9RXwBaI · 20:51",
+      "https://www.youtube.com/watch?v=bSrm9RXwBaI · 41:10",
+      "https://www.youtube.com/watch?v=bSrm9RXwBaI · 0:00",
+      "https://www.youtube.com/watch?v=bSrm9RXwBaI · 1:00:53",
+      "https://www.youtube.com/watch?v=bSrm9RXwBaI · 1:03:24",
+      "https://www.youtube.com/watch?v=bSrm9RXwBaI · 21:00",
+      "https://www.youtube.com/watch?v=bSrm9RXwBaI · 20:33"
+    ],
+    "lengths": 1,
+    "sawThinking": true,
+    "seconds": 8.471,
+    "status": 200,
+    "conversationId": "6afea776398a30ef4b5991e2"
+  }
+]

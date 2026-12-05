@@ -1,0 +1,3 @@
+{'tests': '624', 'failures': '0', 'errors': '0', 'skipped': '4', 'time': '47.649'}
+xfail 0
+{'test_api': 13, 'test_canonical_models': 19, 'test_canonical_query': 77, 'test_canonical_sessions': 8, 'test_concurrent_vector_writes': 6, 'test_decline_citations': 87, 'test_document_delete': 12, 'test_embed_context_split': 3, 'test_generation_retrieval': 44, 'test_ingest_store': 29, 'test_ingest_v1': 24, 'test_ingestion': 6, 'test_laya_decision': 5, 'test_llm_stream': 28, 'test_ollama': 8, 'test_phase1_properties': 18, 'test_phase2': 20, 'test_schemas': 20, 'test_service_auth': 50, 'test_service_auth_interop': 4, 'test_source_fetch': 44, 'test_stream_drafts': 20, 'test_vector_store': 22, 'test_videos': 3, 'test_workspace_isolation': 29, 'test_youtube_ingest_v1': 25}

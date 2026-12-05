@@ -1,0 +1,43 @@
+
+Running 14 tests using 1 worker
+
+  ✓   1 [chromium] › tests\e2e\accessibility.spec.ts:20:7 › Phase 6E — accessibility (axe) › landing page has no detectable WCAG 2A/2AA violations (1.0s)
+  ✓   2 [chromium] › tests\e2e\accessibility.spec.ts:26:7 › Phase 6E — accessibility (axe) › login page has no detectable WCAG 2A/2AA violations (798ms)
+  ✓   3 [chromium] › tests\e2e\accessibility.spec.ts:32:7 › Phase 6E — accessibility (axe) › signup page has no detectable WCAG 2A/2AA violations (775ms)
+  ✓   4 [chromium] › tests\e2e\accessibility.spec.ts:38:7 › Phase 6E — accessibility (axe) › dashboard (app shell + workspace grid) has no detectable WCAG 2A/2AA violations (1.7s)
+  ✓   5 [chromium] › tests\e2e\accessibility.spec.ts:46:7 › Phase 6E — accessibility (axe) › workspace page (sidebar + materials panel, no live services) has no detectable WCAG 2A/2AA violations (3.2s)
+  ✓   6 [chromium] › tests\e2e\auth-workspace.spec.ts:15:7 › Journey A — signup, workspace creation, session persistence › signup creates a real account, lands on the dashboard, and a created workspace persists across logout/login (5.0s)
+  ✓   7 [chromium] › tests\e2e\auth-workspace.spec.ts:50:7 › Journey A — signup, workspace creation, session persistence › signing up with an email that already exists is rejected, not silently allowed (2.5s)
+  ✘   8 [chromium] › tests\e2e\core-rag.spec.ts:61:7 › Journey B — core RAG (upload, chat, answer, citation) › upload a PDF, wait for ready, ask a question, get a grounded answer with a citation (27.8s)
+  ✓   9 [chromium] › tests\e2e\history-restoration.spec.ts:112:7 › Conversation history restoration race › blocks sending until history is restored, then keeps the sent message and answer (22.8s)
+  ✓  10 [chromium] › tests\e2e\smoke.spec.ts:3:5 › Phase 2 smoke test — landing page loads with nav and heading (586ms)
+  ✓  11 [chromium] › tests\e2e\source-isolation.spec.ts:45:7 › Phase 6D — cross-source workspace isolation + document scope › PDF in workspace A and YouTube in workspace B never cross-cite; document scope restricts retrieval to the selected material (1.2m)
+  ✓  12 [chromium] › tests\e2e\workspace-isolation.spec.ts:19:7 › Journey C — workspace isolation across accounts › account B cannot see or open account A's workspace (3.7s)
+  ✓  13 [chromium] › tests\e2e\workspace-isolation.spec.ts:58:7 › Journey C — workspace isolation across accounts › two workspaces under the SAME account stay independent of each other (4.3s)
+  ✓  14 [chromium] › tests\e2e\youtube-rag.spec.ts:50:7 › Journey B (variant) — YouTube transcript RAG › add a YouTube URL, wait for ready, ask a question, get a grounded transcript-based answer with a citation (54.2s)
+
+
+  1) [chromium] › tests\e2e\core-rag.spec.ts:61:7 › Journey B — core RAG (upload, chat, answer, citation) › upload a PDF, wait for ready, ask a question, get a grounded answer with a citation 
+
+    Error: expect(received).not.toBe(expected) // Object.is equality
+
+    Expected: not "This document appears to be a computer science or computer engineering textbook, covering topics such as operating systems and deadlock. [1] [2] [3]"
+
+      169 |     await expect(assistantBubbles).toHaveCount(2);
+      170 |     const secondAnswerText = await secondAnswerBubble.textContent();
+    > 171 |     expect(secondAnswerText).not.toBe(firstAnswerText);
+          |                                  ^
+      172 |
+      173 |     // --- Phase 6D Step 14: refresh/persistence (Mongo-backed) ---
+      174 |     //
+        at D:\Accion-Project\integration\team4c\tests\e2e\core-rag.spec.ts:171:34
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    <SCRATCH>\task7\run\pw-output-project\core-rag-Journey-B-—-core--bede4-nded-answer-with-a-citation-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: <SCRATCH>\task7\run\pw-output-project\core-rag-Journey-B-—-core--bede4-nded-answer-with-a-citation-chromium\error-context.md
+
+  1 failed
+    [chromium] › tests\e2e\core-rag.spec.ts:61:7 › Journey B — core RAG (upload, chat, answer, citation) › upload a PDF, wait for ready, ask a question, get a grounded answer with a citation 
+  13 passed (3.4m)

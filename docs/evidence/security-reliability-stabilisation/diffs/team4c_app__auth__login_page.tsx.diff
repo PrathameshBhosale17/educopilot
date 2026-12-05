@@ -1,0 +1,40 @@
+--- a/team4c/app/(auth)/login/page.tsx (before Task 8)
++++ b/team4c/app/(auth)/login/page.tsx
+@@ -3,7 +3,7 @@
+ import { useState } from "react";
+ import { useRouter } from "next/navigation";
+ import Link from "next/link";
+-import { signIn } from "next-auth/react";
++import { CSRF_ERROR, signInWithCredentials } from "@/lib/credentialsSignIn";
+ import { GraduationCap } from "lucide-react";
+ 
+ import { Button } from "@/components/ui/button";
+@@ -25,19 +25,21 @@
+     setIsSubmitting(true);
+ 
+     try {
+-      const result = await signIn("credentials", {
+-        email,
+-        password,
+-        redirect: false,
+-      });
++      // Task 8: retries once on the CSRF race (lib/credentialsSignIn.ts).
++      const result = await signInWithCredentials(email, password);
+ 
+       if (result?.error) {
+         // `rate_limited` comes from RateLimitedSignin (lib/credentialsAuthorize.ts);
+-        // it is sent whether or not the account exists.
++        // it is sent whether or not the account exists. A CSRF failure is not a
++        // wrong password, so it gets the neutral message instead.
+         setError(
+           result.code === "rate_limited"
+             ? "Too many sign-in attempts. Please wait a few minutes and try again."
+-            : "Invalid email or password."
++            : result.code === "service_unavailable"
++              ? "Sign-in is temporarily unavailable. Please try again in a moment."
++              : result.error === CSRF_ERROR
++              ? "Something went wrong. Please try again."
++              : "Invalid email or password."
+         );
+         return;
+       }

@@ -1,0 +1,82 @@
+--- a/team4c/app/api/workspaces/[id]/files/route.ts (before Task 8)
++++ b/team4c/app/api/workspaces/[id]/files/route.ts
+@@ -1,3 +1,4 @@
++import { createHash } from "crypto";
+ import { NextResponse } from "next/server";
+ 
+ import { auth } from "@/lib/auth";
+@@ -6,7 +7,7 @@
+ import { handOffToTeamA, resolveUploadedFile, serializeFile } from "@/lib/ingestion";
+ import { FileModel } from "@/models/File";
+ import { validateUploadedFile, validateYoutubeUrl } from "@/lib/validation";
+-import { storeFile, referenceYoutubeUrl } from "@/services/storage";
++import { deleteStoredFile, storeFile, referenceYoutubeUrl } from "@/services/storage";
+ 
+ /** A blank/whitespace-only value is treated the same as "not sent" — the
+  * upload UI always sends a real crypto.randomUUID(), so this only ever
+@@ -141,21 +142,38 @@
+     // and created the File) is recognized by key and reused instead of
+     // storing a second copy of the same content under a second File
+     // document (Requirement 3).
+-    const resolved = await resolveUploadedFile(workspaceId, idempotencyKey, async () => {
+-      const stored = await storeFile(uploaded, workspaceId);
+-      return FileModel.create({
+-        workspaceId,
+-        userId: session.user.id,
+-        originalName: uploaded.name,
+-        type: materialType,
+-        storageUrl: stored.storageUrl,
+-        storageProvider: stored.storageProvider,
+-        publicId: stored.publicId,
+-        status: "uploading",
+-        sizeBytes: uploaded.size,
+-        uploadIdempotencyKey: idempotencyKey,
+-      });
+-    });
++    // Task 8 — identical content in this workspace reuses the existing File (see resolveUploadedFile).
++    // Hashed only after the ownership check and validation above.
++    const contentSha256 = createHash("sha256").update(Buffer.from(await uploaded.arrayBuffer())).digest("hex");
++
++    const resolved = await resolveUploadedFile(
++      workspaceId,
++      idempotencyKey,
++      async () => {
++        const stored = await storeFile(uploaded, workspaceId);
++        try {
++          return await FileModel.create({
++            workspaceId,
++            userId: session.user.id,
++            originalName: uploaded.name,
++            type: materialType,
++            storageUrl: stored.storageUrl,
++            storageProvider: stored.storageProvider,
++            publicId: stored.publicId,
++            status: "uploading",
++            sizeBytes: uploaded.size,
++            uploadIdempotencyKey: idempotencyKey,
++            contentSha256,
++          });
++        } catch (error) {
++          // A concurrent upload of the same content (or the same key) won the unique index: do not leave
++          // this request's copy of the bytes behind.
++          await deleteStoredFile(stored.storageProvider, stored.publicId, workspaceId);
++          throw error;
++        }
++      },
++      contentSha256
++    );
+ 
+     if (resolved.conflict) {
+       return NextResponse.json(
+@@ -165,7 +183,10 @@
+     }
+ 
+     const finished = resolved.alreadyReady ? resolved.file : await handOffToTeamA(resolved.file, session.user.id);
+-    return NextResponse.json(serializeFile(finished), { status: resolved.reused ? 200 : 201 });
++    return NextResponse.json(
++      { ...serializeFile(finished), ...(resolved.reusedByContent ? { reusedExisting: true } : {}) },
++      { status: resolved.reused ? 200 : 201 }
++    );
+   }
+ 
+   return NextResponse.json({ error: "Unsupported material type." }, { status: 400 });

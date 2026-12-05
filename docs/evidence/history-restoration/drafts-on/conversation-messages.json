@@ -1,0 +1,46 @@
+{
+  "conversationId": "6afdf0036924bf7dd493f01f",
+  "messages": [
+    {
+      "id": "6afdf00d6924bf7dd493f021",
+      "role": "user",
+      "content": "In one or two sentences, what is this document about?",
+      "createdAt": "2026-11-18T18:35:57.178Z"
+    },
+    {
+      "id": "6afdf00d6924bf7dd493f022",
+      "role": "assistant",
+      "content": "This document appears to be an introduction to computer science or a related field, covering topics such as operating systems and deadlocks. [1] [2] [3]",
+      "createdAt": "2026-11-18T18:35:57.183Z",
+      "citations": [
+        {
+          "type": "pdf_page",
+          "sourceFile": "sample-course-notes.pdf",
+          "fileId": "6afdf0036924bf7dd493f020",
+          "location": 1,
+          "label": "sample-course-notes.pdf, page 1",
+          "fileUrl": "http://localhost:3000/api/local-storage/6afdf0026924bf7dd493f01e/d9588717-84fc-4ffb-8f22-e17f7279ba54-sample-course-notes.pdf",
+          "disabled": false
+        },
+        {
+          "type": "pdf_page",
+          "sourceFile": "sample-course-notes.pdf",
+          "fileId": "6afdf0036924bf7dd493f020",
+          "location": 2,
+          "label": "sample-course-notes.pdf, page 2",
+          "fileUrl": "http://localhost:3000/api/local-storage/6afdf0026924bf7dd493f01e/d9588717-84fc-4ffb-8f22-e17f7279ba54-sample-course-notes.pdf",
+          "disabled": false
+        },
+        {
+          "type": "pdf_page",
+          "sourceFile": "sample-course-notes.pdf",
+          "fileId": "6afdf0036924bf7dd493f020",
+          "location": 3,
+          "label": "sample-course-notes.pdf, page 3",
+          "fileUrl": "http://localhost:3000/api/local-storage/6afdf0026924bf7dd493f01e/d9588717-84fc-4ffb-8f22-e17f7279ba54-sample-course-notes.pdf",
+          "disabled": false
+        }
+      ]
+    }
+  ]
+}

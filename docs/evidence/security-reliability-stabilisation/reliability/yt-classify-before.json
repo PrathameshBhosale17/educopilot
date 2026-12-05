@@ -1,0 +1,10 @@
+{
+ "ConnectionError (DNS/refused)": "fetch_failed",
+ "ReadTimeout": "fetch_failed",
+ "ConnectTimeout": "fetch_failed",
+ "ProxyError": "no_text",
+ "SSLError": "no_text",
+ "ChunkedEncodingError": "no_text",
+ "raw socket.timeout": "fetch_failed",
+ "raw ConnectionResetError": "fetch_failed"
+}

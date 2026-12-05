@@ -1,0 +1,85 @@
+[
+  {
+    "status": 200,
+    "request": {
+      "workspaceId": "6afe9688334875f9128d8149",
+      "conversationId": "6afe9689334875f9128d814a",
+      "videoTimestamp": 0,
+      "id": "6afe9689334875f9128d814a#0",
+      "messages": [
+        {
+          "parts": [
+            {
+              "type": "text",
+              "text": "कॉपी कंस्ट्रक्टर क्या है?"
+            }
+          ],
+          "id": "6afe9689334875f9128d814a#0::66e3f345-4b2c-40f9-8f85-528b0d265966",
+          "role": "user"
+        }
+      ],
+      "trigger": "submit-message"
+    },
+    "responseStream": "data: {\"type\":\"text-start\",\"id\":\"4e096728-f92f-4cb2-82eb-c85c5d7340d4\"}\n\ndata: {\"type\":\"text-delta\",\"id\":\"4e096728-f92f-4cb2-82eb-c85c5d7340d4\",\"delta\":\"à¤•à¥‰à¤ªà¥€ à¤•à¤‚à¤¸à¥à¤Ÿà¥à¤°à¤•à¥à¤Ÿà¤° à¤¸à¥€ à¤ªà¥à¤²à¤¸ à¤ªà¥à¤²à¤¸ à¤¹à¥ˆ \"}\n\ndata: {\"type\":\"text-delta\",\"id\":\"4e096728-f92f-4cb2-82eb-c85c5d7340d4\",\"delta\":\"à¤•à¥Œà¤¨ à¤¸à¥‡ à¤ªà¤¾à¤¯à¤¾ [1]\"}\n\ndata: {\"type\":\"text-end\",\"id\":\"4e096728-f92f-4cb2-82eb-c85c5d7340d4\"}\n\ndata: {\"type\":\"data-citations\",\"data\":[{\"type\":\"video_timestamp\",\"sourceFile\":\"https://www.youtube.com/watch?v=bSrm9RXwBaI\",\"fileId\":\"6afe968a334875f9128d814b\",\"location\":1035.47,\"label\":\"https://www.youtube.com/watch?v=bSrm9RXwBaI at 1035.47s\",\"fileUrl\":\"https://www.youtube.com/watch?v=bSrm9RXwBaI\",\"chunkId\":\"6afe968a334875f9128d814b:g1:88\",\"relevanceScore\":0.7909550917141049,\"disabled\":false}]}\n\ndata: [DONE]\n\n"
+  },
+  {
+    "status": 200,
+    "request": {
+      "workspaceId": "6afe9688334875f9128d8149",
+      "conversationId": "6afe9689334875f9128d814a",
+      "videoTimestamp": 0,
+      "id": "6afe9689334875f9128d814a#0",
+      "messages": [
+        {
+          "parts": [
+            {
+              "type": "text",
+              "text": "कॉपी कंस्ट्रक्टर क्या है?"
+            }
+          ],
+          "id": "6afe9689334875f9128d814a#0::66e3f345-4b2c-40f9-8f85-528b0d265966",
+          "role": "user"
+        },
+        {
+          "id": "6afe9689334875f9128d814a#0::dc3f103d-a346-44f4-bb51-3ef67b0e872a",
+          "role": "assistant",
+          "parts": [
+            {
+              "type": "text",
+              "text": "कॉपी कंस्ट्रक्टर सी प्लस प्लस है कौन से पाया [1]",
+              "state": "done"
+            },
+            {
+              "type": "data-citations",
+              "data": [
+                {
+                  "type": "video_timestamp",
+                  "sourceFile": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+                  "fileId": "6afe968a334875f9128d814b",
+                  "location": 1035.47,
+                  "label": "https://www.youtube.com/watch?v=bSrm9RXwBaI at 1035.47s",
+                  "fileUrl": "https://www.youtube.com/watch?v=bSrm9RXwBaI",
+                  "chunkId": "6afe968a334875f9128d814b:g1:88",
+                  "relevanceScore": 0.7909550917141049,
+                  "disabled": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "type": "text",
+              "text": "What is a copy constructor according to this lecture?"
+            }
+          ],
+          "id": "6afe9689334875f9128d814a#0::5b2f517b-2612-4a8a-86d2-58e622dbbb6f",
+          "role": "user"
+        }
+      ],
+      "trigger": "submit-message"
+    },
+    "responseStream": "data: {\"type\":\"text-start\",\"id\":\"76b489b6-979c-47fe-b6ea-e8a56f4ab2b1\"}\n\ndata: {\"type\":\"text-delta\",\"id\":\"76b489b6-979c-47fe-b6ea-e8a56f4ab2b1\",\"delta\":\"à¤¡à¤¾à¤‡à¤°à¥ˆà¤•à¥à¤Ÿà¤²à¥€ à¤•à¥à¤¯à¤¾-à¤•à¥à¤¯à¤¾ S1 à¤•à¥€ à¤ªà¥à¤°à¥‰à¤ªà¤°à¥à¤Ÿà¥€ \"}\n\ndata: {\"type\":\"text-delta\",\"id\":\"76b489b6-979c-47fe-b6ea-e8a56f4ab2b1\",\"delta\":\"à¤‡à¤¸à¤•à¥‹ S2 à¤•à¥‹ à¤¸à¤¾à¤‡à¤¨ à¤•à¤° à¤¦à¤¿à¤¯à¤¾ à¤¤à¥‹ à¤‡à¤¸à¥€ à¤¤à¤°à¥€à¤•à¥‡ \"}\n\ndata: {\"type\":\"text-delta\",\"id\":\"76b489b6-979c-47fe-b6ea-e8a56f4ab2b1\",\"delta\":\"à¤¸à¥‡ à¤˜à¤° à¤®à¥‡à¤‚ à¤”à¤° à¤‡à¤¸à¥€ à¤•à¥‰à¤ªà¥€ à¤¬à¤¨à¤¾à¤¨à¥€ à¤¹à¥‹à¤¤à¥€ \"}\n\ndata: {\"type\":\"text-delta\",\"id\":\"76b489b6-979c-47fe-b6ea-e8a56f4ab2b1\",\"delta\":\"à¤¹à¥ˆ à¤¤à¥‹ à¤•à¥à¤› à¤‡à¤¸ à¤¤à¤°à¥€à¤•à¥‡ à¤¸à¥‡ à¤•à¤‚à¤¸à¥à¤Ÿà¥à¤°à¤•à¥à¤Ÿà¤° \"}\n\ndata: {\"type\":\"text-delta\",\"id\":\"76b489b6-979c-47fe-b6ea-e8a56f4ab2b1\",\"delta\":\"à¤¬à¤¨à¤¾ à¤²à¥‡à¤¤à¥‡ à¤¹à¥ˆà¤‚ [1]\"}\n\ndata: {\"type\":\"text-end\",\"id\":\"76b489b6-979c-47fe-b6ea-e8a56f4ab2b1\"}\n\ndata: {\"type\":\"data-citations\",\"data\":[{\"type\":\"video_timestamp\",\"sourceFile\":\"https://www.youtube.com/watch?v=bSrm9RXwBaI\",\"fileId\":\"6afe968a334875f9128d814b\",\"location\":1162.43,\"label\":\"https://www.youtube.com/watch?v=bSrm9RXwBaI at 1162.43s\",\"fileUrl\":\"https://www.youtube.com/watch?v=bSrm9RXwBaI\",\"chunkId\":\"6afe968a334875f9128d814b:g1:99\",\"relevanceScore\":0.4919354838709677,\"disabled\":false}]}\n\ndata: [DONE]\n\n"
+  }
+]

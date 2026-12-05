@@ -1,0 +1,17 @@
+--- a/team4c/tests/unit/auth-session-revocation.test.ts (before Task 8)
++++ b/team4c/tests/unit/auth-session-revocation.test.ts
+@@ -52,11 +52,11 @@
+     expect(await jwt({ token: { id: "user-1", sid: "phone" } })).not.toBeNull();
+   });
+ 
+-  it("keeps tokens issued before this change (no sid) working", async () => {
++  it("Task 8: rejects tokens issued before revocation existed (no sid), so no unrevocable copy survives logout", async () => {
+     const { store } = memoryStore();
+     const jwt = createJwtCallback(store);
+-    const legacy = { id: "user-1", exp: 2_000_000_000 };
+-    expect(await jwt({ token: legacy })).toBe(legacy);
++    expect(await jwt({ token: { id: "user-1", exp: 2_000_000_000 } })).toBeNull();
++    expect(await jwt({ token: { id: "user-1", sid: "" } })).toBeNull();
+   });
+ 
+   it("a fresh sign-in after logging out works again", async () => {

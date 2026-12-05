@@ -1,0 +1,91 @@
+{
+ "video": "https://youtu.be/wdaBwIv7Jso",
+ "ingest": {
+  "status": 200,
+  "chunks": 1121
+ },
+ "runs": [
+  {
+   "mode": "query",
+   "answer": "This video is about trigonometry, specifically the identity sin²(a) + cos²(a) = 1, and its application to solve problems. [1] [2] [3] [4] [5] [6] [7] [8]",
+   "citations": 8,
+   "chunks": 5
+  },
+  {
+   "mode": "stream",
+   "answer": "This video is about trigonometry, specifically the identity sin²(a) + cos²(a) = 1, and its application to solve problems. [1] [2] [3] [4] [5] [6] [7] [8]",
+   "citations": 8,
+   "chunks": 5
+  },
+  {
+   "mode": "stream-draft",
+   "answer": "This video is about trigonometry, specifically the identity sin²(a) + cos²(a) = 1, and its application to solve problems. [1] [2] [3] [4] [5] [6] [7] [8]",
+   "citations": 8,
+   "chunks": 5
+  },
+  {
+   "mode": "query",
+   "answer": "This video is about trigonometry, specifically the identity sin²(a) + cos²(a) = 1, and its application to solve problems. [1] [2] [3] [4] [5] [6] [7] [8]",
+   "citations": 8,
+   "chunks": 5
+  },
+  {
+   "mode": "stream",
+   "answer": "This video is about trigonometry, specifically the identity sin²(a) + cos²(a) = 1, and its application to solve problems. [1] [2] [3] [4] [5] [6] [7] [8]",
+   "citations": 8,
+   "chunks": 5
+  },
+  {
+   "mode": "stream-draft",
+   "answer": "This video is about trigonometry, specifically the identity sin²(a) + cos²(a) = 1, and its application to solve problems. [1] [2] [3] [4] [5] [6] [7] [8]",
+   "citations": 8,
+   "chunks": 5
+  }
+ ],
+ "traces": [
+  {
+   "raw": "{\n\"answer\": \"This video is about trigonometry, specifically the identity sin²(a) + cos²(a) = 1, and its application to solve problems.\",\n\"citations\": [\"C1\", \"C2\", \"C3\", \"C4\", \"C5\", \"C6\", \"C7\", \"C8\"]\n}",
+   "evidence_items": 8,
+   "finalize_withheld": false,
+   "cited": 8
+  },
+  {
+   "raw": "{\n\"answer\": \"This video is about trigonometry, specifically the identity sin²(a) + cos²(a) = 1, and its application to solve problems.\",\n\"citations\": [\"C1\", \"C2\", \"C3\", \"C4\", \"C5\", \"C6\", \"C7\", \"C8\"]\n}",
+   "evidence_items": 8,
+   "finalize_withheld": false,
+   "cited": 8
+  },
+  {
+   "raw": "{\n\"answer\": \"This video is about trigonometry, specifically the identity sin²(a) + cos²(a) = 1, and its application to solve problems.\",\n\"citations\": [\"C1\", \"C2\", \"C3\", \"C4\", \"C5\", \"C6\", \"C7\", \"C8\"]\n}",
+   "evidence_items": 8,
+   "finalize_withheld": false,
+   "cited": 8
+  },
+  {
+   "raw": "{\n\"answer\": \"This video is about trigonometry, specifically the identity sin²(a) + cos²(a) = 1, and its application to solve problems.\",\n\"citations\": [\"C1\", \"C2\", \"C3\", \"C4\", \"C5\", \"C6\", \"C7\", \"C8\"]\n}",
+   "evidence_items": 8,
+   "finalize_withheld": false,
+   "cited": 8
+  },
+  {
+   "raw": "{\n\"answer\": \"This video is about trigonometry, specifically the identity sin²(a) + cos²(a) = 1, and its application to solve problems.\",\n\"citations\": [\"C1\", \"C2\", \"C3\", \"C4\", \"C5\", \"C6\", \"C7\", \"C8\"]\n}",
+   "evidence_items": 8,
+   "finalize_withheld": false,
+   "cited": 8
+  },
+  {
+   "raw": "{\n\"answer\": \"This video is about trigonometry, specifically the identity sin²(a) + cos²(a) = 1, and its application to solve problems.\",\n\"citations\": [\"C1\", \"C2\", \"C3\", \"C4\", \"C5\", \"C6\", \"C7\", \"C8\"]\n}",
+   "evidence_items": 8,
+   "finalize_withheld": false,
+   "cited": 8
+  }
+ ],
+ "canonical_log": [
+  "TRACE {\"raw\": \"{\\n\\\"answer\\\": \\\"This video is about trigonometry, specifically the identity sin²(a) + cos²(a) = 1, and its application to solve problems.\\\",\\n\\\"citations\\\": [\\\"C1\\\", \\\"C2\\\", \\\"C3\\\", \\\"C4\\\", \\\"C5\\\", \\\"C6\\\", \\\"C7\\\", \\\"C8\\\"]\\n}\", \"evidence_items\": 8, \"finalize_withheld\": false, \"cited\": 8}",
+  "TRACE {\"raw\": \"{\\n\\\"answer\\\": \\\"This video is about trigonometry, specifically the identity sin²(a) + cos²(a) = 1, and its application to solve problems.\\\",\\n\\\"citations\\\": [\\\"C1\\\", \\\"C2\\\", \\\"C3\\\", \\\"C4\\\", \\\"C5\\\", \\\"C6\\\", \\\"C7\\\", \\\"C8\\\"]\\n}\", \"evidence_items\": 8, \"finalize_withheld\": false, \"cited\": 8}",
+  "TRACE {\"raw\": \"{\\n\\\"answer\\\": \\\"This video is about trigonometry, specifically the identity sin²(a) + cos²(a) = 1, and its application to solve problems.\\\",\\n\\\"citations\\\": [\\\"C1\\\", \\\"C2\\\", \\\"C3\\\", \\\"C4\\\", \\\"C5\\\", \\\"C6\\\", \\\"C7\\\", \\\"C8\\\"]\\n}\", \"evidence_items\": 8, \"finalize_withheld\": false, \"cited\": 8}",
+  "TRACE {\"raw\": \"{\\n\\\"answer\\\": \\\"This video is about trigonometry, specifically the identity sin²(a) + cos²(a) = 1, and its application to solve problems.\\\",\\n\\\"citations\\\": [\\\"C1\\\", \\\"C2\\\", \\\"C3\\\", \\\"C4\\\", \\\"C5\\\", \\\"C6\\\", \\\"C7\\\", \\\"C8\\\"]\\n}\", \"evidence_items\": 8, \"finalize_withheld\": false, \"cited\": 8}",
+  "TRACE {\"raw\": \"{\\n\\\"answer\\\": \\\"This video is about trigonometry, specifically the identity sin²(a) + cos²(a) = 1, and its application to solve problems.\\\",\\n\\\"citations\\\": [\\\"C1\\\", \\\"C2\\\", \\\"C3\\\", \\\"C4\\\", \\\"C5\\\", \\\"C6\\\", \\\"C7\\\", \\\"C8\\\"]\\n}\", \"evidence_items\": 8, \"finalize_withheld\": false, \"cited\": 8}",
+  "TRACE {\"raw\": \"{\\n\\\"answer\\\": \\\"This video is about trigonometry, specifically the identity sin²(a) + cos²(a) = 1, and its application to solve problems.\\\",\\n\\\"citations\\\": [\\\"C1\\\", \\\"C2\\\", \\\"C3\\\", \\\"C4\\\", \\\"C5\\\", \\\"C6\\\", \\\"C7\\\", \\\"C8\\\"]\\n}\", \"evidence_items\": 8, \"finalize_withheld\": false, \"cited\": 8}"
+ ]
+}

@@ -1,0 +1,226 @@
+{
+  "email": "e2e-t9journey-1795090606677-rtee@example.test",
+  "workspaces": [
+    "T9 Journey 1795090606677-rtee",
+    "T9 Journey other 1795090606677-rtee"
+  ],
+  "steps": [
+    {
+      "step": "1",
+      "check": "Open EduCopilot (landing page renders)",
+      "result": "Passed",
+      "detail": {
+        "path": "/"
+      }
+    },
+    {
+      "step": "2",
+      "check": "Sign up with a synthetic account -> dashboard",
+      "result": "Passed"
+    },
+    {
+      "step": "3",
+      "check": "Create a workspace and open it",
+      "result": "Passed"
+    },
+    {
+      "step": "4",
+      "check": "Upload two PDFs",
+      "result": "Passed",
+      "detail": {
+        "velmora": "ready",
+        "brasko": "ready"
+      }
+    },
+    {
+      "step": "5",
+      "check": "Add a YouTube lecture",
+      "result": "Passed",
+      "detail": {
+        "status": "ready"
+      }
+    },
+    {
+      "step": "6",
+      "check": "All three materials become Ready (API and UI)",
+      "result": "Passed",
+      "detail": [
+        "https://www.youtube.com/watch?v=bSrm9RXw: ready",
+        "brasko-notes.pdf: ready",
+        "velmora-notes.pdf: ready"
+      ]
+    },
+    {
+      "step": "7",
+      "check": "PDF question answered correctly with a citation to that PDF",
+      "result": "Passed",
+      "detail": {
+        "answer": "The Velmora Tide cycle is a fictional ocean pattern used only for testing. It repeats every nineteen days and was first charted by the fictional navigator Idris Calloway. [1]",
+        "citations": [
+          "velmora-notes.pdf p1"
+        ],
+        "seconds": 20.989
+      }
+    },
+    {
+      "step": "8",
+      "check": "YouTube question answered with timestamp citations to the lecture",
+      "result": "Passed",
+      "detail": {
+        "answer": "A copy constructor is used to create a copy of an object. It is a constructor that creates a new object that is a copy of an existing object. [1] [2] [3]",
+        "citations": [
+          "https://www.youtube.com/watch?v=bSrm9RXwBaI t=875.709",
+          "https://www.youtube.com/watch?v=bSrm9RXwBaI t=827.879",
+          "https://www.youtube.com/watch?v=bSrm9RXwBaI t=847.079"
+        ],
+        "seconds": 12.066
+      }
+    },
+    {
+      "step": "9",
+      "check": "Multi-material question uses and cites both PDFs",
+      "result": "Passed",
+      "detail": {
+        "answer": "The Velmora Tide cycle is a fictional ocean pattern used only for testing. It repeats every nineteen days and was first charted by the fictional navigator Idris Calloway. The Brasko lattice is a fictional crystal structure used only for testing. It has exactly eleven nodes and was discovered by the fictional chemist Mirela Varga. [1] [2]",
+        "citations": [
+          "velmora-notes.pdf p1",
+          "brasko-notes.pdf p1"
+        ],
+        "seconds": 14.324
+      }
+    },
+    {
+      "step": "10a",
+      "check": "PDF citation opens the cited PDF at the cited page (browser-session URL, no capability in the link)",
+      "result": "Passed",
+      "detail": {
+        "chip": "velmora-notes.pdf · Page 1",
+        "hash": "#page=1",
+        "fetched": 200
+      }
+    },
+    {
+      "step": "10b",
+      "check": "YouTube citation plays the lecture at the cited time",
+      "result": "Passed",
+      "detail": {
+        "chip": "https://www.youtube.com/watch?v=bSrm9RXwBaI · 14:35",
+        "player": "0:14:36 of 1:06:27"
+      }
+    },
+    {
+      "step": "10c",
+      "check": "Chips shown match the streamed citations for every answer",
+      "result": "Passed",
+      "detail": [
+        {
+          "chips": 1,
+          "citations": 1
+        },
+        {
+          "chips": 3,
+          "citations": 3
+        },
+        {
+          "chips": 2,
+          "citations": 2
+        }
+      ]
+    },
+    {
+      "step": "11",
+      "check": "Follow-up question answered (grounded, cited or a clean refusal; not an error)",
+      "result": "Passed",
+      "detail": {
+        "answer": "The available documents do not provide enough context to answer this question.",
+        "citations": [],
+        "identicalToPrevious": false,
+        "seconds": 15.29
+      }
+    },
+    {
+      "step": "12",
+      "check": "Reload restores the conversation (4 questions + 4 answers, citations preserved and shown)",
+      "result": "Passed",
+      "detail": {
+        "stored": 8,
+        "chipsVisibleAtTop": 6
+      }
+    },
+    {
+      "step": "13a",
+      "check": "In the other workspace, the first workspace's materials are not listed, retrieved or cited",
+      "result": "Passed",
+      "detail": {
+        "filesListed": [
+          "orrin-notes.pdf"
+        ],
+        "answer": "The available documents do not provide enough context to answer this question.",
+        "citations": []
+      }
+    },
+    {
+      "step": "13b",
+      "check": "The first workspace's conversation cannot be read through the other workspace",
+      "result": "Passed",
+      "detail": {
+        "status": 404
+      }
+    },
+    {
+      "step": "13c",
+      "check": "Back in the first workspace (via the switcher), the other workspace's PDF is not cited",
+      "result": "Passed",
+      "detail": {
+        "answer": "The available documents do not provide enough context to answer this question.",
+        "citations": []
+      }
+    },
+    {
+      "step": "14",
+      "check": "Deleted material leaves the list and is no longer retrieved or cited",
+      "result": "Passed",
+      "detail": {
+        "remaining": [
+          "https://www.youtube.com/watch?v=bSrm9RXw",
+          "velmora-notes.pdf"
+        ],
+        "answer": "The available documents do not provide enough context to answer this question.",
+        "citations": []
+      }
+    },
+    {
+      "step": "14b",
+      "check": "Restored history after deletion: citations to the deleted file are still listed but the file is gone (observation)",
+      "result": "Observation",
+      "detail": {
+        "storedCitationsToDeletedFile": 1
+      }
+    },
+    {
+      "step": "15",
+      "check": "Delete the synthetic workspaces: gone from the dashboard, API 404, conversations gone",
+      "result": "Passed",
+      "detail": {
+        "ws1": 404,
+        "ws2": 404,
+        "conversation": 404
+      }
+    },
+    {
+      "step": "16",
+      "check": "Log out: protected page -> 307 /login, API 401; a copy of the pre-logout session cookie is also rejected (server-side revocation)",
+      "result": "Passed",
+      "detail": {
+        "dashboard": 307,
+        "api": 401,
+        "staleCopy": {
+          "dashboard": 307,
+          "api": 401,
+          "sessionUser": false
+        }
+      }
+    }
+  ],
+  "consoleErrors": []
+}

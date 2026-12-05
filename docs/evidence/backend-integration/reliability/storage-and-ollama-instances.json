@@ -1,0 +1,115 @@
+[
+  {
+    "scenario": "ollama-down",
+    "check": "instance starts and answers /api/v1/foundation",
+    "result": "Passed",
+    "detail": {
+      "status": 200,
+      "exited": null
+    }
+  },
+  {
+    "scenario": "ollama-down",
+    "check": "health/status endpoints report the model as unavailable without leaking the endpoint",
+    "result": "Passed",
+    "detail": {
+      "foundation_services": {
+        "qdrant": "up",
+        "redis": "up"
+      },
+      "chat_status": 200,
+      "chat_status_body": "{\"status\":\"starting\",\"detail\":\"Preparing Ollama\u2026\",\"model\":\"llama3:latest\"}"
+    }
+  },
+  {
+    "scenario": "ollama-down",
+    "check": "query with Ollama down -> fixed error envelope (no hang, no internals)",
+    "result": "Failed",
+    "detail": {
+      "status": 200,
+      "body": {
+        "answer": "The available documents do not provide enough context to answer this question.",
+        "session_id": "3b90f19d-767e-480e-affb-0b74d8eeadc3",
+        "source_attributions": [],
+        "retrieval_metadata": {
+          "chunks_retrieved": 0,
+          "grounded": false,
+          "model": "llama3:latest",
+          "search_mode": "hybrid"
+        }
+      },
+      "seconds": 0.1
+    }
+  },
+  {
+    "scenario": "ollama-down",
+    "check": "stream with Ollama down -> HTTP error or a terminal {type:error, detail} event",
+    "result": "Failed",
+    "detail": {
+      "status": 200,
+      "lines": 1,
+      "last": {
+        "answer": "The available documents do not provide enough context to answer this question.",
+        "session_id": "9ff572fd-c42c-4adb-90dd-612558d95379",
+        "source_attributions": [],
+        "retrieval_metadata": {
+          "chunks_retrieved": 0,
+          "grounded": false,
+          "model": "llama3:latest",
+          "search_mode": "hybrid"
+        },
+        "type": "done"
+      },
+      "seconds": 0.0
+    }
+  },
+  {
+    "scenario": "qdrant-redis-down",
+    "check": "instance starts and answers /api/v1/foundation",
+    "result": "Passed",
+    "detail": {
+      "status": 200,
+      "exited": null
+    }
+  },
+  {
+    "scenario": "qdrant-redis-down",
+    "check": "foundation reports qdrant/redis down (degraded, still serving)",
+    "result": "Passed",
+    "detail": {
+      "services": {
+        "qdrant": "down",
+        "redis": "down"
+      }
+    }
+  },
+  {
+    "scenario": "qdrant-redis-down",
+    "check": "query with Qdrant/Redis down -> fixed error envelope, no connection details",
+    "result": "Passed",
+    "detail": {
+      "status": 503,
+      "body": {
+        "error": {
+          "code": "upstream_unavailable",
+          "message": "A required backend service is unavailable. Try again later."
+        }
+      },
+      "seconds": 1.1
+    }
+  },
+  {
+    "scenario": "qdrant-redis-down",
+    "check": "document delete with Qdrant down -> error envelope (not a false success)",
+    "result": "Passed",
+    "detail": {
+      "status": 503,
+      "body": {
+        "error": {
+          "code": "upstream_unavailable",
+          "message": "A required backend service is unavailable. Try again later."
+        }
+      }
+    }
+  }
+]

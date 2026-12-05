@@ -1,0 +1,12 @@
+--- a/team4c/components/shared/ConversationSidebar.tsx (before Task 7)
++++ b/team4c/components/shared/ConversationSidebar.tsx
+@@ -230,7 +230,8 @@
+         </Button>
+       </div>
+ 
+-      <div className="flex-1 overflow-y-auto p-2" aria-label="Conversation history">
++      {/* Task 7: role="region" makes the existing aria-label valid (axe: aria-prohibited-attr on a plain div). */}
++      <div className="flex-1 overflow-y-auto p-2" role="region" aria-label="Conversation history">
+         {isLoading ? (
+           <div className="flex flex-col gap-2 p-1">
+             <Skeleton className="h-9 w-full" />

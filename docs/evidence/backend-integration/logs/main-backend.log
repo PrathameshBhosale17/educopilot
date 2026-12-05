@@ -1,0 +1,91 @@
+INFO:     Started server process [30224]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+INFO:     127.0.0.1:52292 - "GET /api/v1/foundation HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52297 - "GET /api/v1/foundation HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61192 - "POST /v1/ingest HTTP/1.1" 200 OK
+ERROR: [youtube] bSrm9RXwBaI: Requested format is not available. Use --list-formats for a list of available formats
+INFO:     127.0.0.1:61192 - "POST /v1/ingest HTTP/1.1" 200 OK
+ingest job failed: no_text
+INFO:     127.0.0.1:61192 - "POST /v1/ingest HTTP/1.1" 422 Unprocessable Entity
+ingest job failed: no_text
+INFO:     127.0.0.1:61192 - "POST /v1/ingest HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:61192 - "POST /v1/ingest HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61192 - "POST /api/v1/query/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61192 - "GET /api/v1/sessions/3101dabc-ad37-4b7e-a9f8-3812f5f4bf23/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61192 - "POST /api/v1/query/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52401 - "POST /api/v1/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52401 - "POST /api/v1/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52401 - "POST /api/v1/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52401 - "POST /api/v1/query/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52401 - "POST /api/v1/query/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52401 - "POST /api/v1/query/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52469 - "POST /api/v1/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52482 - "GET /api/v1/sessions/1b919b05-1d38-46dd-afe0-32ae94c2d4aa/history HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52482 - "POST /api/v1/sessions/1b919b05-1d38-46dd-afe0-32ae94c2d4aa/seed HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52482 - "GET /api/v1/sessions/1b919b05-1d38-46dd-afe0-32ae94c2d4aa/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52482 - "GET /api/v1/sessions/1b919b05-1d38-46dd-afe0-32ae94c2d4aa/history HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52482 - "DELETE /api/v1/sessions/1b919b05-1d38-46dd-afe0-32ae94c2d4aa HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52482 - "GET /api/v1/sessions/1b919b05-1d38-46dd-afe0-32ae94c2d4aa/history HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52482 - "GET /api/v1/sessions/3101dabc-ad37-4b7e-a9f8-3812f5f4bf23/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52482 - "DELETE /api/v1/sessions/3101dabc-ad37-4b7e-a9f8-3812f5f4bf23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52482 - "POST /api/v1/query HTTP/1.1" 401 Unauthorized
+service token rejected: wrong audience (audience=team4b-query)
+INFO:     127.0.0.1:52469 - "POST /api/v1/query HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:52482 - "POST /api/v1/query HTTP/1.1" 422 Unprocessable Entity
+service token rejected: token already used (audience=team4b-query)
+INFO:     127.0.0.1:52469 - "POST /api/v1/query HTTP/1.1" 401 Unauthorized
+service token rejected: token already used (audience=team4b-query)
+INFO:     127.0.0.1:52482 - "POST /api/v1/query HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:52469 - "POST /v1/ingest HTTP/1.1" 401 Unauthorized
+service token rejected: wrong audience (audience=team4a-ingestion)
+INFO:     127.0.0.1:52482 - "POST /v1/ingest HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:52482 - "POST /v1/ingest HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:52482 - "POST /v1/ingest HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:52482 - "GET /v1/ingest/jobs/f550f504-23b9-4e92-be5e-a225c9089209 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52482 - "POST /api/v1/sessions/2f5bcb32-1426-4ec6-8a48-f607092ffee8/seed HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:52482 - "DELETE /v1/documents/unknown-50c59f4f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54266 - "POST /api/v1/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54266 - "POST /api/v1/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54266 - "POST /api/v1/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54266 - "POST /api/v1/query/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54266 - "POST /api/v1/query/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54266 - "POST /api/v1/query/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52502 - "POST /api/v1/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52515 - "GET /api/v1/sessions/6ed5aaa4-a017-454d-a227-cbdefa71891b/history HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52515 - "POST /api/v1/sessions/6ed5aaa4-a017-454d-a227-cbdefa71891b/seed HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52515 - "GET /api/v1/sessions/6ed5aaa4-a017-454d-a227-cbdefa71891b/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52515 - "GET /api/v1/sessions/6ed5aaa4-a017-454d-a227-cbdefa71891b/history HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52515 - "DELETE /api/v1/sessions/6ed5aaa4-a017-454d-a227-cbdefa71891b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52515 - "GET /api/v1/sessions/6ed5aaa4-a017-454d-a227-cbdefa71891b/history HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52515 - "POST /api/v1/query HTTP/1.1" 200 OK
+service token rejected: token already used (audience=team4b-query)
+INFO:     127.0.0.1:52530 - "POST /api/v1/query HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:52515 - "POST /api/v1/query HTTP/1.1" 401 Unauthorized
+service token rejected: wrong audience (audience=team4b-query)
+INFO:     127.0.0.1:52515 - "POST /api/v1/query HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:52515 - "POST /api/v1/query HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:52515 - "POST /api/v1/query HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:52515 - "POST /api/v1/query HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:52530 - "POST /v1/ingest HTTP/1.1" 401 Unauthorized
+service token rejected: wrong audience (audience=team4a-ingestion)
+INFO:     127.0.0.1:52515 - "POST /v1/ingest HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:52515 - "POST /v1/ingest HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:52515 - "POST /v1/ingest HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:52515 - "GET /v1/ingest/jobs/c8a16c38-334e-49be-ba5c-60389ac8d7f1 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52515 - "POST /api/v1/sessions/3e7119c2-3c31-44b5-8439-a1ffa95d7ed5/seed HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:52515 - "DELETE /v1/documents/unknown-f371b568 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51592 - "GET /api/v1/sessions/3101dabc-ad37-4b7e-a9f8-3812f5f4bf23/history HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:51592 - "POST /api/v1/sessions/3101dabc-ad37-4b7e-a9f8-3812f5f4bf23/seed HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51592 - "POST /api/v1/query/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51592 - "DELETE /v1/documents/6afe9fde6d0f7027d7835cba HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51592 - "DELETE /v1/documents/6afe9ff76d0f7027d7835cbe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51592 - "GET /api/v1/sessions/3101dabc-ad37-4b7e-a9f8-3812f5f4bf23/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51592 - "POST /api/v1/query/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51592 - "DELETE /api/v1/sessions/3101dabc-ad37-4b7e-a9f8-3812f5f4bf23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54008 - "GET /api/v1/foundation HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60833 - "DELETE /v1/documents/6afe9fe26d0f7027d7835cbc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60833 - "DELETE /v1/documents/6afe9ff46d0f7027d7835cbd HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60834 - "POST /api/v1/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60841 - "POST /api/v1/query HTTP/1.1" 200 OK

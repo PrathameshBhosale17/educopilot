@@ -1,0 +1,6 @@
+
+Running 1 test using 1 worker
+
+  ✓  1 [chromium] › <SCRATCH>\task6\e2e\smoke.spec.ts:58:5 › integration smoke (30.1s)
+
+  1 passed (31.1s)

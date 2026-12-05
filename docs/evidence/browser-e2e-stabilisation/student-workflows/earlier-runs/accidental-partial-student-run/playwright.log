@@ -1,0 +1,66 @@
+
+Running 9 tests using 1 worker
+
+Passed        A1 Protected page redirects to /login when logged out
+Passed        A2 Required-field validation shown without submitting
+Passed        A3 Email format (native), password length and confirmation mismatch validated without a request
+Passed        A4 Valid sign-up creates the account and reaches the dashboard
+Passed        B1 New user sees an empty-dashboard state
+Passed        A5 Session persists across reload
+Passed        A6 Logout ends the session (dashboard redirects to login)
+Passed        A7 Invalid credentials show a friendly error and stay logged out
+Passed        A8 Duplicate email is rejected with a clear message
+Passed        A9 Login rate limit shows a friendly message
+Passed        A10 Valid login after failed attempts on a different email still works
+  ✓  1 [chromium] › <SCRATCH>\task7\e2e\student.spec.ts:122:5 › A. Authentication (17.5s)
+Passed        B2 Two workspaces created and listed (after reload)
+Passed        B3 Empty workspace shows empty materials and an empty chat state
+Passed        B4 Workspace switcher opens the other workspace
+Passed        B5 Workspace page persists across reload
+Passed        B6 Unknown workspace shows a not-found page (no crash)
+  ✓  2 [chromium] › <SCRATCH>\task7\e2e\student.spec.ts:196:5 › B. Workspaces (3.5s)
+  ✘  3 [chromium] › <SCRATCH>\task7\e2e\student.spec.ts:225:5 › C. PDF ingestion (813ms)
+  -  4 [chromium] › <SCRATCH>\task7\e2e\student.spec.ts:333:5 › D. YouTube ingestion
+  -  5 [chromium] › <SCRATCH>\task7\e2e\student.spec.ts:376:5 › E/F/G. Chat, citations and streaming
+  -  6 [chromium] › <SCRATCH>\task7\e2e\student.spec.ts:495:5 › H. Conversation history
+  -  7 [chromium] › <SCRATCH>\task7\e2e\student.spec.ts:532:5 › I. Deletion
+  -  8 [chromium] › <SCRATCH>\task7\e2e\student.spec.ts:558:5 › U. UI, responsive and accessibility basics
+  -  9 [chromium] › <SCRATCH>\task7\e2e\student.spec.ts:618:5 › A11. Sign-up rate limit (last: blocks further sign-ups for this email)
+
+
+  1) [chromium] › <SCRATCH>\task7\e2e\student.spec.ts:225:5 › C. PDF ingestion 
+
+    TypeError: The "path" argument must be of type string. Received undefined
+
+      229 |     const rp = page.waitForResponse((r) => /\/files$/.test(r.url()) && r.request().method() === "POST", { timeout: 600_000 });
+      230 |     const d = await addMaterialDialog();
+    > 231 |     await d.locator('input[type="file"]').setInputFiles(path.join(FIX, f));
+          |                                                              ^
+      232 |     await d.getByRole("button", { name: "Add Material" }).click();
+      233 |     let sawProgress = false;
+      234 |     for (let i = 0; i < 40 && !sawProgress; i++) {
+        at <SCRATCH>\task7\e2e\student.spec.ts:231:62
+
+    Error: page.waitForResponse: Target page, context or browser has been closed
+
+      227 |   const uploads: unknown[] = [];
+      228 |   for (const f of ["velmora-notes.pdf", "brasko-notes.pdf"]) {
+    > 229 |     const rp = page.waitForResponse((r) => /\/files$/.test(r.url()) && r.request().method() === "POST", { timeout: 600_000 });
+          |                     ^
+      230 |     const d = await addMaterialDialog();
+      231 |     await d.locator('input[type="file"]').setInputFiles(path.join(FIX, f));
+      232 |     await d.getByRole("button", { name: "Add Material" }).click();
+        at <SCRATCH>\task7\e2e\student.spec.ts:229:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    <SCRATCH>\task7\run\pw-output\student-C-PDF-ingestion-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: <SCRATCH>\task7\run\pw-output\student-C-PDF-ingestion-chromium\error-context.md
+
+    Error Context: <SCRATCH>\task7\run\pw-output\student-C-PDF-ingestion-chromium\error-context.md
+
+  1 failed
+    [chromium] › <SCRATCH>\task7\e2e\student.spec.ts:225:5 › C. PDF ingestion 
+  6 did not run
+  2 passed (22.7s)
