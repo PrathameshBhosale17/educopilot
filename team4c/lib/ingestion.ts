@@ -78,7 +78,7 @@ export function describeIngestionFailure(error: unknown, materialType?: FileDoc[
         // (previously fell through to the generic message).
         return "This file is too large or too long to process. Please upload a smaller file.";
       case 422:
-        return "This file's source could not be validated. Please check it and try again.";
+        return "We couldn't read the text in this file. It may be password-protected, damaged, or a scan that is too unclear to read. Please try another copy of the file.";
       case 401:
       case 403:
         return "We couldn't authorize this upload right now. Please try again shortly.";
@@ -100,17 +100,17 @@ export function describeIngestionFailure(error: unknown, materialType?: FileDoc[
  * (app/api/ingest_v1.py `_FAILURE_STATUS`): 422 = the video or its
  * captions are unavailable (`no_text`) or the link was refused; 502 =
  * YouTube could not be reached or blocked the caption request
- * (`fetch_failed`); 413 = transcript too long (`too_long`).
+ * (`fetch_failed`); 413 = transcript too long, or a video over the length limit whose audio had to be transcribed (`too_long`).
  */
 function describeYoutubeIngestionFailure(error: unknown): string {
   if (error instanceof TeamASubmitError) {
     switch (error.status) {
       case 413:
-        return "This video's transcript is too long to process. Please try a shorter video.";
+        return "This video is too long to process. Please try a shorter video (videos without usable English captions can be up to 1 hour long).";
       case 422:
         return "This YouTube video could not be processed. It may be private, unavailable, or have no captions. Please check the link or try another video.";
       case 502:
-        return "We couldn't fetch this video's captions from YouTube right now. Please try again in a few minutes.";
+        return "YouTube isn't sharing this video's captions right now. Please try again in a few minutes, or upload the lecture as an MP4 file instead.";
       case 404:
       case 409:
       case 401:

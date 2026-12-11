@@ -35,7 +35,9 @@ import asyncio
 import contextlib
 import hashlib
 import io
+import json
 import logging
+import os
 import re
 from pathlib import Path
 
@@ -162,8 +164,13 @@ def extract_pdf_pages(data: bytes) -> list[tuple[int, str]]:
             raise _JobFailed("too_long")
         pages: list[tuple[int, str]] = []
         total = 0
+        ocr_budget = MAX_OCR_PAGES
         for number, page in enumerate(reader.pages, start=1):
             text = (page.extract_text() or "").replace("\x00", "").strip()
+            if not text and ocr_budget > 0:
+                # Scanned page (no text layer): read the text from the page's images.
+                ocr_budget -= 1
+                text = ocr_page_images(page)
             if text:
                 total += len(text)
                 if total > MAX_EXTRACTED_CHARS:
@@ -176,6 +183,72 @@ def extract_pdf_pages(data: bytes) -> list[tuple[int, str]]:
     if not pages:
         raise _JobFailed("no_text")
     return pages
+
+
+# Scanned PDFs (ING-02): pages without a text layer are read with the locally installed RapidOCR (the same
+# engine as slide OCR), from the images embedded in the page (a scan is one image per page). About 1-3 s per
+# page on a laptop CPU, so at most MAX_OCR_PAGES pages are read; pages beyond that stay unread.
+MAX_OCR_PAGES = 60
+MIN_OCR_IMAGE_SIDE = 200          # skip logos and icons
+MIN_OCR_LETTERS = 20
+# The OCR model often drops the space between English words ("Valleystationwasfounded"), which made the answer
+# check reject correct answers from scans. Spaces are put back where the gap between two characters is wider
+# than this share of the line's typical character width (chosen on four test scans: 0.8 gave the fewest lost
+# words and wrong splits; the text as read lost 19 words, this rule 6).
+OCR_SPACE_GAP = 0.8
+
+
+def _spaced_line(item) -> str:
+    """One OCR line with its word spaces restored from the character positions (when the engine gives them)."""
+    text = item[1]
+    chars, boxes = (item[4], item[3]) if len(item) > 4 else (None, None)
+    try:
+        if not chars or not boxes or len(chars) != len(boxes):
+            return text
+        spans = [(min(p[0] for p in box), max(p[0] for p in box)) for box in boxes]
+        widths = sorted(right - left for (left, right), c in zip(spans, chars) if c.strip())
+        if not widths:
+            return text
+        typical = widths[len(widths) // 2]
+        out = []
+        for i, c in enumerate(chars):
+            if i and c.strip() and chars[i - 1].strip():
+                if spans[i][0] - spans[i - 1][1] > OCR_SPACE_GAP * typical or (chars[i - 1] in ",;:" and c.isalnum()):
+                    out.append(" ")
+            out.append(c)
+        return "".join(out)
+    except (TypeError, ValueError, IndexError):
+        return text
+
+
+def ocr_page_images(page) -> str:
+    """Text read from the page's embedded images; "" when OCR is unavailable or finds nothing."""
+    from app.processors.slide_ocr import RAPIDOCR_AVAILABLE, _get_ocr_engine
+    if not RAPIDOCR_AVAILABLE:
+        return ""
+    try:
+        images = list(page.images)
+    except Exception:   # noqa: BLE001 - unsupported image encoding
+        return ""
+    lines: list[str] = []
+    for image in images:
+        try:
+            picture = image.image
+            if picture is None or min(picture.size) < MIN_OCR_IMAGE_SIDE:
+                continue
+            if picture.mode not in ("RGB", "L"):
+                picture = picture.convert("RGB")
+            buffer = io.BytesIO()
+            picture.save(buffer, format="PNG")
+            result, _ = _get_ocr_engine()(buffer.getvalue(), return_word_box=True)
+        except Exception:   # noqa: BLE001 - one unreadable image must not fail the document
+            logger.debug("OCR skipped an image", exc_info=True)
+            continue
+        lines.extend(_spaced_line(item) for item in (result or []) if item and len(item) > 1 and item[1])
+    text = "\n".join(lines).replace("\x00", "").strip()
+    # The OCR model reads Latin script (and Chinese). On a Hindi scan it returns only the numbers
+    # ("1987 3 2,150"), which would index a page that can answer nothing: such a page counts as unread.
+    return text if sum(c.isalpha() for c in text) >= MIN_OCR_LETTERS else ""
 
 
 def page_chunks(pages: list[tuple[int, str]], settings, title: str) -> list[tuple[int, object]]:
@@ -244,26 +317,108 @@ def fetch_youtube_transcript(url: str):
             preferred = t.language_code.split("-")[0] in PREFERRED_TRANSCRIPT_LANGUAGES
             return (0 if preferred else 1, 1 if t.is_generated else 0)
         transcript = sorted(listing, key=rank)[0]
-        raw = transcript.fetch()
+        language = transcript.language_code
+        raw = None
+        if language.split("-")[0] not in PREFERRED_TRANSCRIPT_LANGUAGES and getattr(transcript, "is_translatable", False):
+            # Only non-English captions: YouTube's own English translation of them keeps the same timestamps and
+            # lets the English search, answer checks and citation times work. If YouTube offers none, the
+            # original captions are used (and the ingest may still prefer an English transcript of the audio).
+            try:
+                raw = transcript.translate("en").fetch()
+                language = "en"
+            except Exception as exc:  # noqa: BLE001 - library error classes differ between versions
+                if _caption_error_code(exc) == "fetch_failed":
+                    raise _JobFailed("fetch_failed") from None   # same caption server: the original would fail too
+                raw = None
+        if raw is None:
+            raw = transcript.fetch()
         items = raw.to_raw_data() if hasattr(raw, "to_raw_data") else raw
     except _JobFailed:
         raise
     except Exception as exc:  # noqa: BLE001 - library error classes differ between versions
-        if (type(exc).__name__ in _BLOCKED_ERRORS or "Timeout" in type(exc).__name__
-                or "Connection" in type(exc).__name__ or _is_transport_failure(exc)):
-            raise _JobFailed("fetch_failed") from None
-        raise _JobFailed("no_text") from None
+        raise _JobFailed(_caption_error_code(exc)) from None
     segments = [YouTubeSegment(start=float(i.get("start", 0)), duration=float(i.get("duration", 0)),
                                text=str(i.get("text", "")).strip()) for i in items if str(i.get("text", "")).strip()]
     if not segments:
         raise _JobFailed("no_text")
-    title = None
+    title = youtube_title(video_id)
+    if title is None:
+        try:
+            from app.processors.youtube_processor import _fetch_metadata_ytdlp
+            title = _fetch_metadata_ytdlp(url).get("title")
+        except Exception:  # noqa: BLE001 - title is optional
+            title = None
+    return segments, YouTubeMetadata(video_id=video_id, title=title), language
+
+
+def _caption_error_code(exc: BaseException) -> str:
+    """``fetch_failed`` when YouTube is blocked/unreachable ("try again later"), else ``no_text``."""
+    if (type(exc).__name__ in _BLOCKED_ERRORS or "Timeout" in type(exc).__name__
+            or "Connection" in type(exc).__name__ or _is_transport_failure(exc)):
+        return "fetch_failed"
+    return "no_text"
+
+
+def youtube_title(video_id: str) -> str | None:
+    """The video's title from YouTube's oEmbed endpoint: one small request, where yt-dlp loads the whole
+    player page and its format lists (several requests, and a "Requested format is not available" error,
+    T4AB-05). None when it cannot be read; the title is optional."""
+    if not _VIDEO_ID.match(video_id or ""):
+        return None
     try:
-        from app.processors.youtube_processor import _fetch_metadata_ytdlp
-        title = _fetch_metadata_ytdlp(url).get("title")
-    except Exception:  # noqa: BLE001 - title is optional
-        title = None
-    return segments, YouTubeMetadata(video_id=video_id, title=title), transcript.language_code
+        r = httpx.get("https://www.youtube.com/oembed", timeout=8.0,
+                      params={"url": f"https://www.youtube.com/watch?v={video_id}", "format": "json"})
+        title = r.json().get("title") if r.status_code == 200 else None
+    except (httpx.HTTPError, ValueError, AttributeError):
+        return None
+    return title if isinstance(title, str) and title.strip() else None
+
+
+CAPTION_CACHE_DIR = "youtube-captions"
+_VIDEO_ID = re.compile(r"^[0-9A-Za-z_-]{11}$")
+
+
+def _caption_cache_path(settings, video_id: str) -> Path | None:
+    if not _VIDEO_ID.match(video_id or ""):
+        return None
+    return Path(settings.ingest_data_dir) / CAPTION_CACHE_DIR / f"{video_id}.json"
+
+
+def cached_captions(settings, video_id: str):
+    """``(segments, metadata, language)`` saved by an earlier successful fetch, or None."""
+    from app.processors.youtube_processor import YouTubeMetadata, YouTubeSegment
+    path = _caption_cache_path(settings, video_id)
+    if path is None:
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        segments = [YouTubeSegment(start=float(s), duration=float(d), text=str(t)) for s, d, t in data["segments"]]
+        title, language = data.get("title"), str(data.get("language") or "en")
+    except FileNotFoundError:
+        return None
+    except (OSError, ValueError, TypeError, KeyError):
+        logger.warning("ignoring an unreadable caption cache entry")
+        return None
+    if not segments:
+        return None
+    return segments, YouTubeMetadata(video_id=video_id, title=title if isinstance(title, str) else None), language
+
+
+def store_captions(settings, video_id: str, fetched) -> None:
+    """Best effort: a cache that cannot be written only means the next ingest asks YouTube again."""
+    path = _caption_cache_path(settings, video_id)
+    if path is None:
+        return
+    segments, meta = fetched[0], fetched[1]
+    data = {"title": getattr(meta, "title", None), "language": fetched[2] if len(fetched) > 2 else "en",
+            "segments": [[float(seg.start), float(seg.duration), str(seg.text)] for seg in segments]}
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        os.replace(tmp, path)
+    except OSError:
+        logger.warning("caption cache could not be written")
 
 
 def _plain_title(value) -> str | None:
@@ -386,7 +541,24 @@ def _source_for(part, source: dict) -> dict:
         start = min(span[2] for span in covered)
         out["start_seconds"] = float(start)
         out["end_seconds"] = float(max(start, max(span[3] for span in covered)))
+        out[SEGMENT_TIMES] = segment_times(covered, part.start)
     return out
+
+
+# Precise media citations: each video chunk also stores where its caption segments start, as
+# [[character offset in the chunk text, start seconds], ...]. At answer time the citation seeks to the
+# segment that matches the cited sentence instead of the chunk's first second (app.api.canonical_query).
+# Additive metadata: chunks indexed before it existed simply have no timeline and keep working.
+SEGMENT_TIMES = "segment_times"
+MAX_SEGMENT_TIMES = 48          # keeps the metadata well inside max_metadata_bytes (about 15 bytes each)
+
+
+def segment_times(covered: list, chunk_start: int) -> list[list]:
+    times = [[max(0, int(span[0]) - chunk_start), round(float(span[2]), 2)] for span in covered]
+    if len(times) > MAX_SEGMENT_TIMES:                  # keep the first, then evenly spaced segments
+        step = len(times) / MAX_SEGMENT_TIMES
+        times = [times[int(i * step)] for i in range(MAX_SEGMENT_TIMES)]
+    return times
 
 
 # ----------------------------------------------------------------- routes
@@ -485,12 +657,15 @@ async def _run_youtube(state, store: IngestStore, job, body: IngestRequest) -> i
     workspace = job.workspace_id
     video_id = youtube_video_id(body.file_url, settings)          # already validated; never logged
 
-    # 1. timed captions (network: YouTube); bounded wait
-    try:
-        fetched = await asyncio.wait_for(run_in_threadpool(fetch_youtube_transcript, body.file_url),
-                                         timeout=YOUTUBE_FETCH_TIMEOUT_SECONDS)
-    except asyncio.TimeoutError:
-        raise _JobFailed("fetch_failed") from None
+    # 1. timed transcript (network: YouTube). One fetched before is reused, so a retry or the same video in
+    #    another workspace makes no YouTube request (YouTube blocks IPs that ask too often). A cached
+    #    non-English one is only kept when no English transcript can be made now.
+    cached = await run_in_threadpool(cached_captions, settings, video_id)
+    fetched = cached
+    if cached is None or (settings.youtube_audio_fallback and _language_of(cached) != "en"):
+        fetched = await _youtube_transcript(state, body.file_url, cached)
+        if fetched is not cached:
+            await run_in_threadpool(store_captions, settings, video_id, fetched)
     segments, meta = fetched[0], fetched[1]
     language = fetched[2] if len(fetched) > 2 else "en"
     transcript = "\n".join(f"{seg.start:.3f} {seg.text}" for seg in segments).encode("utf-8")
@@ -509,6 +684,104 @@ async def _run_youtube(state, store: IngestStore, job, body: IngestRequest) -> i
     return await _index(state, store, job, records)
 
 
+def _language_of(fetched) -> str:
+    return str(fetched[2] if len(fetched) > 2 else "en").split("-")[0]
+
+
+async def _youtube_transcript(state, url: str, cached=None):
+    """The best timed transcript for a YouTube video, in this order:
+
+    1. English captions, or YouTube's English translation of the video's captions (``fetch_youtube_transcript``);
+    2. with ``youtube_audio_fallback``, when captions are blocked, missing or not English: the video's audio,
+       transcribed on this computer and translated to English if the speech is not English;
+    3. non-English captions (fetched now, or ``cached`` from an earlier ingest), as before this fallback existed.
+    Otherwise the caption failure is raised (or ``too_long`` when only the audio's length stopped step 2).
+    """
+    captions, failure = None, None
+    try:
+        captions = await asyncio.wait_for(run_in_threadpool(fetch_youtube_transcript, url),
+                                          timeout=YOUTUBE_FETCH_TIMEOUT_SECONDS)
+    except asyncio.TimeoutError:
+        failure = _JobFailed("fetch_failed")
+    except _JobFailed as exc:
+        failure = exc
+    if captions is not None and _language_of(captions) == "en":
+        return captions
+    usable = captions or cached
+    if state.settings.youtube_audio_fallback and (failure is None or failure.code in ("fetch_failed", "no_text")):
+        try:
+            return await run_in_threadpool(youtube_audio_transcript, state, url)
+        except _JobFailed as exc:
+            if usable is None and exc.code == "too_long":
+                raise
+    if usable is not None:
+        return usable
+    raise failure
+
+
+YOUTUBE_AUDIO_FORMAT = "140/bestaudio[ext=m4a]/bestaudio"      # one audio-only file: no ffmpeg merge needed
+_LIVE_STATUSES = ("is_live", "is_upcoming", "post_live")
+
+
+class _QuietLogger:
+    """yt-dlp messages contain the URL; they are dropped (URLs are never logged)."""
+    def debug(self, msg):
+        pass
+
+    info = warning = error = debug
+
+
+def youtube_audio_transcript(state, url: str):
+    """``(segments, metadata, "en")`` from the video's audio track (no captions needed).
+
+    YouTube can block caption downloads while its audio still downloads, and many lectures only have
+    Hindi captions. The audio is downloaded to a temporary folder (deleted afterwards), transcribed with the
+    MP4 speech model and translated to English when the speech is not English, so search, answer checks and
+    citation times work as for English captions. The length limit is checked before anything is downloaded.
+    """
+    import tempfile
+    from app.processors.youtube_processor import YouTubeMetadata, _extract_video_id
+    try:
+        import yt_dlp
+    except ImportError:
+        raise _JobFailed("internal") from None
+    settings = state.settings
+    video_id = _extract_video_id(url)
+    if not _VIDEO_ID.match(video_id or ""):
+        raise _JobFailed("no_text")
+    watch = f"https://www.youtube.com/watch?v={video_id}"
+    options = {"quiet": True, "no_warnings": True, "noprogress": True, "noplaylist": True, "cachedir": False,
+               "logger": _QuietLogger(), "socket_timeout": 30, "retries": 2, "format": YOUTUBE_AUDIO_FORMAT}
+    try:
+        with yt_dlp.YoutubeDL({**options, "skip_download": True}) as ydl:
+            info = ydl.extract_info(watch, download=False)
+    except Exception:  # noqa: BLE001 - private, removed, region-locked or blocked: the caption error is reported
+        raise _JobFailed("fetch_failed") from None
+    if not isinstance(info, dict) or info.get("is_live") or info.get("live_status") in _LIVE_STATUSES:
+        raise _JobFailed("no_text")
+    duration = info.get("duration")
+    if not isinstance(duration, (int, float)) or duration <= 0:
+        raise _JobFailed("no_text")
+    size = info.get("filesize") or info.get("filesize_approx")
+    if duration > settings.video_max_duration_seconds or (
+            isinstance(size, (int, float)) and size > settings.youtube_audio_max_bytes):
+        raise _JobFailed("too_long")
+    with tempfile.TemporaryDirectory(prefix="educopilot-yt-audio-", ignore_cleanup_errors=True) as folder:
+        try:
+            with yt_dlp.YoutubeDL({**options, "outtmpl": str(Path(folder) / "audio.%(ext)s"),
+                                   "max_filesize": settings.youtube_audio_max_bytes}) as ydl:
+                ydl.process_ie_result(info, download=True)
+        except Exception:  # noqa: BLE001 - network / blocked download
+            raise _JobFailed("fetch_failed") from None
+        files = [p for p in Path(folder).iterdir() if p.is_file() and p.suffix not in (".part", ".ytdl")]
+        if not files:
+            raise _JobFailed("fetch_failed")
+        if files[0].stat().st_size > settings.youtube_audio_max_bytes:
+            raise _JobFailed("too_long")
+        segments = transcribe_video(state, files[0], translate_non_english=True)
+    return segments, YouTubeMetadata(video_id=video_id, title=_plain_title(info.get("title"))), "en"
+
+
 def _transcriber(state):
     """The process's shared speech model (loaded on first MP4 ingest, then kept in memory)."""
     transcriber = getattr(state, "video_transcriber", None)
@@ -519,11 +792,13 @@ def _transcriber(state):
     return transcriber
 
 
-def transcribe_video(state, path: Path):
-    """``[YouTubeSegment]`` (start, duration, text) for the speech in a local video file."""
+def transcribe_video(state, path: Path, translate_non_english: bool = False):
+    """``[YouTubeSegment]`` (start, duration, text) for the speech in a local video or audio file."""
     from app.processors.youtube_processor import YouTubeSegment
+    transcriber = _transcriber(state)
     try:
-        speech, _duration = _transcriber(state).transcribe(path)
+        speech, _duration = (transcriber.transcribe(path, translate_non_english=True) if translate_non_english
+                             else transcriber.transcribe(path))
     except ValueError as exc:
         message = str(exc)
         if "no audio" in message or "No speech" in message:
@@ -554,7 +829,9 @@ async def _run_video(state, store: IngestStore, job, body: IngestRequest, spool:
     await run_in_threadpool(store.start_processing, workspace, job.job_id)
 
     # 2. transcribe the speech locally (timestamps from the model), chunk on segment boundaries
-    segments = await run_in_threadpool(transcribe_video, state, spool)
+    #    Non-English speech (e.g. a Hindi lecture) is translated to English with its timestamps, so the English
+    #    search, answer checks and citation times work; English speech is transcribed as before.
+    segments = await run_in_threadpool(transcribe_video, state, spool, True)
     timed = await run_in_threadpool(youtube_chunks, segments, settings, title, VIDEO_CONCEPT_TYPE)
     records = [(part, {"source_type": "video", "title": title,
                        "start_seconds": start, "end_seconds": end, _SEGMENT_SPANS: spans})

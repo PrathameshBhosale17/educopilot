@@ -54,8 +54,14 @@ def make_env(tmp_path, monkeypatch):
         monkeypatch.setattr(ingest_v1, "embed", FakeEmbed())
         fake = transcript or FakeTranscript()
         monkeypatch.setattr(ingest_v1, "fetch_youtube_transcript", fake)
+        monkeypatch.setattr(ingest_v1, "youtube_audio_transcript", no_audio)   # never the network in tests
         return fake
     return build
+
+
+def no_audio(state, url):
+    """The audio fallback, unavailable (as when the download is blocked)."""
+    raise ingest_v1._JobFailed("fetch_failed")
 
 
 def submit_yt(client, url=URL, document_id=DOC, workspace=A):
@@ -167,6 +173,8 @@ def test_metadata_title_is_sanitised_and_has_a_fallback(tmp_path, make_env):
     with p8_app(tmp_path, FakeChat(CITED)) as (client, app, vectors, collection):
         assert submit_yt(client).status_code == 200
         assert {c.metadata["title"] for c in points(vectors, collection)} == {"Bad  title"}
+        cache = ingest_v1._caption_cache_path(app.state.settings, "bSrm9RXwBaI")
+    cache.unlink()                                       # the second phase must fetch (and miss) a title again
     make_env(transcript=FakeTranscript(title=None))
     with p8_app(tmp_path, FakeChat(CITED)) as (client, app, vectors, collection):
         assert submit_yt(client).status_code == 200
@@ -233,14 +241,54 @@ def _new_api(tracks=None, list_error=None):
 def test_new_library_prefers_english_then_falls_back_to_the_videos_own_captions(monkeypatch, tracks, expected):
     import app.processors.youtube_processor as yp
     _fake_library(monkeypatch, _new_api(tracks))
+    monkeypatch.setattr(ingest_v1, "youtube_title", lambda video_id: None)      # oEmbed unavailable (no network)
     monkeypatch.setattr(yp, "_fetch_metadata_ytdlp", lambda url: {"title": "Lecture"})
     segments, meta, language = ingest_v1.fetch_youtube_transcript(URL)
     assert language == expected and meta.title == "Lecture" and meta.video_id == "bSrm9RXwBaI"
     assert [(s.start, s.duration, s.text) for s in segments] == [(1.5, 2.0, f"{expected} text")]
 
 
+def test_title_comes_from_oembed_before_yt_dlp(monkeypatch):
+    import app.processors.youtube_processor as yp
+    _fake_library(monkeypatch, _new_api([_Track("en", False)]))
+    asked = []
+    monkeypatch.setattr(ingest_v1, "youtube_title", lambda video_id: asked.append(video_id) or "OS Lecture 7")
+    monkeypatch.setattr(yp, "_fetch_metadata_ytdlp", lambda url: pytest.fail("yt-dlp must not be needed"))
+    _, meta, _ = ingest_v1.fetch_youtube_transcript(URL)
+    assert meta.title == "OS Lecture 7" and asked == ["bSrm9RXwBaI"]
+
+
+def test_oembed_title_is_optional(monkeypatch):
+    def broken(*args, **kwargs):
+        raise ingest_v1.httpx.ConnectError("offline")
+    monkeypatch.setattr(ingest_v1.httpx, "get", broken)
+    assert ingest_v1.youtube_title("bSrm9RXwBaI") is None
+    assert ingest_v1.youtube_title("not-an-id") is None
+
+
+def test_captions_fetched_once_are_reused_for_retries_and_other_workspaces(tmp_path, make_env):
+    fake = make_env()
+    with p8_app(tmp_path, FakeChat(CITED)) as (client, app, vectors, collection):
+        assert submit_yt(client).status_code == 200
+        assert submit_yt(client, document_id="another-doc", workspace=B).status_code == 200
+        assert len(fake.urls) == 1                             # the second ingest made no YouTube request
+        titles = {c.metadata["title"] for c in points(vectors, collection)}
+        assert titles == {"OS Lecture 7"}
+
+
+def test_unreadable_caption_cache_is_ignored(tmp_path, make_env):
+    fake = make_env()
+    with p8_app(tmp_path, FakeChat(CITED)) as (client, app, vectors, collection):
+        path = ingest_v1._caption_cache_path(app.state.settings, "bSrm9RXwBaI")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("{not json", encoding="utf-8")
+        assert submit_yt(client).status_code == 200 and len(fake.urls) == 1
+        assert ingest_v1.cached_captions(app.state.settings, "bSrm9RXwBaI") is not None   # rewritten
+
+
 def test_new_library_errors_map_to_job_codes(monkeypatch):
     import app.processors.youtube_processor as yp
+    monkeypatch.setattr(ingest_v1, "youtube_title", lambda video_id: None)
     monkeypatch.setattr(yp, "_fetch_metadata_ytdlp", lambda url: {})
     RequestBlocked = type("RequestBlocked", (Exception,), {})
     TranscriptsDisabled = type("TranscriptsDisabled", (Exception,), {})

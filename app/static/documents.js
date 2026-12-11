@@ -175,7 +175,8 @@
 })();
 
 /* ---- YouTube ingestion ---- */
-$('yt-ingest').onclick = async () => {
+// The page only has this panel when its YouTube controls exist; without them there is nothing to wire up.
+if ($('yt-ingest')) $('yt-ingest').onclick = async () => {
   const url = ($('yt-url').value || '').trim();
   const lang = ($('yt-lang').value || 'en').trim();
   if (!url) { $('yt-status').textContent = 'Enter a YouTube URL first.'; $('yt-status').classList.add('error'); return; }

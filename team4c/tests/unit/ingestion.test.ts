@@ -23,7 +23,7 @@ describe("describeIngestionFailure", () => {
 
   it("maps 422 (untrusted/invalid file_url) to a clear, actionable message", () => {
     expect(describeIngestionFailure(new TeamASubmitError(422))).toBe(
-      "This file's source could not be validated. Please check it and try again."
+      "We couldn't read the text in this file. It may be password-protected, damaged, or a scan that is too unclear to read. Please try another copy of the file."
     );
   });
 
@@ -87,13 +87,13 @@ describe("describeIngestionFailure for youtube_url materials", () => {
 
   it("maps 502 (fetch_failed: YouTube unreachable or blocked) to a YouTube-specific message", () => {
     expect(describeIngestionFailure(new TeamASubmitError(502), "youtube_url")).toBe(
-      "We couldn't fetch this video's captions from YouTube right now. Please try again in a few minutes."
+      "YouTube isn't sharing this video's captions right now. Please try again in a few minutes, or upload the lecture as an MP4 file instead."
     );
   });
 
   it("maps 413 (too_long) to a YouTube-specific message", () => {
     expect(describeIngestionFailure(new TeamASubmitError(413), "youtube_url")).toBe(
-      "This video's transcript is too long to process. Please try a shorter video."
+      "This video is too long to process. Please try a shorter video (videos without usable English captions can be up to 1 hour long)."
     );
   });
 
@@ -106,7 +106,7 @@ describe("describeIngestionFailure for youtube_url materials", () => {
 
   it("leaves PDF messages unchanged when the material type is given", () => {
     expect(describeIngestionFailure(new TeamASubmitError(422), "pdf")).toBe(
-      "This file's source could not be validated. Please check it and try again."
+      "We couldn't read the text in this file. It may be password-protected, damaged, or a scan that is too unclear to read. Please try another copy of the file."
     );
     expect(describeIngestionFailure(new TeamASubmitError(502), "pdf")).toBe(
       "We couldn't retrieve or process your file right now. Please try again in a few minutes."

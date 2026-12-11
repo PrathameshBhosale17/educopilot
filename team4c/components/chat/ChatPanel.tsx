@@ -135,6 +135,9 @@ export function ChatPanel({ workspaceId }: { workspaceId: string }) {
     // token) are handled correctly, not just fixed-height rows.
     estimateSize: () => 56,
     overscan: 8,
+    // Measuring a bubble while React renders must not force a synchronous re-render: with the default
+    // (true) React reports "flushSync was called from inside a lifecycle method" in development.
+    useFlushSync: false,
   });
 
   // Keeps the newest message in view as it streams in or as new messages

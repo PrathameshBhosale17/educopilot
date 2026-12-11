@@ -25,6 +25,9 @@ interface UploadTrackerProps {
  */
 export function UploadTracker({ upload, onRetry }: UploadTrackerProps) {
   const isFailed = upload.status === "failed";
+  // Every byte has reached the server, which is now reading/transcribing the file. That takes from a few
+  // seconds (PDF) to several minutes (MP4 speech), so "100% · Almost done…" would look frozen.
+  const isProcessing = !isFailed && upload.progress >= 100;
 
   return (
     <div className="flex flex-col gap-1.5 rounded-md border p-3" data-testid="upload-tracker">
@@ -41,7 +44,7 @@ export function UploadTracker({ upload, onRetry }: UploadTrackerProps) {
           </Button>
         ) : (
           <span className="shrink-0 text-xs text-muted-foreground">
-            {Math.round(upload.progress)}%
+            {isProcessing ? "Processing" : `${Math.round(upload.progress)}%`}
           </span>
         )}
       </div>
@@ -59,22 +62,31 @@ export function UploadTracker({ upload, onRetry }: UploadTrackerProps) {
             aria-valuenow={Math.round(upload.progress)}
             aria-valuemin={0}
             aria-valuemax={100}
-            aria-label={`Uploading ${upload.fileName}`}
+            aria-label={`${isProcessing ? "Processing" : "Uploading"} ${upload.fileName}`}
           >
             <div
-              className="h-full rounded-full bg-primary transition-all"
+              className={`h-full rounded-full bg-primary transition-all${isProcessing ? " animate-pulse" : ""}`}
               style={{ width: `${Math.min(100, Math.max(0, upload.progress))}%` }}
             />
           </div>
-          <p className="text-xs text-muted-foreground">
-            {upload.estimatedTimeRemaining === null
-              ? "Calculating…"
-              : formatEta(upload.estimatedTimeRemaining)}
+          <p className="text-xs text-muted-foreground" aria-live="polite">
+            {isProcessing
+              ? processingMessage(upload.fileType)
+              : upload.estimatedTimeRemaining === null
+                ? "Calculating…"
+                : formatEta(upload.estimatedTimeRemaining)}
           </p>
         </>
       )}
     </div>
   );
+}
+
+function processingMessage(fileType: UploadState["fileType"]): string {
+  if (fileType === "mp4") {
+    return "Uploaded. Transcribing the video's speech — this can take several minutes. You can keep working.";
+  }
+  return "Uploaded. Reading and indexing the document…";
 }
 
 function formatEta(seconds: number): string {

@@ -58,6 +58,9 @@ def _fetch_metadata_ytdlp(url: str) -> Dict[str, Any]:
         "no_warnings": True,
         "skip_download": True,
         "extract_flat": False,
+        # Metadata only: without this, yt-dlp fails with "Requested format is not available" when it
+        # cannot pick a downloadable format, and the title is lost (T4AB-05).
+        "ignore_no_formats_error": True,
     }
     try:
         with yt_dlp.YoutubeDL(opts) as ydl:

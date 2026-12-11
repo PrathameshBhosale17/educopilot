@@ -134,7 +134,7 @@ class OllamaChat:
                     response = await self.client.post('api/chat', json={
                         'model': self.settings.ollama_model, 'messages': messages,
                         **({'format': response_format} if response_format else {}),
-                        'stream': False, 'options': {'num_predict': self.settings.ollama_max_tokens, 'num_ctx': self.settings.ollama_context_tokens, 'temperature': 0},
+                        'stream': False, 'keep_alive': self.settings.ollama_keep_alive, 'options': {'num_predict': self.settings.ollama_max_tokens, 'num_ctx': self.settings.ollama_context_tokens, 'temperature': 0},
                     })
                     response.raise_for_status()
                     answer = response.json()['message']['content']
@@ -173,7 +173,7 @@ class OllamaChat:
         try:
             payload = {'model': self.settings.ollama_model, 'messages': messages,
                        **({'format': response_format} if response_format else {}),
-                       'stream': True, 'options': {'num_predict': self.settings.ollama_max_tokens,
+                       'stream': True, 'keep_alive': self.settings.ollama_keep_alive, 'options': {'num_predict': self.settings.ollama_max_tokens,
                                                    'num_ctx': self.settings.ollama_context_tokens, 'temperature': 0}}
             async with self.client.stream('POST', 'api/chat', json=payload) as response:
                 response.raise_for_status()

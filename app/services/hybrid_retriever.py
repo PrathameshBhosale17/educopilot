@@ -39,8 +39,13 @@ def keyword_ranked_fusion(semantic, keyword, k=60):
     #1 gets there alone), so a Hindi transcript, found by keywords but invisible to the English-only
     embedder, could never be cited except for its single best keyword hit. English chunks are fused
     exactly as before.
+
+    When the keyword channel found nothing at all (the question has no searchable word, e.g. "What is this
+    document about?"), there is nothing to agree with, so the semantic ranking is normalized on its own.
+    Before, only its single best chunk reached the 0.5 threshold: such questions were answered from one
+    chunk, and in a workspace with several sources that chunk was often from the wrong one (T4AB-02).
     """
-    fused = reciprocal_rank_fusion([semantic, keyword], k)
+    fused = reciprocal_rank_fusion([semantic, keyword] if keyword else [semantic], k)
     keyword_rank = {}
     for rank, chunk in enumerate(keyword, 1):
         keyword_rank.setdefault(chunk.chunk_id, rank)
@@ -53,6 +58,50 @@ def keyword_ranked_fusion(semantic, keyword, k=60):
             chunk = replace(chunk, score=(1 / (k + rank)) / (1 / (k + 1)))
         out.append(chunk)
     return sorted(out, key=lambda c: (-c.score, c.chunk_id))
+
+
+OVERVIEW_DOCUMENTS = 4          # sources summarised for "what is this about?"
+OVERVIEW_CHUNKS_PER_DOCUMENT = 2
+
+
+def _openings(searchable, ranked):
+    """The first chunks (title, introduction) of each source, the best-ranked sources first. A question such
+    as "What is this video about?" has no subject to search for, so the best evidence is how each source
+    begins rather than whichever chunk happened to be most similar to the words "this video"."""
+    best_rank = {}
+    for rank, chunk in enumerate(ranked):
+        best_rank.setdefault(chunk.document_id, rank)
+    by_document = {}
+    for chunk in searchable:
+        index = chunk.metadata.get('index')
+        if isinstance(index, int) and not isinstance(index, bool) and 0 <= index < OVERVIEW_CHUNKS_PER_DOCUMENT:
+            by_document.setdefault(chunk.document_id, []).append(chunk)
+    order = sorted(by_document, key=lambda d: (best_rank.get(d, len(ranked)), d))[:OVERVIEW_DOCUMENTS]
+    out = []
+    for document in order:
+        for chunk in sorted(by_document[document], key=lambda c: c.metadata['index']):
+            out.append(replace(chunk, score=max(chunk.score, 0.5)))
+    return out
+
+
+OTHER_SOURCES = 2               # further materials that may add their best passage
+
+
+def _other_sources(candidates, selected):
+    """The best passage of up to OTHER_SOURCES further materials that have a passage above the score threshold but
+    none among the top passages. Found live (2026-12-11): a 992-passage PDF filled all five places for "What are
+    ACID properties?", so a 55-passage lecture on exactly that topic was never shown to the model and never cited.
+    Added after the top passages (they keep their place in the evidence); whether a citation of one is kept is
+    still decided by the answer checks."""
+    present = {hit.document_id for hit in selected}
+    extra = []
+    for hit in candidates:
+        if len(extra) >= OTHER_SOURCES or not selected:
+            break
+        if hit.document_id not in present:
+            present.add(hit.document_id)
+            extra.append(hit)
+    return extra
 
 
 def reciprocal_rank_fusion(rankings, k=60):
@@ -121,8 +170,11 @@ class HybridRetriever:
 
         return await self._rank(query, config, decision, corpus, vector_params, vector_search, None)
 
-    async def retrieve_scoped(self, query, config, scope, decision=None):
-        """Team 4C retrieval: only the verified workspace (and optional document subset)."""
+    async def retrieve_scoped(self, query, config, scope, decision=None, overview=False):
+        """Team 4C retrieval: only the verified workspace (and optional document subset).
+
+        ``overview``: the question asks what the material is about as a whole; the opening chunks of the
+        sources in scope are put first in the context (see ``_openings``)."""
         if not isinstance(scope, RetrievalScope):
             raise ValueError('A verified workspace scope is required.')
         self._check(query, config)
@@ -142,9 +194,9 @@ class HybridRetriever:
         async def vector_search(vector, limit):
             return await run_in_threadpool(self.store.search_tenant, collection, vector, limit, scope)
 
-        return await self._rank(query, config, decision, corpus, vector_params, vector_search, scope)
+        return await self._rank(query, config, decision, corpus, vector_params, vector_search, scope, overview)
 
-    async def _rank(self, query, config, decision, corpus, vector_params, vector_search, scope):
+    async def _rank(self, query, config, decision, corpus, vector_params, vector_search, scope, overview=False):
         # Empty OKF concepts exist only as export markers. They must not be
         # treated as evidence by keyword, vector, or neighbor retrieval.
         searchable = [chunk for chunk in corpus if chunk.text.strip() and not chunk.metadata.get('okf_empty_body')]
@@ -176,6 +228,8 @@ class HybridRetriever:
             selected, report = await decision.select(query, candidates[:min(limit, config.top_k * 3)], config.top_k)
         else:
             selected = candidates[:config.top_k]
+            if scope is not None and not overview:
+                selected = selected + _other_sources(candidates[:limit], selected)
         context = list(selected)
         seen = {r.chunk_id for r in context}
         for hit in selected:
@@ -209,6 +263,10 @@ class HybridRetriever:
                         and chunk.chunk_id not in seen):
                     context.append(replace(chunk, score=hit.score))
                     seen.add(chunk.chunk_id)
+        if overview and scope is not None:
+            openings = _openings(searchable, ranked)
+            seen = {r.chunk_id for r in openings}
+            context = openings + [r for r in context if r.chunk_id not in seen]
         if scope is not None:
             # Final check: nothing outside the verified scope can leave this function.
             selected = [r for r in selected if scope.allows(r)]

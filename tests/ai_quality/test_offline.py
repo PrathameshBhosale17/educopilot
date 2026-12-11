@@ -146,10 +146,20 @@ def test_latin_script_pdfs_extract_exactly(src):
         assert " ".join(pages[n].split()) == canonical(src, n)
 
 
-@pytest.mark.parametrize("src", ["orvane_scan", "himgiri_scan"])
-def test_scanned_pdfs_have_no_text_layer(src):
+def test_english_scanned_pdf_is_read_with_ocr():
+    # ING-02: scanned pages are read with the local OCR engine. OCR may drop a space between words, so the
+    # check is on the facts, not on exact text.
+    pages = _extract("orvane_scan")
+    flat = " ".join(" ".join(t.split()) for t in pages.values())
+    for fact in ["Orvane", "Lighthouse", "1871", "12 seconds", "19 nautical"]:
+        assert fact in flat, fact
+
+
+def test_hindi_scanned_pdf_still_reports_no_text():
+    # The OCR model does not read Devanagari (it returns only the numbers), so the page stays unread and the
+    # user gets the clear "couldn't read" message instead of a document that can answer nothing.
     with pytest.raises(Exception) as exc:
-        _extract(src)
+        _extract("himgiri_scan")
     assert getattr(exc.value, "code", None) == "no_text"
 
 

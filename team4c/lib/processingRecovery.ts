@@ -65,20 +65,26 @@ export const FENCE_MARGIN_MS = LEASE_TTL_MS - TEAM_A_INGEST_TIMEOUT_MS;
  * MP4 uploads: the backend transcribes the speech on this computer's CPU before indexing (about a
  * quarter of the video's length, and the video may be up to an hour long), so their synchronous
  * request gets a longer deadline and lease. The same fencing invariant holds:
- * VIDEO_LEASE_TTL_MS > VIDEO_INGEST_TIMEOUT_MS (+ the same margin). PDFs and YouTube keep the values above,
- * so a crash during their processing is still recovered after LEASE_TTL_MS.
+ * VIDEO_LEASE_TTL_MS > VIDEO_INGEST_TIMEOUT_MS (+ the same margin). YouTube links get the same values:
+ * when YouTube's captions cannot be used (blocked, missing or not English) the backend transcribes the
+ * video's audio the same way. PDFs keep the values above, so a crash during their processing is still
+ * recovered after LEASE_TTL_MS.
  */
 export const VIDEO_INGEST_TIMEOUT_MS = 30 * 60 * 1000;
 export const VIDEO_LEASE_TTL_MS = VIDEO_INGEST_TIMEOUT_MS + FENCE_MARGIN_MS;
 
+function transcribesSpeech(type: string): boolean {
+  return type === "video" || type === "youtube_url";
+}
+
 /** The hard deadline of one Team A request for a material of `type`. */
 export function ingestTimeoutFor(type: string): number {
-  return type === "video" ? VIDEO_INGEST_TIMEOUT_MS : TEAM_A_INGEST_TIMEOUT_MS;
+  return transcribesSpeech(type) ? VIDEO_INGEST_TIMEOUT_MS : TEAM_A_INGEST_TIMEOUT_MS;
 }
 
 /** The lease duration of one hand-off attempt for a material of `type` (always > its deadline). */
 export function leaseTtlFor(type: string): number {
-  return type === "video" ? VIDEO_LEASE_TTL_MS : LEASE_TTL_MS;
+  return transcribesSpeech(type) ? VIDEO_LEASE_TTL_MS : LEASE_TTL_MS;
 }
 export const IN_PROGRESS_STATUSES = ["uploading", "processing"] as const;
 

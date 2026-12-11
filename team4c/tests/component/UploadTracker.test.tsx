@@ -44,6 +44,21 @@ describe("UploadTracker — Property 9 (upload state completeness)", () => {
     expect(screen.getByText(/3 minutes remaining/)).toBeInTheDocument();
   });
 
+  it("says the server is processing once every byte is uploaded, instead of '100% · Almost done…'", () => {
+    render(<UploadTracker upload={baseUpload({ progress: 100, estimatedTimeRemaining: 0 })} onRetry={vi.fn()} />);
+    expect(screen.getByText("Processing")).toBeInTheDocument();
+    expect(screen.getByText("Uploaded. Reading and indexing the document…")).toBeInTheDocument();
+    expect(screen.queryByText("Almost done…")).not.toBeInTheDocument();
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-label", "Processing Lecture12.pdf");
+  });
+
+  it("tells the student a video's speech is being transcribed and may take minutes", () => {
+    render(
+      <UploadTracker upload={baseUpload({ fileName: "lecture.mp4", fileType: "mp4", progress: 100 })} onRetry={vi.fn()} />
+    );
+    expect(screen.getByText(/Transcribing the video's speech/)).toBeInTheDocument();
+  });
+
   it("shows a failed status with the error message and a Retry button instead of progress", () => {
     render(
       <UploadTracker

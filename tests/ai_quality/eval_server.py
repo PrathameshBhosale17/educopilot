@@ -24,6 +24,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
+# The benchmark scores whether the app declines questions its materials cannot answer, so the labelled
+# general-knowledge answer (GENERAL_ANSWER_FALLBACK) stays off here unless a run sets it explicitly.
+os.environ.setdefault("GENERAL_ANSWER_FALLBACK", "false")
 
 import uvicorn  # noqa: E402
 
@@ -67,8 +70,8 @@ cq._retrieval_query = _retrieval_query
 _orig_rs = hr.HybridRetriever.retrieve_scoped
 
 
-async def retrieve_scoped(self, query, config, scope, decision=None):
-    result = await _orig_rs(self, query, config, scope, decision)
+async def retrieve_scoped(self, query, config, scope, decision=None, **kwargs):
+    result = await _orig_rs(self, query, config, scope, decision, **kwargs)
     hits, context = result[0], result[1]
     emit("retrieval", top_k=config.top_k, threshold=config.score_threshold, mode=str(config.search_mode),
          hits=[chunk_ref(c) for c in hits], context=[chunk_ref(c, 160) for c in context])
@@ -143,6 +146,16 @@ if YT_CACHE:
         return segs, YouTubeMetadata(video_id=rec["video_id"], title=rec.get("title")), rec["language"]
 
     iv.fetch_youtube_transcript = fetch_youtube_transcript
+
+    _orig_audio = iv.youtube_audio_transcript
+
+    def youtube_audio_transcript(state, url):
+        # A replayed video is measured on its recorded captions only (reproducible, no audio download).
+        if (Path(YT_CACHE) / f"{_extract_video_id(url)}.json").exists():
+            raise iv._JobFailed("fetch_failed")
+        return _orig_audio(state, url)
+
+    iv.youtube_audio_transcript = youtube_audio_transcript
 
 from app.main import app as real_app  # noqa: E402
 

@@ -709,6 +709,13 @@ export function WorkspaceFiles({ workspaceId, initialMaterials }: WorkspaceFiles
 
               {error ? <p className="mt-2 text-xs text-destructive">{error}</p> : null}
 
+              {isSubmitting && activeTab === "youtube_url" ? (
+                <p role="status" className="mt-2 text-xs text-muted-foreground">
+                  Getting the video&apos;s text. If YouTube&apos;s captions can&apos;t be used (or aren&apos;t in English), the
+                  speech is transcribed on this computer — this can take several minutes for a long lecture.
+                </p>
+              ) : null}
+
               {duplicateMaterial ? (
                 <div role="status" className="mt-3 flex flex-col gap-2 rounded-md border border-border bg-muted/40 p-3 text-sm">
                   <p className="font-medium">This video is already in this workspace.</p>

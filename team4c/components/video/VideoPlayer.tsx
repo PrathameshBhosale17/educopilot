@@ -15,6 +15,8 @@ import "videojs-youtube";
 
 import { useAppStore } from "@/store/appStore";
 
+const PENDING_SEEK_FALLBACK_MS = 3000;
+
 interface VideoPlayerProps {
   fileId: string;
   type: "video" | "youtube_url";
@@ -64,6 +66,16 @@ export function VideoPlayer({ fileId, type, storageUrl, title }: VideoPlayerProp
   // without this, every native timeupdate tick would look like an
   // incoming seek command and the player would fight itself.
   const lastReportedTimestamp = useRef(0);
+  // A YouTube video that has never played is only "cued": seeking it first leaves it buffering
+  // (videojs-youtube marks it paused-before-seek and the following play() conflicts with the seek;
+  // found 2026-12-11). Such a citation click starts the video and seeks once it is really playing.
+  // `hasPlayed` is set by the player's own "playing" event; `pendingSeek` is the time to seek to then.
+  const isYouTube = useRef(type === "youtube_url");
+  const hasPlayed = useRef(false);
+  const pendingSeek = useRef<number | null>(null);
+  // If the video has not started within this time, seek anyway (the behaviour before this change).
+  const pendingSeekTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const applyPendingSeekRef = useRef<(() => void) | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -101,7 +113,23 @@ export function VideoPlayer({ fileId, type, storageUrl, title }: VideoPlayerProp
       ],
     });
     playerRef.current = player;
+    isYouTube.current = type === "youtube_url";
+    hasPlayed.current = false;
+    pendingSeek.current = null;
     setLoadError(null);
+
+    function applyPendingSeek() {
+      if (pendingSeekTimer.current !== null) {
+        clearTimeout(pendingSeekTimer.current);
+        pendingSeekTimer.current = null;
+      }
+      const target = pendingSeek.current;
+      if (target !== null) {
+        pendingSeek.current = null;
+        player.currentTime(target);
+      }
+    }
+    applyPendingSeekRef.current = applyPendingSeek;
 
     useAppStore.getState().setActiveMedia(fileId);
 
@@ -118,6 +146,10 @@ export function VideoPlayer({ fileId, type, storageUrl, title }: VideoPlayerProp
     player.on("seeked", reportTimestamp); // Requirement 4.4 (manual seek)
     player.on("play", () => useAppStore.getState().setVideoPlaying(true));
     player.on("pause", () => useAppStore.getState().setVideoPlaying(false));
+    player.on("playing", () => {
+      hasPlayed.current = true;
+      applyPendingSeek();
+    });
     player.on("error", () => {
       const err = player.error();
       setLoadError(
@@ -131,6 +163,12 @@ export function VideoPlayer({ fileId, type, storageUrl, title }: VideoPlayerProp
       // present `container` div is untouched, so the next effect run (if
       // any) always has a valid, empty, attached parent to append a fresh
       // <video> element into.
+      if (pendingSeekTimer.current !== null) {
+        clearTimeout(pendingSeekTimer.current);
+        pendingSeekTimer.current = null;
+      }
+      pendingSeek.current = null;
+      applyPendingSeekRef.current = null;
       player.dispose();
       playerRef.current = null;
     };
@@ -149,6 +187,17 @@ export function VideoPlayer({ fileId, type, storageUrl, title }: VideoPlayerProp
         const isExternalSeekCommand =
           Math.abs(newTimestamp - lastReportedTimestamp.current) > 0.5;
         if (isExternalSeekCommand) {
+          if (isYouTube.current && !hasPlayed.current) {
+            pendingSeek.current = newTimestamp; // seeked to by the "playing" handler
+            if (pendingSeekTimer.current === null) {
+              pendingSeekTimer.current = setTimeout(() => {
+                pendingSeekTimer.current = null;
+                applyPendingSeekRef.current?.();
+              }, PENDING_SEEK_FALLBACK_MS);
+            }
+            player.play();
+            return;
+          }
           player.currentTime(newTimestamp);
           player.play();
         }

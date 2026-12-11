@@ -274,6 +274,46 @@ describe("SourceAttribution — DF-03a (a video citation selects and seeks its o
     expect(useAppStore.getState().video.activeMediaId).toBe("video-b");
   });
 
+  it("re-applies the cited time if the newly mounted video then starts playing from 0:00 (dropped YouTube seek)", async () => {
+    const playerA = new FakePlayer("player-a");
+    playerA.markReady();
+    playerA.emit("loadedmetadata");
+    useAppStore.getState().setActiveMedia("video-a");
+    render(<SourceAttribution attribution={citationForVideoB} />);
+    fireEvent.click(screen.getByRole("button"));
+    await vi.advanceTimersByTimeAsync(0);
+    playerA.dispose();
+    const playerB = new FakePlayer("player-b");
+    await vi.advanceTimersByTimeAsync(50);
+    playerB.markReady();
+    playerB.emit("loadedmetadata");
+    expect(playerB.currentTime).toHaveBeenLastCalledWith(312);
+
+    playerB.currentTime.mockReturnValue(0); // the seek was dropped: playback starts at the beginning
+    playerB.emit("playing");
+    expect(playerB.currentTime).toHaveBeenLastCalledWith(312);
+    expect(playerB.currentTime.mock.calls.filter((call) => call.length === 1)).toHaveLength(2);
+  });
+
+  it("does not move a video that already plays at the cited time", async () => {
+    const playerA = new FakePlayer("player-a");
+    playerA.markReady();
+    playerA.emit("loadedmetadata");
+    useAppStore.getState().setActiveMedia("video-a");
+    render(<SourceAttribution attribution={citationForVideoB} />);
+    fireEvent.click(screen.getByRole("button"));
+    await vi.advanceTimersByTimeAsync(0);
+    playerA.dispose();
+    const playerB = new FakePlayer("player-b");
+    await vi.advanceTimersByTimeAsync(50);
+    playerB.markReady();
+    playerB.emit("loadedmetadata");
+
+    playerB.currentTime.mockReturnValue(312);
+    playerB.emit("playing");
+    expect(playerB.currentTime.mock.calls.filter((call) => call.length === 1)).toHaveLength(1);
+  });
+
   it("with no player mounted, selects the cited video and updates the timestamp immediately", async () => {
     render(<SourceAttribution attribution={citationForVideoB} />);
 

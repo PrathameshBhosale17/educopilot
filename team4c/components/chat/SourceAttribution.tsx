@@ -134,6 +134,15 @@ function seekVideoCitation(fileId: string, seconds: number) {
       }
       if (seconds > 0) {
         player.currentTime(seconds);
+        // A YouTube video that has not started yet can drop this seek (seen when
+        // the browser refuses autoplay: pressing play then started at 0:00). If
+        // the video first plays from the very beginning, apply the cited time
+        // once more. A video that is already at the cited time is left alone.
+        player.one("playing", () => {
+          if (!player.isDisposed() && isCurrent() && (player.currentTime() ?? 0) < 1) {
+            player.currentTime(seconds);
+          }
+        });
       }
       const playing = player.play();
       if (playing && typeof playing.catch === "function") {

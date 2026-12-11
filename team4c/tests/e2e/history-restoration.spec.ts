@@ -210,7 +210,7 @@ test.describe("Conversation history restoration race", () => {
     await expect(chatMessage(page, QUESTION)).not.toBeVisible({ timeout: 10_000 });
     await expect(input).toBeEnabled({ timeout: 30_000 });
     const firstConversationButton = page.locator(
-      '[aria-label="Conversation history"] button[type="button"]:not([aria-current="true"]):not([aria-label^="Delete"])'
+      '[aria-label="Conversation history"] button[type="button"]:not([aria-current="true"]):not([aria-label^="Delete"]):not([aria-label^="Rename"])'
     );
     await expect(firstConversationButton).toHaveCount(1, { timeout: 15_000 });
     const backWindowPromise = observeRestoreWindow(page, timeline, t0, "return via sidebar");

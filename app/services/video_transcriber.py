@@ -17,7 +17,10 @@ class VideoTranscriber:
         self._model = None
         self._lock = Lock()
 
-    def transcribe(self, path: Path) -> tuple[list[SpeechSegment], float]:
+    def transcribe(self, path: Path, translate_non_english: bool = False) -> tuple[list[SpeechSegment], float]:
+        """Timed speech segments and the duration. With ``translate_non_english`` (YouTube audio fallback),
+        speech the model detects as non-English is translated to English, keeping its timestamps, so the
+        English search, answer checks and citation times work; uploaded MP4s keep the default."""
         try:
             import av
             from faster_whisper import WhisperModel
@@ -45,8 +48,17 @@ class VideoTranscriber:
                 self._model = WhisperModel(self.settings.video_whisper_model,
                                            device="cpu", compute_type="int8")
             try:
-                found, _ = self._model.transcribe(str(path), beam_size=5,
-                    vad_filter=True, condition_on_previous_text=False)
+                if translate_non_english:
+                    from faster_whisper.audio import decode_audio
+                    audio = decode_audio(str(path))
+                    found, info = self._model.transcribe(audio, beam_size=5,
+                        vad_filter=True, condition_on_previous_text=False)
+                    if (info.language or "en") != "en":      # detected before any segment is decoded
+                        found, _ = self._model.transcribe(audio, beam_size=5, vad_filter=True,
+                            condition_on_previous_text=False, task="translate", language=info.language)
+                else:
+                    found, _ = self._model.transcribe(str(path), beam_size=5,
+                        vad_filter=True, condition_on_previous_text=False)
                 segments = []
                 total_chars = 0
                 for item in found:

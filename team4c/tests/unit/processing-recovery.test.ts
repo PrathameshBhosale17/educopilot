@@ -170,6 +170,10 @@ import {
   recoverAbandonedProcessing,
   TEAM_A_INGEST_TIMEOUT_MS,
   FENCE_MARGIN_MS,
+  ingestTimeoutFor,
+  leaseTtlFor,
+  VIDEO_INGEST_TIMEOUT_MS,
+  VIDEO_LEASE_TTL_MS,
 } from "@/lib/processingRecovery";
 import { TeamASubmitError } from "@/services/teamA/client";
 import { referenceYoutubeUrl } from "@/services/storage";
@@ -818,6 +822,11 @@ describe("heartbeat failure, stalled event loop and late results", () => {
 // ---------------------------------------------------------------------------------------------------
 
 describe("retry vs late completion of a presumed-dead attempt", () => {
+  // Attempt A is a YouTube link: since YouTube links may be transcribed from their audio, they get the
+  // MP4 deadline and lease (lib/processingRecovery.ts). The policy under test is the same.
+  const DEADLINE_MS = ingestTimeoutFor("youtube_url");
+  const LEASE_MS = leaseTtlFor("youtube_url");
+
   let inFlight = 0;
   let maxInFlight = 0;
 
@@ -889,14 +898,14 @@ describe("retry vs late completion of a presumed-dead attempt", () => {
     // Walk the clock in 30 s steps. Recovery is tried at every step; the retry as soon as it is possible.
     let recoveredAtMs: number | null = null;
     let abortedAtMs: number | null = null;
-    for (let elapsed = 30_000; elapsed <= LEASE_TTL_MS + 60_000; elapsed += 30_000) {
+    for (let elapsed = 30_000; elapsed <= LEASE_MS + 60_000; elapsed += 30_000) {
       await advance(30_000);
       if (abortedAtMs === null && a.aborted) abortedAtMs = elapsed;
       if (recoveredAtMs === null && (await recoverAbandonedProcessing({ workspaceId: WS })) === 1) recoveredAtMs = elapsed;
     }
-    expect(abortedAtMs).toBe(TEAM_A_INGEST_TIMEOUT_MS); // A's own request ended at its deadline...
+    expect(abortedAtMs).toBe(DEADLINE_MS); // A's own request ended at its deadline...
     expect((a.aborted as DOMException).name).toBe("TimeoutError");
-    expect(recoveredAtMs).toBeGreaterThan(TEAM_A_INGEST_TIMEOUT_MS); // ...and only later could recovery act (step 4)
+    expect(recoveredAtMs).toBeGreaterThan(DEADLINE_MS); // ...and only later could recovery act (step 4)
     expect(recoveredAtMs! - abortedAtMs!).toBeGreaterThanOrEqual(FENCE_MARGIN_MS);
     expect(await pendingA).toBe("request crashed"); // A's process could not record anything (no database)
     expect(file).toMatchObject({ status: "failed", processingError: PROCESSING_INTERRUPTED_MESSAGE, processingLeaseOwner: ownerA });
@@ -943,7 +952,7 @@ describe("retry vs late completion of a presumed-dead attempt", () => {
     expect(await pendingA).toBe(201);
     expect(file).toMatchObject({ status: "ready", ingestionId: "A", processingLeaseOwner: ownerA });
 
-    await advance(LEASE_TTL_MS);
+    await advance(LEASE_MS);
     expect(await recoverAbandonedProcessing({ workspaceId: WS })).toBe(0);
     const retried = await retry(String(file._id));
     expect(retried.status).toBe(409); // not failed: nothing to retry
@@ -972,7 +981,7 @@ describe("retry vs late completion of a presumed-dead attempt", () => {
   it("FROZEN process (timers cannot run, deadline cannot fire): B is accepted; the backend refuses B while A's job is open (409); A's late result is dropped; a later retry succeeds", async () => {
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval", "Date"] });
     const { a, file, ownerA, pendingA } = await startAttemptA({ honourAbort: false });
-    vi.setSystemTime(Date.now() + LEASE_TTL_MS + 60_000); // A's process is frozen: no timer fires
+    vi.setSystemTime(Date.now() + LEASE_MS + 60_000); // A's process is frozen: no timer fires
     expect(await recoverAbandonedProcessing({ workspaceId: WS })).toBe(1);
 
     // The retry runs on another (healthy) instance; the backend still has A's job open -> 409 conflict.
@@ -997,6 +1006,10 @@ describe("retry vs late completion of a presumed-dead attempt", () => {
 
   it("fencing invariant holds in the constants (lease outlives the request deadline by at least a minute)", () => {
     expect(LEASE_TTL_MS).toBeGreaterThan(TEAM_A_INGEST_TIMEOUT_MS);
+    expect([DEADLINE_MS, LEASE_MS]).toEqual([VIDEO_INGEST_TIMEOUT_MS, VIDEO_LEASE_TTL_MS]);
+    expect(LEASE_MS - DEADLINE_MS).toBeGreaterThanOrEqual(60_000);
+    expect(HEARTBEAT_INTERVAL_MS * 4).toBeLessThan(LEASE_MS);
+    expect([ingestTimeoutFor("pdf"), leaseTtlFor("pdf")]).toEqual([TEAM_A_INGEST_TIMEOUT_MS, LEASE_TTL_MS]);
     expect(FENCE_MARGIN_MS).toBeGreaterThanOrEqual(60_000);
     expect(HEARTBEAT_INTERVAL_MS * 4).toBeLessThan(LEASE_TTL_MS);
   });

@@ -20,6 +20,7 @@ context" with no citations. Nothing about a citation is invented.
 """
 from __future__ import annotations
 
+import difflib
 import json
 import logging
 import re
@@ -50,6 +51,15 @@ from app.services.ollama import LLMUnavailable
 from app.services.vector_store import ChunkValidationError, RetrievalScope
 
 logger = logging.getLogger("app.canonical_query")
+# T4AB-07: the app configures no logging, so INFO lines are never printed. The per-answer diagnostic line has
+# its own console handler (numbers and fixed words only); every other log line is unchanged.
+outcome_logger = logging.getLogger("app.canonical_query.outcome")
+if not outcome_logger.handlers:
+    _handler = logging.StreamHandler()
+    _handler.setFormatter(logging.Formatter("%(levelname)s:     %(message)s"))
+    outcome_logger.addHandler(_handler)
+    outcome_logger.setLevel(logging.INFO)
+    outcome_logger.propagate = False
 
 AUDIENCE = "team4b-query"
 router = APIRouter(tags=["Team 4C query"])
@@ -132,8 +142,12 @@ def _number(value) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool)
 
 
-def _attribution(index: int, chunk) -> CanonicalSourceAttribution:
-    """Build one citation strictly from stored metadata (written by ingestion); never guessed."""
+def _attribution(index: int, chunk, sentences: list[str] | None = None,
+                 subject: frozenset[str] = frozenset()) -> CanonicalSourceAttribution:
+    """Build one citation strictly from stored metadata (written by ingestion); never guessed.
+
+    A media citation's start is the moment inside the chunk where its citing ``sentences`` are said
+    (``_seek_time``; always within the chunk's stored range), or the chunk start when that is unclear."""
     md = chunk.metadata
     source_type = md.get("source_type")
     title = md.get("title")
@@ -159,6 +173,8 @@ def _attribution(index: int, chunk) -> CanonicalSourceAttribution:
             if not _number(end) or end < start:
                 raise _Unverifiable("media citation with an invalid end time")
             fields["end_timestamp"] = float(end)
+        fields["start_timestamp"] = _seek_time(chunk, sentences or [], float(start),
+                                               None if end is None else float(end), subject)
     return CanonicalSourceAttribution(**fields)
 
 
@@ -374,6 +390,184 @@ def _content_words(text: str) -> set[str]:
     return {w.lower().strip("'-") for w in _WORD.findall(_CITE_MARK.sub(" ", text or ""))} - _STOPWORDS
 
 
+def _matcher(evidence: set[str]):
+    """A test "does this answer word occur in the evidence words?", directly or by consonant skeleton
+    (so an English answer word also matches its Devanagari transliteration)."""
+    skeletons = {_skeleton(w) for w in evidence}
+    by_length: dict[int, set[str]] = {}
+    for sk in skeletons:
+        by_length.setdefault(len(sk), set()).add(sk)
+
+    def supported(word: str) -> bool:
+        if word in evidence:
+            return True
+        sk = _skeleton(word.split("'")[0])
+        if len(sk) < 5:                      # short skeletons must match exactly ("bnkr" is not "bnk")
+            return len(sk) >= 2 and sk in skeletons
+        return any(_near(sk, other) for n in (len(sk) - 1, len(sk), len(sk) + 1) for other in by_length.get(n, ()))
+    return supported
+
+
+# ----------------------------------------------------------------- precise media citation times
+# A video chunk covers about a minute of speech, but the cited sentence is usually said in a few seconds
+# of it. The citation therefore seeks to the part of the chunk that best matches the sentence(s) carrying
+# that citation, instead of the chunk's first second:
+#  - chunks indexed with a caption timeline (ingest_v1.SEGMENT_TIMES) use the exact caption start;
+#  - older chunks (no timeline) of up to a minute estimate the time from the match's position in the chunk
+#    text, minus a short lead-in, so no material has to be processed again.
+# The time never leaves the chunk's own [start, end] range, and without a clear match the chunk start is
+# kept, exactly as before.
+SEEK_WINDOW_SECONDS = 8.0       # words matched within this span after a start time count for that start
+ESTIMATE_LEAD_SECONDS = 2.0     # an estimated time starts a little early rather than mid-sentence
+ESTIMATE_PIECE_CHARS = 90       # pieces of a chunk without a timeline (about 5 s of speech)
+# An estimate assumes steady speech. Lectures also have long quiet stretches (writing on the board: measured
+# chunks of 19 short captions over 8 minutes), where it could land further off than the chunk start.
+MAX_ESTIMATE_SPAN_SECONDS = 60.0
+MIN_SEEK_MATCHES = 2            # distinct answer words a part of the chunk must contain to be chosen
+_DISPLAY_MARK = re.compile(r"\[(\d+)\]")
+
+
+_ONLY_MARKS = re.compile(r"^\W*(?:\[\d+\]\W*)+$")
+_LEADING_MARKS = re.compile(r"^\s*(?:\[\d+\]\s*)+")
+
+
+def _citing_sentences(answer: str) -> dict[int, list[str]]:
+    """{display citation number: the answer sentences that carry it}.
+
+    A marker group standing alone ("... is. [1]") belongs to the sentence before it. A marker group at the
+    very end that follows unmarked sentences (the model listed its citations without placing them, and
+    LLMGenerator appended them) belongs to every sentence that carries no marker of its own."""
+    pieces = [p for p in _SENTENCE_SPLIT.split(answer or "") if p.strip()]
+    sentences: list[tuple[str, list[int]]] = []
+    for index, piece in enumerate(pieces):
+        lead = _LEADING_MARKS.match(piece)
+        if lead and sentences and not _ONLY_MARKS.match(piece):     # "x. [1] Next sentence." -> [1] is x's
+            sentences[-1][1].extend(int(n) for n in _DISPLAY_MARK.findall(lead.group()))
+            piece = piece[lead.end():]
+        numbers = [int(n) for n in dict.fromkeys(_DISPLAY_MARK.findall(piece))]
+        if _ONLY_MARKS.match(piece) and sentences:
+            if index == len(pieces) - 1:
+                unmarked = [i for i, (_, own) in enumerate(sentences) if not own] or [len(sentences) - 1]
+                for i in unmarked:
+                    sentences[i][1].extend(numbers)
+            else:
+                sentences[-1][1].extend(numbers)
+            continue
+        sentences.append((piece, numbers))
+    out: dict[int, list[str]] = {}
+    for text, numbers in sentences:
+        for number in dict.fromkeys(numbers):
+            out.setdefault(number, []).append(text)
+    return out
+
+
+def _timeline(chunk, start: float, end: float) -> tuple[list[tuple[int, float]], bool]:
+    """[(character offset, seconds)] of the chunk's parts, and whether the times are exact."""
+    text = getattr(chunk, "text", "") or ""
+    stored = chunk.metadata.get("segment_times")
+    if isinstance(stored, list) and stored:
+        points = []
+        for item in stored:
+            if (isinstance(item, (list, tuple)) and len(item) == 2 and isinstance(item[0], int)
+                    and not isinstance(item[0], bool) and _number(item[1]) and 0 <= item[0] <= len(text)
+                    and start <= item[1] <= end):
+                points.append((item[0], float(item[1])))
+        points.sort()
+        if points:
+            return points, True
+    if not text or end <= start or end - start > MAX_ESTIMATE_SPAN_SECONDS:
+        return [], False
+    points, offset = [], 0
+    while offset < len(text):
+        points.append((offset, start + (end - start) * offset / len(text)))
+        cut = text.find(" ", offset + ESTIMATE_PIECE_CHARS)
+        offset = len(text) if cut < 0 else cut + 1
+    return points, False
+
+
+def _names(words: set[str], subject_word: str) -> bool:
+    """Whether a subject word is said: exactly, as a plural, or (long words) with one letter off ("atomacity").
+    Stricter than _matcher: its spelling skeletons let "consistent" stand for "constraint"."""
+    base = subject_word.removesuffix("s")
+    for word in words:
+        if word == subject_word or word.removesuffix("s") == base:
+            return True
+        if len(base) >= 7 and abs(len(word) - len(base)) <= 1 and _near(word.removesuffix("s"), base):
+            return True
+    return False
+
+
+def _subject_time(parts: list[tuple[float, str]], subject: frozenset[str]) -> float | None:
+    """The first part of the chunk where the question's subject is said: the part naming the most subject words
+    itself ("First of all, your super key" over "which is the key?"), then the most within SEEK_WINDOW_SECONDS from
+    it, earliest on a tie. None when no part names a subject word."""
+    best_time, best_score = None, (0, 0)
+    for i, (t, piece) in enumerate(parts):
+        own = {w.lower() for w in _TOPIC_WORD.findall(piece)}
+        named = sum(1 for w in subject if _names(own, w))
+        if not named:
+            continue
+        window = {w.lower() for w in _TOPIC_WORD.findall(" ".join(p for u, p in parts[i:] if u - t <= SEEK_WINDOW_SECONDS))}
+        score = (named, sum(1 for w in subject if _names(window, w)))
+        if score > best_score:
+            best_time, best_score = t, score
+    return best_time
+
+
+def _seek_time(chunk, sentences: list[str], start: float, end: float | None,
+               subject: frozenset[str] = frozenset()) -> float:
+    """Where the cited sentence(s) are said inside the media chunk (see above); ``start`` when unsure.
+
+    ``subject`` (the question's subject words): checked on copies of the user's lectures 2026-12-11, the line best
+    matching the answer's wording was often 8-16 s away from where the teacher starts on the topic ("What is
+    durability?" at 23:44, cited 23:55; "Now we will discuss the referential constraint" at 34:25, cited 34:40). When
+    the chunk names the subject, the citation starts where it is first said; otherwise the answer-wording match below
+    is used as before."""
+    if subject:
+        # Words of the material's own title ("ACID Properties && Transactions") are said all through it; they only
+        # count when the question names nothing more specific ("consistency" in "consistency in a transaction").
+        title = {w.lower() for w in _TOPIC_WORD.findall(str((getattr(chunk, "metadata", None) or {}).get("title") or ""))}
+        subject = frozenset(w for w in subject if not _names(title, w)) or subject
+    if subject and end is not None and end > start:
+        points, exact = _timeline(chunk, start, end)
+        if len(points) >= 2:
+            text = chunk.text
+            parts = [(t, text[off:(points[i + 1][0] if i + 1 < len(points) else len(text))])
+                     for i, (off, t) in enumerate(points)]
+            said = _subject_time(parts, subject)
+            if said is not None:
+                if not exact:
+                    said -= ESTIMATE_LEAD_SECONDS
+                return round(max(start, min(said, end)), 2)
+    if not sentences or end is None or end <= start:
+        return start
+    words = _content_words(" ".join(sentences))
+    if len(words) < MIN_SEEK_MATCHES:
+        return start
+    points, exact = _timeline(chunk, start, end)
+    if len(points) < 2:
+        return start
+    text = chunk.text
+    parts = [(t, text[off:(points[i + 1][0] if i + 1 < len(points) else len(text))])
+             for i, (off, t) in enumerate(points)]
+    best_time, best_score = start, 0
+    for i, (t, _) in enumerate(parts):
+        window = _content_words(" ".join(piece for u, piece in parts[i:] if u - t <= SEEK_WINDOW_SECONDS or u == t))
+        supported = _matcher(window)
+        matched = [w for w in words if supported(w)]
+        if len(matched) < MIN_SEEK_MATCHES:
+            continue
+        # The same word counts double over a spelling-skeleton match (which exists for Hindi transliterations).
+        score = sum(2 if w in window else 1 for w in matched)
+        if score > best_score:                 # ties keep the earlier start: a natural lead-in
+            best_time, best_score = t, score
+    if not best_score:
+        return start
+    if not exact:
+        best_time -= ESTIMATE_LEAD_SECONDS
+    return round(max(start, min(best_time, end)), 2)
+
+
 def _support(answer: str, cited: list) -> float | None:
     """Share of the answer's content words found in the cited chunks, directly or by consonant skeleton
     (None: no content words). An answer with fewer than MIN_WORDS_FOR_SUPPORT_CHECK content words scores 1.0
@@ -394,18 +588,7 @@ def _support(answer: str, cited: list) -> float | None:
     evidence = set()
     for chunk in cited:
         evidence |= _content_words(getattr(chunk, "text", "") or "")
-    skeletons = {_skeleton(w) for w in evidence}
-    by_length: dict[int, set[str]] = {}
-    for sk in skeletons:
-        by_length.setdefault(len(sk), set()).add(sk)
-
-    def supported(word: str) -> bool:
-        if word in evidence:
-            return True
-        sk = _skeleton(word.split("'")[0])
-        if len(sk) < 5:                      # short skeletons must match exactly ("bnkr" is not "bnk")
-            return len(sk) >= 2 and sk in skeletons
-        return any(_near(sk, other) for n in (len(sk) - 1, len(sk), len(sk) + 1) for other in by_length.get(n, ()))
+    supported = _matcher(evidence)
     share = sum(supported(w) for w in words) / len(words)
     if len(words) < MIN_WORDS_FOR_SUPPORT_CHECK:
         return 1.0 if share >= SHORT_ANSWER_SUPPORT else 0.0
@@ -425,25 +608,238 @@ def _echoes_question(answer: str, question: str) -> bool:
     return bool(a) and a == norm(question)
 
 
+def _log_outcome(ctx, outcome: str, support, citations: int) -> None:
+    """T4AB-07: one diagnostic line per answer, so a decline can be explained from the log. Numbers and fixed
+    words only: never the question, the answer or any document text."""
+    try:
+        hits, context = list(getattr(ctx, "hits", None) or []), list(getattr(ctx, "context", None) or [])
+        scores = sorted((round(float(getattr(h, "score", 0.0)), 3) for h in hits), reverse=True)[:5]
+        followup = _turn_note(ctx) is not None
+    except Exception:   # noqa: BLE001 - diagnostics never affect the answer
+        return
+    outcome_logger.info("query outcome=%s hits=%d evidence=%d top_scores=%s support=%s citations=%d followup=%s",
+                outcome, len(hits), len(context), scores,
+                "-" if support is None else f"{support:.2f}", citations, followup)
+
+
+# Found live 2026-12-10: "web development", asked in a DBMS workspace, retrieved the lecture's opening sponsor
+# message ("full stack development"), and the model wrote a relational-model answer that passed the support check,
+# so a DBMS citation was shown for a question the materials never cover. A question's own subject words must
+# therefore mostly occur in the evidence the model was given; otherwise the materials do not cover it and the
+# reply is the insufficient-context one (then the labelled general answer, see _general_fallback).
+# Words that describe the kind of answer wanted, not its subject.
+_NOT_SUBJECT = frozenset("""concept concepts topic topics material materials lecture lectures video videos notes chapter
+chapters course class question questions exam exams important define definition definitions describe description
+discuss work works working purpose role roles type types kind kinds advantage advantages disadvantage disadvantages
+benefit benefits feature features characteristic characteristics real life world application applications""".split())
+_LATIN_ONLY = re.compile(r"^[\x00-\x7F]*$")
+
+
+def _off_topic(query: str, evidence_chunks: list) -> bool:
+    """True when more than half of the question's subject words never occur in the evidence (exactly, or nearly:
+    the same lenient matcher as the support check, so "atomacity" in a transcript still matches "atomicity").
+    Follow-ups, whole-material questions and questions with no subject words are never off-topic, nor are
+    questions in another script (their words are compared with English evidence only by a rough skeleton)."""
+    subject = _subject_words(query)
+    if not evidence_chunks or not subject:
+        return False
+    evidence = set()
+    for chunk in evidence_chunks:
+        # The material's title counts: a lecture titled "... in DBMS" is about DBMS even if "DBMS" is never said.
+        evidence |= _chunk_words(chunk, with_title=True)
+    found = _matcher(evidence)
+    return sum(found(w) for w in subject) * 2 <= len(subject)
+
+
+def _subject_words(query: str) -> set[str]:
+    """The words that name what the question is about; empty when that cannot be told from the question alone
+    (follow-ups, whole-material questions, questions in another script, or no subject word at all)."""
+    if not _LATIN_ONLY.match(query or "") or _is_followup(query) or _is_overview(query):
+        return set()
+    return {w for w in _topic_words(query) if w not in _STOPWORDS and w not in _NOT_SUBJECT}
+
+
+def _chunk_words(chunk, with_title: bool) -> set[str]:
+    text = getattr(chunk, "text", "") or ""
+    if with_title:
+        text += " " + str((getattr(chunk, "metadata", None) or {}).get("title") or "")
+    return {w.lower() for w in _TOPIC_WORD.findall(text)}
+
+
+def _unrelated_citations(query: str, cited: list) -> set[int]:
+    """Citation numbers (1-based) whose passage contains none of the question's subject words. Its own text only:
+    a lecture's title ("ACID Properties && Transactions") would make every minute of it look related. Never all
+    of them: an answer whose citations all miss the subject is the off-topic check's case."""
+    subject = _subject_words(query)
+    if not subject or len(cited) < 2:
+        return set()
+    unrelated = {number for number, chunk in enumerate(cited, 1)
+                 if not any(map(_matcher(_chunk_words(chunk, with_title=False)), subject))}
+    return unrelated if len(unrelated) < len(cited) else set()
+
+
+# A passage of another material is added as a citation only if it contains every subject word of the question and at
+# least this share of the answer's content words. Measured 2026-12-11: the Lecture 12 passage where the teacher asks "what
+# are the acid properties?" (Hindi speech translated by Whisper) shares 21% of the PDF-based answer's words; unrelated
+# minutes of the same lecture share 0-18% and do not name the subject.
+OTHER_MATERIAL_MIN_SUPPORT = 0.15
+
+
+def _is_media(chunk) -> bool:
+    return (getattr(chunk, "metadata", None) or {}).get("source_type") in ("video", "youtube")
+
+
+def _overlaps(a, b) -> bool:
+    """True when two video passages share any stretch of time (or their times are unknown)."""
+    try:
+        a_start, a_end = float(a.metadata["start_seconds"]), float(a.metadata["end_seconds"])
+        b_start, b_end = float(b.metadata["start_seconds"]), float(b.metadata["end_seconds"])
+    except (KeyError, TypeError, ValueError):
+        return True
+    return a_start < b_end and b_start < a_end
+
+
+def _cite_other_materials(query: str, answer: str, cited: list, hits: list) -> tuple[str, list]:
+    """Live 2026-12-11: with all materials selected, "What are ACID properties?" got the Lecture 12 passage that
+    introduces them as evidence, but llama3 cited only the PDF. A top passage of a material the answer does not
+    cite yet is added as a citation when it is clearly about the same thing: it names every subject word of the
+    question and backs up the answer's wording (see OTHER_MATERIAL_MIN_SUPPORT). One per material; its number is
+    put at the end of the answer, so its video time is placed on the answer's own words.
+
+    Same lecture (found by the user 2026-12-11): "what is referential constraints ??" was once answered citing only
+    54:32 of Lecture 7, without 34:23 where the board reads "Referential Constraint". When the answer cites a single
+    part of a video, the top-ranked other part of that video that passes the same test (and covers a different time
+    range) is cited too. At most one; videos only."""
+    subject = _subject_words(query)
+    if not subject:
+        return answer, cited
+
+    def covers(hit) -> bool:
+        if not all(map(_matcher(_chunk_words(hit, with_title=False)), subject)):
+            return False
+        support = _support(answer, [hit])
+        return support is not None and support >= OTHER_MATERIAL_MIN_SUPPORT
+
+    documents, chunk_ids, added = {c.document_id for c in cited}, {c.chunk_id for c in cited}, []
+    if len(cited) == 1 and _is_media(cited[0]):
+        for hit in hits:
+            if (hit.document_id == cited[0].document_id and hit.chunk_id not in chunk_ids and _is_media(hit)
+                    and not _overlaps(hit, cited[0]) and covers(hit)):
+                chunk_ids.add(hit.chunk_id)
+                added.append(hit)
+                break
+    for hit in hits:
+        if hit.document_id in documents or hit.chunk_id in chunk_ids or not covers(hit):
+            continue
+        documents.add(hit.document_id)
+        added.append(hit)
+    if not added:
+        return answer, cited
+    logger.info("%d further passage(s) cover the question; cited too", len(added))
+    marks = " ".join(f"[{len(cited) + i}]" for i in range(1, len(added) + 1))
+    return f"{answer.rstrip()} {marks}", cited + added
+
+
+_SPACE_BEFORE_PUNCT = re.compile(r"[ \t]+(?=[.,;:!?])")
+
+
+def _drop_citations(answer: str, cited: list, drop: set[int]) -> tuple[str, list]:
+    """Remove the citations numbered in ``drop`` and renumber the rest in the answer text ([1] [3] -> [1] [2])."""
+    keep = [number for number in range(1, len(cited) + 1) if number not in drop]
+    renumber = {old: new for new, old in enumerate(keep, 1)}
+    text = _DISPLAY_MARK.sub(lambda m: f"[{renumber[int(m[1])]}]" if int(m[1]) in renumber else "", answer)
+    text = _SPACE_BEFORE_PUNCT.sub("", re.sub(r"[ \t]{2,}", " ", text)).strip()
+    return text, [cited[number - 1] for number in keep]
+
+
+# Sentences of an answer that are only lecture speech, not content (found 2026-12-11: "Then how will you identify
+# it? Right? Very good. Now we will discuss the referential constraint. ... We will discuss about this later." copied
+# from a translated transcript).
+_FILLER_SENTENCE = re.compile(r"^(?:okay|ok|alright|all right|right|very good|good|understood|got it|is it clear)"
+                              r"\W*$", re.IGNORECASE)
+_ANNOUNCEMENT = re.compile(r"^(?:(?:so|now|and|next|then)\W+)*(?:(?:we|i)(?:'ll|\s+will|\s+shall|\s+are\s+going\s+to)"
+                           r"|let'?s|let\s+us)\s+(?:discuss|talk|cover|study|learn)\b(?![^:]*(?:\bthat\b|:))[^:]*$",
+                           re.IGNORECASE)
+MAX_ANNOUNCEMENT_WORDS = 12     # "Now we will discuss the referential constraint." (a long sentence is content)
+MAX_RHETORICAL_WORDS = 8        # "Then how will you identify it?" mid-answer (opening with the question is normal)
+_SENTENCE_PARTS = re.compile(r"((?<=[.!?।])\s+)")
+
+
+def _is_spoken_filler(sentence: str, first: bool) -> bool:
+    words = sentence.split()
+    return bool(_FILLER_SENTENCE.match(sentence)
+                or (len(words) <= MAX_ANNOUNCEMENT_WORDS and _ANNOUNCEMENT.match(sentence))
+                or (not first and sentence.endswith("?") and len(words) <= MAX_RHETORICAL_WORDS))
+
+
+def _without_spoken_filler(answer: str) -> str:
+    """The answer without sentences that are only lecture speech (see _is_spoken_filler). Their citation markers
+    move to the sentence before (or the next one), line breaks and Markdown are kept, and an answer made only of
+    such sentences is returned unchanged."""
+    parts = _SENTENCE_PARTS.split(answer or "")
+    kept, carry, changed, first = [], [], False, True    # kept: [sentence, separator after it]
+    for text, sep in zip(parts[0::2], parts[1::2] + [""]):
+        bare = _DISPLAY_MARK.sub("", text).strip()
+        is_first, first = first and bool(bare), first and not bare
+        if bare and _is_spoken_filler(bare, is_first):
+            changed = True
+            marks = [m for m in _DISPLAY_MARK.findall(text)]
+            if kept:
+                kept[-1][0] = kept[-1][0].rstrip() + "".join(f" [{m}]" for m in marks if f"[{m}]" not in kept[-1][0])
+                if "\n" in sep:
+                    kept[-1][1] = sep
+            else:
+                carry += marks
+            continue
+        if carry:
+            text = text.rstrip() + "".join(f" [{m}]" for m in carry if f"[{m}]" not in text)
+            carry = []
+        kept.append([text, sep])
+    if not changed or not any(_DISPLAY_MARK.sub("", text).strip() for text, _ in kept):
+        return answer
+    return "".join(text + sep for text, sep in kept).rstrip()
+
+
 def _build_response(ctx, answer: str, cited: list, settings) -> tuple[dict, str, list]:
-    attributions = []
+    attributions, support = [], None
+    if answer != INSUFFICIENT_CONTEXT:
+        answer = _without_spoken_filler(answer)
+    outcome = "model_declined" if answer == INSUFFICIENT_CONTEXT else ("no_citation" if not cited else "")
     if cited and answer != INSUFFICIENT_CONTEXT and (_declines(answer) or _echoes_question(answer, ctx.query)):
         logger.info("answer declines on its evidence (or only repeats the question); citations withheld")
-        cited = []
+        cited, outcome = [], "declines_on_evidence"
+    # Only the cited passages count (found live 2026-12-11): over all ~20 retrieved passages, "web" (page 7: "used
+    # in the case of large web applications") and "development" (page 8) were each found somewhere, so "web
+    # development" passed and a 3-tier-architecture answer citing page 7 was shown.
+    if cited and answer != INSUFFICIENT_CONTEXT and _off_topic(ctx.query, cited):
+        logger.info("the question's subject does not occur in the evidence; answer withheld")
+        cited, outcome = [], "off_topic"
+    if cited and answer != INSUFFICIENT_CONTEXT:
+        # A single citation whose passage never mentions the question's subject (e.g. a minute of a lecture about
+        # something else) is removed, and the remaining citations are renumbered; the answer itself stays.
+        unrelated = _unrelated_citations(ctx.query, cited)
+        if unrelated:
+            logger.info("%d citation(s) never mention the question's subject; removed", len(unrelated))
+            answer, cited = _drop_citations(answer, cited, unrelated)
     if cited and answer != INSUFFICIENT_CONTEXT:
         support = _support(answer, cited)
         if support is not None and support < MIN_SUPPORT:
             logger.info("answer not supported by its cited chunks (%.2f); answer withheld", support)
-            cited = []
+            cited, outcome = [], "unsupported"
+    if cited and answer != INSUFFICIENT_CONTEXT:
+        answer, cited = _cite_other_materials(ctx.query, answer, cited, list(getattr(ctx, "hits", None) or []))
     if answer != INSUFFICIENT_CONTEXT and cited:
         try:
+            citing = _citing_sentences(answer)
+            subject = frozenset(_subject_words(ctx.query))
             for index, chunk in enumerate(cited, 1):
                 if not ctx.scope.allows(chunk):
                     raise _Unverifiable("cited chunk outside the verified scope")
-                attributions.append(_attribution(index, chunk))
+                attributions.append(_attribution(index, chunk, citing.get(index), subject))
         except (_Unverifiable, ValidationError, TypeError, ValueError) as exc:
             logger.warning("citation could not be verified (%s); answer withheld", type(exc).__name__)
-            attributions = []
+            attributions, outcome = [], "unverifiable_citation"
+    _log_outcome(ctx, outcome or ("answered" if attributions else "not_grounded"), support, len(attributions))
     if not attributions:
         # Only answers with verified citations are returned; everything else fails closed.
         answer, cited = INSUFFICIENT_CONTEXT, []
@@ -486,11 +882,18 @@ def _active_generations(state, workspace: str) -> dict[str, int]:
 _ACRONYM = re.compile(r"\b[A-Z]{2}\b")
 
 
+# Phrases that only point at the conversation ("Summarize the key point", "What are the main ideas?"). Removed as
+# whole phrases, so a real subject such as "primary key" is unaffected.
+_GENERIC_PHRASES = re.compile(r"\b(?:key|main|important|central|core|major)\s+(?:points?|ideas?|takeaways?|concepts?|"
+                              r"parts?|things?|message|topics?)\b", re.IGNORECASE)
+
+
 def _topic_words(query: str) -> list[str]:
     """Words that name what the question is about. "instance" is one ("What is an instance of a DB?"),
     and so is a two-letter acronym written in capitals ("DB", "OS"): without them such a question had no
     topic, was taken for a follow-up and searched together with the previous question."""
-    words = [w.lower() for w in _TOPIC_WORD.findall(query or "")]
+    query = _GENERIC_PHRASES.sub(" ", query or "")
+    words = [w.lower() for w in _TOPIC_WORD.findall(query)]
     topic = [w for w in words if len(w) >= 3 and w not in _NOT_TOPIC and w not in _NOT_TOPIC_HI]
     acronyms = [a.lower() for a in _ACRONYM.findall(query or "")
                 if a.lower() not in _NOT_TOPIC and a.lower() not in _SHORT_WORDS]
@@ -527,6 +930,22 @@ def _conversation_topic(history) -> list[str]:
                 break
     chain = list(reversed(chain[:MAX_CHAINED_FOLLOWUPS]))
     return ([anchor] if anchor else []) + chain
+
+
+# T4AB-02: a question about the material as a whole ("What is this video about?", "Summarize this
+# document") names no subject to search for; retrieval then also uses how each source begins.
+_SOURCE_WORD = r"(?:document|doc|pdf|file|video|lecture|material|notes|slides?|transcript|chapter|course|class|paper)s?"
+_OVERVIEW = re.compile(
+    r"\b(?:what(?:\s+(?:is|are)|'s|’s)\s+(?:this|that|the|these|my)\s+" + _SOURCE_WORD + r"\s+(?:all\s+)?(?:about|on|covering)"
+    r"|what\s+(?:does|do)\s+(?:this|that|the|these|my)\s+" + _SOURCE_WORD + r"\s+(?:cover|discuss|teach|explain|talk\s+about|say)"
+    r"|(?:summari[sz]e|give\s+(?:me\s+)?(?:a|an)\s+(?:summary|overview)\s+of|overview\s+of|summary\s+of)\s+(?:this|that|the|these|my)\s+"
+    + _SOURCE_WORD +
+    r"|(?:main|key|central)\s+(?:topics?|ideas?|points?|themes?)\s+(?:of|in)\s+(?:this|that|the|these|my)\s+" + _SOURCE_WORD +
+    r"|(?:this|the)\s+" + _SOURCE_WORD + r"\s+is\s+about\s+what)\b", re.IGNORECASE)
+
+
+def _is_overview(query: str) -> bool:
+    return bool(_OVERVIEW.search(query or ""))
 
 
 def _retrieval_query(query: str, history, max_length: int) -> str:
@@ -600,7 +1019,8 @@ async def _context(request: Request, principal: ServicePrincipal, body: Canonica
     # DF-01: follow-ups search with the conversation's topic (the session is already workspace-scoped).
     retrieval_query = _retrieval_query(query, history, settings.max_query_length)
     try:
-        hits, context = await state.retriever.retrieve_scoped(retrieval_query, config, scope)
+        hits, context = await state.retriever.retrieve_scoped(retrieval_query, config, scope,
+                                                              overview=_is_overview(query))
     except httpx.HTTPError:
         raise ApiError(503, "upstream_unavailable", reason="embedding service") from None
     except ValueError:
@@ -617,16 +1037,95 @@ async def _save(request: Request, ctx, answer: str, cited: list) -> None:
         logger.warning("turn could not be saved (%s)", type(exc).__name__)
 
 
+# ----------------------------------------------------------------- follow-ups that repeat (T4AB-01)
+# Found live (Task 21): "What is this document about?" -> "Can you say more about that?" -> "Summarize the key
+# point." returned the first answer three times, character for character. The follow-up searches the same topic,
+# so the model sees the same evidence plus its own earlier answer and (at temperature 0) copies it. Each follow-up
+# therefore carries an instruction to do what it asks, and an answer that still repeats an earlier answer to a
+# different question is generated once more with a firmer instruction.
+FOLLOWUP_NOTE = ("This message follows up on the conversation above. Do what it asks now (for example more detail, "
+                 "a summary, a simpler explanation or an example), using the evidence. Do not repeat an earlier "
+                 "answer word for word.")
+REPEAT_NOTE = ("A draft of this reply only repeated an earlier answer. Write a new reply that does what this message "
+               "asks: add details the earlier answer left out, or change its form (summary, simpler words, example) "
+               "as requested. Use only the evidence and cite it.")
+REPEAT_SIMILARITY = 0.9
+MIN_REPEAT_CHARS = 40
+
+
+def _turn_note(ctx) -> str | None:
+    history = ctx.history
+    if history.available and (history.turns or history.summary) and _is_followup(ctx.query):
+        return FOLLOWUP_NOTE
+    return None
+
+
+def _plain_text(text: str) -> str:
+    return re.sub(r"\s+", " ", _CITE_MARK.sub(" ", text or "")).strip().casefold()
+
+
+def _repeats_earlier_answer(answer: str, ctx) -> bool:
+    """True when ``answer`` is (nearly) an earlier answer of this session that replied to a different question.
+    Asking the same question again may get the same answer; a short answer ("Yes.") is never a repeat."""
+    if not answer or answer == INSUFFICIENT_CONTEXT or not ctx.history.available:
+        return False
+    new = _plain_text(answer)
+    if len(new) < MIN_REPEAT_CHARS:
+        return False
+    question = _plain_text(ctx.query)
+    for turn in ctx.history.turns:
+        if _plain_text(turn.query) == question or turn.answer == INSUFFICIENT_CONTEXT:
+            continue
+        old = _plain_text(turn.answer)
+        if old and difflib.SequenceMatcher(None, new, old, autojunk=False).ratio() >= REPEAT_SIMILARITY:
+            return True
+    return False
+
+
+def _with_note(note: str | None) -> dict:
+    return {"note": note} if note else {}
+
+
+async def _general_fallback(request: Request, ctx, payload: dict, answer: str) -> tuple[dict, str]:
+    """Replace the insufficient-context reply with a labelled general-knowledge answer (setting
+    ``general_answer_fallback``). Runs only after _build_response rejected or found no grounded answer, so a
+    grounded answer is never changed. The response still has no citations and ``grounded: false``. If the model
+    fails, the insufficient-context reply is kept, exactly as before."""
+    settings = request.app.state.settings
+    general = getattr(request.app.state.generator, "general_answer", None)
+    if answer != INSUFFICIENT_CONTEXT or not getattr(settings, "general_answer_fallback", False) or general is None:
+        return payload, answer
+    try:
+        text = await general(ctx.query, ctx.generation_history)
+    except LLMUnavailable:
+        logger.info("general answer unavailable; insufficient-context reply kept")
+        return payload, answer
+    except Exception:  # noqa: BLE001 - the fallback must never turn a reply into an error
+        logger.warning("general answer failed; insufficient-context reply kept", exc_info=True)
+        return payload, answer
+    if not text:
+        return payload, answer
+    outcome_logger.info("query outcome=general_answer")
+    return {**payload, "answer": text, "source_attributions": []}, text
+
+
 # ----------------------------------------------------------------- query routes
 @router.post("/api/v1/query")
 async def query(request: Request, principal: ServicePrincipal = Depends(_principal)):
     body = await _query_body(request)
     ctx = await _context(request, principal, body)
+    generator = request.app.state.generator
     try:
-        answer, cited, _ = await request.app.state.generator.generate(ctx.query, ctx.generation_history, ctx.context)
+        answer, cited, _ = await generator.generate(ctx.query, ctx.generation_history, ctx.context,
+                                                    **_with_note(_turn_note(ctx)))
+        if _repeats_earlier_answer(answer, ctx):
+            logger.info("answer repeated an earlier answer of this session; generated once more")
+            answer, cited, _ = await generator.generate(ctx.query, ctx.generation_history, ctx.context,
+                                                        note=REPEAT_NOTE)
     except LLMUnavailable:
         raise ApiError(503, "llm_unavailable", reason="generation failed") from None
     payload, answer, cited = _build_response(ctx, answer, cited, request.app.state.settings)
+    payload, answer = await _general_fallback(request, ctx, payload, answer)
     await _save(request, ctx, answer, cited)
     return JSONResponse(payload)
 
@@ -686,7 +1185,8 @@ async def query_stream(request: Request, principal: ServicePrincipal = Depends(_
         # preceded it, and a failure still yields only the error event.
         generated_text = False
         try:
-            async with aclosing(generator.generate_stream(ctx.query, ctx.generation_history, ctx.context)) as stream:
+            async with aclosing(generator.generate_stream(ctx.query, ctx.generation_history, ctx.context,
+                                                          **_with_note(_turn_note(ctx)))) as stream:
                 async for event in stream:
                     if event[0] == "delta":
                         generated_text = True
@@ -694,7 +1194,13 @@ async def query_stream(request: Request, principal: ServicePrincipal = Depends(_
                             yield _line({"type": "draft", "text": event[1]})
                         continue
                     _, answer, cited, _info = event
+                    if _repeats_earlier_answer(answer, ctx):
+                        # The drafts already shown were provisional; the verified answer below replaces them.
+                        logger.info("answer repeated an earlier answer of this session; generated once more")
+                        answer, cited, _info = await generator.generate(ctx.query, ctx.generation_history,
+                                                                        ctx.context, note=REPEAT_NOTE)
                     payload, answer, cited = _build_response(ctx, answer, cited, settings)
+                    payload, answer = await _general_fallback(request, ctx, payload, answer)
                     await _save(request, ctx, answer, cited)
                     if generated_text:
                         for piece in _pieces(payload["answer"]):

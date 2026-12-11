@@ -132,6 +132,66 @@ describe("VideoPlayer — Requirement 4.2 (seek command round-trip, Property 5)"
     expect(mockPlayer.play).toHaveBeenCalled();
   });
 
+  it("a YouTube video that never played is started first and seeked once it is playing (no endless buffering)", () => {
+    render(<VideoPlayer fileId="file-2" type="youtube_url" storageUrl="https://youtu.be/abc123" title="Lecture" />);
+
+    act(() => {
+      useAppStore.getState().setVideoTimestamp(2063);
+    });
+    expect(mockPlayer.play).toHaveBeenCalledTimes(1);
+    expect(mockPlayer.currentTime).not.toHaveBeenCalledWith(2063);   // not seeked while only cued
+
+    act(() => {
+      handlers.playing();
+    });
+    expect(mockPlayer.currentTime).toHaveBeenCalledWith(2063);       // seeked once really playing
+  });
+
+  it("if the YouTube video has not started within 3 s, it is seeked anyway (the behaviour before)", () => {
+    vi.useFakeTimers();
+    try {
+      render(<VideoPlayer fileId="file-2" type="youtube_url" storageUrl="https://youtu.be/abc123" title="Lecture" />);
+      act(() => {
+        useAppStore.getState().setVideoTimestamp(2063);
+      });
+      expect(mockPlayer.currentTime).not.toHaveBeenCalledWith(2063);
+      act(() => {
+        vi.advanceTimersByTime(3000);
+      });
+      expect(mockPlayer.currentTime).toHaveBeenCalledWith(2063);
+      mockPlayer.currentTime.mockClear();
+      act(() => {
+        handlers.playing();                                            // a late start does not seek again
+      });
+      expect(mockPlayer.currentTime).not.toHaveBeenCalledWith(2063);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("a YouTube video that has played seeks immediately, exactly as before", () => {
+    render(<VideoPlayer fileId="file-2" type="youtube_url" storageUrl="https://youtu.be/abc123" title="Lecture" />);
+    act(() => {
+      handlers.playing();
+    });
+    mockPlayer.currentTime.mockClear();
+
+    act(() => {
+      useAppStore.getState().setVideoTimestamp(3272);
+    });
+    expect(mockPlayer.currentTime).toHaveBeenCalledWith(3272);
+    expect(mockPlayer.play).toHaveBeenCalled();
+  });
+
+  it("an MP4 that never played still seeks immediately, exactly as before", () => {
+    render(<VideoPlayer fileId="file-1" type="video" storageUrl="url" title="Lecture" />);
+    act(() => {
+      useAppStore.getState().setVideoTimestamp(716);
+    });
+    expect(mockPlayer.currentTime).toHaveBeenCalledWith(716);
+    expect(mockPlayer.play).toHaveBeenCalled();
+  });
+
   it("does NOT re-seek in response to its own timeupdate echo (no feedback loop)", () => {
     render(<VideoPlayer fileId="file-1" type="video" storageUrl="url" title="Lecture" />);
 

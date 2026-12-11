@@ -137,6 +137,14 @@ class Settings(BaseSettings):
     ollama_max_tokens: int = Field(default=512, ge=1, le=4096)
     rag_generation_timeout_seconds: float = Field(default=120, gt=0)
     ollama_context_tokens: int = Field(default=8192, ge=2048, le=131072)
+    # How long Ollama keeps the model loaded after a request ("30m", "1h", "-1" = always). Ollama's own
+    # default is 5 minutes, after which the next question first waits for the model to load again.
+    ollama_keep_alive: str = Field(default="30m", pattern=r"^(-1|0|\d{1,5}(ms|s|m|h)?)$")
+    # When the uploaded materials cannot answer a question (the reply would be "The available documents do not
+    # provide enough context..."), answer from the model's general knowledge instead. That answer is clearly
+    # labelled as not coming from the materials and has no citations. Answers grounded in the materials are
+    # unchanged. False restores the plain "not enough context" reply.
+    general_answer_fallback: bool = True
     retrieval_corpus_cap: int = Field(default=10000, ge=1, le=100000)
 
     # --- Local video speech transcription ------------------------------
@@ -144,6 +152,11 @@ class Settings(BaseSettings):
     video_max_upload_mb: int = Field(default=256, ge=1, le=1024)
     video_max_duration_seconds: int = Field(default=3600, ge=10, le=14400)
     video_max_transcript_chars: int = Field(default=200000, ge=1000, le=1000000)
+    # YouTube links whose captions cannot be used (YouTube blocks caption downloads, the video has none, or
+    # they are not in English): download only the audio and transcribe it with the model above, translating
+    # non-English speech to English. Same duration limit as uploaded videos.
+    youtube_audio_fallback: bool = True
+    youtube_audio_max_bytes: int = Field(default=150 * 1024 * 1024, ge=1024 * 1024, le=1024 * 1024 * 1024)
 
     # --- Optional local LAYA passage decision layer ---------------------
     laya_enabled: bool = False

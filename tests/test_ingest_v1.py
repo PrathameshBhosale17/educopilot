@@ -231,11 +231,12 @@ MP4_BYTES = b"\x00\x00\x00\x18ftypmp42" + b"\x00" * 64       # an MP4 header; th
 
 class FakeTranscriber:
     def __init__(self, segments=None, error=None):
-        self.segments, self.error, self.paths = segments, error, []
+        self.segments, self.error, self.paths, self.translate = segments, error, [], []
 
-    def transcribe(self, path):
+    def transcribe(self, path, translate_non_english=False):
         from app.services.video_transcriber import SpeechSegment
         self.paths.append(path)
+        self.translate.append(translate_non_english)
         assert path.read_bytes() == MP4_BYTES                         # transcribes the fetched file itself
         if self.error is not None:
             raise self.error
@@ -259,12 +260,14 @@ def test_mp4_ingest_then_query_cites_the_spoken_time(env):
     assert max(p.metadata["end_seconds"] for p in stored) == 36.9
     assert all(p.metadata["title"] == "kestrel_lecture.mp4" for p in stored)
     assert list((store_of(app).spool_dir).iterdir()) == []              # spool removed
+    assert app.state.video_transcriber.translate == [True]              # non-English speech comes out in English
 
     q = client.post("/api/v1/query", json=query_body("Who is the database administrator?"), headers=auth(A))
     assert q.status_code == 200, q.text
     [citation] = q.json()["source_attributions"]
     assert citation["document_title"] == "kestrel_lecture.mp4" and citation["page_number"] is None
-    assert citation["start_timestamp"] == 0.0 and citation["end_timestamp"] == 36.9
+    # 2026-12-11: the citation starts where the question's subject ("database administrator") is said
+    assert citation["start_timestamp"] == 31.0 and citation["end_timestamp"] == 36.9
 
 
 def test_mp4_chunks_keep_each_segment_time_range(env, monkeypatch):
