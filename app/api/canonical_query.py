@@ -678,6 +678,27 @@ def _unrelated_citations(query: str, cited: list) -> set[int]:
     return unrelated if len(unrelated) < len(cited) else set()
 
 
+# A citation whose passage backs up less than this share of the answer's words adds nothing to it. Measured on copies of
+# the user's lectures 2026-12-11: "what is FCFS scheduling" cited the FCFS video's 7-second goodbye at 17:44 ("fcfs in the
+# next video ... bye-bye", 3%), which plays the end of the video; the weakest real citation of 10 OS/DBMS answers was 18%
+# (Lecture 12 at 8:18 for ACID properties).
+WEAK_CITATION_SUPPORT = 0.10
+
+
+def _unsupporting_citations(answer: str, cited: list) -> set[int]:
+    """Citation numbers (1-based) whose own passage supports almost none of the answer (see WEAK_CITATION_SUPPORT).
+    Only when there are at least two citations and the answer is long enough to measure (a short answer scores
+    only 0 or 1, see _support), and never all of them."""
+    if len(cited) < 2 or len(_content_words(answer)) < MIN_WORDS_FOR_SUPPORT_CHECK:
+        return set()
+    weak = set()
+    for number, chunk in enumerate(cited, 1):
+        support = _support(answer, [chunk])
+        if support is not None and support < WEAK_CITATION_SUPPORT:
+            weak.add(number)
+    return weak if len(weak) < len(cited) else set()
+
+
 # A passage of another material is added as a citation only if it contains every subject word of the question and at
 # least this share of the answer's content words. Measured 2026-12-11: the Lecture 12 passage where the teacher asks "what
 # are the acid properties?" (Hindi speech translated by Whisper) shares 21% of the PDF-based answer's words; unrelated
@@ -699,6 +720,32 @@ def _overlaps(a, b) -> bool:
     return a_start < b_end and b_start < a_end
 
 
+def _subject_terms(query: str, subject: set[str]) -> list[tuple[str, ...]]:
+    """Multi-word terms of the question: runs of subject words written next to each other ("process scheduling",
+    "ACID properties", "referential constraints"). Words split by another word ("degree and cardinality") are
+    separate subjects, not one term. A term with a word typed in capitals ("FCFS scheduling", "LOOK scheduling") is
+    left out: an acronym or algorithm name is distinctive by itself, and notes say "First Come First Serve (FCFS)"
+    rather than "FCFS scheduling"."""
+    terms, run, named = [], [], False
+    for word in _TOPIC_WORD.findall(query or "") + [""]:
+        if word.lower() in subject:
+            run.append(word.lower())
+            named = named or (len(word) >= 2 and word.isupper())
+            continue
+        if len(run) >= 2 and not named:
+            terms.append(tuple(run))
+        run, named = [], False
+    return terms
+
+
+def _says_term(text: str, term: tuple[str, ...]) -> bool:
+    """Whether a passage says a multi-word term with its words next to each other (plurals and, for long words,
+    one letter off allowed; hyphens count as spaces: "2-Tier Architecture")."""
+    words = [w.lower() for w in _TOPIC_WORD.findall(text)]
+    size = len(term)
+    return any(all(_names({words[i + k]}, term[k]) for k in range(size)) for i in range(len(words) - size + 1))
+
+
 def _cite_other_materials(query: str, answer: str, cited: list, hits: list) -> tuple[str, list]:
     """Live 2026-12-11: with all materials selected, "What are ACID properties?" got the Lecture 12 passage that
     introduces them as evidence, but llama3 cited only the PDF. A top passage of a material the answer does not
@@ -709,13 +756,20 @@ def _cite_other_materials(query: str, answer: str, cited: list, hits: list) -> t
     Same lecture (found by the user 2026-12-11): "what is referential constraints ??" was once answered citing only
     54:32 of Lecture 7, without 34:23 where the board reads "Referential Constraint". When the answer cites a single
     part of a video, the top-ranked other part of that video that passes the same test (and covers a different time
-    range) is cited too. At most one; videos only."""
+    range) is cited too. At most one; videos only.
+
+    Multi-word terms (found by the user 2026-12-11): "what is process scheduling ?" in the OS workspace got the PDF's
+    disk-scheduling page (p43) added, because "Disk scheduling is the process by which ..." contains both words.
+    A passage added here must say each multi-word term of the question as a phrase (see _subject_terms)."""
     subject = _subject_words(query)
     if not subject:
         return answer, cited
+    terms = _subject_terms(query, subject)
 
     def covers(hit) -> bool:
         if not all(map(_matcher(_chunk_words(hit, with_title=False)), subject)):
+            return False
+        if not all(_says_term(getattr(hit, "text", "") or "", term) for term in terms):
             return False
         support = _support(answer, [hit])
         return support is not None and support >= OTHER_MATERIAL_MIN_SUPPORT
@@ -817,7 +871,9 @@ def _build_response(ctx, answer: str, cited: list, settings) -> tuple[dict, str,
     if cited and answer != INSUFFICIENT_CONTEXT:
         # A single citation whose passage never mentions the question's subject (e.g. a minute of a lecture about
         # something else) is removed, and the remaining citations are renumbered; the answer itself stays.
-        unrelated = _unrelated_citations(ctx.query, cited)
+        unrelated = _unrelated_citations(ctx.query, cited) | _unsupporting_citations(answer, cited)
+        if len(unrelated) >= len(cited):
+            unrelated = set()
         if unrelated:
             logger.info("%d citation(s) never mention the question's subject; removed", len(unrelated))
             answer, cited = _drop_citations(answer, cited, unrelated)

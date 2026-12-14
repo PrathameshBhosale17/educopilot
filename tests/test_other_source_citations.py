@@ -12,7 +12,9 @@ Synthetic: real app, in-memory Qdrant, fake embedder/model.
 import json
 import uuid
 
-from app.api.canonical_query import _cite_other_materials, _drop_citations, _unrelated_citations
+from app.api.canonical_query import (_cite_other_materials, _drop_citations, _subject_terms, _subject_words,
+                                     _unsupporting_citations,
+                                     _unrelated_citations)
 from app.models.schemas import RetrievalResult
 from app.services.hybrid_retriever import OTHER_SOURCES, _other_sources
 from app.services.llm_generator import SYSTEM
@@ -189,3 +191,73 @@ def test_same_lecture_part_is_added_only_for_a_single_video_citation():
                                          "key and the primary key.")
     assert _cite_other_materials("What is referential constraint?", REF_ANSWER, [first],
                                  [first, overlapping]) == (REF_ANSWER, [first])     # same stretch of time: not added
+
+
+PROCESS_ANSWER = ("Process scheduling is how the operating system decides which process from the ready queue runs "
+                  "next on the CPU. [1]")
+
+
+def test_passage_that_only_shares_words_with_a_multi_word_subject_is_not_added():
+    """Found by the user 2026-12-11 (OS workspace): "what is process scheduling ?" got the PDF's disk-scheduling page
+    added as a citation, because "Disk scheduling is the process by which ..." contains both words."""
+    video = lecture_hit(0, 703.0, "One function is process management, you can say process scheduling: which process "
+                                  "from the ready queue runs next on the CPU.", doc="video")
+    disk = lecture_hit(1, 0.0, "Disk scheduling is the process by which the operating system decides which disk "
+                               "request from the queue runs next.", doc="notes", source_type="pdf")
+    cpu = lecture_hit(2, 0.0, "Process scheduling: the operating system decides which process from the ready queue "
+                              "runs next on the CPU.", doc="notes", source_type="pdf")
+    assert _cite_other_materials("what is process scheduling ?", PROCESS_ANSWER, [video],
+                                 [video, disk]) == (PROCESS_ANSWER, [video])
+    answer, kept = _cite_other_materials("what is process scheduling ?", PROCESS_ANSWER, [video], [video, disk, cpu])
+    assert kept == [video, cpu] and answer.endswith("[1] [2]")
+
+
+def test_subject_terms():
+    def terms(query):
+        return _subject_terms(query, _subject_words(query))
+    assert terms("what is process scheduling ?") == [("process", "scheduling")]
+    assert terms("what is referential constraints ??") == [("referential", "constraints")]
+    assert terms("explain 2 tier architecture") == [("tier", "architecture")]
+    assert terms("what is degree and cardinality") == []           # two subjects, not one term
+    assert terms("what is normalization") == []
+    assert terms("what is FCFS scheduling") == []                  # an acronym is distinctive by itself
+    assert terms("whats ACID properties") == []
+
+
+def test_plural_and_hyphenated_terms_still_count():
+    notes = doc_hit("notes", 0, "2-Tier Architecture: the client talks to the database server directly.")
+    lecture = doc_hit("lecture", 1, "In a two tier architecture the client talks to the database server directly, "
+                                    "and the 2-tier architectures are easy to deploy.")
+    answer = "In a 2-tier architecture the client talks to the database server directly. [1]"
+    assert _cite_other_materials("explain 2 tier architecture", answer, [notes], [notes, lecture])[1] == [notes, lecture]
+
+
+def test_prompt_asks_to_ignore_evidence_that_only_shares_a_word():
+    assert "only shares a word with it" in SYSTEM
+
+
+FCFS_ANSWER = ("FCFS (First Come First Serve) is a CPU scheduling algorithm where processes are executed in the order "
+               "they arrive. It is non-preemptive: once a process gets the CPU it runs until it finishes. [1] [2]")
+
+
+def test_citation_that_supports_almost_nothing_is_removed():
+    """Found 2026-12-11 on copies of the user's OS lectures: "what is FCFS scheduling" cited the video's 7-second
+    goodbye ("fcfs in the next video ... bye-bye", 3% of the answer's words), so the click played the video's end."""
+    goodbye = lecture_hit(0, 1064.0, "fcfs in the next video so I'll see you in the next video till then bye-bye take care")
+    page = doc_hit("notes", 12, "First Come First Serve (FCFS) Type: Non-preemptive. Rule: Process assigned to CPU in "
+                                "order of arrival time; it runs until it finishes.")
+    assert _unsupporting_citations(FCFS_ANSWER, [goodbye, page]) == {1}
+    assert _unsupporting_citations(FCFS_ANSWER, [page]) == set()                 # never the only citation
+    assert _unsupporting_citations(FCFS_ANSWER, [goodbye, goodbye]) == set()     # never all of them
+    assert _unsupporting_citations("FCFS. [1] [2]", [goodbye, page]) == set()    # too short to measure
+    answer, kept = _drop_citations(FCFS_ANSWER, [goodbye, page], {1})
+    assert kept == [page] and answer.endswith("finishes. [1]")
+
+
+def test_weak_but_real_citation_is_kept():
+    """The weakest real citation measured (ACID: Lecture 12 at 8:18, 18% of the answer's words) stays."""
+    pdf = doc_hit("notes", 0, "ACID properties are the four key characteristics that define the reliability and "
+                              "consistency of a transaction: atomicity, consistency, isolation and durability.")
+    lecture = doc_hit("lecture", 1, "So there are many special interventions, what is acid properties? What is acid "
+                                    "properties? The transaction must keep consistency.")
+    assert _unsupporting_citations(LONG_ANSWER, [pdf, lecture]) == set()

@@ -16,7 +16,9 @@ SYSTEM = (
     'labels or append a citation dump. When evidence from different sources supports a point, cite each of '
     'those sources. Some evidence is a machine-translated lecture transcript: explain in your own clear words, '
     'using only the parts about the question\'s subject, and never copy spoken filler, questions to the audience '
-    'or announcements such as "we will discuss this later". Return JSON with answer (string) and citations (supporting labels).'
+    'or announcements such as "we will discuss this later". Answer the exact subject the question asks about: evidence '
+    'about a different subject that only shares a word with it (for example disk scheduling when the question asks '
+    'about process scheduling) is not about the question; do not use or cite it. Return JSON with answer (string) and citations (supporting labels).'
 )
 
 # General-knowledge answer, used only when the materials cannot answer (see general_answer). The label is part of

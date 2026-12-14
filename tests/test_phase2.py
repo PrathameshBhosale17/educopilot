@@ -149,7 +149,7 @@ async def test_timeout_and_circuit_breaker():
 async def test_context_omissions_are_reported_and_chunks_not_cut():
     chat = AsyncMock()
     chat.generate.return_value = json.dumps({'answer': 'Answer', 'citations': ['C1']})
-    result = await LLMGenerator(chat, Settings(_env_file=None, ollama_context_tokens=2048)).generate(
+    result = await LLMGenerator(chat, Settings(_env_file=None, ollama_context_tokens=2560)).generate(
         'Question', ConversationHistory(session_id=uuid4()), [chunk(), chunk('b', 'x' * 8000)])
     assert result[2]['omitted_chunks'] == 1
     assert 'x' * 8000 not in chat.generate.call_args.kwargs['messages'][-1]['content']
