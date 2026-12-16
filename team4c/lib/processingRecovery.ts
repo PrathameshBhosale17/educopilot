@@ -67,8 +67,9 @@ export const FENCE_MARGIN_MS = LEASE_TTL_MS - TEAM_A_INGEST_TIMEOUT_MS;
  * request gets a longer deadline and lease. The same fencing invariant holds:
  * VIDEO_LEASE_TTL_MS > VIDEO_INGEST_TIMEOUT_MS (+ the same margin). YouTube links get the same values:
  * when YouTube's captions cannot be used (blocked, missing or not English) the backend transcribes the
- * video's audio the same way. PDFs keep the values above, so a crash during their processing is still
- * recovered after LEASE_TTL_MS.
+ * video's audio the same way. PDFs get the same values too (found live 2026-12-16): with the remote
+ * Qwen3 embedding model a 4.6 MB PDF (1,035 passages) took 8.5 minutes, so the 5-minute deadline aborted
+ * the request while the backend kept working, and the automatic retry got "already being processed".
  */
 export const VIDEO_INGEST_TIMEOUT_MS = 30 * 60 * 1000;
 export const VIDEO_LEASE_TTL_MS = VIDEO_INGEST_TIMEOUT_MS + FENCE_MARGIN_MS;
@@ -77,14 +78,18 @@ function transcribesSpeech(type: string): boolean {
   return type === "video" || type === "youtube_url";
 }
 
+function takesLong(type: string): boolean {
+  return transcribesSpeech(type) || type === "pdf";
+}
+
 /** The hard deadline of one Team A request for a material of `type`. */
 export function ingestTimeoutFor(type: string): number {
-  return transcribesSpeech(type) ? VIDEO_INGEST_TIMEOUT_MS : TEAM_A_INGEST_TIMEOUT_MS;
+  return takesLong(type) ? VIDEO_INGEST_TIMEOUT_MS : TEAM_A_INGEST_TIMEOUT_MS;
 }
 
 /** The lease duration of one hand-off attempt for a material of `type` (always > its deadline). */
 export function leaseTtlFor(type: string): number {
-  return transcribesSpeech(type) ? VIDEO_LEASE_TTL_MS : LEASE_TTL_MS;
+  return takesLong(type) ? VIDEO_LEASE_TTL_MS : LEASE_TTL_MS;
 }
 export const IN_PROGRESS_STATUSES = ["uploading", "processing"] as const;
 

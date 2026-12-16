@@ -725,12 +725,14 @@ describe("heartbeat failure, stalled event loop and late results", () => {
     vi.useFakeTimers({ toFake: ["setInterval", "clearInterval", "Date"] });
     const old = await startLongAttempt();
     vi.mocked(FileModel.updateOne).mockRejectedValue(new Error("db unreachable")); // every heartbeat fails
-    for (let beat = 0; beat < 14; beat++) {
+    // Past the PDF lease plus a minute without renewal (the PDF lease is the long one since 2026-12-16).
+    const beats = Math.ceil(leaseTtlFor("pdf") / HEARTBEAT_INTERVAL_MS) + 2;
+    for (let beat = 0; beat < beats; beat++) {
       vi.advanceTimersByTime(HEARTBEAT_INTERVAL_MS);
       for (let i = 0; i < 3; i++) await tick();
     }
     vi.mocked(FileModel.updateOne).mockReset();
-    expect(await recoverAbandonedProcessing({ workspaceId: WS })).toBe(1); // 7 minutes without renewal
+    expect(await recoverAbandonedProcessing({ workspaceId: WS })).toBe(1);
     expect(rec(old.f._id)!.status).toBe("failed");
 
     // The user retries: a new attempt takes a new lease and is in flight.
@@ -787,7 +789,8 @@ describe("heartbeat failure, stalled event loop and late results", () => {
     old.release("old");
     for (let i = 0; i < 20; i++) await tick();
     expect(rec(old.f._id)!.status).toBe("processing");
-    expect(await recoverAbandonedProcessing({ workspaceId: WS, now: afterTtl() })).toBe(1);
+    const afterPdfLease = new Date(Date.now() + leaseTtlFor("pdf") + 1000);
+    expect(await recoverAbandonedProcessing({ workspaceId: WS, now: afterPdfLease })).toBe(1);
     expect(rec(old.f._id)!.status).toBe("failed");
   });
 
@@ -1009,7 +1012,8 @@ describe("retry vs late completion of a presumed-dead attempt", () => {
     expect([DEADLINE_MS, LEASE_MS]).toEqual([VIDEO_INGEST_TIMEOUT_MS, VIDEO_LEASE_TTL_MS]);
     expect(LEASE_MS - DEADLINE_MS).toBeGreaterThanOrEqual(60_000);
     expect(HEARTBEAT_INTERVAL_MS * 4).toBeLessThan(LEASE_MS);
-    expect([ingestTimeoutFor("pdf"), leaseTtlFor("pdf")]).toEqual([TEAM_A_INGEST_TIMEOUT_MS, LEASE_TTL_MS]);
+    // PDFs get the long deadline too (2026-12-16: 8.5 minutes for a 1,035-passage PDF with remote embeddings).
+    expect([ingestTimeoutFor("pdf"), leaseTtlFor("pdf")]).toEqual([VIDEO_INGEST_TIMEOUT_MS, VIDEO_LEASE_TTL_MS]);
     expect(FENCE_MARGIN_MS).toBeGreaterThanOrEqual(60_000);
     expect(HEARTBEAT_INTERVAL_MS * 4).toBeLessThan(LEASE_TTL_MS);
   });

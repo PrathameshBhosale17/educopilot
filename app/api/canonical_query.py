@@ -643,12 +643,36 @@ def _off_topic(query: str, evidence_chunks: list) -> bool:
     subject = _subject_words(query)
     if not evidence_chunks or not subject:
         return False
-    evidence = set()
+    evidence, joined = set(), set()
     for chunk in evidence_chunks:
         # The material's title counts: a lecture titled "... in DBMS" is about DBMS even if "DBMS" is never said.
         evidence |= _chunk_words(chunk, with_title=True)
-    found = _matcher(evidence)
+        joined |= _joined_words(chunk)
+    found = _finds_subject(evidence, joined)
     return sum(found(w) for w in subject) * 2 <= len(subject)
+
+
+def _spoken_lead_ins(cited: list, pool: list) -> list:
+    """The passage spoken just before each cited video moment, when it was retrieved. A transcript is cut into short
+    passages, so one sentence can be split across two: found live 2026-12-16, "Looking at the advantages of the
+    horizontal scaling" ends one passage (29:21) and "increased resilience, fault tolerance ..." starts the next
+    (29:43). The model cited only 29:43, which never says "horizontal", and the correct answer was withheld as
+    off-topic. Used only by that topic check: the citations themselves do not change."""
+    wanted = set()
+    for chunk in cited:
+        md = getattr(chunk, "metadata", None) or {}
+        index = md.get("index")
+        if _is_media(chunk) and isinstance(index, int) and index > 0:
+            wanted.add((chunk.document_id, md.get("generation"), index - 1))
+    cited_ids = {getattr(chunk, "chunk_id", None) for chunk in cited}
+    lead_ins = []
+    for chunk in pool:
+        md = getattr(chunk, "metadata", None) or {}
+        key = (chunk.document_id, md.get("generation"), md.get("index"))
+        if _is_media(chunk) and key in wanted and chunk.chunk_id not in cited_ids:
+            lead_ins.append(chunk)
+            wanted.discard(key)
+    return lead_ins
 
 
 def _subject_words(query: str) -> set[str]:
@@ -666,6 +690,22 @@ def _chunk_words(chunk, with_title: bool) -> set[str]:
     return {w.lower() for w in _TOPIC_WORD.findall(text)}
 
 
+def _joined_words(chunk) -> set[str]:
+    """Each pair of neighbouring words of a passage written as one word. Found live 2026-12-16: the L63 lecture says
+    "speed up" and "scale up" (and explains both at 18:19), but "what is speedup and scaleup ??" names "speedup" and
+    "scaleup", so the answer was withheld as off-topic."""
+    words = [w.lower() for w in _TOPIC_WORD.findall(getattr(chunk, "text", "") or "")]
+    return {a + b for a, b in zip(words, words[1:])}
+
+
+def _finds_subject(words: set[str], joined: set[str]):
+    """The subject-word test: the lenient matcher over the passage's words, or an exact match of two neighbouring
+    words written as one ("speed up" for "speedup"). Joined pairs are matched exactly only, so they never make a
+    near-miss spelling match."""
+    found = _matcher(words)
+    return lambda word: found(word) or word in joined
+
+
 def _unrelated_citations(query: str, cited: list) -> set[int]:
     """Citation numbers (1-based) whose passage contains none of the question's subject words. Its own text only:
     a lecture's title ("ACID Properties && Transactions") would make every minute of it look related. Never all
@@ -674,7 +714,7 @@ def _unrelated_citations(query: str, cited: list) -> set[int]:
     if not subject or len(cited) < 2:
         return set()
     unrelated = {number for number, chunk in enumerate(cited, 1)
-                 if not any(map(_matcher(_chunk_words(chunk, with_title=False)), subject))}
+                 if not any(map(_finds_subject(_chunk_words(chunk, with_title=False), _joined_words(chunk)), subject))}
     return unrelated if len(unrelated) < len(cited) else set()
 
 
@@ -767,7 +807,7 @@ def _cite_other_materials(query: str, answer: str, cited: list, hits: list) -> t
     terms = _subject_terms(query, subject)
 
     def covers(hit) -> bool:
-        if not all(map(_matcher(_chunk_words(hit, with_title=False)), subject)):
+        if not all(map(_finds_subject(_chunk_words(hit, with_title=False), _joined_words(hit)), subject)):
             return False
         if not all(_says_term(getattr(hit, "text", "") or "", term) for term in terms):
             return False
@@ -865,7 +905,9 @@ def _build_response(ctx, answer: str, cited: list, settings) -> tuple[dict, str,
     # Only the cited passages count (found live 2026-12-11): over all ~20 retrieved passages, "web" (page 7: "used
     # in the case of large web applications") and "development" (page 8) were each found somewhere, so "web
     # development" passed and a 3-tier-architecture answer citing page 7 was shown.
-    if cited and answer != INSUFFICIENT_CONTEXT and _off_topic(ctx.query, cited):
+    # A cited video moment also counts the passage spoken just before it (a sentence can be split across the two).
+    lead_ins = _spoken_lead_ins(cited, list(getattr(ctx, "context", None) or getattr(ctx, "hits", None) or []))
+    if cited and answer != INSUFFICIENT_CONTEXT and _off_topic(ctx.query, cited + lead_ins):
         logger.info("the question's subject does not occur in the evidence; answer withheld")
         cited, outcome = [], "off_topic"
     if cited and answer != INSUFFICIENT_CONTEXT:
