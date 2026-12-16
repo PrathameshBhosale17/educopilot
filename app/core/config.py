@@ -152,6 +152,12 @@ class Settings(BaseSettings):
     video_max_upload_mb: int = Field(default=256, ge=1, le=1024)
     video_max_duration_seconds: int = Field(default=3600, ge=10, le=14400)
     video_max_transcript_chars: int = Field(default=200000, ge=1000, le=1000000)
+    # MP4 and YouTube speech through Groq's hosted Whisper (whisper-large-v3), used only when GROQ_API_KEY is
+    # set. Non-English speech uses Groq's translation to English. Any Groq failure (no network, bad key, rate
+    # limit) falls back to the local model above. The audio is sent in pieces of this many seconds.
+    video_groq_enabled: bool = True
+    video_groq_model: str = Field(default="whisper-large-v3", min_length=1, max_length=100)
+    video_groq_chunk_seconds: int = Field(default=600, ge=60, le=1800)
     # YouTube links whose captions cannot be used (YouTube blocks caption downloads, the video has none, or
     # they are not in English): download only the audio and transcribe it with the model above, translating
     # non-English speech to English. Same duration limit as uploaded videos.

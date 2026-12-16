@@ -1,7 +1,15 @@
-"""Local, timestamped speech transcription for uploaded video files."""
+"""Timestamped speech transcription for uploaded video files and YouTube audio.
+
+With GROQ_API_KEY set, Groq's hosted Whisper (``app.services.groq_transcriber``) is tried first; if it fails
+for any reason, the local faster-whisper model below runs exactly as before."""
+import logging
 from dataclasses import dataclass
 from pathlib import Path
 from threading import Lock
+
+from app.services import groq_transcriber
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass(frozen=True)
@@ -41,6 +49,21 @@ class VideoTranscriber:
             raise ValueError("The video could not be opened or has an unsupported format.") from exc
         if not duration or duration > self.settings.video_max_duration_seconds:
             raise ValueError(f"Video duration must be known and at most {self.settings.video_max_duration_seconds} seconds.")
+
+        # Groq's larger hosted Whisper first (only with a key); any failure falls back to the local model.
+        if groq_transcriber.enabled(self.settings):
+            try:
+                found = groq_transcriber.transcribe(path, self.settings, translate_non_english)
+            except groq_transcriber.GroqUnavailable as exc:
+                logger.warning("Groq transcription unavailable (%s); using the local Whisper model", exc)
+            else:
+                if found:
+                    if sum(len(text) + 1 for _, _, text in found) > self.settings.video_max_transcript_chars:
+                        raise ValueError("Transcript exceeds the configured length limit.")
+                    logger.info("speech transcribed by Groq (%s): %d segments",
+                                self.settings.video_groq_model, len(found))
+                    return [SpeechSegment(start, end, text) for start, end, text in found], duration
+                logger.warning("Groq returned no speech; using the local Whisper model")
 
         # The model is shared and decoded under one lock to bound local CPU/GPU use.
         with self._lock:
